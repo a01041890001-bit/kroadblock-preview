@@ -129,6 +129,28 @@ h1 .hl{color:var(--yellow)}
 .faq p{margin:3px 0 0;font-size:11.5px;font-weight:600;line-height:1.6;color:#b3c1d3;letter-spacing:-.02em;word-break:keep-all}
 .faq p b{display:inline;color:#fff;font-weight:900}
 
+/* ---------- 실적 조회 ---------- */
+.look-out{margin:11px 0 0}
+.look-hello{margin:0 0 8px;font-size:12px;font-weight:900;color:#ffe066;letter-spacing:-.03em;word-break:keep-all}
+.look-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 10px}
+.look-sum>div{padding:8px 6px;border-radius:11px;border:1px solid rgba(61,220,132,.3);background:rgba(61,220,132,.08);text-align:center}
+.look-sum span{display:block;font-size:9.5px;font-weight:800;color:#9db4a8;letter-spacing:-.04em}
+.look-sum b{display:block;margin-top:2px;font-size:13px;font-weight:900;color:#8affc0;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.look-list{margin:0;padding:0;list-style:none}
+.look-list li{padding:9px 0;border-top:1px dashed rgba(255,255,255,.12)}
+.look-list li:first-child{border-top:0;padding-top:0}
+.lr-top{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#cfdaea;letter-spacing:-.03em}
+.lr-top b{flex:0 0 auto;color:#fff;font-variant-numeric:tabular-nums}
+.lr-region{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9c7d9}
+.lr-status{flex:0 0 auto;padding:2px 7px;border-radius:999px;background:rgba(255,210,30,.16);color:#ffe066;font-size:9.5px;font-weight:900;letter-spacing:-.03em}
+.lr-status.done{background:rgba(61,220,132,.18);color:#8affc0}
+.lr-status.cancel{background:rgba(255,255,255,.1);color:#9dabc0}
+.lr-bot{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:11px;font-weight:700;color:#93a3b8;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lr-bot b{color:#8affc0;font-weight:900}
+.look-foot{margin:9px 0 0;font-size:10px;font-weight:600;line-height:1.5;color:#76869b;letter-spacing:-.02em;word-break:keep-all}
+.look-empty{margin:0;padding:11px;border-radius:11px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.04);font-size:11.5px;font-weight:700;line-height:1.55;color:#b3c1d3;letter-spacing:-.02em;text-align:center;word-break:keep-all}
+.look-load{padding:8px 0;font-size:11.5px;font-weight:800;color:#ffe066;letter-spacing:-.03em;text-align:center}
+
 /* ---------- 푸터 ---------- */
 footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.07)}
 .f-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:600;color:#6f7f95;letter-spacing:-.02em;text-align:center;line-height:1.5}
@@ -188,7 +210,11 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
         </div>
         <div class="field tel">
           <label for="spPhone">연락처 <span class="req" aria-hidden="true">*</span></label>
-          <input type="tel" id="spPhone" name="partner_phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="go" maxlength="20">
+          <input type="tel" id="spPhone" name="partner_phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20">
+        </div>
+        <div class="field pin">
+          <label for="spPin">조회 비밀번호 4자리 <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="spPin" name="partner_pin" placeholder="숫자 4자리 (예: 1234)" inputmode="numeric" autocomplete="off" enterkeyhint="go" maxlength="4">
         </div>
 
         <p class="err" id="spError" role="alert" aria-live="polite"></p>
@@ -249,6 +275,26 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
         </div>
       </section>
 
+      <section class="acc" aria-label="내 추천 실적·수당 조회">
+        <button type="button" class="acc-toggle" id="lookToggle" aria-expanded="false" aria-controls="lookBody">
+          <span id="lookToggleLabel">🔍 내 추천 실적·수당 조회하기 ▾</span>
+        </button>
+        <div class="acc-body" id="lookBody" hidden>
+          <div class="field tel">
+            <label for="lkPhone">연락처</label>
+            <input type="tel" id="lkPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="20">
+          </div>
+          <div class="field pin">
+            <label for="lkPin">조회 비밀번호 4자리</label>
+            <input type="tel" id="lkPin" placeholder="링크 만들 때 정한 숫자 4자리" inputmode="numeric" autocomplete="off" maxlength="4">
+          </div>
+          <p class="err" id="lkError" role="alert" aria-live="polite"></p>
+          <button type="button" class="submit" id="lkBtn">🔍 내 실적 조회하기</button>
+          <div class="look-out" id="lkOut" hidden aria-live="polite"></div>
+          <p class="pay-note">고객 전화번호 · 발주처 · 상세 주소는 표시되지 않습니다. 내 추천으로 들어온 건의 <b>지역 · 상태 · 금액 · 5% 수당</b>만 보입니다.</p>
+        </div>
+      </section>
+
       <section class="acc" aria-label="정산 기준과 자주 묻는 질문">
         <button type="button" class="acc-toggle" id="faqToggle" aria-expanded="false" aria-controls="faqBody">
           <span id="faqToggleLabel">❓ 정산 기준 · 자주 묻는 질문 보기 ▾</span>
@@ -289,6 +335,7 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
   <p hidden><label>봇 방지: <input name="bot-field"></label></p>
   <input name="partner_name">
   <input name="partner_phone">
+  <input name="partner_pin">
   <input name="partner_field">
   <input name="referral_url">
 </form>
@@ -332,6 +379,7 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
   var copyRefLink = $("copyRefLink");
   var nameEl = $("spName");
   var phoneEl = $("spPhone");
+  var pinEl = $("spPin");
 
   function submitPartnerApply(payload) {
     /* Netlify Forms — Netlify 배포본(kroadblock.netlify.app)에서만 접수.
@@ -355,14 +403,15 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
           "entry.1442948481": payload.partner_name,
           "entry.1287436968": payload.partner_phone,
           "entry.1343046680": payload.partner_name,
-          "entry.2013203183": payload.referral_url
+          "entry.2013203183": payload.referral_url,
+          "entry.371096414": payload.partner_pin
         }).toString()
       }).catch(function () {});
     } catch (e) {}
   }
 
   if (spForm) { spForm.addEventListener("submit", function (e) { e.preventDefault(); }); }
-  [nameEl, phoneEl].forEach(function (el) {
+  [nameEl, phoneEl, pinEl].forEach(function (el) {
     if (!el) { return; }
     el.addEventListener("input", function () { if (spError) { spError.textContent = ""; } });
     el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (makeRefLink) { makeRefLink.click(); } } });
@@ -383,16 +432,23 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
         if (phoneEl) { phoneEl.focus(); }
         return;
       }
+      var pin = val("spPin").replace(/[^0-9]/g, "");
+      if (pin.length !== 4) {
+        if (spError) { spError.textContent = "조회 비밀번호 4자리(숫자)를 입력해 주세요. 나중에 내 실적을 볼 때 필요합니다."; }
+        if (pinEl) { pinEl.focus(); }
+        return;
+      }
       var url = BASE + "?ref=" + encodeURIComponent(name);
       if (spLink) { spLink.value = url; }
       if (spResult) { spResult.hidden = false; }
       if (spResultNote) {
-        spResultNote.textContent = name + " 님 이름으로 추천 링크가 만들어졌습니다. 카톡·문자로 복사해 보내기만 하세요.";
+        spResultNote.textContent = name + " 님 이름으로 추천 링크가 만들어졌습니다. 카톡·문자로 복사해 보내기만 하세요. (조회 비밀번호 " + pin + " 은 꼭 기억해 두세요!)";
       }
       submitPartnerApply({
         "form-name": "sales-partner-apply",
         partner_name: name,
         partner_phone: phone,
+        partner_pin: pin,
         partner_field: "",
         referral_url: url
       });
@@ -442,7 +498,113 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
     });
   }
   bind("payToggle", "payBody", "payToggleLabel", "💰 고속도로 5대 세트 · 기간별 수당 예시 보기 ▾");
+  bind("lookToggle", "lookBody", "lookToggleLabel", "🔍 내 추천 실적·수당 조회하기 ▾");
   bind("faqToggle", "faqBody", "faqToggleLabel", "❓ 정산 기준 · 자주 묻는 질문 보기 ▾");
+})();
+</script>
+
+<script>
+/* ===================== 내 추천 실적·수당 조회 (Apps Script 웹앱) ===================== */
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec";
+  function $(id) { return document.getElementById(id); }
+  function won(n) { return (Number(n) || 0).toLocaleString("ko-KR") + "원"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  var seq = 0;
+  function request(phone, pin, done) {
+    var name = "__krbLookup" + (++seq) + "_" + new Date().getTime();
+    var el = document.createElement("script");
+    var finished = false;
+    function cleanup() {
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (el.parentNode) { el.parentNode.removeChild(el); }
+    }
+    function finish(data) { if (finished) { return; } finished = true; done(data); cleanup(); }
+    window[name] = finish;
+    el.onerror = function () { finish({ ok: false, error: "조회 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요." }); };
+    el.src = API + "?callback=" + name + "&phone=" + encodeURIComponent(phone) + "&pin=" + encodeURIComponent(pin);
+    document.body.appendChild(el);
+    setTimeout(function () { finish({ ok: false, error: "응답이 없습니다. 잠시 후 다시 시도해 주세요." }); }, 15000);
+  }
+  function statusClass(s) {
+    if (s.indexOf("계약완료") >= 0) { return "lr-status done"; }
+    if (s.indexOf("취소") >= 0) { return "lr-status cancel"; }
+    return "lr-status";
+  }
+  function render(data) {
+    var out = $("lkOut");
+    if (!out) { return; }
+    if (!data || !data.ok) {
+      out.hidden = false;
+      out.innerHTML = '<p class="look-empty">' + esc((data && data.error) || "조회에 실패했습니다.") + "</p>";
+      return;
+    }
+    var deals = data.deals || [];
+    var html = '<p class="look-hello">' + esc(data.partner && data.partner.name) + " 님의 추천 실적</p>";
+    html += '<div class="look-sum">'
+      + "<div><span>총 추천</span><b>" + (data.totalCount || 0) + "건</b></div>"
+      + "<div><span>계약완료</span><b>" + (data.completedCount || 0) + "건</b></div>"
+      + "<div><span>확정 수당</span><b>" + won(data.totalCommission) + "</b></div>"
+      + "</div>";
+    if (!deals.length) {
+      html += '<p class="look-empty">아직 내 추천으로 접수된 실적이 없습니다.<br>만든 링크로 들어온 견적이 접수되면 여기에 바로 나타납니다.</p>';
+    } else {
+      html += '<ul class="look-list">';
+      for (var i = 0; i < deals.length; i++) {
+        var d = deals[i];
+        var st = d.status || "접수";
+        html += "<li>"
+          + '<div class="lr-top"><b>' + esc(d.date) + "</b>"
+          + '<span class="lr-region">' + esc(d.region || "지역 미기재") + "</span>"
+          + '<em class="' + statusClass(st) + '">' + esc(st) + "</em></div>"
+          + '<div class="lr-bot"><span>계약금액 ' + won(d.amount) + "</span><b>수당 " + won(d.commission) + "</b></div>"
+          + "</li>";
+      }
+      html += "</ul>";
+    }
+    if (data.totalPending > 0) {
+      html += '<p class="look-foot">진행 중인 건의 예정 수당(5%) <b style="color:#ffe066">' + won(data.totalPending) + "</b> — 계약완료로 바뀌면 확정 수당에 더해집니다.</p>";
+    }
+    html += '<p class="look-foot">기준 ' + esc(data.updatedAt || "") + " · 수당은 원청 대금 확인 후 3영업일 이내 정산됩니다.</p>";
+    out.hidden = false;
+    out.innerHTML = html;
+  }
+  var btn = $("lkBtn");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var err = $("lkError");
+      var phoneEl = $("lkPhone");
+      var pinEl = $("lkPin");
+      var phone = String(phoneEl ? phoneEl.value : "").replace(/[^0-9]/g, "");
+      var pin = String(pinEl ? pinEl.value : "").replace(/[^0-9]/g, "");
+      if (err) { err.textContent = ""; }
+      if (phone.length < 9) {
+        if (err) { err.textContent = "연락처를 정확히 입력해 주세요."; }
+        if (phoneEl) { phoneEl.focus(); }
+        return;
+      }
+      if (pin.length !== 4) {
+        if (err) { err.textContent = "조회 비밀번호 4자리를 입력해 주세요."; }
+        if (pinEl) { pinEl.focus(); }
+        return;
+      }
+      var out = $("lkOut");
+      if (out) { out.hidden = false; out.innerHTML = '<p class="look-load">조회 중입니다…</p>'; }
+      btn.disabled = true;
+      request(phone, pin, function (data) { btn.disabled = false; render(data); });
+    });
+  }
+  ["lkPhone", "lkPin"].forEach(function (id) {
+    var el = $(id);
+    if (!el) { return; }
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (btn) { btn.click(); } } });
+    el.addEventListener("input", function () { var err = $("lkError"); if (err) { err.textContent = ""; } });
+  });
 })();
 </script>
 
