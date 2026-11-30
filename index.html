@@ -1073,7 +1073,7 @@ body{word-break:keep-all}
 #dhText::-moz-selection{background:transparent;color:inherit}
 /* 문구 박스 아래 한 줄 안내 : 계산기 요약 + 계산기 링크 */
 .dh-quote-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:10px;font-size:11.5px;color:#8fa0b6;line-height:1.55}
-.dh-quote-line .dh-a4-sum{font-size:11.5px;font-weight:800;color:#ffe27a;letter-spacing:-.01em}
+.dh-quote-line .dh-a4-sum{font-size:11.5px;font-weight:700;color:#a9b8ca;letter-spacing:-.01em}
 .dh-quote-line>a{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#ffd96a;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .dh-quote-line>a:hover{color:#fff}
 
@@ -1594,7 +1594,7 @@ body{word-break:keep-all}
             <button type="button" class="btn btn-kakao" id="dhQuote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>이 계획대로 접수 메모에 넣기</button>
           </div>
           <div class="dh-quote-line">
-            <span class="dh-a4-sum" id="dhA4Sum">계산기에서 장비를 아직 고르지 않았습니다.</span>
+            <span class="dh-a4-sum" id="dhA4Sum">장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.</span>
             <a href="#hs" id="dhCalcGo">🧮 견적 계산기 열기</a>
           </div>
           <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
@@ -2558,7 +2558,7 @@ body{word-break:keep-all}
   function summaryText() {
     var c = calcRows();
     if (!c.rows.length) {
-      return "계산기에서 장비를 아직 고르지 않았습니다 · 🧮 견적 계산기에서 수량을 고르면 여기에 금액이 표시됩니다.";
+      return "장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.";
     }
     var supply = 0;
     var names = c.rows.map(function (r) {
