@@ -706,6 +706,13 @@ body{word-break:keep-all}
 .dh-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);background:#0a1220;color:#b9c6d6;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;padding:9px 12px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
 .dh-chip:hover{border-color:rgba(255,210,30,.5);color:#fff}
 .dh-chip.is-on{background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));border-color:transparent;color:#161007}
+.dh-chip-write{border-style:dashed;border-color:rgba(255,210,30,.45);color:#ffd96a}
+.dh-chip-write.is-on{border-style:solid;color:#161007}
+.dh-type-custom{display:none;margin-top:10px;padding:11px 12px;border:1px dashed rgba(255,210,30,.38);border-radius:12px;background:rgba(255,210,30,.05)}
+.dh-type-custom.is-open{display:grid;gap:7px}
+.dh-type-custom label{font-size:12px;font-weight:800;color:#ffd96a;letter-spacing:-.01em}
+.dh-type-custom label .opt{display:inline;font-weight:600}
+.dh-type-custom input[type=text]{font-size:13.5px;padding:11px 12px}
 .dh-two{display:grid;grid-template-columns:1fr;gap:10px}
 .dh-card .hint{font-size:11px;color:#8fa0b6;line-height:1.5}
 .dh-out{min-width:0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
@@ -1396,8 +1403,17 @@ body{word-break:keep-all}
             <span class="label">2. 작업 형태</span>
             <div class="dh-chips" id="dhTypeGroup" role="group" aria-label="작업 형태 선택">
               <button type="button" class="dh-chip is-on" data-type="lane1" aria-pressed="true">1차로 부분통제</button>
+              <button type="button" class="dh-chip" data-type="lanes" aria-pressed="false">2차로·다차로 통제</button>
               <button type="button" class="dh-chip" data-type="shoulder" aria-pressed="false">갓길·노견 작업</button>
-              <button type="button" class="dh-chip" data-type="night" aria-pressed="false">야간 이동·단기 작업</button>
+              <button type="button" class="dh-chip" data-type="tma" aria-pressed="false">이동·단기 작업 (TMA)</button>
+              <button type="button" class="dh-chip" data-type="bridge" aria-pressed="false">교량·터널 보수</button>
+              <button type="button" class="dh-chip" data-type="full" aria-pressed="false">전면통제·우회</button>
+              <button type="button" class="dh-chip" data-type="night" aria-pressed="false">야간 집중 작업</button>
+              <button type="button" class="dh-chip dh-chip-write" data-type="custom" aria-pressed="false" aria-controls="dhTypeCustom">✏️ 직접 입력</button>
+            </div>
+            <div class="dh-type-custom" id="dhTypeCustom">
+              <label for="dhTypeText">작업 내용 직접 입력 <span class="opt">— 입력한 문구가 신고서·교통소통대책 문구에 그대로 들어갑니다</span></label>
+              <input type="text" id="dhTypeText" placeholder="예) 교량 신축이음 보수 및 2차로 부분통제" autocomplete="off" maxlength="80" enterkeyhint="done">
             </div>
           </div>
 
@@ -2757,6 +2773,16 @@ body{word-break:keep-all}
         "통제 차로와 작업 공간 사이에 안전펜스·표지판을 보강하여 작업자를 보호한다."
       ]
     },
+    lanes: {
+      name: "2차로·다차로 통제",
+      detail: [
+        "2개 차로 이상을 통제할 때는 차로별로 「차로없어짐」 표지를 1개씩 설치하고, 감속유도(테이퍼)를 단계적으로 이어 붙여 차로 축소를 미리 예고한다.",
+        "남은 주행 차로 폭을 3.0m 이상 확보하고, 폭이 부족한 구간은 대형차 통행 제한 또는 우회를 안내한다.",
+        "통제 범위가 넓은 만큼 작업보호차량(TMA 사인카·PLCS)을 최후방에 1대 이상 추가 배치하고, 전방 예고 거리를 한 단계 늘려 설치한다.",
+        "차로 축소·합류부에는 유도 신호수를 추가 배치해 합류 차량과 작업 차량의 동선이 겹치지 않도록 관리한다.",
+        "통제 차로가 늘어난 만큼 우회·진출입 차량 동선을 사전에 확인하고, 인접 교차로 신호 주기와 연동해 정체를 줄인다."
+      ]
+    },
     shoulder: {
       name: "갓길·노견 작업",
       detail: [
@@ -2765,17 +2791,66 @@ body{word-break:keep-all}
         "차량이 작업 구간 측면을 통과하는 동안에는 신호수 유도로 감속을 유도한다."
       ]
     },
-    night: {
-      name: "야간 이동·단기 작업",
+    tma: {
+      name: "이동·단기 작업 (TMA)",
       detail: [
-        "1일·수 시간 단위의 단기 작업 기준으로 최소 통제로 운영하고, 작업 종료 즉시 철수한다.",
-        "TMA 사인카 1대와 LED 라바콘·경광등으로 통제하고, 야간에는 작업조명(벌룬 등)과 발광 표지를 추가 설치한다.",
-        "이동식 작업이므로 통제 위치를 옮길 때마다 예고표지와 도류화시설을 함께 옮겨 설치한다."
+        "1일 4시간 이내의 이동식·단기 작업으로 운영하고, 작업 위치가 바뀔 때마다 TMA 사인카와 도류화시설을 함께 이동·재설치한다.",
+        "작업보호차량(TMA 사인카)을 작업 차량 최후방에 배치해 후속 차량의 추돌을 방지하고, 화살표 점멸·경광등을 상시 작동한다.",
+        "작업 구간이 짧으므로 최소한의 라바콘(30~50m)과 이동식 표지판으로 통제하고, 작업 종료 즉시 원래대로 복구한다.",
+        "고속도로·자동차전용도로에서는 관제센터·순찰차와 작업 위치를 실시간으로 공유한다."
+      ]
+    },
+    bridge: {
+      name: "교량·터널 보수",
+      detail: [
+        "교량·터널은 측벽·방호벽과 작업 공간 사이 통로가 좁으므로 작업자 대기 위치를 방호벽 안쪽으로 한정하고 안전펜스를 연속 설치한다.",
+        "교량 신축이음·배수구 등 부분 보수는 해당 차로만 단시간 통제하고, 상판 하부 작업 시 낙하물 방지망과 방호울타리를 설치한다.",
+        "터널 내부는 조도가 낮으므로 작업조명·LED 경광봉을 추가 설치하고, 터널 입구 전방 500m 지점부터 예고표지를 배치한다.",
+        "교량 위 통제 시 강풍에 대비해 도류화시설 고정 상태를 수시 점검하고, 터널 내부는 비상 주차대·소화설비 위치를 사전에 확인한다."
+      ]
+    },
+    full: {
+      name: "전면통제·우회",
+      detail: [
+        "전 차로 통제가 필요한 경우 도로관리청·경찰서와 통제 시간을 사전 협의하고, 우회 노선을 지정해 안내한다.",
+        "통제 지점 전방에 「전면통제」·「우회」 표지와 입간판을 설치하고, 우회 시작부·종료부에 유도 신호수를 배치한다.",
+        "버스·긴급자동차·이륜차의 통행 방법을 별도로 정하고, 필요 시 대체 정류장·임시 신호 운영을 협의한다.",
+        "통제 해제 시 차로 복구 순서와 안전 확인 절차를 정하고, 해제 후 잔류 자재·장비를 즉시 철수한다."
+      ]
+    },
+    night: {
+      name: "야간 집중 작업",
+      detail: [
+        "22:00~06:00 야간 시간대 집중 작업으로 운영하고, 주간 대비 예고 거리를 1.5배 이상 확보한다.",
+        "작업조명(야간 벌룬·투광등)과 발광 표지·LED 라바콘을 설치해 작업 구간 경계를 명확히 표시한다.",
+        "야간에는 운전자 시인성이 떨어지므로 작업보호차량(TMA 사인카)·경광등을 상시 작동하고, 신호수는 발광봉을 사용한다.",
+        "주거지역에 인접한 구간은 소음·조명 민원을 고려해 작업 시간을 조정하고, 작업 종료 후 즉시 철수한다."
       ]
     }
   };
 
   var STATE = { road: "hw", type: "lane1" };
+
+  var customBox = document.getElementById("dhTypeCustom");
+  var customInput = document.getElementById("dhTypeText");
+
+  function customText() { return val(customInput); }
+  function typeName() {
+    return STATE.type === "custom" ? (customText() || "직접 입력") : TYPES[STATE.type].name;
+  }
+  function syncCustomBox() {
+    if (customBox) { customBox.classList.toggle("is-open", STATE.type === "custom"); }
+  }
+  function detailFor() {
+    if (STATE.type !== "custom") { return TYPES[STATE.type].detail; }
+    var txt = customText();
+    return [
+      txt ? ("작업 내용 : " + txt) : "작업 내용 : 미입력 — 차로 수·작업 범위를 입력하면 이 자리에 그대로 반영됩니다.",
+      "작업 내용에 맞추어 통제 차로와 작업 공간을 정하고, 남은 주행 차로 폭(3.0m 이상)을 확보한 뒤 도류화시설을 설치한다.",
+      "전방 예고표지·감속유도(테이퍼)·작업보호차량(TMA 사인카) 배치를 작업 범위에 맞추어 함께 구성하고, 통제 시작부에 유도 표지를 세운다.",
+      "현장 여건(교통량·보행자·버스 노선·인접 공사)에 따라 관할 경찰서·도로관리청과 통제 범위를 협의해 조정한다."
+    ];
+  }
 
   function val(el) { return el ? String(el.value || "").trim() : ""; }
   function toast(msg) {
@@ -2789,9 +2864,10 @@ body{word-break:keep-all}
 
   function buildText() {
     var r = ROADS[STATE.road];
-    var t = TYPES[STATE.type];
+    var isCustom = STATE.type === "custom";
+    var t = isCustom ? null : TYPES[STATE.type];
     var place = val(placeInput) || "공사 구간 미정";
-    var time = val(timeInput) || "09:00 ~ 17:00 (협의)";
+    var time = val(timeInput) || (STATE.type === "night" ? "22:00 ~ 05:00 (야간, 협의)" : "09:00 ~ 17:00 (협의)");
     var L = [];
     L.push("■ 공사구간 교통안전시설 설치계획");
     L.push("   (경찰서 도로공사 신고서 · 도로점용 교통소통대책 첨부용)");
@@ -2800,7 +2876,7 @@ body{word-break:keep-all}
     L.push("  ○ 공사구간 : " + place);
     L.push("  ○ 작업시간 : " + time);
     L.push("  ○ 도로 구분 : " + r.name);
-    L.push("  ○ 작업 형태 : " + t.name);
+    L.push("  ○ 작업 형태 : " + (isCustom ? (customText() || "직접 입력 (작업 내용 미기재 · 현장 여건에 맞게 작성)") : t.name));
     L.push("  ○ 적용 기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」");
     L.push("");
     L.push("2. 전방 예고 및 정보 제공");
@@ -2817,8 +2893,8 @@ body{word-break:keep-all}
     L.push("  - 근로자는 안전모·안전조끼를 착용하고, 차량 접근 방향을 등지지 않도록 대기 위치를 지정한다.");
     L.push("  - 야간 작업 시 작업조명(야간 벌룬 등)을 설치하고 신호수 위치를 조명으로 표시한다.");
     L.push("");
-    L.push("5. 작업 형태별 세부 계획 (" + t.name + ")");
-    t.detail.forEach(function (line) { L.push("  - " + line); });
+    L.push("5. 작업 형태별 세부 계획" + (isCustom ? "" : " (" + t.name + ")"));
+    detailFor().forEach(function (line) { L.push("  - " + line); });
     L.push("");
     L.push("6. 교통소통대책");
     L.push("  - 출퇴근 시간대(07:00~09:00, 18:00~20:00)에는 통제를 최소화하고, 작업이 끝나는 구간부터 즉시 차로를 복구한다.");
@@ -2839,7 +2915,9 @@ body{word-break:keep-all}
   function render() {
     pre.textContent = buildText();
     if (stateLabel) {
-      stateLabel.textContent = ROADS[STATE.road].name.split("(")[0] + " · " + TYPES[STATE.type].name + " 기준";
+      var labelName = typeName();
+      if (labelName.length > 22) { labelName = labelName.slice(0, 21) + "…"; }
+      stateLabel.textContent = ROADS[STATE.road].name.split("(")[0] + " · " + labelName + " 기준";
     }
   }
 
@@ -2862,10 +2940,14 @@ body{word-break:keep-all}
         b.classList.toggle("is-on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      syncCustomBox();
       render();
+      if (STATE.type === "custom" && customInput) {
+        try { customInput.focus({ preventScroll: true }); } catch (e) { customInput.focus(); }
+      }
     });
   });
-  [placeInput, timeInput].forEach(function (el) {
+  [placeInput, timeInput, customInput].forEach(function (el) {
     if (el) { el.addEventListener("input", render); }
   });
 
@@ -2928,7 +3010,8 @@ body{word-break:keep-all}
         sel.dispatchEvent(new Event("change", { bubbles: true }));
       }
       setSelect(roadSel, roadMap[STATE.road]);
-      setSelect(timeSel, STATE.type === "night" ? "야간" : "주간");
+      var nightPick = STATE.type === "night" || /야간/.test(customText());
+      setSelect(timeSel, nightPick ? "야간" : "주간");
 
       var placeEl = document.getElementById("qPlace");
       var placeVal = val(placeInput);
@@ -2936,7 +3019,7 @@ body{word-break:keep-all}
 
       var workEl = document.getElementById("qWork");
       if (workEl && !String(workEl.value || "").trim()) {
-        workEl.value = TYPES[STATE.type].name + " / " + (val(timeInput) || "작업시간 협의");
+        workEl.value = typeName() + " / " + (val(timeInput) || "작업시간 협의");
       }
 
       var quoteSec = document.getElementById("quote");
@@ -2945,6 +3028,7 @@ body{word-break:keep-all}
     });
   }
 
+  syncCustomBox();
   render();
 })();
 </script>
