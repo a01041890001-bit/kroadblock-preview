@@ -2720,12 +2720,14 @@ body{word-break:keep-all}
       var timeSel = document.getElementById("qTime");
       function setSelect(sel, targetText) {
         if (!sel) { return; }
+        var exact = null, prefix = null;
         Array.prototype.forEach.call(sel.options, function (o) {
           var t = (o.value || o.text || "").trim();
-          if (t === targetText || t.indexOf(targetText) === 0) {
-            sel.value = o.value || o.text;
-          }
+          if (t === targetText) { exact = o; }
+          else if (!prefix && t.indexOf(targetText) === 0) { prefix = o; }
         });
+        var hit = exact || prefix;
+        if (hit) { sel.value = hit.value || hit.text; }
         sel.dispatchEvent(new Event("change", { bubbles: true }));
       }
       setSelect(roadSel, roadMap[STATE.road]);
