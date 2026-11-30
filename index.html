@@ -697,6 +697,35 @@ body{word-break:keep-all}
 @media (max-width:560px){.dh-actions{grid-template-columns:1fr}}
 .dh-basis{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);color:#8ef0bb;font-size:11px;font-weight:800;letter-spacing:-.01em}
 .dh-note{margin:10px 0 0;font-size:11.5px;color:#8fa0b6;line-height:1.6}
+
+/* ===================== 🤝 전국 통합배차 협력업체 모임 ===================== */
+.club-note{margin:22px auto 0;max-width:760px;text-align:center;font-size:12px;color:#7d8ca1;line-height:1.65}
+.club-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.club-card{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0;padding:20px 18px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--panel),rgba(14,25,41,.55));transition:border-color .2s,transform .18s,box-shadow .2s}
+.club-card:hover,.club-card:focus-visible{border-color:rgba(255,210,30,.5);transform:translateY(-3px);box-shadow:0 18px 38px rgba(0,0,0,.42)}
+.club-card.is-home{border-color:rgba(255,210,30,.42);background:linear-gradient(160deg,rgba(255,210,30,.12),rgba(255,122,24,.06) 62%,rgba(14,25,41,.6))}
+.club-tag{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#161007;background:var(--yellow);border-radius:6px;padding:3px 7px;line-height:1.35}
+.club-card:not(.is-home) .club-tag{background:rgba(255,255,255,.09);color:#c6d3e3}
+.club-card h3{font-size:16.5px;font-weight:900;letter-spacing:-.035em;line-height:1.3;word-break:keep-all}
+.club-card .club-role{font-size:12.5px;font-weight:700;color:#ffe6a1;line-height:1.5;word-break:keep-all}
+.club-card:not(.is-home) .club-role{color:#a9b8ca}
+.club-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:11.5px;line-height:1.5}
+.club-meta>div{display:flex;gap:5px;min-width:0}
+.club-meta dt{color:#7d8ca1;font-weight:600;white-space:nowrap}
+.club-meta dd{margin:0;color:#dbe5f2;font-weight:800;white-space:nowrap}
+.club-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,210,30,.42);background:rgba(255,210,30,.1);font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em;transition:background .18s,border-color .18s}
+.club-card:hover .club-btn{background:rgba(255,210,30,.18);border-color:var(--yellow)}
+.club-btn b{font-size:9.5px;font-weight:900;color:#161007;background:var(--yellow);border-radius:4px;padding:2px 5px;letter-spacing:.03em}
+@media (max-width:980px){.club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .club-grid{gap:10px}
+  .club-card{padding:15px 13px 12px;gap:7px}
+  .club-card h3{font-size:15px}
+  .club-card .club-role{font-size:11.5px}
+  .club-meta{font-size:10.5px;gap:2px 9px}
+  .club-btn{padding:9px 10px;font-size:11.8px}
+  .club-note{font-size:11.5px;margin-top:16px}
+}
 </style>
 </head>
 <body>
@@ -769,7 +798,7 @@ body{word-break:keep-all}
           <a class="btn btn-primary btn-lg" href="#quote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>30초 간편 견적</a>
           <a class="btn btn-kakao btn-lg" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널<span class="hide-sm"> 바로</span> 문의</a>
         </div>
-        <a class="hero-doc" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf"><span class="hd-ico" aria-hidden="true">📄</span>일등도로안전 지명원(회사소개서) 보기 · 다운로드 <b>PDF</b></a>
+        <a class="hero-doc" href="#partners"><span class="hd-ico" aria-hidden="true">🤝</span>전국 통합배차 협력사 지명원 보기 (4곳) <b>PDF</b></a>
         <ul class="hero-points">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>로그인·앱 설치 없이 바로 접수</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>당일 · 야간 긴급 배차</li>
@@ -790,6 +819,59 @@ body{word-break:keep-all}
     </div>
   </section>
 
+  <!-- ================= 🤝 전국 통합배차 협력업체 모임 ================= -->
+  <section class="section band" id="partners">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">협력업체 모임</span>
+        <h2>🤝 전국 통합배차 협력업체</h2>
+        <p>현장을 함께 뛰는 <strong>협력업체 4곳</strong>입니다. 업체 카드를 누르면 사업자 정보가 담긴 <strong>지명원(PDF)</strong>이 새 창에서 바로 열립니다.</p>
+      </div>
+      <div class="club-grid">
+        <a class="club-card is-home" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf" aria-label="일등도로안전 지명원 PDF 열기">
+          <span class="club-tag">통합배차 본부</span>
+          <h3>일등도로안전</h3>
+          <p class="club-role">도로차단 · 교통안전시설물 · TMA 운영</p>
+          <dl class="club-meta">
+            <div><dt>대표</dt><dd>방철원</dd></div>
+            <div><dt>소재지</dt><dd>전북 익산</dd></div>
+          </dl>
+          <span class="club-btn">지명원 보기 <b>PDF</b></span>
+        </a>
+        <a class="club-card" href="barosafety-profile.pdf" target="_blank" rel="noopener" download="바로안전_지명원_통합배차.pdf" aria-label="바로안전 지명원 PDF 열기">
+          <span class="club-tag">협력업체</span>
+          <h3>바로안전</h3>
+          <p class="club-role">도로차단 · 교통안전시설 · 시설관리용역</p>
+          <dl class="club-meta">
+            <div><dt>대표</dt><dd>김정민</dd></div>
+            <div><dt>소재지</dt><dd>전북 익산</dd></div>
+          </dl>
+          <span class="club-btn">지명원 보기 <b>PDF</b></span>
+        </a>
+        <a class="club-card" href="ksafety-profile.pdf" target="_blank" rel="noopener" download="케이안전_지명원_통합배차.pdf" aria-label="케이안전 지명원 PDF 열기">
+          <span class="club-tag">협력업체</span>
+          <h3>케이안전</h3>
+          <p class="club-role">도로차단 · 시설관리용역 · 경미한공사</p>
+          <dl class="club-meta">
+            <div><dt>대표</dt><dd>송비영</dd></div>
+            <div><dt>소재지</dt><dd>전북 익산</dd></div>
+          </dl>
+          <span class="club-btn">지명원 보기 <b>PDF</b></span>
+        </a>
+        <a class="club-card" href="dbsafety-profile.pdf" target="_blank" rel="noopener" download="디비안전차단_지명원_통합배차.pdf" aria-label="디비 안전차단 지명원 PDF 열기">
+          <span class="club-tag">협력업체</span>
+          <h3>디비 안전차단</h3>
+          <p class="club-role">도로차단 · 도로유지보수 · 교통안전시설</p>
+          <dl class="club-meta">
+            <div><dt>대표</dt><dd>이경옥</dd></div>
+            <div><dt>소재지</dt><dd>전북 익산</dd></div>
+          </dl>
+          <span class="club-btn">지명원 보기 <b>PDF</b></span>
+        </a>
+      </div>
+      <p class="club-note">협력업체 지명원은 각 사업자등록증 기준 정보로 작성했습니다. 대표자 생년월일과 개인 연락처는 개인정보 보호를 위해 가림 처리했습니다.</p>
+    </div>
+  </section>
 
   <!-- ================= 3단계 접수 흐름 ================= -->
   <section class="section band" id="how">
