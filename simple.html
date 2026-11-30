@@ -84,6 +84,17 @@ h1 .hl{color:var(--yellow)}
 .field input:focus{outline:none;border-color:var(--yellow);background:#0b1727;box-shadow:0 0 0 3px rgba(255,210,30,.16)}
 .field input:focus::placeholder{color:#5d6d84}
 .field.tel input{letter-spacing:.01em;font-variant-numeric:tabular-nums}
+
+/* ---------- 희망 날짜(달력) + 메모 2열 ---------- */
+.field-row{display:grid;grid-template-columns:46fr 54fr;gap:8px;margin:0 0 11px;align-items:start}
+.field-row .field{margin:0;min-width:0}
+.field-row .field label{display:block;margin:0 0 6px 2px;line-height:1.15}
+.field-row .fl{display:block;font-size:12.5px;font-weight:800;color:#c9d5e6;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field-row .opt2{display:block;margin-top:3px;font-size:10px;font-weight:700;color:var(--dim);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field-row input[type="date"]{padding:0 8px 0 11px;font-size:15px;letter-spacing:-.04em;color-scheme:dark}
+.field-row input[type="date"]::-webkit-calendar-picker-indicator{width:16px;height:16px;margin:0 0 0 2px;padding:0;opacity:.72;cursor:pointer}
+.field-row input[type="date"]::-webkit-datetime-edit{padding:0}
+.field-row input[type="date"]:invalid{color:#a7b6c9}
 .err{margin:0 0 9px;min-height:0;font-size:12.5px;font-weight:800;color:#ff9d8a;letter-spacing:-.02em}
 .err:empty{display:none}
 
@@ -318,11 +329,23 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
                  placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20">
         </div>
 
-        <div class="field">
-          <label for="siteMemo">희망 날짜 · 메모 <span class="opt">(선택 · 모르시면 비워두세요)</span></label>
-          <input type="text" id="siteMemo" name="date_memo" 
-                 placeholder="예) 12/2(화) 주간, 1차로 통제"
-                 autocomplete="off" enterkeyhint="send" maxlength="120">
+        <div class="field-row">
+          <div class="field">
+            <label for="sDate">
+              <span class="fl">📅 희망 날짜</span>
+              <span class="opt2">(선택 · 눌러서 선택)</span>
+            </label>
+            <input type="date" id="sDate" name="hope_date" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sMemo">
+              <span class="fl">메모</span>
+              <span class="opt2">(선택 · 예: 주간 1차로)</span>
+            </label>
+            <input type="text" id="sMemo" name="memo"
+                   placeholder="예) 주간 1차로"
+                   autocomplete="off" enterkeyhint="send" maxlength="120">
+          </div>
         </div>
 
         <p class="err" id="formErr" role="alert" aria-live="polite"></p>
@@ -505,7 +528,8 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   var errEl = document.getElementById("formErr");
   var addrEl = document.getElementById("siteAddr");
   var phoneEl = document.getElementById("sitePhone");
-  var memoEl = document.getElementById("siteMemo");
+  var memoEl = document.getElementById("sMemo");
+  var dateEl = document.getElementById("sDate");
   var submitBtn = document.getElementById("submitBtn");
   if (!form || !doneBox) { return; }
 
@@ -520,6 +544,42 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
 
   function showErr(msg) { if (errEl) { errEl.textContent = msg; } }
   function clearErr() { showErr(""); }
+
+  /* 희망 날짜(달력): 오늘 이전 날짜는 고를 수 없게 min 을 오늘로, 입력은 선택 사항(비워도 제출 가능) */
+  var _t = new Date();
+  var TODAY = _t.getFullYear() + "-" + pad(_t.getMonth() + 1) + "-" + pad(_t.getDate());
+  if (dateEl) {
+    dateEl.setAttribute("min", TODAY);
+    /* 데스크톱 브라우저에서도 팔 전체를 누르면 달력이 열리게 (모바일은 기본 동작) */
+    dateEl.addEventListener("click", function () {
+      try { if (dateEl.showPicker) { dateEl.showPicker(); } } catch (e) {}
+    });
+    dateEl.addEventListener("change", function () { clearErr(); dateEl.style.borderColor = ""; });
+  }
+
+  /* 2026-12-03 → 2026. 12. 03 (목) */
+  function fmtDateK(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) { return String(iso || ""); }
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) { return String(iso || ""); }
+    return p[0] + ". " + p[1] + ". " + p[2] + " (" + ["일", "월", "화", "수", "목", "금", "토"][d.getDay()] + ")";
+  }
+  /* 구글 폼·전송용: "2026-12-03 | 주간 1차로" */
+  function schedText(dateIso, memo) {
+    if (dateIso && memo) { return dateIso + " | " + memo; }
+    if (dateIso) { return dateIso; }
+    if (memo) { return memo; }
+    return "";
+  }
+  /* 접수 완료 화면용: "2026. 12. 03 (목) · 주간 1차로" */
+  function schedTextK(dateIso, memo) {
+    var d = dateIso ? fmtDateK(dateIso) : "";
+    if (d && memo) { return d + " · " + memo; }
+    if (d) { return d; }
+    if (memo) { return memo; }
+    return "";
+  }
 
   /* 전화번호에서 숫자만 (하이픈 자동 정리) */
   function fmtPhone(raw) {
@@ -543,7 +603,9 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
     ev.preventDefault();
     var addr = val(addrEl);
     var phone = val(phoneEl);
+    var dateIso = val(dateEl);
     var memo = val(memoEl);
+    var sched = schedText(dateIso, memo);
 
     if (!addr) {
       showErr("현장 주소(또는 도로명)를 적어 주세요.");
@@ -570,7 +632,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
       "form-name": "dispatch-simple",
       site_address: addr,
       phone: phone,
-      date_memo: memo || "미정 (협의)",
+      date_memo: sched || "미정 (협의)",
       ref: val(document.getElementById("refField"))
     };
 
@@ -596,7 +658,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
           "entry.1216660723": "랜딩페이지-간편견적",
           "entry.43850403": addr,
           "entry.1194472377": phone,
-          "entry.874221483": (memo || "미정 (협의)") + " / 접수 " + at,
+          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at,
           "entry.867989702": val(document.getElementById("refField"))
         }).toString()
       }).catch(function () {});
@@ -604,7 +666,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
 
     document.getElementById("dAddr").textContent = addr;
     document.getElementById("dPhone").textContent = phone;
-    document.getElementById("dMemo").textContent = memo || "미정 (협의)";
+    document.getElementById("dMemo").textContent = schedTextK(dateIso, memo) || "미정 (협의)";
     document.getElementById("dTime").textContent = at;
 
     form.hidden = true;
@@ -652,7 +714,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   var totalEl = document.getElementById("qcTotal");
   var hintEl = document.getElementById("qcHint");
   var memoBtn = document.getElementById("qcMemoBtn");
-  var memoInput = document.getElementById("siteMemo");
+  var memoInput = document.getElementById("sMemo");
 
   function comma(n) {
     var s = String(Math.round(Number(n) || 0));
@@ -800,7 +862,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
       window.setTimeout(function () { memoInput.classList.remove("memo-flash"); }, 1300);
       try { memoInput.focus({ preventScroll: true }); } catch (e) { memoInput.focus(); }
       memoInput.scrollIntoView({ behavior: "smooth", block: "center" });
-      hint("위 '희망 날짜·메모' 칸에 견적 요약을 넣었습니다.", true);
+      hint("위 '메모' 칸에 견적 요약을 넣었습니다.", true);
     });
   }
 
