@@ -119,6 +119,9 @@ h1 .hl{color:var(--yellow)}
 .quick a.kakao-q{color:#ffe555}
 .quick .bar{width:1px;height:11px;background:rgba(255,255,255,.2)}
 .quick a:active{opacity:.7}
+/* ---------- 추천인 안내 (추천 링크로 접속했을 때만 1줄) ---------- */
+.ref-note{margin:11px 0 0;padding:8px 11px;border-radius:11px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.28);color:#c7f3d8;font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;text-align:center;word-break:keep-all}
+.ref-note[hidden]{display:none!important}
 
 /* ---------- 접히는 직접 견적 계산기 ---------- */
 .qcalc{margin:14px 0 0}
@@ -395,6 +398,8 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
         <p class="kakao-d"><a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a></p>
         <a class="again" href="./simple.html" id="againLink">다시 작성하기</a>
       </div>
+
+      <p class="ref-note" id="refNote" hidden role="status" aria-live="polite"></p>
 
       <div class="quick">
         <a class="tel-q" href="tel:01041890001">전화 바로 걸기 (010-4189-0001)</a>
@@ -898,6 +903,100 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   }
 
   render();
+})();
+</script>
+
+<script>
+/* ============ 추천인 전화 클릭 자동 기록 (구글 폼 1 · 배차 상담 접수) ============ */
+(function () {
+  "use strict";
+  var FORM1 = "https://docs.google.com/forms/d/e/1FAIpQLSfTIQ7oU7Ud52o8ulIRejik7iTbrnlppeE9Ua9IrRiAOEzTUQ/formResponse";
+  var SOURCE = "전화클릭-초간단";   /* 유입경로 */
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  /* 클릭 시각: 2026.11.30 23:15:42 (통화 내역과 초 단위로 대조) */
+  function formatNow() {
+    var d = new Date();
+    return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " " +
+           pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+  function normRef(v) { return String(v || "").replace(/\s+/g, " ").trim().slice(0, 40); }
+
+  /* 추천인: 주소의 ?ref= 우선, 없으면 이전 방문에서 저장한 qReferrer(localStorage → sessionStorage) */
+  var ref = "";
+  try {
+    ref = normRef(new URLSearchParams(location.search || "").get("ref"));
+    if (ref) {
+      try { localStorage.setItem("qReferrer", ref); }
+      catch (e1) { try { sessionStorage.setItem("qReferrer", ref); } catch (e2) {} }
+    } else {
+      try { ref = normRef(localStorage.getItem("qReferrer")); } catch (e1) {}
+      if (!ref) { try { ref = normRef(sessionStorage.getItem("qReferrer")); } catch (e2) {} }
+    }
+  } catch (e) { ref = ""; }
+
+  /* 추천인으로 접속한 경우에만: 폼 hidden 값 채우기 + 안내 1줄 노출 */
+  if (ref) {
+    try {
+      var rf = document.getElementById("refField");
+      if (rf && !String(rf.value || "").trim()) { rf.value = ref; }
+    } catch (e) {}
+    try {
+      var note = document.getElementById("refNote");
+      if (note) {
+        note.textContent = "🤝 " + ref + " 님 추천 링크로 접속하셨습니다 · 전화 시 성함 말씀하시면 빠른 배차 도와드립니다.";
+        note.hidden = false;
+      }
+    } catch (e) {}
+  }
+
+  /* 전화(tel:) 클릭 → 추천인 있을 때만 구글 폼 1에 클릭 로그 전송. 통화는 막지 않고 즉시 연결. */
+  var lastAt = 0;
+  function logCallClick() {
+    var now = Date.now();
+    if (now - lastAt < 1200) { return; }   /* 같은 클릭(키보드+마우스) 중복 전송 방지 */
+    lastAt = now;
+
+    var body = new URLSearchParams({
+      "entry.1216660723": SOURCE,
+      "entry.43850403": "📞 전화 버튼 클릭 (통화 내역 대조 필요)",
+      "entry.1194472377": "전화직통유입",
+      "entry.874221483": "클릭 시각 " + formatNow(),
+      "entry.867989702": ref
+    }).toString();
+
+    var queued = false;
+    try {
+      if (navigator.sendBeacon) {
+        queued = navigator.sendBeacon(FORM1, new Blob([body], { type: "application/x-www-form-urlencoded;charset=UTF-8" }));
+      }
+    } catch (e) { queued = false; }
+    if (!queued) {
+      try {
+        fetch(FORM1, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body,
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  if (!ref) { return; }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target;
+    var a = el && el.closest ? el.closest('a[href^="tel:"]') : null;
+    if (a) { logCallClick(); }
+  }, true);
+  /* 키보드 Enter/Space 로 여는 경우 */
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") { return; }
+    var el = ev.target;
+    var a = el && el.closest ? el.closest('a[href^="tel:"]') : null;
+    if (a) { logCallClick(); }
+  }, true);
 })();
 </script>
 </body>
