@@ -1067,17 +1067,15 @@ body{word-break:keep-all}
   .price-table td.num.nego{font-size:11px}
 }
 
-/* 서류 도우미 아래 A4 견적서 안내 */
-.dh-a4{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:18px;padding:18px 20px;border:1px solid rgba(255,210,30,.3);border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,210,30,.1),rgba(12,21,35,.72))}
-.dh-a4 strong{font-size:15.5px;letter-spacing:-.02em}
-.dh-a4 p{margin:7px 0 0;font-size:13px;color:#c2cfe0;line-height:1.65;word-break:keep-all}
-.dh-a4-sum{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:#ffe27a;background:rgba(0,0,0,.3);border:1px solid rgba(255,210,30,.28);border-radius:10px;padding:7px 11px;line-height:1.5}
-.dh-a4-act{display:grid;gap:8px;justify-items:stretch}
-.dh-a4-act .btn{font-size:13.5px;padding:12px 18px;white-space:nowrap}
-@media (max-width:780px){
-  .dh-a4{grid-template-columns:1fr;padding:16px}
-  .dh-a4-act .btn{white-space:normal}
-}
+/* 서류 도우미 문구 박스 : 드래그 · 복사 · 우클릭 방지 (무단 복사 방지) */
+#dhText{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+#dhText::selection{background:transparent;color:inherit}
+#dhText::-moz-selection{background:transparent;color:inherit}
+/* 문구 박스 아래 한 줄 안내 : 계산기 요약 + 계산기 링크 */
+.dh-quote-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:10px;font-size:11.5px;color:#8fa0b6;line-height:1.55}
+.dh-quote-line .dh-a4-sum{font-size:11.5px;font-weight:800;color:#ffe27a;letter-spacing:-.01em}
+.dh-quote-line>a{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#ffd96a;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.dh-quote-line>a:hover{color:#fff}
 
 /* 카카오톡 채널 QR 배너 */
 .qr-banner{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;max-width:900px}
@@ -1539,7 +1537,7 @@ body{word-break:keep-all}
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
         <h2>📑 경찰서 도로공사 신고 · 교통소통대책<br>문구 1초 생성기</h2>
-        <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. 복사해서 서식에 붙여넣기만 하세요.</p>
+        <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. 화면에 만들어진 문구는 그대로 참고하시고, 서식에 넣을 <strong>복사본·한글(HWP) 파일</strong>이 필요하시면 상담 접수 또는 카카오톡 채널로 요청해 주세요.</p>
       </div>
 
       <div class="dh-wrap">
@@ -1590,24 +1588,16 @@ body{word-break:keep-all}
             <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구</strong>
             <span class="copy-state" id="dhState">선택에 따라 실시간 반영</span>
           </div>
-          <pre id="dhText" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구"></pre>
+          <pre id="dhText" class="no-copy" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구" oncopy="return false" oncut="return false" oncontextmenu="return false" ondragstart="return false"></pre>
           <div class="dh-actions">
-            <button type="button" class="btn btn-primary" id="dhCopy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>서류 문구 복사</button>
+            <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
             <button type="button" class="btn btn-kakao" id="dhQuote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>이 계획대로 접수 메모에 넣기</button>
           </div>
-          <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.</p>
-        </div>
-      </div>
-
-      <div class="dh-a4">
-        <div class="dh-a4-txt">
-          <strong>📄 A4 예상 견적서 인쇄 · PDF 저장</strong>
-          <p>위 「직접 견적 계산기」에서 고른 장비 · 수량과 아래 공사 구간이 그대로 들어간 결재용 예상 견적서를 만듭니다. 수신처 · 공사명만 넣고 인쇄하거나 PDF로 저장하세요.</p>
-          <span class="dh-a4-sum" id="dhA4Sum">계산기에서 장비를 아직 고르지 않았습니다.</span>
-        </div>
-        <div class="dh-a4-act">
-          <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
-          <a class="btn btn-ghost" href="#hs" id="dhCalcGo">🧮 견적 계산기 열기</a>
+          <div class="dh-quote-line">
+            <span class="dh-a4-sum" id="dhA4Sum">계산기에서 장비를 아직 고르지 않았습니다.</span>
+            <a href="#hs" id="dhCalcGo">🧮 견적 계산기 열기</a>
+          </div>
+          <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
       </div>
     </div>
@@ -2196,7 +2186,6 @@ body{word-break:keep-all}
   "use strict";
   var pre = document.getElementById("dhText");
   if (!pre) { return; }
-  var copyBtn = document.getElementById("dhCopy");
   var quoteBtn = document.getElementById("dhQuote");
   var placeInput = document.getElementById("dhPlace");
   var timeInput = document.getElementById("dhTime");
@@ -2423,46 +2412,16 @@ body{word-break:keep-all}
     if (el) { el.addEventListener("input", render); }
   });
 
-  function legacyCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "readonly");
-    ta.style.position = "fixed";
-    ta.style.top = "-2000px";
-    document.body.appendChild(ta);
-    var ok = false;
-    try {
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      ok = document.execCommand("copy");
-    } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  if (copyBtn) {
-    var copyLabel = copyBtn.innerHTML;
-    copyBtn.addEventListener("click", function () {
-      var text = buildText();
-      copyText(text).then(function (ok) {
-        if (ok) {
-          copyBtn.innerHTML = "✔ 복사 완료";
-          setTimeout(function () { copyBtn.innerHTML = copyLabel; }, 2200);
-          if (stateLabel) { stateLabel.textContent = "복사 완료 · 신고서에 붙여넣기 하세요"; }
-          toast("신고·설치계획 문구가 복사되었습니다.");
-        } else {
-          toast("자동 복사가 차단되었습니다. 문구를 길게 눌러 직접 복사해 주세요.");
-        }
-      });
+  /* 문구 박스 무단 드래그 · 복사 · 우클릭 방지 (체리픽 방지) */
+  ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
+    pre.addEventListener(ev, function (e) {
+      if (e) { e.preventDefault(); }
+      if (ev === "copy" || ev === "cut") {
+        toast("문구 복사는 지원하지 않습니다. 복사본·한글(HWP) 파일이 필요하시면 상담 접수 · 카카오톡 채널로 요청해 주세요.");
+      }
+      return false;
     });
-  }
+  });
 
   /* 이 계획대로 → 위 초간단 접수 폼의 '메모' 칸(#sMemo)에 계획을 채우고 위로 스크롤 */
   if (quoteBtn) {
@@ -2599,7 +2558,7 @@ body{word-break:keep-all}
   function summaryText() {
     var c = calcRows();
     if (!c.rows.length) {
-      return "계산기에서 장비를 아직 고르지 않았습니다 · 「견적 계산기 열기」에서 수량을 고르면 자동으로 채워집니다.";
+      return "계산기에서 장비를 아직 고르지 않았습니다 · 🧮 견적 계산기에서 수량을 고르면 여기에 금액이 표시됩니다.";
     }
     var supply = 0;
     var names = c.rows.map(function (r) {
@@ -2725,7 +2684,7 @@ body{word-break:keep-all}
     document.body.style.overflow = "hidden";
     if (scrollBox) { scrollBox.scrollTop = 0; }
     if (!calcRows().rows.length) {
-      toast("위 견적 계산기에서 장비를 고르면 품목 내역과 금액이 자동으로 채워집니다.");
+      toast("장비를 아직 고르지 않아 기본 견적서로 열었습니다. 「🧮 견적 계산기 열기」에서 수량을 고르면 금액이 자동으로 채워집니다.");
     }
     var desktop = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
     if (desktop && inClient) {
