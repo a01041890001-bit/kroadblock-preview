@@ -721,9 +721,11 @@ body{word-break:keep-all}
 .dh-out-head strong{font-size:14px;letter-spacing:-.02em}
 .dh-out-head .copy-state{font-size:11px;font-weight:800;color:var(--yellow)}
 #dhText{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;padding:14px;max-height:470px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#060d16;color:#dfe7f2;font-family:inherit;font-size:12.5px;line-height:1.72;letter-spacing:-.01em}
-.dh-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.dh-actions .btn{width:100%;padding:12px 8px;font-size:12.8px;border-radius:12px;gap:6px}
-@media (max-width:560px){.dh-actions{grid-template-columns:1fr}}
+.dh-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.dh-actions .btn{width:100%;min-height:54px;padding:16px 14px;font-size:15px;border-radius:13px;gap:8px}
+.dh-actions .btn-calc{background:linear-gradient(135deg,rgba(255,210,30,.16),rgba(255,122,24,.10));border:1px solid rgba(255,210,30,.6);color:#ffe066;box-shadow:0 10px 26px rgba(0,0,0,.28);font-weight:900}
+.dh-actions .btn-calc:hover{background:rgba(255,210,30,.22);border-color:rgba(255,210,30,.9);color:#fff;transform:translateY(-1px)}
+.dh-actions .btn-calc .ico{font-size:1.15em}
 .dh-basis{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);color:#8ef0bb;font-size:11px;font-weight:800;letter-spacing:-.01em}
 .dh-note{margin:10px 0 0;font-size:11.5px;color:#8fa0b6;line-height:1.6}
 
@@ -1591,11 +1593,10 @@ body{word-break:keep-all}
           <pre id="dhText" class="no-copy" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구" oncopy="return false" oncut="return false" oncontextmenu="return false" ondragstart="return false"></pre>
           <div class="dh-actions">
             <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
-            <button type="button" class="btn btn-kakao" id="dhQuote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>이 계획대로 접수 메모에 넣기</button>
+            <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
           </div>
           <div class="dh-quote-line">
             <span class="dh-a4-sum" id="dhA4Sum">장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.</span>
-            <a href="#hs" id="dhCalcGo">🧮 견적 계산기 열기</a>
           </div>
           <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
@@ -2186,7 +2187,6 @@ body{word-break:keep-all}
   "use strict";
   var pre = document.getElementById("dhText");
   if (!pre) { return; }
-  var quoteBtn = document.getElementById("dhQuote");
   var placeInput = document.getElementById("dhPlace");
   var timeInput = document.getElementById("dhTime");
   var stateLabel = document.getElementById("dhState");
@@ -2422,31 +2422,6 @@ body{word-break:keep-all}
       return false;
     });
   });
-
-  /* 이 계획대로 → 위 초간단 접수 폼의 '메모' 칸(#sMemo)에 계획을 채우고 위로 스크롤 */
-  if (quoteBtn) {
-    quoteBtn.addEventListener("click", function () {
-      var roadShort = { hw: "고속도로", nat: "국도·지방도", urban: "도심·시내" };
-      var parts = [roadShort[STATE.road] + " " + typeName()];
-      if (val(placeInput)) { parts.push(val(placeInput)); }
-      if (val(timeInput)) { parts.push(val(timeInput)); }
-      var txt = parts.join(" · ");
-      if (txt.length > 118) { txt = txt.slice(0, 117) + "…"; }
-      var memo = document.getElementById("sMemo");
-      if (memo) {
-        memo.value = txt;
-        try { memo.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
-        memo.classList.add("memo-flash");
-        window.setTimeout(function () { memo.classList.remove("memo-flash"); }, 1300);
-      }
-      var top = document.getElementById("hs");
-      if (top) { top.scrollIntoView({ behavior: "smooth", block: "start" }); }
-      window.setTimeout(function () {
-        if (memo) { try { memo.focus({ preventScroll: true }); } catch (e) { memo.focus(); } }
-      }, 480);
-      toast("위 접수 폼 '메모' 칸에 계획을 넣었습니다. 현장 주소·전화번호만 적고 신청하세요.");
-    });
-  }
 
   syncCustomBox();
   render();
@@ -2684,7 +2659,7 @@ body{word-break:keep-all}
     document.body.style.overflow = "hidden";
     if (scrollBox) { scrollBox.scrollTop = 0; }
     if (!calcRows().rows.length) {
-      toast("장비를 아직 고르지 않아 기본 견적서로 열었습니다. 「🧮 견적 계산기 열기」에서 수량을 고르면 금액이 자동으로 채워집니다.");
+      toast("장비를 아직 고르지 않아 기본 견적서로 열었습니다. 「🧮 직접 견적 계산기 열기」에서 수량을 고르면 금액이 자동으로 채워집니다.");
     }
     var desktop = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
     if (desktop && inClient) {
@@ -2735,16 +2710,16 @@ body{word-break:keep-all}
     el.addEventListener("change", syncAll);
   });
 
-  /* 서류 도우미 → 계산기로 이동 (접혀 있으면 펼침) */
-  var calcGo = $("dhCalcGo");
+  /* 서류 도우미 큰 버튼 → 계산기로 이동 (접혀 있으면 펼침) */
+  var calcGo = $("dhCalcOpen");
   if (calcGo) {
     calcGo.addEventListener("click", function (e) {
       e.preventDefault();
       var body = $("qcalcBody");
       var toggle = $("qcalcToggle");
       if (body && body.hidden && toggle) { toggle.click(); }
-      var target = body || $("hs");
-      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      var target = document.querySelector(".qcalc") || body || $("hs");
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
   }
 
