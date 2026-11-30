@@ -189,6 +189,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .calc-input-row{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;font-weight:800;color:#a9b8ca}
 .calc-input-row input{width:84px;background:#08111d;border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:9px 10px;color:#fff;font:inherit;font-weight:900;font-size:14px;text-align:center;-webkit-appearance:none;appearance:none}
 .calc-input-row input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16);outline:none}
+.calc-input-row input{-moz-appearance:textfield}
+.calc-input-row input::-webkit-outer-spin-button,.calc-input-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .calc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .co-item{border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.03);padding:11px 12px;min-width:0}
 .co-item span{display:block;font-size:11px;font-weight:800;color:#93a2b6}
@@ -258,7 +260,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .co-item{padding:10px 11px}
   .co-item b{font-size:15.5px}
   .co-item.is-fee b{font-size:19px}
-  .calc-actions{grid-template-columns:1fr}
+  .calc-actions{display:none}
   .calc-note{font-size:11px}
   .step{padding:18px 16px}
   .faq summary{font-size:13.5px}
@@ -347,7 +349,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">수당 예시</span>
-        <h2>고속도로 5대 세트 한 건이면,<br class="br-mo">기간별로 이만큼입니다</h2>
+        <h2>고속도로 5대 세트 한 건이면,<br class="br-mo"> 기간별로 이만큼입니다</h2>
         <p>표준 세트는 <strong>TMA1 3대 + TMA3 1대 + LCS(PLCS) 1대</strong>. 2026년 확정 단가 기준, VAT 별도입니다.</p>
       </div>
       <div class="ex-grid">
