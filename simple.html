@@ -274,6 +274,12 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
 .done .kakao-d a{color:#ffe555;border-bottom:1px solid rgba(255,229,85,.4)}
 
 @media (max-width:359px){
+  .field-row{grid-template-columns:48fr 52fr;gap:6px}
+  .field-row input[type="date"]{font-size:13.5px;padding:0 6px 0 9px}
+  .field-row input[type="date"]::-webkit-calendar-picker-indicator{width:14px;height:14px;margin-left:1px}
+  .field-row .opt2{font-size:9.5px}
+}
+@media (max-width:359px){
   h1{font-size:25px}.lead{font-size:14.5px}
   .brand-t{font-size:13px}.call{padding:0 10px;font-size:12.5px}
   .p-btn{font-size:11px}
