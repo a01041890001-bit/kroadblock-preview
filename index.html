@@ -478,6 +478,14 @@ body{word-break:keep-all}
 .match-note-title{font-size:13px;font-weight:900;color:#ffe49b;letter-spacing:-.025em}
 .match-note-text{font-size:11.5px;color:#b9c6d6;line-height:1.55}
 
+/* ---------- 일등도로안전 지명원(회사소개서) PDF 링크 ---------- */
+.hero-doc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:13px;font-weight:800;color:#dce7f5;letter-spacing:-.01em;transition:border-color .18s,color .18s,background .18s}
+.hero-doc:hover{border-color:var(--yellow);color:#fff;background:rgba(255,210,30,.1)}
+.hero-doc b{font-size:10.5px;font-weight:900;color:#161007;background:var(--yellow);border-radius:5px;padding:2px 5px;letter-spacing:.02em}
+.hero-doc .hd-ico{font-size:15px;line-height:1}
+.docs-doc-btn{margin-top:16px;border-color:rgba(255,210,30,.45)}
+@media (max-width:680px){ .hero-doc{margin-top:12px;font-size:12.5px;padding:9px 12px} }
+
 /* ===================== 직관성 업그레이드 (2026-11-30) ===================== */
 /* ---------- 히어로 2갈래 진입 선택 ---------- */
 .hero-choose{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
@@ -590,6 +598,7 @@ body{word-break:keep-all}
           <a class="btn btn-primary btn-lg" href="#quote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>30초 간편 견적</a>
           <a class="btn btn-kakao btn-lg" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널<span class="hide-sm"> 바로</span> 문의</a>
         </div>
+        <a class="hero-doc" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf"><span class="hd-ico" aria-hidden="true">📄</span>일등도로안전 지명원(회사소개서) 보기 · 다운로드 <b>PDF</b></a>
         <ul class="hero-points">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>로그인·앱 설치 없이 바로 접수</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>당일 · 야간 긴급 배차</li>
@@ -1175,6 +1184,7 @@ body{word-break:keep-all}
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산재 · 고용보험 가입 확인 서류</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>작업 전 · 중 · 후 사진대지 PDF</li>
           </ul>
+          <a class="btn btn-ghost docs-doc-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf">📄 일등도로안전 지명원(회사소개서) 보기 / 다운로드 (PDF)</a>
           <p class="small-note">필요한 서류 항목은 발주처·현장 기준에 맞춰 조정해 드립니다. 발주처 서식이 있으면 그대로 작성해 드립니다.</p>
         </div>
         <div class="docs-cards">
@@ -2027,6 +2037,6 @@ body{word-break:keep-all}
   }
 })();
 </script>
-<!-- build: 2026-11-30 customer-only r5 (콜 받기·5% 파트너 노출 제거 · ?ref= 추적만 유지) -->
+<!-- build: 2026-11-30 customer-only r6 (지명원 PDF 링크 추가 · 콜 받기·5% 파트너 노출 제거 유지) -->
 </body>
 </html>
