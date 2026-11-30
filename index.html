@@ -540,6 +540,127 @@ body{word-break:keep-all}
   .q-step-txt span{font-size:11px}
 }
 </style>
+<style>
+/* ===================== r8: 결재용 예상 견적서 · 공무팀 무료 서류 도우미 ===================== */
+.qdoc-open{width:100%;margin-top:14px;border-color:rgba(255,210,30,.45);background:rgba(255,210,30,.07);color:#ffe95c}
+.qdoc-open:hover{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.7)}
+.qdoc{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;padding:12px;background:rgba(3,6,11,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.qdoc[hidden]{display:none}
+.qdoc-panel{display:flex;flex-direction:column;width:100%;max-width:880px;max-height:100%;margin:0 auto;background:#0c1524;border:1px solid var(--line-strong);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.qdoc-bar{display:grid;gap:9px;padding:10px 12px;background:linear-gradient(135deg,#132339,#0b1421);border-bottom:1px solid var(--line);flex:0 0 auto}
+.qdoc-bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qdoc-bar-top strong{font-size:14.5px;letter-spacing:-.02em}
+.qdoc-bar-top span{font-size:11px;color:var(--muted);font-weight:700}
+.qdoc-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qdoc-fields label{display:grid;gap:3px;font-size:10.5px;font-weight:800;color:var(--muted);min-width:0}
+.qdoc-fields input{width:100%;min-width:0;padding:7px 9px;border-radius:9px;border:1px solid var(--line-strong);background:#080f1a;color:var(--txt);font:inherit;font-size:12.5px}
+.qdoc-fields input::placeholder{color:#5d6c80}
+.qdoc-fields input:focus{outline:none;border-color:rgba(255,210,30,.65);background:#0a1421}
+.qdoc-btns{display:grid;grid-template-columns:1.3fr .7fr;gap:7px}
+.qdoc-btns .btn{padding:11px 10px;font-size:13px;border-radius:11px;gap:6px}
+.qdoc-scroll{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 12px 24px;background:#151d2b}
+@media (max-width:640px){
+  .qdoc{padding:0}
+  .qdoc-panel{border-radius:0;border:0}
+  .qdoc-bar{padding:10px 11px;gap:8px}
+  .qdoc-bar-top span{display:none}
+  .qdoc-fields{grid-template-columns:1fr 1fr}
+  .qdoc-fields label.qf-wide{grid-column:1 / -1}
+  .qdoc-scroll{padding:10px 8px 20px}
+}
+.qsheet{width:100%;max-width:210mm;margin:0 auto;padding:24px 20px;background:#fff;color:#111;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.45);font-size:11.5px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+.qsheet *{box-sizing:border-box}
+.qs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:2px solid #111}
+.qs-brand{display:grid;gap:1px;min-width:0}
+.qs-logo{font-size:14px;font-weight:900;letter-spacing:-.03em}
+.qs-tag{font-size:9px;color:#555;line-height:1.45}
+.qs-title-wrap{text-align:right;flex:0 0 auto}
+.qs-title{margin:0;font-size:19px;font-weight:900;letter-spacing:.2em;white-space:nowrap;word-break:keep-all}
+.qs-sub{margin:2px 0 0;font-size:9px;color:#444;letter-spacing:0;white-space:nowrap}
+.qs-meta{width:100%;border-collapse:collapse;margin-top:9px;font-size:10.5px;table-layout:fixed}
+.qs-meta th,.qs-meta td{border:1px solid #c8ced6;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.qs-meta th{width:15%;background:#f1f3f6;font-weight:800;white-space:nowrap;color:#222}
+.qs-meta td{width:35%}
+.qs-sec{margin:11px 0 4px;font-size:11px;font-weight:900}
+.qs-sec span{font-weight:600;font-size:9px;color:#555;letter-spacing:0}
+.qs-items{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}
+.qs-items th,.qs-items td{border:1px solid #b9c1cc;padding:4px 3px;text-align:center;overflow-wrap:anywhere}
+.qs-items thead th{background:#eef1f5;font-weight:800;font-size:9.5px;color:#222}
+.qs-items td.name{text-align:left;font-weight:700}
+.qs-items td.num{text-align:right;font-variant-numeric:tabular-nums}
+.qs-items tr.is-nego td{color:#666}
+.qs-total{width:100%;border-collapse:collapse;margin-top:5px;font-size:10.5px;table-layout:fixed}
+.qs-total th,.qs-total td{border:1px solid #b9c1cc;padding:4px 6px}
+.qs-total th{background:#f1f3f6;text-align:left;width:66%;font-weight:800;color:#222}
+.qs-total td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:11px}
+.qs-total tr.grand th{background:#111;color:#fff;font-size:11.5px;font-weight:900}
+.qs-total tr.grand td{background:#111;color:#fff;font-size:12.5px;font-weight:900}
+.qs-notes{margin-top:9px;padding-top:7px;border-top:1px solid #d5dae1;display:grid;gap:3px}
+.qs-notes p{margin:0;font-size:9px;color:#444;line-height:1.5}
+.qs-notes p.key{color:#111;font-weight:900;font-size:9.5px}
+.qs-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:10px;padding-top:7px;border-top:1px solid #d5dae1;font-size:8.5px;color:#333;flex-wrap:wrap}
+.qs-foot b{font-size:9px}
+@media (max-width:640px){
+  .qsheet{padding:15px 11px;border-radius:0;box-shadow:none;font-size:10.5px}
+  .qs-title{font-size:15.5px;letter-spacing:.12em}
+  .qs-sub{font-size:8px;letter-spacing:0}
+  .qs-logo{font-size:12px}
+  .qs-meta{font-size:9px}
+  .qs-meta th{width:19%}
+  .qs-meta td{width:31%}
+  .qs-items{font-size:8.6px}
+  .qs-items thead th{font-size:8px}
+  .qs-total{font-size:9.2px}
+  .qs-total td{font-size:9.6px}
+  .qs-total tr.grand td{font-size:11px}
+  .qs-notes p{font-size:8px}
+  .qs-notes p.key{font-size:8.4px}
+}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff!important;color:#000!important;color-scheme:light!important}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>*{display:none!important}
+  body>#quoteDocModal{display:block!important;position:static!important;inset:auto!important;padding:0!important;background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  #quoteDocModal .qdoc-panel{display:block!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+  #quoteDocModal .qdoc-bar{display:none!important}
+  #quoteDocModal .qdoc-scroll{display:block!important;overflow:visible!important;height:auto!important;padding:0!important;background:#fff!important}
+  .qsheet{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;font-size:10.2pt!important;line-height:1.5!important;display:flex!important;flex-direction:column!important;min-height:calc(297mm - 24mm)!important}
+  .qsheet .qs-foot{margin-top:auto!important}
+  .qsheet .qs-logo{font-size:12pt!important}
+  .qsheet .qs-title{font-size:17pt!important}
+  .qsheet .qs-meta{font-size:9pt!important}
+  .qsheet .qs-items{font-size:8.6pt!important}
+  .qsheet .qs-items thead th{font-size:8.2pt!important}
+  .qsheet .qs-total{font-size:9.4pt!important}
+  .qsheet .qs-total tr.grand td{font-size:11pt!important}
+  .qsheet .qs-notes p{font-size:7.8pt!important}
+  .qsheet .qs-notes p.key{font-size:8.2pt!important}
+  .qsheet .qs-foot{font-size:7pt!important}
+  .qsheet table,.qsheet tr{page-break-inside:avoid}
+}
+
+/* ---------- 공무팀 무료 서류 도우미 ---------- */
+.dh-wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.dh-wrap{grid-template-columns:1fr;gap:14px}}
+.dh-card{display:grid;gap:14px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.dh-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.dh-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);background:#0a1220;color:#b9c6d6;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;padding:9px 12px;border-radius:999px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.dh-chip:hover{border-color:rgba(255,210,30,.5);color:#fff}
+.dh-chip.is-on{background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));border-color:transparent;color:#161007}
+.dh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.dh-two{grid-template-columns:1fr}}
+.dh-out{min-width:0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.dh-out-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.dh-out-head strong{font-size:14px;letter-spacing:-.02em}
+.dh-out-head .copy-state{font-size:11px;font-weight:800;color:var(--yellow)}
+#dhText{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;padding:14px;max-height:470px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#060d16;color:#dfe7f2;font-family:inherit;font-size:12.5px;line-height:1.72;letter-spacing:-.01em}
+.dh-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dh-actions .btn{width:100%;padding:12px 8px;font-size:12.8px;border-radius:12px;gap:6px}
+@media (max-width:560px){.dh-actions{grid-template-columns:1fr}}
+.dh-basis{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);color:#8ef0bb;font-size:11px;font-weight:800;letter-spacing:-.01em}
+.dh-note{margin:10px 0 0;font-size:11.5px;color:#8fa0b6;line-height:1.6}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -569,6 +690,7 @@ body{word-break:keep-all}
       <a href="#quote">30초 견적</a>
       <a href="#cases">시공사례</a>
       <a href="#docs">정산·증빙</a>
+      <a href="#docs-helper">서류 도우미</a>
     </nav>
     <a class="btn btn-kakao btn-sm header-cta" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">
       <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널
@@ -932,6 +1054,8 @@ body{word-break:keep-all}
                 </div>
                 <p class="qe-note">※ 1일 기준 단가(VAT 별도)에 선택한 작업일수를 곱한 예상 견적이며, 작업 시간·구간·신호수 투입 여부에 따라 최종 조정됩니다.</p>
                 <p class="qe-note" id="qeShiftNote" hidden>※ 신호수는 1인 · 1일 기준 금액입니다. 주간+야간 2교대 투입 시 인원을 2배로 선택해 주세요.</p>
+                <button type="button" class="btn qdoc-open" id="openQuoteDoc">📄 결재용 견적서 인쇄 · PDF 저장</button>
+                <p class="qe-note">결재·예산 상신용 <b>A4 예상 견적서</b>로 바로 인쇄하거나 PDF로 저장할 수 있습니다. (수신처 · 공사명 입력 후 인쇄)</p>
               </div>
             </div>
 
@@ -1070,6 +1194,65 @@ body{word-break:keep-all}
     </div>
   </section>
 
+
+  <!-- ================= r8: 공무팀 무료 서류 도우미 (경찰서 신고·교통소통대책 문구 생성기) ================= -->
+  <section class="section" id="docs-helper">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">공무팀 무료 서류 도우미</span>
+        <h2>📑 경찰서 도로공사 신고 · 교통소통대책<br>문구 1초 생성기</h2>
+        <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. 복사해서 서식에 붙여넣기만 하세요.</p>
+      </div>
+
+      <div class="dh-wrap">
+        <div class="dh-card">
+          <div class="field">
+            <span class="label">1. 도로 구분</span>
+            <div class="dh-chips" id="dhRoadGroup" role="group" aria-label="도로 구분 선택">
+              <button type="button" class="dh-chip is-on" data-road="hw" aria-pressed="true">고속도로</button>
+              <button type="button" class="dh-chip" data-road="nat" aria-pressed="false">국도·지방도</button>
+              <button type="button" class="dh-chip" data-road="urban" aria-pressed="false">도심·시내도로</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">2. 작업 형태</span>
+            <div class="dh-chips" id="dhTypeGroup" role="group" aria-label="작업 형태 선택">
+              <button type="button" class="dh-chip is-on" data-type="lane1" aria-pressed="true">1차로 부분통제</button>
+              <button type="button" class="dh-chip" data-type="shoulder" aria-pressed="false">갓길·노견 작업</button>
+              <button type="button" class="dh-chip" data-type="night" aria-pressed="false">야간 이동·단기 작업</button>
+            </div>
+          </div>
+
+          <div class="dh-two">
+            <div class="field">
+              <label for="dhPlace">3. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
+              <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산 방면" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="dhTime">4. 작업 시간 <span class="opt">(선택)</span></label>
+              <input type="text" id="dhTime" placeholder="예) 09:00 ~ 17:00" autocomplete="off">
+            </div>
+          </div>
+
+          <span class="dh-basis">✔ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조</span>
+        </div>
+
+        <div class="dh-out">
+          <div class="dh-out-head">
+            <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구</strong>
+            <span class="copy-state" id="dhState">선택에 따라 실시간 반영</span>
+          </div>
+          <pre id="dhText" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구"></pre>
+          <div class="dh-actions">
+            <button type="button" class="btn btn-primary" id="dhCopy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>서류 문구 복사</button>
+            <button type="button" class="btn btn-kakao" id="dhQuote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>이 계획대로 30초 견적 넣기</button>
+          </div>
+          <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= 시공 사례 ================= -->
   <section class="section" id="cases">
@@ -1234,6 +1417,7 @@ body{word-break:keep-all}
       <a href="#quote">30초 간편 견적</a>
       <a href="#cases">시공 사례</a>
       <a href="#docs">정산 · 증빙 서류</a>
+      <a href="#docs-helper">공무팀 서류 도우미</a>
     </div>
     <div class="footer-qr">
       <img src="data:image/png;base64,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" width="500" height="500" alt="전국 도로차단 서비스 카카오톡 채널 QR 코드" loading="lazy">
@@ -1249,6 +1433,35 @@ body{word-break:keep-all}
 <div class="mobile-bar">
   <a class="mb-btn mb-primary" href="#quote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>30초 견적</a>
   <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널 문의</a>
+</div>
+
+<div class="qdoc" id="quoteDocModal" role="dialog" aria-modal="true" aria-labelledby="quoteDocTitle" hidden>
+  <div class="qdoc-panel">
+    <div class="qdoc-bar">
+      <div class="qdoc-bar-top">
+        <strong id="quoteDocTitle">📄 결재용 예상 견적서 (A4 인쇄 · PDF)</strong>
+        <span>수신처 · 공사명 · 담당자를 입력하면 바로 반영됩니다</span>
+      </div>
+      <div class="qdoc-fields">
+        <label>수신처 (회사명)
+          <input type="text" id="qdClient" placeholder="예) ○○건설(주)" autocomplete="organization" maxlength="40">
+        </label>
+        <label>현장 / 공사명
+          <input type="text" id="qdSite" placeholder="예) 국도 21호선 포장 보수" autocomplete="off" maxlength="60">
+        </label>
+        <label class="qf-wide">담당자명
+          <input type="text" id="qdManager" placeholder="예) 홍길동 과장" autocomplete="name" maxlength="24">
+        </label>
+      </div>
+      <div class="qdoc-btns">
+        <button type="button" class="btn btn-primary" id="qdPrint">🖨️ 인쇄 / PDF 저장</button>
+        <button type="button" class="btn btn-ghost" id="qdClose">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="qdoc-scroll">
+      <article class="qsheet" id="qsheet" aria-live="polite"></article>
+    </div>
+  </div>
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사례 사진 확대 보기" hidden>
@@ -2037,6 +2250,505 @@ body{word-break:keep-all}
   }
 })();
 </script>
-<!-- build: 2026-11-30 customer-only r7 (히어로 배차 부르기 카드 풀와이드 센터 배치 · 지명원 PDF 링크 · 콜 받기·5% 파트너 노출 제거 유지) -->
+<!-- ===== r8 신규 기능: 결재용 예상 견적서(A4 인쇄/PDF) · 공무팀 무료 서류 도우미(경찰서 신고·교통소통대책 문구) ===== -->
+<script>
+/* ===================== r8-1. 결재·예산용 예상 견적서 (A4 인쇄 / PDF 저장) =====================
+   - #quote 견적기에서 계산된 장비·인력 내역을 그대로 받아 흰 배경 A4 표준 견적서로 출력합니다.
+   - 브랜드 분리 원칙: 상호·사업자번호 없이 '전국 도로차단 서비스'와 대표 연락처만 표기합니다. */
+(function () {
+  "use strict";
+  var modal = document.getElementById("quoteDocModal");
+  if (!modal) { return; }
+  var sheetEl = document.getElementById("qsheet");
+  var openBtn = document.getElementById("openQuoteDoc");
+  var printBtn = document.getElementById("qdPrint");
+  var closeBtn = document.getElementById("qdClose");
+  var inClient = document.getElementById("qdClient");
+  var inSite = document.getElementById("qdSite");
+  var inManager = document.getElementById("qdManager");
+  var scrollBox = modal.querySelector(".qdoc-scroll");
+  var KRW = new Intl.NumberFormat("ko-KR");
+  var quoteNo = "";
+  var lastFocus = null;
+  var toastTimer = null;
+
+  function toInt(v) { var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+  function money(v) { return KRW.format(Math.round(Number(v) || 0)); }
+  function pad2(v) { return v < 10 ? "0" + v : String(v); }
+  function val(id) { var el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) { return; }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("is-show"); }, 2800);
+  }
+
+  function timeMode() {
+    var t = val("qTime");
+    if (t === "야간") { return { key: "night", label: "야간" }; }
+    if (t === "주간+야간") { return { key: "both", label: "주+야간" }; }
+    return { key: "day", label: "주간" };
+  }
+  function workDates() {
+    var raw = val("qDate");
+    var list = raw ? raw.split(",").filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }) : [];
+    return { list: list, days: list.length };
+  }
+  function equipmentRows() {
+    var mode = timeMode();
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.qty-item[data-qty-group="equip"]'), function (item) {
+      var q = toInt(item.getAttribute("data-qty"));
+      if (q <= 0) { return; }
+      var day = toInt(item.getAttribute("data-price-day"));
+      var night = toInt(item.getAttribute("data-price-night"));
+      var flat = toInt(item.getAttribute("data-price-flat"));
+      var priced = flat > 0 || day > 0 || night > 0;
+      var label = item.getAttribute("data-label") || "장비";
+      var kind = item.getAttribute("data-kind") || "";
+      var unitPrice = 0;
+      var spec = "별도 협의";
+      if (priced) {
+        if (flat > 0) {
+          unitPrice = flat;
+          spec = kind === "signal" ? "1인 기준" : (label.indexOf("벌룬") >= 0 ? "야간 옵션" : "정액");
+        }
+        else if (mode.key === "both") { unitPrice = day + night; spec = "주+야간"; }
+        else if (mode.key === "night") { unitPrice = night; spec = "야간"; }
+        else { unitPrice = day; spec = "주간"; }
+      }
+      out.push({
+        name: label,
+        unitLabel: item.getAttribute("data-unit") || "",
+        qty: q,
+        spec: spec,
+        priced: priced,
+        unitPrice: unitPrice
+      });
+    });
+    return out;
+  }
+  function shortDate(iso) { return iso.slice(5).replace("-", "."); }
+  function scheduleLabel(w) {
+    if (!w.days) { return "미정 (협의) · 1일 기준 산출"; }
+    if (w.days <= 4) {
+      return w.list.map(shortDate).join(", ") + " (총 " + w.days + "일)";
+    }
+    return shortDate(w.list[0]) + " ~ " + shortDate(w.list[w.list.length - 1]) + " (총 " + w.days + "일)";
+  }
+  function newQuoteNo() {
+    var d = new Date();
+    return "KRB-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" +
+      String(Math.floor(1000 + Math.random() * 9000));
+  }
+  function todayText() {
+    var d = new Date();
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+  }
+
+  function buildSheet() {
+    var rows = equipmentRows();
+    var w = workDates();
+    var days = Math.max(1, w.days);
+    var mode = timeMode();
+    var supply = 0;
+    var negoNames = [];
+    var body = "";
+
+    rows.forEach(function (r) {
+      var amount = r.priced ? r.unitPrice * r.qty * days : 0;
+      if (r.priced) { supply += amount; } else { negoNames.push(r.name + " " + r.qty + r.unitLabel); }
+      body += "<tr" + (r.priced ? "" : ' class="is-nego"') + ">" +
+        '<td class="name">' + esc(r.name) + " " + r.qty + esc(r.unitLabel) + "</td>" +
+        "<td>" + esc(r.spec) + "</td>" +
+        "<td>" + r.qty + "</td>" +
+        "<td>" + days + "</td>" +
+        '<td class="num">' + (r.priced ? money(r.unitPrice) : "별도 협의") + "</td>" +
+        '<td class="num">' + (r.priced ? money(amount) : "별도 협의") + "</td>" +
+        "</tr>";
+    });
+    if (!rows.length) {
+      body = '<tr><td class="name" colspan="6" style="text-align:center;color:#777;font-weight:600">' +
+        "선택된 장비·인력이 없습니다. 견적기(#quote)에서 장비를 먼저 선택해 주세요.</td></tr>";
+    }
+
+    var vat = Math.round(supply * 0.1);
+    var grand = supply + vat;
+
+    var client = (inClient ? inClient.value.trim() : "") || "발주처";
+    var site = (inSite ? inSite.value.trim() : "") || val("qPlace") || "현장명 미정";
+    var manager = (inManager ? inManager.value.trim() : "") || val("qName") || "미정";
+
+    var h = [];
+    h.push('<div class="qs-head">');
+    h.push('  <div class="qs-brand">');
+    h.push('    <span class="qs-logo">전국 도로차단 서비스</span>');
+    h.push('    <span class="qs-tag">24시 전국 통합 배차 · 도로차단·교통안전시설</span>');
+    h.push('    <span class="qs-tag">문의 010-4189-0001 · 카카오톡 채널 https://pf.kakao.com/_VYTeX</span>');
+    h.push("  </div>");
+    h.push('  <div class="qs-title-wrap">');
+    h.push('    <h2 class="qs-title">예상 견적서</h2>');
+    h.push('    <p class="qs-sub">(실행예산 · 결재 참고용)</p>');
+    h.push("  </div>");
+    h.push("</div>");
+
+    h.push('<table class="qs-meta">');
+    h.push("<colgroup><col style=\"width:15%\"><col style=\"width:35%\"><col style=\"width:15%\"><col style=\"width:35%\"></colgroup>");
+    h.push("<tr><th>견적번호</th><td>" + esc(quoteNo) + "</td><th>견적일자</th><td>" + todayText() + "</td></tr>");
+    h.push("<tr><th>수신</th><td><b>" + esc(client) + " 귀중</b></td><th>담당자</th><td>" + esc(manager) + "</td></tr>");
+    h.push('<tr><th>공사명</th><td colspan="3">' + esc(site) + "</td></tr>");
+    h.push("<tr><th>작업일정</th><td>" + esc(scheduleLabel(w)) + "</td><th>작업시간대</th><td>" + esc(val("qTime") || "미정 (협의)") + "</td></tr>");
+    h.push("<tr><th>도로유형</th><td>" + esc(val("qRoad") || "미정") + "</td><th>권역</th><td>" + esc(val("qRegion") || "미정") + "</td></tr>");
+    h.push("</table>");
+
+    h.push('<p class="qs-sec">■ 품목별 산출내역 <span>(1일 기준 단가 × 수량 × 작업일수 ' + days + "일)</span></p>");
+    h.push('<table class="qs-items">');
+    h.push('<colgroup><col style="width:31%"><col style="width:13%"><col style="width:9%"><col style="width:9%"><col style="width:19%"><col style="width:19%"></colgroup>');
+    h.push("<thead><tr><th>품목</th><th>규격</th><th>수량</th><th>일수</th><th>단가(원)</th><th>금액(원)</th></tr></thead>");
+    h.push("<tbody>" + body + "</tbody>");
+    h.push("</table>");
+
+    h.push('<table class="qs-total">');
+    h.push('<colgroup><col style="width:66%"><col style="width:34%"></colgroup>');
+    h.push("<tr><th>공급가액</th><td>" + money(supply) + " 원</td></tr>");
+    h.push("<tr><th>부가가치세 (10%)</th><td>" + money(vat) + " 원</td></tr>");
+    h.push('<tr class="grand"><th>총 합계금액 (VAT 포함)</th><td>' + money(grand) + " 원</td></tr>");
+    h.push("</table>");
+
+    h.push('<div class="qs-notes">');
+    h.push('  <p>※ 부가세 10% 별도 산정 후 합산한 금액입니다. (공급가액 + 부가가치세 = 총 합계금액)</p>');
+    if (negoNames.length) {
+      h.push('  <p>※ 별도 협의 항목(금액 미포함): ' + esc(negoNames.join(", ")) + "</p>");
+    }
+    h.push('  <p class="key">· 본 견적번호로 카카오톡 채널 접수 시 주·야간 및 당일 긴급 대체 차량 우선 배차를 지원합니다.</p>');
+    h.push("  <p>· 본 문서는 자동 산출된 예상 견적서이며, 최종 계약 금액 및 배차는 현장 여건·구간 길이·야간 연장 여부에 따라 상담 후 확정됩니다(세금계산서 아님).</p>");
+    h.push("  <p>· 견적 유효기간: 견적일로부터 14일.</p>");
+    h.push("  <p>· 포함 사항: 신청 장비·인력 투입, 현장 안전관리, 작업 전·중·후 사진대지 제공.</p>");
+    h.push("  <p>· 제외 및 별도 협의: 안전펜스·특수표지판 설치, 지정 시간 초과 대기 및 우천·돌발 연장 작업.</p>");
+    h.push("  <p>※ 산업안전보건관리비·공사비 정산 인정 여부는 발주처 및 감리단·관할 노동지청 기준을 최종 확인하시기 바랍니다.</p>");
+    h.push("</div>");
+
+    h.push('<div class="qs-foot">');
+    h.push("  <span><b>전국 도로차단 서비스</b> · 010-4189-0001 · https://pf.kakao.com/_VYTeX</span>");
+    h.push("  <span>결재용 예상 견적서 · 24시간 전국 통합 배차</span>");
+    h.push("</div>");
+
+    sheetEl.innerHTML = h.join("\n");
+  }
+
+  function render() {
+    var top = scrollBox ? scrollBox.scrollTop : 0;
+    buildSheet();
+    if (scrollBox) { scrollBox.scrollTop = top; }
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    quoteNo = newQuoteNo();
+    render();
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (scrollBox) { scrollBox.scrollTop = 0; }
+    if (!equipmentRows().length) {
+      toast("견적기에서 장비를 먼저 선택하면 품목 내역이 자동으로 채워집니다.");
+    }
+    var desktop = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
+    if (desktop && inClient) {
+      try { inClient.focus({ preventScroll: true }); } catch (e) { inClient.focus(); }
+    }
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function isOpen() { return !modal.hidden; }
+
+  if (openBtn) {
+    openBtn.addEventListener("click", openModal);
+  }
+  if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      if (!quoteNo) { quoteNo = newQuoteNo(); render(); }
+      window.print();
+    });
+  }
+  [inClient, inSite, inManager].forEach(function (inp) {
+    if (inp) { inp.addEventListener("input", function () { if (isOpen()) { render(); } }); }
+  });
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) { closeModal(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && isOpen()) { closeModal(); }
+  });
+  /* 견적기 입력(장비 수량·시간대·도로·권역)이 바뀌면 열린 견적서도 즉시 갱신 */
+  document.addEventListener("click", function (e) {
+    if (!isOpen()) { return; }
+    if (e.target.closest && e.target.closest(".qty-btn")) { setTimeout(render, 0); }
+  }, true);
+  ["qTime", "qRoad", "qRegion", "qPlace", "qName", "qDate", "qEquipExtra"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("change", function () { if (isOpen()) { render(); } });
+    el.addEventListener("input", function () { if (isOpen()) { render(); } });
+  });
+})();
+
+/* ===================== r8-2. 공무팀 무료 서류 도우미 (도로공사 신고·교통소통대책 문구) =====================
+   기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」, 도로교통법 제69조(도로공사 신고)·시행규칙 별지 제22호 */
+(function () {
+  "use strict";
+  var pre = document.getElementById("dhText");
+  if (!pre) { return; }
+  var copyBtn = document.getElementById("dhCopy");
+  var quoteBtn = document.getElementById("dhQuote");
+  var placeInput = document.getElementById("dhPlace");
+  var timeInput = document.getElementById("dhTime");
+  var stateLabel = document.getElementById("dhState");
+  var toastTimer = null;
+
+  var ROADS = {
+    hw: {
+      name: "고속도로(자동차전용도로 포함)",
+      advance: [
+        "주의구간 전방 1.50km 지점에 「도로공사중」 표지를 설치한다(1.5km·1.0km 지점 2단계 배치, 필요 시 VMS·LED 전광판 병행 안내).",
+        "완화구간 전방 100m 지점에 「차로없어짐」 표지를 설치한다."
+      ],
+      cone: "도류화시설(라바콘) 설치 간격은 20m 이내로 한다. (제한속도 100km/h 이상 구간 20m, 90~70km/h 구간 15m)",
+      guard: "작업보호차량(TMA 사인카·PLCS)을 통제 차로 최후방 완화구간에 배치하고, 화살표 점멸·경광등을 상시 작동한다.",
+      notify: "한국도로공사 관제센터와 고속도로 순찰대에 통제 시간·구간을 사전 통보한다."
+    },
+    nat: {
+      name: "국도·지방도(지방지역 일반도로)",
+      advance: [
+        "주의구간 전방 0.50~1.00km 지점에 「도로공사중」 표지를 설치한다. (제한속도 80km/h 이상 1.0km, 70km/h 0.7km, 60km/h 0.5km)",
+        "완화구간 전방 50~100m 지점에 「차로없어짐」 표지를 설치한다."
+      ],
+      cone: "도류화시설(라바콘) 설치 간격은 10~15m로 한다. (70~90km/h 구간 15m, 60km/h 이하 구간 10m)",
+      guard: "작업보호차량(TMA 사인카·PLCS)을 통제 차로 최후방에 배치하고, 신호수를 함께 운용한다.",
+      notify: "관할 경찰서 교통관리계와 도로관리청(국토관리사무소 등)에 통제 시간·구간을 사전 통보한다."
+    },
+    urban: {
+      name: "도심·시내도로(도시지역 일반도로)",
+      advance: [
+        "주의구간 전방 0.20~0.50km 지점에 「도로공사중」 표지를 설치한다. (제한속도 70km/h 이상 0.5km, 60~50km/h 0.35km, 40km/h 이하 0.2km)",
+        "완화구간 전방 50m 지점에 「차로없어짐」 표지를 설치한다. (교차로 여건에 따라 간격 조정 가능)"
+      ],
+      cone: "도류화시설(라바콘) 설치 간격은 5~10m로 한다. (40~60km/h 구간 10m, 30km/h 이하 구간 5m)",
+      guard: "작업보호차량(TMA 사인카·PLCS)과 유도 신호수를 배치하고, 교차로 신호 주기와 연동해 통제한다.",
+      notify: "관할 경찰서와 도로관리청(구청 도로부서 등)에 통제 시간·구간을 사전 통보한다."
+    }
+  };
+
+  var TYPES = {
+    lane1: {
+      name: "1차로 부분통제",
+      detail: [
+        "통제 대상 차로(1차로)를 도류화시설로 분리하고, 감속유도(테이퍼) 구간을 충분히 확보한 뒤 작업 공간을 조성한다.",
+        "주행 차로는 유지하되 감속 유도와 합류부 시인성 확보를 우선하고, 작업 종료 후 차로 복구 순서를 사전에 정한다.",
+        "통제 차로와 작업 공간 사이에 안전펜스·표지판을 보강하여 작업자를 보호한다."
+      ]
+    },
+    shoulder: {
+      name: "갓길·노견 작업",
+      detail: [
+        "주행 차로는 유지하고 갓길·노견 작업 구간만 통제한다.",
+        "갓길 진입부에 예고표지를 설치하고, 작업자와 주행 차로 사이에 안전펜스·라바콘을 배치한다.",
+        "차량이 작업 구간 측면을 통과하는 동안에는 신호수 유도로 감속을 유도한다."
+      ]
+    },
+    night: {
+      name: "야간 이동·단기 작업",
+      detail: [
+        "1일·수 시간 단위의 단기 작업 기준으로 최소 통제로 운영하고, 작업 종료 즉시 철수한다.",
+        "TMA 사인카 1대와 LED 라바콘·경광등으로 통제하고, 야간에는 작업조명(벌룬 등)과 발광 표지를 추가 설치한다.",
+        "이동식 작업이므로 통제 위치를 옮길 때마다 예고표지와 도류화시설을 함께 옮겨 설치한다."
+      ]
+    }
+  };
+
+  var STATE = { road: "hw", type: "lane1" };
+
+  function val(el) { return el ? String(el.value || "").trim() : ""; }
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) { return; }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("is-show"); }, 2800);
+  }
+
+  function buildText() {
+    var r = ROADS[STATE.road];
+    var t = TYPES[STATE.type];
+    var place = val(placeInput) || "공사 구간 미정";
+    var time = val(timeInput) || "09:00 ~ 17:00 (협의)";
+    var L = [];
+    L.push("■ 공사구간 교통안전시설 설치계획");
+    L.push("   (경찰서 도로공사 신고서 · 도로점용 교통소통대책 첨부용)");
+    L.push("");
+    L.push("1. 공사 개요");
+    L.push("  ○ 공사구간 : " + place);
+    L.push("  ○ 작업시간 : " + time);
+    L.push("  ○ 도로 구분 : " + r.name);
+    L.push("  ○ 작업 형태 : " + t.name);
+    L.push("  ○ 적용 기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」");
+    L.push("");
+    L.push("2. 전방 예고 및 정보 제공");
+    r.advance.forEach(function (line) { L.push("  - " + line); });
+    L.push("  - 야간·우천 시 시인성 확보를 위해 LED 점멸 표지와 경광등을 추가로 설치한다.");
+    L.push("");
+    L.push("3. 차로 통제 및 도류화");
+    L.push("  - " + r.cone);
+    L.push("  - " + r.guard);
+    L.push("  - 감속유도(테이퍼) 구간은 제한속도에 맞추어 지침 기준 길이를 확보하고, 통제 시작부에는 유도 표지를 설치한다.");
+    L.push("");
+    L.push("4. 신호수 및 안전관리 인력");
+    L.push("  - 신호수를 통제 시작부와 종료부에 배치하고 수신호복·발광봉·무전기를 지급한다.");
+    L.push("  - 근로자는 안전모·안전조끼를 착용하고, 차량 접근 방향을 등지지 않도록 대기 위치를 지정한다.");
+    L.push("  - 야간 작업 시 작업조명(야간 벌룬 등)을 설치하고 신호수 위치를 조명으로 표시한다.");
+    L.push("");
+    L.push("5. 작업 형태별 세부 계획 (" + t.name + ")");
+    t.detail.forEach(function (line) { L.push("  - " + line); });
+    L.push("");
+    L.push("6. 교통소통대책");
+    L.push("  - 출퇴근 시간대(07:00~09:00, 18:00~20:00)에는 통제를 최소화하고, 작업이 끝나는 구간부터 즉시 차로를 복구한다.");
+    L.push("  - 우회 안내 표지·입간판을 설치하고, 버스·긴급자동차 통행로를 상시 확보한다.");
+    L.push("  - 통제 전·후 교통량과 정체 상황을 관할 경찰서·도로관리청과 공유하고, 필요 시 통제 계획을 조정한다.");
+    L.push("  - " + r.notify);
+    L.push("");
+    L.push("7. 신고 및 협의");
+    L.push("  - 착공 전 관할 경찰서에 「도로교통법」 제69조에 따른 도로공사 신고서(시행규칙 별지 제22호 서식)를 제출한다.");
+    L.push("  - 도로점용허가(「도로법」)와 도로관리청 협의, 교통소통대책 승인 절차를 함께 진행한다.");
+    L.push("  - 공사 기간·통제 시간 변경 시 사전에 재협의하고, 현장 여건 변동 시 설치계획을 갱신한다.");
+    L.push("");
+    L.push("※ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 및 도로교통법 제69조(도로공사 신고) 참고용");
+    L.push("※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.");
+    return L.join("\n");
+  }
+
+  function render() {
+    pre.textContent = buildText();
+    if (stateLabel) {
+      stateLabel.textContent = ROADS[STATE.road].name.split("(")[0] + " · " + TYPES[STATE.type].name + " 기준";
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#dhRoadGroup .dh-chip"), function (btn) {
+    btn.addEventListener("click", function () {
+      STATE.road = btn.getAttribute("data-road") || "hw";
+      Array.prototype.forEach.call(document.querySelectorAll("#dhRoadGroup .dh-chip"), function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#dhTypeGroup .dh-chip"), function (btn) {
+    btn.addEventListener("click", function () {
+      STATE.type = btn.getAttribute("data-type") || "lane1";
+      Array.prototype.forEach.call(document.querySelectorAll("#dhTypeGroup .dh-chip"), function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      render();
+    });
+  });
+  [placeInput, timeInput].forEach(function (el) {
+    if (el) { el.addEventListener("input", render); }
+  });
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "readonly");
+    ta.style.position = "fixed";
+    ta.style.top = "-2000px";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  if (copyBtn) {
+    var copyLabel = copyBtn.innerHTML;
+    copyBtn.addEventListener("click", function () {
+      var text = buildText();
+      copyText(text).then(function (ok) {
+        if (ok) {
+          copyBtn.innerHTML = "✔ 복사 완료";
+          setTimeout(function () { copyBtn.innerHTML = copyLabel; }, 2200);
+          if (stateLabel) { stateLabel.textContent = "복사 완료 · 신고서에 붙여넣기 하세요"; }
+          toast("신고·설치계획 문구가 복사되었습니다.");
+        } else {
+          toast("자동 복사가 차단되었습니다. 문구를 길게 눌러 직접 복사해 주세요.");
+        }
+      });
+    });
+  }
+
+  if (quoteBtn) {
+    quoteBtn.addEventListener("click", function () {
+      var roadMap = { hw: "고속도로", nat: "국도", urban: "도심 · 이면도로" };
+      var roadSel = document.getElementById("qRoad");
+      var timeSel = document.getElementById("qTime");
+      function setSelect(sel, targetText) {
+        if (!sel) { return; }
+        Array.prototype.forEach.call(sel.options, function (o) {
+          var t = (o.value || o.text || "").trim();
+          if (t === targetText || t.indexOf(targetText) === 0) {
+            sel.value = o.value || o.text;
+          }
+        });
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      setSelect(roadSel, roadMap[STATE.road]);
+      setSelect(timeSel, STATE.type === "night" ? "야간" : "주간");
+
+      var placeEl = document.getElementById("qPlace");
+      var placeVal = val(placeInput);
+      if (placeEl && placeVal && !String(placeEl.value || "").trim()) { placeEl.value = placeVal; }
+
+      var workEl = document.getElementById("qWork");
+      if (workEl && !String(workEl.value || "").trim()) {
+        workEl.value = TYPES[STATE.type].name + " / " + (val(timeInput) || "작업시간 협의");
+      }
+
+      var quoteSec = document.getElementById("quote");
+      if (quoteSec) { quoteSec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      toast("견적기에 도로유형·시간대·현장명을 채웠습니다. 필요한 장비만 골라 주세요.");
+    });
+  }
+
+  render();
+})();
+</script>
+<!-- build: 2026-11-30 customer-only r8 (r7 유지 + 결재용 예상 견적서 A4 인쇄/PDF · 공무팀 무료 서류 도우미(도로 공사장 교통관리지침 2024.6 반영) 추가) -->
 </body>
 </html>
