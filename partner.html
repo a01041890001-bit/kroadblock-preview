@@ -152,6 +152,7 @@ h1 .hl{color:var(--yellow)}
 .qc-line b{font-size:13px;font-weight:900;color:#e6eefa;font-variant-numeric:tabular-nums}
 .qc-line.total{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,210,30,.32);font-size:12px;color:#ffe066}
 .qc-line.total b{font-size:17px;color:var(--yellow);letter-spacing:-.03em}
+.qc-line.net{margin-top:6px}
 .qc-line.net b{color:#8affc0}
 
 /* 자주 묻는 질문 */
@@ -453,6 +454,9 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
 
   function submitPartnerApply(payload) {
     if (location.protocol === "file:") { return; }
+    /* 미리보기(GitHub Pages)에는 폼을 받는 서버가 없어 405 가 남으므로 건너뜁니다.
+       Netlify 배포본(kroadblock.netlify.app)에서만 접수됩니다. */
+    if (/\.github\.io$/i.test(location.hostname)) { return; }
     try {
       fetch("/", {
         method: "POST",
