@@ -519,6 +519,27 @@ body{word-break:keep-all}
 .hero-dispatch .hd-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--yellow);opacity:.95}
 .hero-dispatch+.hero-actions{margin-top:14px}
 
+/* ---------- 히어로 공무팀 무료 서류 도우미 버튼 (배차 부르기 바로 아래 · #docs-helper 이동) ---------- */
+.hero-docs{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 42px 13px 16px;border-radius:16px;border:1px solid rgba(61,220,132,.6);background:linear-gradient(135deg,rgba(61,220,132,.18),rgba(9,17,29,.6));box-shadow:0 10px 26px rgba(61,220,132,.1);text-align:left;transition:transform .18s,border-color .2s,background .2s,box-shadow .2s}
+.hero-docs:hover{transform:translateY(-2px);border-color:rgba(61,220,132,.95);background:linear-gradient(135deg,rgba(61,220,132,.26),rgba(9,17,29,.62));box-shadow:0 14px 32px rgba(61,220,132,.18)}
+.hero-docs:active{transform:translateY(0)}
+.hero-docs .hd-emoji{font-size:21px;line-height:1;flex:0 0 auto}
+.hero-docs-txt{display:grid;gap:2px;min-width:0}
+.hero-docs-txt b{font-size:16.5px;font-weight:900;letter-spacing:-.035em;color:#fff;line-height:1.25}
+.hero-docs-txt i{font-size:11.5px;font-style:normal;font-weight:800;color:#9fe9be;letter-spacing:-.01em;line-height:1.4}
+.hero-docs .hd-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:15px;color:#3ddc84}
+.hero-dispatch+.hero-docs{margin-top:10px}
+.hero-docs+.hero-actions{margin-top:12px}
+@media (max-width:680px){
+  .hero-dispatch+.hero-docs{margin-top:9px}
+  .hero-docs{padding:11px 36px 11px 13px;border-radius:14px;gap:9px}
+  .hero-docs .hd-emoji{font-size:19px}
+  .hero-docs-txt b{font-size:15px}
+  .hero-docs-txt i{font-size:11px}
+  .hero-docs .hd-arrow{right:11px;font-size:13px}
+  .hero-docs+.hero-actions{margin-top:10px}
+}
+
 /* ---------- 견적 STEP 배지 ---------- */
 .q-step{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(255,210,30,.17),rgba(255,122,24,.07));border:1px solid rgba(255,210,30,.42)}
 .q-step-no{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:.05em;color:#161007;background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));border-radius:8px;padding:7px 10px;line-height:1}
@@ -785,6 +806,12 @@ body{word-break:keep-all}
         <a class="hero-dispatch" href="#quote" aria-label="배차 부르기 — 30초 견적으로 이동">
           <b><span class="hd-emoji" aria-hidden="true">🚨</span>배차 부르기</b>
           <span class="hd-sub">현장·원청 · 30초 견적 · 전국 즉시 배차</span>
+          <svg class="ico hd-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+
+        <a class="hero-docs" id="heroDocsBtn" href="#docs-helper" aria-label="📑 공무팀 무료 서류 도우미 — 견적서 PDF / 신고 문구 바로가기">
+          <span class="hd-emoji" aria-hidden="true">📑</span>
+          <span class="hero-docs-txt"><b>공무팀 무료 서류 도우미</b><i>견적서 PDF / 신고 문구</i></span>
           <svg class="ico hd-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
 
