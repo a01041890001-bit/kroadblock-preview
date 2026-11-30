@@ -174,6 +174,23 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
   .brand-t{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 2026-12-01: 사업자 정보 · 개인정보처리방침 ===== */
+.biz-info{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);display:grid;gap:4px;font-size:11px;line-height:1.6;color:#6f7f95;letter-spacing:-.01em;word-break:keep-all;text-align:center}
+.biz-info b{color:#9dabc0;font-weight:800}
+.biz-info a{color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.35)}
+.biz-open{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.35);cursor:pointer}
+dialog.pdn{width:min(560px,calc(100vw - 28px));max-height:min(82vh,700px);margin:auto;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:0;background:#0d1826;color:#eaf0f9;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
+.pdn-h{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid rgba(255,255,255,.09);background:#0d1826}
+.pdn-h h3{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+.pdn-x{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:14px;line-height:1}
+.pdn-b{padding:14px 16px 20px;overflow:auto;max-height:calc(82vh - 60px);font-size:12.5px;line-height:1.7;color:#c3cfdf;letter-spacing:-.01em;word-break:keep-all}
+.pdn-b h4{margin:15px 0 5px;font-size:12.5px;font-weight:900;color:#ffe066}
+.pdn-b h4:first-child{margin-top:0}
+.pdn-b ul{margin:0;padding-left:15px;list-style:disc}
+.pdn-b li{margin:2px 0}
+.pdn-b p{margin:5px 0}
+.pdn-b .pdn-cap{color:#8fa0b6;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -319,9 +336,58 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
         <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널</a>
       </p>
       <p class="f-copy">영업 파트너(추천인) 모집 · 수수료는 실제 배차·정산이 완료된 건에 한해 지급</p>
+      <div class="biz-info">
+        <p><b>일등도로안전</b> · 대표 방철원 · 사업자등록번호 612-26-15475 · 주소 전북 익산시 선화1로 76 · 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
+        <p>계약·세금계산서: 일등도로안전 (법인 전환 준비 중) · <button type="button" class="biz-open" data-pdn-open>개인정보처리방침</button></p>
+      </div>
     </footer>
   </div>
 </main>
+
+<dialog class="pdn" id="privacyDlg" aria-labelledby="pdnTitle">
+  <div class="pdn-h">
+    <h3 id="pdnTitle">개인정보 수집·이용 안내</h3>
+    <button type="button" class="pdn-x" data-pdn-close aria-label="닫기">✕</button>
+  </div>
+  <div class="pdn-b">
+    <p class="pdn-cap">일등도로안전(대표 방철원)은 「개인정보 보호법」에 따라 아래와 같이 개인정보를 수집·이용합니다.</p>
+    <h4>1. 수집하는 개인정보 항목</h4>
+    <ul>
+      <li>파트너 신청 시: 성함, 연락처, 추천인 코드·링크</li>
+      <li>정산 시: 입금 계좌·세금계산서 발행 정보(계약 건에 한함)</li>
+    </ul>
+    <h4>2. 수집·이용 목적</h4>
+    <ul>
+      <li>추천 링크 발급·조회, 소개 건의 확인 및 수수료 정산</li>
+      <li>세금계산서 발행·원천징수 등 법정 신고</li>
+    </ul>
+    <h4>3. 보유·이용 기간</h4>
+    <ul>
+      <li>파트너 활동 종료 후 1년 (정산·세무 관련 기록은 관계 법령이 정한 기간)</li>
+    </ul>
+    <h4>4. 제3자 제공 및 처리 위탁</h4>
+    <ul>
+      <li>원칙적으로 외부에 제공하지 않습니다.</li>
+      <li>접수·관리: Google Forms/Sheets, 홈페이지 호스팅: Netlify · GitHub Pages</li>
+    </ul>
+    <h4>5. 정보주체의 권리</h4>
+    <p>언제든지 열람·정정·삭제를 요청할 수 있으며, 직통전화 010-4189-0001 또는 카카오톡 채널로 접수해 주세요.</p>
+    <h4>6. 개인정보 보호책임자</h4>
+    <p>방철원 (일등도로안전 대표) · 010-4189-0001 · 전북 익산시 선화1로 76</p>
+  </div>
+</dialog>
+<script>
+(function () {
+  "use strict";
+  var dlg = document.getElementById("privacyDlg");
+  if (!dlg) { return; }
+  function open(ev) { if (ev) { ev.preventDefault(); } if (typeof dlg.showModal === "function") { dlg.showModal(); } else { dlg.setAttribute("open", ""); } }
+  function close() { if (typeof dlg.close === "function") { dlg.close(); } else { dlg.removeAttribute("open"); } }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pdn-open]"), function (b) { b.addEventListener("click", open); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pdn-close]"), function (b) { b.addEventListener("click", close); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) { close(); } });
+})();
+</script>
 
 <noscript>
   <div class="wrap" style="padding-bottom:18px">

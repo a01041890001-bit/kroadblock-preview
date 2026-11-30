@@ -1160,6 +1160,44 @@ body{word-break:keep-all}
   #dbpPrint .dbp-print-meta p{margin:0}
   #dbpPrint .dbp-print-foot{margin-top:4mm;padding-top:1.5mm;border-top:1px solid #94a3b8;font-size:8pt;font-weight:800;color:#111}
 }
+/* ===== 2026-12-01 개선: 히어로 현장 사진 · 한 줄 정체/실적 · 사업자 정보 · 개인정보 동의 ===== */
+.hs-photo{position:absolute;top:0;left:0;right:0;height:clamp(320px,56vh,520px);z-index:-1;pointer-events:none;
+  background:url("hero-night.jpg") center top/cover no-repeat;opacity:.55;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.45) 70%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.45) 70%,transparent 100%)}
+.hs-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,20,.55) 0%,rgba(7,12,20,.66) 40%,rgba(7,12,20,.86) 72%,rgba(7,12,20,.96) 100%)}
+#hs .hs-id{display:grid;gap:5px;margin:0 0 12px}
+#hs .hs-id p{margin:0;font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:-.015em;text-shadow:0 1px 12px rgba(0,0,0,.6);word-break:keep-all}
+#hs .id-main{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#eef3fa}
+#hs .id-main b{color:#ffe066;font-weight:900}
+#hs .id-main i{font-style:normal;color:rgba(255,255,255,.4)}
+#hs .id-rec{color:#c7d4e4;font-size:11.5px;font-weight:700}
+#hs .id-rec b{color:#5fe39a;font-weight:900}
+#hs .consent{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;font-size:11.5px;font-weight:700;color:#c9d5e6;line-height:1.45;letter-spacing:-.02em;cursor:pointer}
+#hs .consent input{width:17px;height:17px;margin:0;flex:0 0 auto;accent-color:#ffd21e}
+#hs .consent b{color:#ffe066}
+#hs .consent.is-err{color:#ffc9c9}
+#hs .pv-note{margin:5px 0 0;font-size:10.5px;font-weight:600;line-height:1.55;color:#8fa0b6;letter-spacing:-.02em;word-break:keep-all}
+.c-open{background:none;border:0;padding:0 0 1px;font:inherit;font-weight:800;color:#9fe9be;border-bottom:1px solid rgba(159,233,190,.45);cursor:pointer}
+.biz-info{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:11.5px;line-height:1.6;color:#8fa0b6;letter-spacing:-.01em;word-break:keep-all}
+.biz-info b{color:#c9d5e6;font-weight:800}
+.biz-info a{color:#cfdae8;text-decoration:underline;text-underline-offset:2px}
+.biz-open{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#cfdae8;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.docs-biz{margin-top:10px}
+.docs-biz b{color:#e9eef7}
+dialog.pdn{width:min(560px,calc(100vw - 28px));max-height:min(82vh,700px);margin:auto;border:1px solid var(--line-strong);border-radius:18px;padding:0;background:#0d1826;color:var(--txt);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
+.pdn-h{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line);background:#0d1826}
+.pdn-h h3{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+.pdn-x{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.06);color:#fff;font-size:14px;line-height:1}
+.pdn-b{padding:14px 16px 20px;overflow:auto;max-height:calc(82vh - 60px);font-size:12.5px;line-height:1.7;color:#c3cfdf;letter-spacing:-.01em;word-break:keep-all}
+.pdn-b h4{margin:15px 0 5px;font-size:12.5px;font-weight:900;color:#ffe066}
+.pdn-b h4:first-child{margin-top:0}
+.pdn-b ul{margin:0;padding-left:15px;list-style:disc}
+.pdn-b li{margin:2px 0}
+.pdn-b p{margin:5px 0}
+.pdn-b .pdn-cap{color:#8fa0b6;font-size:11.5px}
+@media (max-width:479px){#hs .hero{padding-top:40px}}
 </style>
 </head>
 <body>
@@ -1197,8 +1235,13 @@ body{word-break:keep-all}
 
 <main id="top">
 <div id="hs">
+  <div class="hs-photo" aria-hidden="true"></div>
   <div class="wrap">
     <section class="hero">
+      <div class="hs-id">
+        <p class="id-main"><b>도로차단 · TMA · PLCS · 신호수</b><i>|</i><span>24시간 전국 통합배차</span></p>
+        <p class="id-rec">익산청 ITS <b>1년 6개월 무사고</b> · 협력 5개사 + 자사 통합 배차망</p>
+      </div>
       <h1>현장 주소만 <span class="hl">남기세요</span></h1>
       <p class="lead">필요한 장비·인력은 저희가 맞춰 연락드립니다</p>
       <p class="sub">TMA 몇 대가 필요한지 몰라도 괜찮습니다. 24시간 전국 통합 배차.</p>
@@ -1241,6 +1284,12 @@ body{word-break:keep-all}
         </div>
 
         <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+
+        <label class="consent" id="consentRow" for="privacyAgree">
+          <input type="checkbox" id="privacyAgree" name="privacy_agree" value="동의" required aria-required="true">
+          <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
+        </label>
+        <p class="pv-note">수집 항목: 연락처·현장 주소 / 목적: 견적 회신 및 배차 상담 / 보유기간: 상담 종료 후 1년 · <button type="button" class="c-open" data-pdn-open>자세히</button></p>
 
         <button type="submit" class="submit" id="submitBtn"><span class="s-ico" aria-hidden="true">🚨</span>무료 배차 상담 신청하기</button>
 
@@ -1365,24 +1414,24 @@ body{word-break:keep-all}
           </div>
 
           <div class="qc-sanbi">
-            <label class="qc-sanbi-lbl" for="qcSanbi">💰 현장 산안비(안전관리비) 총액 직접 입력 <span class="opt2">(선택)</span></label>
+            <label class="qc-sanbi-lbl" for="qcSanbi">💰 예산(총액) 기준 역산 <span class="opt2">(부가세 포함 · 선택)</span></label>
             <div class="qc-sanbi-row">
-              <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5000000 (원)" aria-label="현장 산안비(안전관리비) 총액, 부가세 포함 원 단위">
+              <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5000000 (원)" aria-label="예산 총액, 부가세 포함 원 단위">
               <span class="u">원</span>
               <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕ 지우기</button>
             </div>
-            <div class="qc-sanbi-quick" id="qcSanbiQuick" role="group" aria-label="산안비 총액 빠른 입력">
+            <div class="qc-sanbi-quick" id="qcSanbiQuick" role="group" aria-label="예산 총액 빠른 입력">
               <button type="button" data-amt="500000">50만</button>
               <button type="button" data-amt="1000000">100만</button>
               <button type="button" data-amt="3000000">300만</button>
               <button type="button" data-amt="5000000">500만</button>
               <button type="button" data-amt="10000000">1,000만</button>
             </div>
-            <p class="qc-sanbi-note">입력한 금액은 <b>부가세 포함(VAT 포함) 총액</b> 기준입니다 · 공급가액 = <b>총액 ÷ 1.1</b>, 부가세 = 총액 − 공급가액. 비우면 장비·인력 수량 계산으로 돌아갑니다.</p>
+            <p class="qc-sanbi-note">입력한 예산은 <b>부가세 포함(VAT 포함) 총액</b> 기준입니다 · 공급가액 = <b>총액 ÷ 1.1</b>, 부가세 = 총액 − 공급가액. 비우면 장비·인력 수량 계산으로 돌아갑니다.</p>
           </div>
 
           <div class="qc-out" id="qcOut" aria-live="polite">
-            <p class="qc-mode-tag" id="qcModeTag">🔎 현장 산안비 총액 기준으로 계산했습니다 (장비 수량 합계는 사용하지 않습니다)</p>
+            <p class="qc-mode-tag" id="qcModeTag">🔎 예산(총액) 기준으로 역산했습니다 (부가세 포함 · 장비 수량 합계는 사용하지 않습니다)</p>
             <div class="qc-line"><span id="qcSupplyLbl">공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
             <div class="qc-line"><span id="qcVatLbl">부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
             <div class="qc-line total"><span id="qcTotalLbl">합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
@@ -1391,12 +1440,12 @@ body{word-break:keep-all}
           <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
           <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
           <a class="qc-inq" href="tel:01041890001">📞 010-4189-0001 바로 문의</a>
-          <p class="qc-note">2026년 11월 확정 단가 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
+          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
         </div>
       </section>
 
       <section class="partners" aria-label="전국 통합배차 협력사 지명원">
-        <p class="p-title">🤝 전국 통합배차 협력사 지명원 <span>(클릭 시 PDF)</span></p>
+        <p class="p-title">🤝 협력 5개사 + 자사 통합배차 지명원 <span>(클릭 시 PDF)</span></p>
         <div class="p-grid">
           <a class="p-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>일등도로안전
@@ -1521,12 +1570,56 @@ body{word-break:keep-all}
     </div>
   </section>
 
-  <!-- ================= 확정 단가표 · 전국 9개 권역 ================= -->
+  <section class="section" id="docs">
+    <div class="wrap">
+      <div class="docs-grid">
+        <div class="docs-copy">
+          <span class="eyebrow">원청 공무팀 전용</span>
+          <h2>정산 · 증빙 서류<br>원스톱 패키지</h2>
+          <p class="docs-lead">현장을 마치고 나면 공무팀에서 필요한 서류가 한꺼번에 몰립니다. 전국 도로차단 서비스는 <strong>현장 종료 후 정산 단계까지 한 번에</strong> 챙겨 드립니다.</p>
+          <ul class="check-list docs-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>세금계산서 발행 · 거래명세서</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산업안전보건관리비 정산 서류</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>TMA 카드 · 차량등록증 사본</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산재 · 고용보험 가입 확인 서류</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>작업 전 · 중 · 후 사진대지 PDF</li>
+          </ul>
+          <a class="btn btn-ghost docs-doc-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf">📄 일등도로안전 지명원(회사소개서) 보기 / 다운로드 (PDF)</a>
+          <p class="small-note">필요한 서류 항목은 발주처·현장 기준에 맞춰 조정해 드립니다. 발주처 서식이 있으면 그대로 작성해 드립니다.</p>
+          <p class="small-note docs-biz">계약·세금계산서: <b>일등도로안전</b> · 사업자등록번호 612-26-15475 · 대표 방철원 · 법인 전환 준비 중</p>
+        </div>
+        <div class="docs-cards">
+          <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <div><h3>세금계산서 · 정산</h3><p>세금계산서 발행과 정산 내역 정리까지 한 창구에서 처리합니다.</p></div>
+          </article>
+          <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div><h3>산업안전보건관리비</h3><p>산안비 정산에 필요한 증빙과 사용내역 서류를 지원합니다.</p></div>
+          </article>
+          <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span>
+            <div><h3>TMA 카드 · 차량등록증</h3><p>TMA 장비 제원과 차량등록증 사본을 함께 제출합니다.</p></div>
+          </article>
+          <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg></span>
+            <div><h3>산재 · 고용보험</h3><p>현장 투입 인력의 산재·고용보험 가입 확인 서류를 준비합니다.</p></div>
+          </article>
+          <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <div><h3>작업 전 · 중 · 후 사진대지</h3><p>현장 사진을 정리한 사진대지 PDF로 제출합니다.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 단가표 · 전국 9개 권역 ================= -->
   <section class="section band" id="pricing">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">2026년 11월 확정 단가</span>
-        <h2>장비 · 인력 확정 단가표</h2>
+        <span class="eyebrow">2026년 11월 기준 참고 단가</span>
+        <h2>장비 · 인력 단가표</h2>
         <p>TMA1~3 · PLCS · 신호수 모두 <strong>1대 · 1일 기준(VAT 별도)</strong>입니다. 야간은 단가가 다르고, 안전펜스 · 표지판은 별도 협의입니다.</p>
       </div>
 
@@ -1550,7 +1643,7 @@ body{word-break:keep-all}
             <tr><th scope="row">안전펜스 · 표지판</th><td>현장 협의</td><td class="num nego" colspan="2">별도 협의</td></tr>
           </tbody>
         </table>
-        <p class="price-note">※ 2026년 11월 확정 단가 · 1대 · 1일 기준(VAT 별도). 현장 여건과 통제 구간 길이에 따라 대수가 달라지며, <strong>장비 대수를 모르셔도</strong> 현장 주소와 연락처만 남겨 주시면 저희가 산정해 드립니다.</p>
+        <p class="price-note">※ 2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대 · 1일 기준(VAT 별도). 현장 여건과 통제 구간 길이에 따라 대수가 달라지며, <strong>장비 대수를 모르셔도</strong> 현장 주소와 연락처만 남겨 주시면 저희가 산정해 드립니다.</p>
         <p class="price-cta"><a href="#top">⬆ 현장 주소만 남기고 무료 배차 상담 신청</a></p>
       </div>
 
@@ -1600,7 +1693,7 @@ body{word-break:keep-all}
         <div class="region-card">
           <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">제주</span></span>
           <strong class="r-name">제주 전역</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
+          <span class="r-state">내륙 출발 · 선적 일정 협의</span>
         </div>
         </div>
         <p class="small-note pricing-foot-note">※ 표시된 상태는 오늘 기준 안내이며, 실제 배차 확정은 카카오톡 채널 문의로 확인됩니다. 권역 외 지역도 문의 시 담당팀을 확인해 드립니다.</p>
@@ -1682,7 +1775,7 @@ body{word-break:keep-all}
           <span id="dbpToggleLabel">🗺️ 경찰서 제출용 표준 차단 배치도 그림 보기 ▾</span>
         </button>
         <div class="dbp-body" id="dbpBody" hidden>
-          <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>에 맞춰 국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 <b>표준 차단 배치도</b>를 바로 그려 드립니다. 차선 수 · 테이퍼 간격 · 표지 거리는 도로 구분에 따라 자동으로 바뀝니다.</p>
+          <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>, 상담 폼·서류 도우미의 <b>현장 · 공사일자</b>, 견적 계산기의 <b>장비 대수</b>가 그림에 그대로 반영됩니다. 국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 <b>표준 차단 배치도</b>를 바로 그려 드립니다. 차선 수 · 테이퍼 간격 · 표지 거리는 도로 구분에 따라 자동으로 바뀝니다.</p>
           <div class="dbp-stage" id="dbpStage" role="img" aria-label="도로 구분과 작업 형태에 맞춘 표준 차단 배치도"></div>
           <div class="dbp-meta" id="dbpMeta"></div>
           <p class="dbp-legend" id="dbpLegend"></p>
@@ -1690,49 +1783,6 @@ body{word-break:keep-all}
             <button type="button" class="btn btn-primary" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
           </div>
           <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band" id="docs">
-    <div class="wrap">
-      <div class="docs-grid">
-        <div class="docs-copy">
-          <span class="eyebrow">원청 공무팀 전용</span>
-          <h2>정산 · 증빙 서류<br>원스톱 패키지</h2>
-          <p class="docs-lead">현장을 마치고 나면 공무팀에서 필요한 서류가 한꺼번에 몰립니다. 전국 도로차단 서비스는 <strong>현장 종료 후 정산 단계까지 한 번에</strong> 챙겨 드립니다.</p>
-          <ul class="check-list docs-list">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>세금계산서 발행 · 거래명세서</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산업안전보건관리비 정산 서류</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>TMA 카드 · 차량등록증 사본</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산재 · 고용보험 가입 확인 서류</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>작업 전 · 중 · 후 사진대지 PDF</li>
-          </ul>
-          <a class="btn btn-ghost docs-doc-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf">📄 일등도로안전 지명원(회사소개서) 보기 / 다운로드 (PDF)</a>
-          <p class="small-note">필요한 서류 항목은 발주처·현장 기준에 맞춰 조정해 드립니다. 발주처 서식이 있으면 그대로 작성해 드립니다.</p>
-        </div>
-        <div class="docs-cards">
-          <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
-            <div><h3>세금계산서 · 정산</h3><p>세금계산서 발행과 정산 내역 정리까지 한 창구에서 처리합니다.</p></div>
-          </article>
-          <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <div><h3>산업안전보건관리비</h3><p>산안비 정산에 필요한 증빙과 사용내역 서류를 지원합니다.</p></div>
-          </article>
-          <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span>
-            <div><h3>TMA 카드 · 차량등록증</h3><p>TMA 장비 제원과 차량등록증 사본을 함께 제출합니다.</p></div>
-          </article>
-          <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg></span>
-            <div><h3>산재 · 고용보험</h3><p>현장 투입 인력의 산재·고용보험 가입 확인 서류를 준비합니다.</p></div>
-          </article>
-          <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span>
-            <div><h3>작업 전 · 중 · 후 사진대지</h3><p>현장 사진을 정리한 사진대지 PDF로 제출합니다.</p></div>
-          </article>
         </div>
       </div>
     </div>
@@ -1772,12 +1822,17 @@ body{word-break:keep-all}
         <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a>
         <a class="btn btn-ghost btn-sm" href="https://blog.naver.com/kroadblock" target="_blank" rel="noopener">네이버 블로그</a>
       </div>
-      <p class="footer-partners">협력업체 <b>6곳</b> · 일등도로안전 · 바로안전 · 케이안전 · 디비 안전차단 · 상도안전 · 대성안전</p>
+      <p class="footer-partners">협력 <b>5개사 + 자사</b> 통합배차 · 자사 일등도로안전 · 바로안전 · 케이안전 · 디비 안전차단 · 상도안전 · 대성안전</p>
+      <div class="biz-info">
+        <p><b>일등도로안전</b> · 대표 방철원 · 사업자등록번호 612-26-15475</p>
+        <p>주소 전북 익산시 선화1로 76 · 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
+        <p>계약·세금계산서: 일등도로안전 (법인 전환 준비 중) · <button type="button" class="biz-open" data-pdn-open>개인정보처리방침</button></p>
+      </div>
     </div>
     <div class="footer-nav">
       <h4>바로가기</h4>
       <a href="#cases">시공 사진</a>
-      <a href="#pricing">확정 단가표</a>
+      <a href="#pricing">단가표</a>
       <a href="#docs-helper">공무팀 서류 도우미</a>
       <a href="#docs">정산 · 증빙 서류</a>
       <a href="#kakao">카카오톡 채널</a>
@@ -1795,6 +1850,70 @@ body{word-break:keep-all}
     <p class="tel-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전국 통합 배차 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
   </div>
 </footer>
+
+<dialog class="pdn" id="privacyDlg" aria-labelledby="pdnTitle">
+  <div class="pdn-h">
+    <h3 id="pdnTitle">개인정보 수집·이용 안내</h3>
+    <button type="button" class="pdn-x" data-pdn-close aria-label="닫기">✕</button>
+  </div>
+  <div class="pdn-b">
+    <p class="pdn-cap">일등도로안전(대표 방철원)은 「개인정보 보호법」에 따라 아래와 같이 개인정보를 수집·이용합니다.</p>
+    <h4>1. 수집하는 개인정보 항목</h4>
+    <ul>
+      <li>상담 신청 시: 연락처(전화번호), 현장 주소, 희망 일정·메모(선택)</li>
+      <li>자동 수집: 접수 경로(추천인 코드), 접수 일시</li>
+    </ul>
+    <h4>2. 수집·이용 목적</h4>
+    <ul>
+      <li>배차 견적 산정 및 회신, 현장 상담</li>
+      <li>계약 체결·일정 조율·세금계산서 발행 등 거래 이행</li>
+    </ul>
+    <h4>3. 보유·이용 기간</h4>
+    <ul>
+      <li>상담 종료 후 1년 (계약이 체결된 경우 「전자상거래법」 등 관계 법령이 정한 기간)</li>
+      <li>보유 기간이 지나면 지체 없이 파기합니다.</li>
+    </ul>
+    <h4>4. 제3자 제공 및 처리 위탁</h4>
+    <ul>
+      <li>원칙적으로 외부에 제공하지 않습니다.</li>
+      <li>배차를 위해 협력사에 현장 소재지·작업 일정을 전달할 수 있으며, 이때 연락처는 담당자 외에는 전달하지 않습니다.</li>
+      <li>접수·관리: Google Forms/Sheets, 홈페이지 호스팅: Netlify · GitHub Pages</li>
+    </ul>
+    <h4>5. 정보주체의 권리</h4>
+    <ul>
+      <li>언제든지 열람·정정·삭제·처리정지를 요청할 수 있습니다.</li>
+      <li>요청은 직통전화 010-4189-0001 또는 카카오톡 채널로 하실 수 있습니다.</li>
+    </ul>
+    <h4>6. 동의 거부 권리</h4>
+    <p>동의를 거부하실 수 있으며, 이 경우 배차 상담 접수가 제한됩니다. 전화(010-4189-0001)로는 동의 없이도 상담이 가능합니다.</p>
+    <h4>7. 개인정보 보호책임자</h4>
+    <p>방철원 (일등도로안전 대표) · 010-4189-0001 · 전북 익산시 선화1로 76</p>
+  </div>
+</dialog>
+<script>
+/* ============ 개인정보 수집·이용 안내 모달 ============ */
+(function () {
+  "use strict";
+  var dlg = document.getElementById("privacyDlg");
+  if (!dlg) { return; }
+  function open(ev) {
+    if (ev) { ev.preventDefault(); }
+    if (typeof dlg.showModal === "function") { dlg.showModal(); } else { dlg.setAttribute("open", ""); }
+  }
+  function close() {
+    if (typeof dlg.close === "function") { dlg.close(); } else { dlg.removeAttribute("open"); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pdn-open]"), function (b) {
+    b.addEventListener("click", open);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pdn-close]"), function (b) {
+    b.addEventListener("click", close);
+  });
+  dlg.addEventListener("click", function (ev) {
+    if (ev.target === dlg) { close(); }
+  });
+})();
+</script>
 
 <div id="dbpPrint" class="dbp-print" aria-hidden="true">
   <h1 id="dbpPrintTitle">표준 차단 배치도</h1>
@@ -1857,6 +1976,13 @@ body{word-break:keep-all}
   var memoEl = document.getElementById("sMemo");
   var dateEl = document.getElementById("sDate");
   var submitBtn = document.getElementById("submitBtn");
+  var agreeEl0 = document.getElementById("privacyAgree");
+  if (agreeEl0) {
+    agreeEl0.addEventListener("change", function () {
+      var row = document.getElementById("consentRow");
+      if (row) { row.classList.toggle("is-err", !agreeEl0.checked); }
+    });
+  }
   if (!form || !doneBox) { return; }
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
@@ -1948,6 +2074,15 @@ body{word-break:keep-all}
       phoneEl.focus();
       return;
     }
+    var agreeEl = document.getElementById("privacyAgree");
+    var consentRow = document.getElementById("consentRow");
+    if (agreeEl && !agreeEl.checked) {
+      showErr("개인정보 수집·이용에 동의해 주세요. (필수)");
+      if (consentRow) { consentRow.classList.add("is-err"); }
+      agreeEl.focus();
+      return;
+    }
+    if (consentRow) { consentRow.classList.remove("is-err"); }
     clearErr();
 
     var now = new Date();
@@ -1984,7 +2119,7 @@ body{word-break:keep-all}
           "entry.1216660723": "랜딩페이지-간편견적",
           "entry.43850403": addr,
           "entry.1194472377": phone,
-          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at,
+          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at + " / 개인정보 수집·이용 동의",
           "entry.867989702": val(document.getElementById("refField"))
         }).toString()
       }).catch(function () {});
@@ -2071,7 +2206,7 @@ body{word-break:keep-all}
     if (outBox) { outBox.classList.toggle("is-sanbi", on); }
     if (supplyLbl) { supplyLbl.innerHTML = on ? '공급가액 <em>(총액 ÷ 1.1)</em>' : '공급가액 <em>(VAT 별도)</em>'; }
     if (vatLbl) { vatLbl.innerHTML = on ? '부가세 <em>(10% 역산)</em>' : '부가세 <em>(10%)</em>'; }
-    if (totalLbl) { totalLbl.innerHTML = on ? '산안비 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'; }
+    if (totalLbl) { totalLbl.innerHTML = on ? '예산 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'; }
   }
   function intAttr(el, name, def) {
     var v = parseInt(el.getAttribute(name), 10);
@@ -2152,7 +2287,7 @@ body{word-break:keep-all}
     var days = getDays();
     var sb = sanbiTotal();
     if (sb > 0) {
-      return "현장 산안비(안전관리비) 총액 " + won(sb) + " 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + "(VAT 포함)";
+      return "예산(총액) " + won(sb) + " 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + "(VAT 포함)";
     }
     var parts = [];
     items.forEach(function (it) {
@@ -2269,14 +2404,14 @@ body{word-break:keep-all}
   if (sanbiClear) {
     sanbiClear.addEventListener("click", function () {
       setSanbi(0);
-      hint("산안비 총액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
+      hint("예산 총액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
     });
   }
   if (sanbiQuick) {
     Array.prototype.forEach.call(sanbiQuick.querySelectorAll("[data-amt]"), function (b) {
       b.addEventListener("click", function () {
         setSanbi(parseInt(b.getAttribute("data-amt"), 10) || 0);
-        hint("현장 산안비 총액 " + won(sanbiTotal()) + " 기준으로 계산했습니다.", true);
+        hint("예산(총액) " + won(sanbiTotal()) + " 기준으로 역산했습니다.", true);
         if (sanbiEl) { try { sanbiEl.focus({ preventScroll: true }); } catch (e) {} }
       });
     });
@@ -2730,7 +2865,7 @@ body{word-break:keep-all}
     var sb = sanbiTotal();
     if (sb > 0) {
       var sbSupply = Math.round(sb / 1.1);
-      return "현장 산안비(안전관리비) 총액 " + money(sb) + "원 기준 → 공급가액 " + money(sbSupply) +
+      return "예산(총액) " + money(sb) + "원 기준 → 공급가액 " + money(sbSupply) +
              "원 + 부가세 " + money(sb - sbSupply) + "원 (VAT 포함)";
     }
     var c = calcRows();
@@ -2762,7 +2897,7 @@ body{word-break:keep-all}
       /* 산안비 총액 기준: 품목 1줄로 “현장 안전관리비 예산 기준” 일식 견적 */
       supply = Math.round(sb / 1.1);
       body = "<tr>" +
-        '<td class="name" colspan="2">도로안전통제 및 교통안전시설물 운영 일식 <span class="qs-sm">(현장 안전관리비 예산 기준)</span></td>' +
+        '<td class="name" colspan="2">도로안전통제 및 교통안전시설물 운영 일식 <span class="qs-sm">(예산(총액) 기준 역산)</span></td>' +
         "<td>1</td><td>" + days + "</td>" +
         '<td class="num">' + money(supply) + "</td>" +
         '<td class="num">' + money(supply) + "</td>" +
@@ -2827,7 +2962,7 @@ body{word-break:keep-all}
     h.push("</table>");
 
     h.push('<p class="qs-sec">■ 품목별 산출내역 ' + (sb > 0
-      ? '<span>(현장 산안비(안전관리비) 총액 ' + money(sb) + "원 기준 · VAT 포함)</span>"
+      ? '<span>(예산(총액) ' + money(sb) + "원 기준 · VAT 포함)</span>"
       : '<span>(1일 기준 단가 × 수량 × 작업일수 ' + days + "일)</span>") + "</p>");
     h.push('<table class="qs-items">');
     h.push('<colgroup><col style="width:31%"><col style="width:13%"><col style="width:9%"><col style="width:9%"><col style="width:19%"><col style="width:19%"></colgroup>');
@@ -2845,7 +2980,7 @@ body{word-break:keep-all}
     h.push('<div class="qs-notes">');
     h.push("  <p>※ 부가세 10% 별도 산정 후 합산한 금액입니다. (공급가액 + 부가가치세 = 총 합계금액)</p>");
     if (sb > 0) {
-      h.push("  <p>※ 현장 산안비(안전관리비) 총액 " + money(sb) + "원(VAT 포함)을 기준으로 공급가액(총액 ÷ 1.1)과 부가세를 역산한 금액입니다.</p>");
+      h.push("  <p>※ 예산(총액) " + money(sb) + "원(VAT 포함)을 기준으로 공급가액(총액 ÷ 1.1)과 부가세를 역산한 금액입니다.</p>");
     }
     if (negoNames.length) {
       h.push("  <p>※ 별도 협의 항목(금액 미포함): " + esc(negoNames.join(", ")) + "</p>");
@@ -3112,6 +3247,56 @@ body{word-break:keep-all}
     return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
   }
 
+  /* ---------------- 상담 폼 · 서류 도우미 · 견적 계산기 입력값 ---------------- */
+  function inVal(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || "").replace(/\s+/g, " ").trim() : "";
+  }
+  function siteName() {
+    var v = inVal("dhPlace") || inVal("siteAddr");
+    return v ? v.slice(0, 42) : "현장 미입력 (상담 시 확정)";
+  }
+  function dateK(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) { return ""; }
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) { return ""; }
+    return p[0] + ". " + p[1] + ". " + p[2] + " (" + ["일", "월", "화", "수", "목", "금", "토"][d.getDay()] + ")";
+  }
+  function dateLabel() {
+    var d = dateK(inVal("sDate"));
+    if (d) { return d; }
+    var t = inVal("dhTime");
+    return t ? "미정 · 작업시간 " + t : "미정 (협의)";
+  }
+  function eqQty(name) {
+    var el = document.querySelector('.qc-item[data-name="' + name + '"] [data-qty]');
+    return el ? (parseInt(String(el.textContent).replace(/[^0-9]/g, ""), 10) || 0) : 0;
+  }
+  var EQ_KEYS = [
+    { key: "TMA1", label: "TMA1", unit: "대", kind: "truck" },
+    { key: "TMA2", label: "TMA2", unit: "대", kind: "truck" },
+    { key: "TMA3", label: "TMA3", unit: "대", kind: "truck" },
+    { key: "PLCS", label: "PLCS", unit: "대", kind: "truck" },
+    { key: "신호수", label: "신호수", unit: "명", kind: "signal" },
+    { key: "야간 벌룬", label: "야간 벌룬", unit: "개", kind: "balloon" }
+  ];
+  function equipInfo() {
+    var picked = [], truck = 0, sig = 0, balloon = 0;
+    EQ_KEYS.forEach(function (k) {
+      var n = eqQty(k.key);
+      if (n > 0) { picked.push(k.label + " ×" + n + k.unit); }
+      if (k.kind === "truck") { truck += n; }
+      else if (k.kind === "signal") { sig = n; }
+      else { balloon = n; }
+    });
+    if (!picked.length) {
+      var autoBal = (curType() === "night") ? 2 : 0;
+      return { auto: true, text: "TMA 1대 · 신호수 2명" + (autoBal ? " · 야간 벌룬 2개" : ""), truck: 1, sig: 2, balloon: autoBal };
+    }
+    return { auto: false, text: picked.join(" · "), truck: truck, sig: sig, balloon: balloon };
+  }
+
   /* ---------------- SVG 생성 ---------------- */
   function build(idp) {
     var road = curRoad(), type = curType();
@@ -3148,6 +3333,12 @@ body{word-break:keep-all}
       P('<text x="26" y="42" font-size="17" font-weight="900" fill="#0f172a">표준 차단 배치도</text>');
     }
     P('<text x="694" y="42" text-anchor="end" font-size="12.5" font-weight="700" fill="#475569">' + esc(R.label + " · " + tName) + '</text>');
+    var EQ = equipInfo();
+    P('<line x1="26" y1="90" x2="694" y2="90" stroke="#e2e8f0" stroke-width="1.2"/>');
+    P('<text x="26" y="64" font-size="12.5" font-weight="800" fill="#0f172a">현장 : ' + esc(siteName()) + '</text>');
+    P('<text x="26" y="81" font-size="11.5" font-weight="700" fill="#475569">공사일자 : ' + esc(dateLabel()) + '</text>');
+    P('<text x="694" y="64" text-anchor="end" font-size="12" font-weight="900" fill="#9a3412">장비 구성 : ' + esc(EQ.text) + '</text>');
+    P('<text x="694" y="81" text-anchor="end" font-size="11" font-weight="700" fill="#475569">기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」</text>');
 
     /* 반대방향 · 중앙분리대 */
     P('<rect x="' + RX0 + '" y="' + BANDY + '" width="' + RW + '" height="' + BANDH + '" fill="#eef2f7" stroke="#b8c3d1" stroke-width="1.4"/>');
@@ -3243,10 +3434,18 @@ body{word-break:keep-all}
       s += '<circle cx="' + fx(x) + '" cy="' + fx(y) + '" r="6.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.8"/>';
       return s;
     }
-    var w1x = coneX1 - 18, w1y = zoneTop + 17;
-    var w2x = WX1 + 16, w2y = T.shoulder ? SY + 12 : zoneBot - 16;
-    P(signal(w1x, w1y, !!T.night));
-    P(signal(w2x, w2y, !!T.night));
+    var sigN = EQ.sig > 0 ? Math.min(4, EQ.sig) : 1;
+    var sPos = [[coneX1 - 18, zoneTop + 17]];
+    if (sigN > 1) {
+      var n2 = sigN - 1, sx0 = coneX1 + 34, sx1 = WX1 - 10;
+      for (i = 0; i < n2; i++) {
+        var sxx = (n2 === 1) ? (sx0 + sx1) / 2 : sx0 + (sx1 - sx0) * i / (n2 - 1);
+        sPos.push([sxx, SY + 13]);
+      }
+    }
+    var w1x = sPos[0][0], w1y = sPos[0][1];
+    var w2x = sPos[sPos.length - 1][0], w2y = sPos[sPos.length - 1][1];
+    sPos.forEach(function (p) { P(signal(p[0], p[1], !!T.night)); });
 
     /* 야간 벌룬 · 투광등 */
     if (T.night) {
@@ -3255,8 +3454,8 @@ body{word-break:keep-all}
           '<circle cx="' + fx(x) + '" cy="' + fx(y - 18) + '" r="6.5" fill="#fde047" stroke="#a16207" stroke-width="1.5"/>' +
           '<path d="M' + fx(x - 9) + ' ' + fx(y - 18) + ' h-3 M' + fx(x + 9) + ' ' + fx(y - 18) + ' h3 M' + fx(x) + ' ' + fx(y - 27) + ' v-3" stroke="#eab308" stroke-width="1.8"/>';
       }
-      P(balloon(workX1 - 28, workY1 - 2));
-      P(balloon(workX1 - 8, workY1 - 2));
+      var balN = EQ.balloon > 0 ? Math.min(3, EQ.balloon) : (T.night ? 2 : 0);
+      for (i = 0; i < balN; i++) { P(balloon(workX1 - 8 - i * 20, workY1 - 2)); }
     }
 
     /* 교량 방호벽 */
@@ -3324,7 +3523,10 @@ body{word-break:keep-all}
   function metaHTML() {
     var R = ROADP[curRoad()];
     var L = [];
+    var EQ = equipInfo();
+    L.push("<p>현장 : <b>" + esc(siteName()) + "</b> · 공사일자 : <b>" + esc(dateLabel()) + "</b></p>");
     L.push("<p>도로 구분 · 작업 형태 : <b>" + esc(R.label + " · " + typeTitle()) + "</b></p>");
+    L.push("<p>장비 구성 : <b>" + esc(EQ.text) + "</b> " + (EQ.auto ? "(계산기 미선택 · 표준 1일 구성)" : "(견적 계산기 선택값 · 1일 기준)") + "</p>");
     L.push("<p>주의구간 표지 거리 : <b>" + R.adv + "</b> (" + R.advNote + ")</p>");
     L.push("<p>라바콘 도류화 테이퍼 간격 : <b>" + R.cone + "m</b> 이내 · 제한속도 " + R.speed + " 기준</p>");
     L.push("<p>기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조(도로공사 신고)</p>");
@@ -3343,9 +3545,10 @@ body{word-break:keep-all}
 
   function doPrint() {
     var R = ROADP[curRoad()];
-    if (pTitle) { pTitle.textContent = "표준 차단 배치도 · " + R.label + " · " + typeTitle(); }
+    if (pTitle) { pTitle.textContent = "표준 차단 배치도 · " + R.label + " · " + typeTitle() + (inVal("dhPlace") || inVal("siteAddr") ? " · " + siteName() : ""); }
     if (pSub) {
-      pSub.textContent = "기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 주의구간 표지 " + R.adv +
+      pSub.textContent = "현장: " + siteName() + " · 공사일자: " + dateLabel() + " · 장비구성: " + equipInfo().text +
+        " ／ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 주의구간 표지 " + R.adv +
         " · 라바콘 간격 " + R.cone + "m · 제한속도 " + R.speed + " · 출력 " + todayText();
     }
     if (pStage) { pStage.innerHTML = build("dbpp"); }
@@ -3377,10 +3580,17 @@ body{word-break:keep-all}
   Array.prototype.forEach.call(document.querySelectorAll("#dhRoadGroup .dh-chip, #dhTypeGroup .dh-chip"), function (b) {
     b.addEventListener("click", function () { window.setTimeout(render, 0); });
   });
-  ["dhTypeText", "dhPlace", "dhTime"].forEach(function (id) {
+  ["dhTypeText", "dhPlace", "dhTime", "siteAddr", "sDate", "sMemo"].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) { el.addEventListener("input", function () { render(); }); }
+    if (el) { el.addEventListener("input", function () { render(); }); el.addEventListener("change", function () { render(); }); }
   });
+
+  /* 견적 계산기에서 수량 · 시간대를 바꾸면 배치도의 장비 구성도 즉시 갱신 */
+  var qcBody = document.getElementById("qcalcBody");
+  if (qcBody) {
+    qcBody.addEventListener("click", function () { window.setTimeout(render, 0); });
+    qcBody.addEventListener("input", function () { window.setTimeout(render, 0); });
+  }
 
   render();
 })();

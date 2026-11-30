@@ -331,6 +331,38 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   .brand-t{font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 2026-12-01 개선: 히어로 현장 사진 · 사업자 정보 · 개인정보 동의 ===== */
+.hs-photo{position:absolute;top:0;left:0;right:0;height:clamp(300px,52vh,460px);z-index:-1;pointer-events:none;
+  background:url("hero-night.jpg") center top/cover no-repeat;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,rgba(0,0,0,.45) 68%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 40%,rgba(0,0,0,.45) 68%,transparent 100%)}
+.hs-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,20,.55) 0%,rgba(7,12,20,.7) 40%,rgba(7,12,20,.88) 72%,rgba(7,12,20,.97) 100%)}
+.hs-mini{margin:0 0 8px;font-size:11.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em;color:#cfdae8;text-shadow:0 1px 12px rgba(0,0,0,.6);word-break:keep-all}
+.hs-mini b{color:#ffe066;font-weight:900}
+.hs-mini i{font-style:normal;color:rgba(255,255,255,.4)}
+.hs-mini em{font-style:normal;color:#5fe39a;font-weight:900}
+.consent{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;font-size:11.5px;font-weight:700;color:#c9d5e6;line-height:1.45;letter-spacing:-.02em;cursor:pointer}
+.consent input{width:17px;height:17px;margin:0;flex:0 0 auto;accent-color:#ffd21e}
+.consent b{color:#ffe066}
+.consent.is-err{color:#ffc9c9}
+.pv-note{margin:5px 0 0;font-size:10.5px;font-weight:600;line-height:1.55;color:var(--dim);letter-spacing:-.02em;word-break:keep-all}
+.c-open{background:none;border:0;padding:0 0 1px;font:inherit;font-weight:800;color:#9fe9be;border-bottom:1px solid rgba(159,233,190,.45);cursor:pointer}
+.biz-info{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);display:grid;gap:4px;font-size:11px;line-height:1.6;color:#6f7f95;letter-spacing:-.01em;word-break:keep-all;text-align:center}
+.biz-info b{color:#9dabc0;font-weight:800}
+.biz-info a{color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.35)}
+.biz-open{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.35);cursor:pointer}
+dialog.pdn{width:min(560px,calc(100vw - 28px));max-height:min(82vh,700px);margin:auto;border:1px solid var(--line-strong);border-radius:18px;padding:0;background:#0d1826;color:var(--txt);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
+.pdn-h{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid rgba(255,255,255,.09);background:#0d1826}
+.pdn-h h3{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+.pdn-x{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.06);color:#fff;font-size:14px;line-height:1}
+.pdn-b{padding:14px 16px 20px;overflow:auto;max-height:calc(82vh - 60px);font-size:12.5px;line-height:1.7;color:#c3cfdf;letter-spacing:-.01em;word-break:keep-all}
+.pdn-b h4{margin:15px 0 5px;font-size:12.5px;font-weight:900;color:#ffe066}
+.pdn-b h4:first-child{margin-top:0}
+.pdn-b ul{margin:0;padding-left:15px;list-style:disc}
+.pdn-b li{margin:2px 0}
+.pdn-b p{margin:5px 0}
+.pdn-b .pdn-cap{color:#8fa0b6;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -349,9 +381,11 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   </div>
 </header>
 
+<div class="hs-photo" aria-hidden="true"></div>
 <main>
   <div class="wrap">
     <section class="hero">
+      <p class="hs-mini"><b>도로차단 · TMA · PLCS · 신호수</b> <i>|</i> 24시간 전국 통합배차<br>익산청 ITS <em>1년 6개월 무사고</em> · 협력 5개사 + 자사 통합 배차망</p>
       <h1>현장 주소만 <span class="hl">남기세요</span></h1>
       <p class="lead">필요한 장비·인력은 저희가 맞춰 연락드립니다</p>
       <p class="sub">TMA 몇 대가 필요한지 몰라도 괜찮습니다. 24시간 전국 통합 배차.</p>
@@ -394,6 +428,12 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
         </div>
 
         <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+
+        <label class="consent" id="consentRow" for="privacyAgree">
+          <input type="checkbox" id="privacyAgree" name="privacy_agree" value="동의" required aria-required="true">
+          <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
+        </label>
+        <p class="pv-note">수집 항목: 연락처·현장 주소 / 목적: 견적 회신 및 배차 상담 / 보유기간: 상담 종료 후 1년 · <button type="button" class="c-open" data-pdn-open>자세히</button></p>
 
         <button type="submit" class="submit" id="submitBtn"><span class="s-ico" aria-hidden="true">🚨</span>무료 배차 상담 신청하기</button>
 
@@ -518,24 +558,24 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
           </div>
 
           <div class="qc-sanbi">
-            <label class="qc-sanbi-lbl" for="qcSanbi">💰 현장 산안비(안전관리비) 총액 직접 입력 <span class="opt2">(선택)</span></label>
+            <label class="qc-sanbi-lbl" for="qcSanbi">💰 예산(총액) 기준 역산 <span class="opt2">(부가세 포함 · 선택)</span></label>
             <div class="qc-sanbi-row">
-              <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5000000 (원)" aria-label="현장 산안비(안전관리비) 총액, 부가세 포함 원 단위">
+              <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5000000 (원)" aria-label="예산 총액, 부가세 포함 원 단위">
               <span class="u">원</span>
               <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕ 지우기</button>
             </div>
-            <div class="qc-sanbi-quick" id="qcSanbiQuick" role="group" aria-label="산안비 총액 빠른 입력">
+            <div class="qc-sanbi-quick" id="qcSanbiQuick" role="group" aria-label="예산 총액 빠른 입력">
               <button type="button" data-amt="500000">50만</button>
               <button type="button" data-amt="1000000">100만</button>
               <button type="button" data-amt="3000000">300만</button>
               <button type="button" data-amt="5000000">500만</button>
               <button type="button" data-amt="10000000">1,000만</button>
             </div>
-            <p class="qc-sanbi-note">입력한 금액은 <b>부가세 포함(VAT 포함) 총액</b> 기준입니다 · 공급가액 = <b>총액 ÷ 1.1</b>, 부가세 = 총액 − 공급가액. 비우면 장비·인력 수량 계산으로 돌아갑니다.</p>
+            <p class="qc-sanbi-note">입력한 예산은 <b>부가세 포함(VAT 포함) 총액</b> 기준입니다 · 공급가액 = <b>총액 ÷ 1.1</b>, 부가세 = 총액 − 공급가액. 비우면 장비·인력 수량 계산으로 돌아갑니다.</p>
           </div>
 
           <div class="qc-out" id="qcOut" aria-live="polite">
-            <p class="qc-mode-tag" id="qcModeTag">🔎 현장 산안비 총액 기준으로 계산했습니다 (장비 수량 합계는 사용하지 않습니다)</p>
+            <p class="qc-mode-tag" id="qcModeTag">🔎 예산(총액) 기준으로 역산했습니다 (부가세 포함 · 장비 수량 합계는 사용하지 않습니다)</p>
             <div class="qc-line"><span id="qcSupplyLbl">공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
             <div class="qc-line"><span id="qcVatLbl">부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
             <div class="qc-line total"><span id="qcTotalLbl">합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
@@ -544,12 +584,12 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
           <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
           <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
           <a class="qc-inq" href="tel:01041890001">📞 010-4189-0001 바로 문의</a>
-          <p class="qc-note">2026년 11월 확정 단가 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
+          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
         </div>
       </section>
 
       <section class="partners" aria-label="전국 통합배차 협력사 지명원">
-        <p class="p-title">🤝 전국 통합배차 협력사 지명원 <span>(클릭 시 PDF)</span></p>
+        <p class="p-title">🤝 협력 5개사 + 자사 통합배차 지명원 <span>(클릭 시 PDF)</span></p>
         <div class="p-grid">
           <a class="p-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>일등도로안전
@@ -582,9 +622,65 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
         <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널</a>
       </p>
       <p class="f-copy">24시간 전국 통합배차 · TMA · PLCS · 신호수</p>
+      <div class="biz-info">
+        <p><b>일등도로안전</b> · 대표 방철원 · 사업자등록번호 612-26-15475 · 주소 전북 익산시 선화1로 76 · 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
+        <p>계약·세금계산서: 일등도로안전 (법인 전환 준비 중) · <button type="button" class="biz-open" data-pdn-open>개인정보처리방침</button></p>
+      </div>
     </footer>
   </div>
 </main>
+
+<dialog class="pdn" id="privacyDlg" aria-labelledby="pdnTitle">
+  <div class="pdn-h">
+    <h3 id="pdnTitle">개인정보 수집·이용 안내</h3>
+    <button type="button" class="pdn-x" data-pdn-close aria-label="닫기">✕</button>
+  </div>
+  <div class="pdn-b">
+    <p class="pdn-cap">일등도로안전(대표 방철원)은 「개인정보 보호법」에 따라 아래와 같이 개인정보를 수집·이용합니다.</p>
+    <h4>1. 수집하는 개인정보 항목</h4>
+    <ul>
+      <li>상담 신청 시: 연락처(전화번호), 현장 주소, 희망 일정·메모(선택)</li>
+      <li>자동 수집: 접수 경로(추천인 코드), 접수 일시</li>
+    </ul>
+    <h4>2. 수집·이용 목적</h4>
+    <ul>
+      <li>배차 견적 산정 및 회신, 현장 상담</li>
+      <li>계약 체결·일정 조율·세금계산서 발행 등 거래 이행</li>
+    </ul>
+    <h4>3. 보유·이용 기간</h4>
+    <ul>
+      <li>상담 종료 후 1년 (계약이 체결된 경우 「전자상거래법」 등 관계 법령이 정한 기간)</li>
+      <li>보유 기간이 지나면 지체 없이 파기합니다.</li>
+    </ul>
+    <h4>4. 제3자 제공 및 처리 위탁</h4>
+    <ul>
+      <li>원칙적으로 외부에 제공하지 않습니다.</li>
+      <li>배차를 위해 협력사에 현장 소재지·작업 일정을 전달할 수 있으며, 이때 연락처는 담당자 외에는 전달하지 않습니다.</li>
+      <li>접수·관리: Google Forms/Sheets, 홈페이지 호스팅: Netlify · GitHub Pages</li>
+    </ul>
+    <h4>5. 정보주체의 권리</h4>
+    <ul>
+      <li>언제든지 열람·정정·삭제·처리정지를 요청할 수 있습니다.</li>
+      <li>요청은 직통전화 010-4189-0001 또는 카카오톡 채널로 하실 수 있습니다.</li>
+    </ul>
+    <h4>6. 동의 거부 권리</h4>
+    <p>동의를 거부하실 수 있으며, 이 경우 배차 상담 접수가 제한됩니다. 전화(010-4189-0001)로는 동의 없이도 상담이 가능합니다.</p>
+    <h4>7. 개인정보 보호책임자</h4>
+    <p>방철원 (일등도로안전 대표) · 010-4189-0001 · 전북 익산시 선화1로 76</p>
+  </div>
+</dialog>
+<script>
+(function () {
+  "use strict";
+  var dlg = document.getElementById("privacyDlg");
+  if (!dlg) { return; }
+  function open(ev) { if (ev) { ev.preventDefault(); } if (typeof dlg.showModal === "function") { dlg.showModal(); } else { dlg.setAttribute("open", ""); } }
+  function close() { if (typeof dlg.close === "function") { dlg.close(); } else { dlg.removeAttribute("open"); } }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pdn-open]"), function (b) { b.addEventListener("click", open); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pdn-close]"), function (b) { b.addEventListener("click", close); });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) { close(); } });
+})();
+</script>
 
 <noscript>
   <div class="wrap" style="padding-bottom:20px">
@@ -605,6 +701,13 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   var dateEl = document.getElementById("sDate");
   var submitBtn = document.getElementById("submitBtn");
   if (!form || !doneBox) { return; }
+  var agreeEl0 = document.getElementById("privacyAgree");
+  if (agreeEl0) {
+    agreeEl0.addEventListener("change", function () {
+      var row = document.getElementById("consentRow");
+      if (row) { row.classList.toggle("is-err", !agreeEl0.checked); }
+    });
+  }
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function val(el) { return el ? String(el.value || "").trim() : ""; }
@@ -695,6 +798,15 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
       phoneEl.focus();
       return;
     }
+    var agreeEl = document.getElementById("privacyAgree");
+    var consentRow = document.getElementById("consentRow");
+    if (agreeEl && !agreeEl.checked) {
+      showErr("개인정보 수집·이용에 동의해 주세요. (필수)");
+      if (consentRow) { consentRow.classList.add("is-err"); }
+      agreeEl.focus();
+      return;
+    }
+    if (consentRow) { consentRow.classList.remove("is-err"); }
     clearErr();
 
     var now = new Date();
@@ -731,7 +843,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
           "entry.1216660723": "랜딩페이지-간편견적",
           "entry.43850403": addr,
           "entry.1194472377": phone,
-          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at,
+          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at + " / 개인정보 수집·이용 동의",
           "entry.867989702": val(document.getElementById("refField"))
         }).toString()
       }).catch(function () {});
@@ -819,7 +931,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
     if (outBox) { outBox.classList.toggle("is-sanbi", on); }
     if (supplyLbl) { supplyLbl.innerHTML = on ? '공급가액 <em>(총액 ÷ 1.1)</em>' : '공급가액 <em>(VAT 별도)</em>'; }
     if (vatLbl) { vatLbl.innerHTML = on ? '부가세 <em>(10% 역산)</em>' : '부가세 <em>(10%)</em>'; }
-    if (totalLbl) { totalLbl.innerHTML = on ? '산안비 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'; }
+    if (totalLbl) { totalLbl.innerHTML = on ? '예산 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'; }
   }
   function intAttr(el, name, def) {
     var v = parseInt(el.getAttribute(name), 10);
@@ -900,7 +1012,7 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
     var days = getDays();
     var sb = sanbiTotal();
     if (sb > 0) {
-      return "현장 산안비(안전관리비) 총액 " + won(sb) + " 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + "(VAT 포함)";
+      return "예산(총액) " + won(sb) + " 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + "(VAT 포함)";
     }
     var parts = [];
     items.forEach(function (it) {
@@ -1017,14 +1129,14 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
   if (sanbiClear) {
     sanbiClear.addEventListener("click", function () {
       setSanbi(0);
-      hint("산안비 총액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
+      hint("예산 총액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
     });
   }
   if (sanbiQuick) {
     Array.prototype.forEach.call(sanbiQuick.querySelectorAll("[data-amt]"), function (b) {
       b.addEventListener("click", function () {
         setSanbi(parseInt(b.getAttribute("data-amt"), 10) || 0);
-        hint("현장 산안비 총액 " + won(sanbiTotal()) + " 기준으로 계산했습니다.", true);
+        hint("예산(총액) " + won(sanbiTotal()) + " 기준으로 역산했습니다.", true);
         if (sanbiEl) { try { sanbiEl.focus({ preventScroll: true }); } catch (e) {} }
       });
     });
