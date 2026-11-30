@@ -487,20 +487,15 @@ body{word-break:keep-all}
 @media (max-width:680px){ .hero-doc{margin-top:12px;font-size:12.5px;padding:9px 12px} }
 
 /* ===================== 직관성 업그레이드 (2026-11-30) ===================== */
-/* ---------- 히어로 2갈래 진입 선택 ---------- */
-.hero-choose{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-.choose-card{position:relative;display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding:15px 15px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(18,33,53,.95),rgba(11,20,33,.9));transition:transform .18s,border-color .2s,box-shadow .2s}
-.choose-card:hover{transform:translateY(-2px)}
-.choose-card:active{transform:translateY(0)}
-.choose-a{border-color:rgba(255,210,30,.55);background:linear-gradient(160deg,rgba(255,210,30,.17),rgba(255,122,24,.1))}
-.choose-a:hover{box-shadow:0 14px 30px rgba(255,150,0,.22);border-color:var(--yellow)}
-.choose-b:hover{box-shadow:0 14px 30px rgba(0,0,0,.35);border-color:rgba(255,210,30,.45)}
-.choose-ico{font-size:21px;line-height:1.1}
-.choose-card b{font-size:16px;font-weight:900;letter-spacing:-.035em;color:#fff;line-height:1.25}
-.choose-card .choose-sub{font-size:11.5px;font-weight:700;color:#b9c6d6;line-height:1.42;padding-right:16px}
-.br-sm{display:none}
-.choose-a .choose-sub{color:#ffe6a1}
-.choose-card .choose-arrow{position:absolute;right:11px;bottom:11px;font-size:13px;color:var(--yellow);opacity:.9}
+/* ---------- 히어로 배차 부르기 카드 (풀와이드 · 중앙) ---------- */
+.hero-dispatch{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:22px;padding:18px 46px 17px;border-radius:18px;border:1px solid rgba(255,210,30,.58);background:linear-gradient(135deg,rgba(255,210,30,.2),rgba(255,122,24,.12) 58%,rgba(18,33,53,.55));box-shadow:0 16px 36px rgba(255,150,0,.16);text-align:center;transition:transform .18s,border-color .2s,box-shadow .2s}
+.hero-dispatch:hover{transform:translateY(-2px);border-color:var(--yellow);box-shadow:0 20px 44px rgba(255,150,0,.26)}
+.hero-dispatch:active{transform:translateY(0)}
+.hero-dispatch b{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.25}
+.hero-dispatch .hd-emoji{font-size:22px;line-height:1}
+.hero-dispatch .hd-sub{font-size:12.5px;font-weight:800;color:#ffe6a1;letter-spacing:-.01em;line-height:1.45}
+.hero-dispatch .hd-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--yellow);opacity:.95}
+.hero-dispatch+.hero-actions{margin-top:14px}
 
 /* ---------- 견적 STEP 배지 ---------- */
 .q-step{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(255,210,30,.17),rgba(255,122,24,.07));border:1px solid rgba(255,210,30,.42)}
@@ -521,7 +516,7 @@ body{word-break:keep-all}
   .hero h1{margin-top:10px}
   .hero h1 br{display:inline}
   .hero .lead{margin-top:9px;font-size:14.5px;line-height:1.55}
-  .hero-choose{margin-top:13px;gap:8px}
+  .hero-dispatch{margin-top:14px;padding:16px 42px 15px}
   .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .hero-actions .btn{width:100%;padding:13px 8px;font-size:14px;border-radius:12px}
   .hero-points{margin-top:12px}
@@ -532,14 +527,13 @@ body{word-break:keep-all}
   .pill{font-size:11.5px;padding:6px 11px}
   .hero h1{font-size:26px;letter-spacing:-.04em;line-height:1.24}
   .hero .lead{font-size:13.8px}
-  .hero-choose{gap:7px}
-  .choose-card{padding:12px 11px 11px;gap:4px;border-radius:14px}
-  .choose-card b{font-size:14px}
-  .choose-card .choose-sub{font-size:10.5px;padding-right:14px}
-  .choose-ico{font-size:19px}
-  .choose-sub .br-sm{display:inline}
+  .hero-dispatch{margin-top:12px;padding:15px 38px 14px;border-radius:15px;gap:4px}
+  .hero-dispatch b{font-size:18px;gap:7px}
+  .hero-dispatch .hd-emoji{font-size:19px}
+  .hero-dispatch .hd-sub{font-size:11.5px}
+  .hero-dispatch .hd-arrow{right:12px;font-size:14px}
+  .hero-dispatch+.hero-actions{margin-top:12px}
   .hero-actions .btn{font-size:13.5px;gap:6px;padding:14px 6px}
-  .br-sm{display:inline}
   .hide-sm{display:none}
   .q-step{padding:10px 11px;gap:9px;border-radius:12px}
   .q-step-txt b{font-size:14px}
@@ -593,6 +587,12 @@ body{word-break:keep-all}
         <span class="pill"><span class="dot" aria-hidden="true"></span>24시간 전국 통합 배차 · 회원가입 없이</span>
         <h1>고속도로 · 국도 · 지방도 · 도심<br><span class="hl">24시 전국 통합 배차</span></h1>
         <p class="lead">회원가입·로그인 없이 <strong>30초 만에</strong> 견적과 배차를 확인하세요. 필요한 장비와 인력을 고르면 요청서가 자동으로 만들어집니다.</p>
+
+        <a class="hero-dispatch" href="#quote" aria-label="배차 부르기 — 30초 견적으로 이동">
+          <b><span class="hd-emoji" aria-hidden="true">🚨</span>배차 부르기</b>
+          <span class="hd-sub">현장·원청 · 30초 견적 · 전국 즉시 배차</span>
+          <svg class="ico hd-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
 
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#quote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>30초 간편 견적</a>
@@ -2037,6 +2037,6 @@ body{word-break:keep-all}
   }
 })();
 </script>
-<!-- build: 2026-11-30 customer-only r6 (지명원 PDF 링크 추가 · 콜 받기·5% 파트너 노출 제거 유지) -->
+<!-- build: 2026-11-30 customer-only r7 (히어로 배차 부르기 카드 풀와이드 센터 배치 · 지명원 PDF 링크 · 콜 받기·5% 파트너 노출 제거 유지) -->
 </body>
 </html>
