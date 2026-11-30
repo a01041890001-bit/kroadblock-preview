@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070c14">
 <title>전국 도로차단 서비스 | 고속도로·국도·지방도·도심 24시 전국 통합 배차</title>
-<meta name="description" content="고속도로·국도·지방도·도심 24시 전국 통합 배차. 회원가입·로그인 없이 30초 만에 견적과 배차를 확인하고 카카오톡 채널로 바로 접수하세요. TMA1~3·PLCS 차량·전담 신호수, 세금계산서·산업안전보건관리비 정산 서류까지 원스톱 지원.">
+<meta name="description" content="고속도로·국도·지방도·도심 24시 전국 통합 배차. 직통전화 010-4189-0001 또는 카카오톡 채널로 바로 접수. 회원가입·로그인 없이 30초 만에 견적과 배차를 확인하세요. TMA1~3·PLCS 차량·전담 신호수, 세금계산서·산업안전보건관리비 정산 서류까지 원스톱 지원.">
 <meta property="og:title" content="전국 도로차단 서비스 | 24시 전국 통합 배차">
 <meta property="og:description" content="회원가입·로그인 없이 30초 간편 견적. 고속도로·국도·지방도·도심 주·야간 긴급 배차, 카카오톡 채널 접수.">
 <meta property="og:type" content="website">
@@ -82,6 +82,28 @@ ul{margin:0;padding:0;list-style:none}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .22s}
 .nav a:hover::after{transform:scaleX(1)}
 .header-cta{margin-left:auto}
+.only-sm{display:none}
+/* ---------- 직통전화 010-4189-0001 ---------- */
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+.header-actions .header-cta{margin-left:0}
+.header-phone{background:linear-gradient(135deg,#3ddc84,#15a34a);color:#03230f;box-shadow:0 12px 30px rgba(61,220,132,.22);white-space:nowrap;font-variant-numeric:tabular-nums;border-color:transparent}
+.header-phone:hover{background:linear-gradient(135deg,#5ef39b,#1cbb57);transform:translateY(-1px)}
+.ph-e{font-size:1.05em;line-height:1}
+.btn-call{background:linear-gradient(135deg,#3ddc84,#15a34a);color:#03230f;box-shadow:0 14px 30px rgba(61,220,132,.22)}
+.btn-call:hover{background:linear-gradient(135deg,#5ef39b,#1cbb57);transform:translateY(-1px)}
+.hero-phone{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:11px 18px 11px 14px;border-radius:15px;border:1px solid rgba(61,220,132,.55);background:linear-gradient(135deg,rgba(61,220,132,.17),rgba(9,17,29,.55));max-width:100%;transition:transform .16s,border-color .2s,background .2s}
+.hero-phone:hover{transform:translateY(-2px);border-color:rgba(61,220,132,.9);background:linear-gradient(135deg,rgba(61,220,132,.26),rgba(9,17,29,.6))}
+.hero-phone .ph-e{font-size:22px;flex:0 0 auto}
+.hero-phone .hp-txt{display:flex;flex-direction:column;line-height:1.22;min-width:0}
+.hero-phone .hp-txt span{font-size:11.5px;font-weight:800;color:#9fe9be;letter-spacing:.02em}
+.hero-phone .hp-txt b{font-size:22px;font-weight:900;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.hero-phone .hp-go{margin-left:2px;font-size:11.5px;font-weight:900;color:#03230f;background:#3ddc84;border-radius:999px;padding:6px 10px;white-space:nowrap;flex:0 0 auto}
+.aside-phone{background:linear-gradient(160deg,rgba(61,220,132,.16),rgba(12,21,35,.9));border-color:rgba(61,220,132,.45)}
+.footer-tel{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 15px;border-radius:999px;border:1px solid rgba(61,220,132,.5);background:rgba(61,220,132,.13);color:#c9ffdd;font-size:14.5px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.footer-tel:hover{background:rgba(61,220,132,.22);border-color:rgba(61,220,132,.8)}
+.footer-tel .ph-e{font-size:15px}
+.tel-line{font-size:13.5px;font-weight:800;color:#ffe27a;font-variant-numeric:tabular-nums}
+.tel-line a{font-weight:900;color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(61,220,132,.8)}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:13px;padding:15px 24px;font-weight:800;font-size:15.5px;letter-spacing:-.02em;transition:transform .16s,box-shadow .2s,background .2s,border-color .2s;text-align:center}
@@ -535,6 +557,21 @@ body{word-break:keep-all}
   .hero-dispatch+.hero-actions{margin-top:12px}
   .hero-actions .btn{font-size:13.5px;gap:6px;padding:14px 6px}
   .hide-sm{display:none}
+  .only-sm{display:inline}
+  .header-inner{gap:8px}
+  .brand-text{font-size:12.5px}
+  .brand-text em{font-size:8.5px;letter-spacing:.06em}
+  .header-actions{gap:6px}
+  .header-cta{padding:9px 10px;font-size:12px;gap:5px}
+  .header-phone{padding:9px 9px;font-size:11.5px;letter-spacing:-.03em;gap:4px}
+  .hero-phone{margin-top:12px;padding:10px 12px;gap:9px;border-radius:13px}
+  .hero-phone .ph-e{font-size:18px}
+  .hero-phone .hp-txt span{font-size:10.5px}
+  .hero-phone .hp-txt b{font-size:19px}
+  .hero-phone .hp-go{font-size:10.5px;padding:5px 8px}
+  .mobile-bar{grid-template-columns:.94fr 1.2fr .9fr;gap:8px}
+  .mb-phone{background:linear-gradient(135deg,#3ddc84,#15a34a);color:#03230f;font-size:12.5px;gap:5px;padding:13px 6px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .mb-phone .ph-e{font-size:13px}
   .q-step{padding:10px 11px;gap:9px;border-radius:12px}
   .q-step-txt b{font-size:14px}
   .q-step-txt span{font-size:11px}
@@ -677,6 +714,7 @@ body{word-break:keep-all}
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -692,9 +730,14 @@ body{word-break:keep-all}
       <a href="#docs">정산·증빙</a>
       <a href="#docs-helper">서류 도우미</a>
     </nav>
-    <a class="btn btn-kakao btn-sm header-cta" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">
-      <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널
-    </a>
+    <div class="header-actions">
+      <a class="btn btn-kakao btn-sm header-cta" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="hide-sm">카카오톡 채널</span><span class="only-sm">카톡</span>
+      </a>
+      <a class="btn btn-sm header-phone" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화">
+        <svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001
+      </a>
+    </div>
   </div>
 </header>
 
@@ -709,6 +752,12 @@ body{word-break:keep-all}
         <span class="pill"><span class="dot" aria-hidden="true"></span>24시간 전국 통합 배차 · 회원가입 없이</span>
         <h1>고속도로 · 국도 · 지방도 · 도심<br><span class="hl">24시 전국 통합 배차</span></h1>
         <p class="lead">회원가입·로그인 없이 <strong>30초 만에</strong> 견적과 배차를 확인하세요. 필요한 장비와 인력을 고르면 요청서가 자동으로 만들어집니다.</p>
+
+        <a class="hero-phone" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화">
+          <svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span class="hp-txt"><span>전국 통합 배차 직통전화 · 24시간</span><b>010-4189-0001</b></span>
+          <span class="hp-go">바로 통화</span>
+        </a>
 
         <a class="hero-dispatch" href="#quote" aria-label="배차 부르기 — 30초 견적으로 이동">
           <b><span class="hd-emoji" aria-hidden="true">🚨</span>배차 부르기</b>
@@ -1184,6 +1233,11 @@ body{word-break:keep-all}
             </ul>
             <p class="small-note">주간·야간, 고속도로·국도·지하차도·도심 모두 같은 창구에서 접수됩니다.</p>
           </div>
+          <div class="aside-card aside-phone">
+            <h4><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>전국 통합 배차 직통전화</h4>
+            <p class="small-note" style="color:#c6f5d9">24시간 상황실과 바로 연결됩니다. 견적서를 쓰지 않아도 상황만 말씀하시면 됩니다.</p>
+            <a class="btn btn-call btn-block" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화"><svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001</a>
+          </div>
           <div class="aside-card aside-kakao">
             <h4>급한 현장은 바로 문의</h4>
             <p class="small-note" style="color:#4a2f14">견적서 작성 없이 상황만 알려주셔도 됩니다. 야간·긴급은 카카오톡 채널이 가장 빠릅니다.</p>
@@ -1406,7 +1460,9 @@ body{word-break:keep-all}
         <span class="brand-text">전국 도로차단 서비스<em>24H 통합배차</em></span>
       </div>
       <p>고속도로 · 국도 · 지방도 · 도심 24시 전국 통합 배차.<br>회원가입 없이 30초 견적, 카카오톡 채널 접수.</p>
+      <p><a class="footer-tel" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화"><svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>전국 통합 배차 직통전화 · 010-4189-0001</a></p>
       <div class="footer-links">
+        <a class="btn btn-call btn-sm" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화"><svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>직통 010-4189-0001</a>
         <a class="btn btn-kakao btn-sm" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널</a>
         <a class="btn btn-ghost btn-sm" href="https://blog.naver.com/kroadblock" target="_blank" rel="noopener">네이버 블로그</a>
       </div>
@@ -1426,13 +1482,15 @@ body{word-break:keep-all}
   </div>
   <div class="wrap footer-bottom">
     <p>© <span id="year">2026</span> 전국 도로차단 서비스. 전국 도로차단·교통안전시설 통합 배차.</p>
+    <p class="tel-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전국 통합 배차 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
     <p class="small-note">본 페이지는 견적·배차 상담 접수용 안내 페이지입니다. 표시된 배차 상태와 일정은 문의 시점에 확정됩니다.</p>
   </div>
 </footer>
 
 <div class="mobile-bar">
   <a class="mb-btn mb-primary" href="#quote"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>30초 견적</a>
-  <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널 문의</a>
+  <a class="mb-btn mb-phone" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화"><svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001</a>
+  <a class="mb-btn mb-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카톡 문의</a>
 </div>
 
 <div class="qdoc" id="quoteDocModal" role="dialog" aria-modal="true" aria-labelledby="quoteDocTitle" hidden>
