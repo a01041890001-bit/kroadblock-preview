@@ -121,40 +121,6 @@ h1 .hl{color:var(--yellow)}
 .pay tr:last-child td{border-bottom:0}
 .pay-note{margin:10px 0 0;font-size:10px;font-weight:600;line-height:1.55;color:#76869b;letter-spacing:-.02em;word-break:keep-all}
 
-/* 5% 계산기 */
-.calc{margin:15px 0 0;padding-top:13px;border-top:1px solid rgba(255,210,30,.22)}
-.calc-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;font-size:11.5px;font-weight:900;color:#ffe066;letter-spacing:-.03em}
-.calc-h button{padding:5px 9px;border-radius:8px;border:1px solid rgba(255,210,30,.36);background:rgba(255,210,30,.1);color:#ffe066;font-size:10.5px;font-weight:900;letter-spacing:-.03em;cursor:pointer;white-space:nowrap}
-.qc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
-.qc-seg button{height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:#b9c7d9;font-size:13px;font-weight:900;letter-spacing:-.03em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
-.qc-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#ffe14a,var(--yellow) 45%,var(--yellow-deep));border-color:transparent;color:#141a24;box-shadow:0 6px 14px rgba(255,180,0,.22)}
-.qc-dayrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px;padding:6px 9px 6px 11px;border-radius:11px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.08)}
-.qc-dayrow .t{font-size:11.5px;font-weight:900;color:#c9d5e6;letter-spacing:-.03em}
-.qc-step{display:flex;align-items:center;gap:3px;flex:0 0 auto}
-.qc-btn{width:29px;height:29px;padding:0;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}
-.qc-btn:active{background:rgba(255,210,30,.24);border-color:rgba(255,210,30,.6)}
-.qc-btn:disabled{opacity:.3}
-.qc-qty{min-width:20px;text-align:center;font-size:13px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
-.qc-num{width:42px;height:29px;padding:0;text-align:center;font-family:inherit;font-size:14px;font-weight:900;color:#fff;background:var(--panel-2);border:1px solid rgba(255,255,255,.16);border-radius:9px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
-.qc-num:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16)}
-.qc-num::-webkit-outer-spin-button,.qc-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.qc-unit{font-size:11px;font-weight:800;color:#9dabc0;margin:0 2px 0 0}
-.qc-items{margin:0}
-.qc-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}
-.qc-item:first-child{border-top:0;padding-top:0}
-.qc-item-main{min-width:0;flex:1 1 auto}
-.qc-item-name{display:block;font-size:12px;font-weight:900;color:#e6eefa;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qc-item-name span{font-size:10px;font-weight:700;color:#8fa0b6;margin-left:1px}
-.qc-item-price{display:block;margin-top:1px;font-size:10px;font-weight:700;color:#7d8ca1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.qc-out{margin:11px 0 0;padding:10px 11px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,210,30,.24)}
-.qc-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#a9b8ca;letter-spacing:-.02em}
-.qc-line em{font-style:normal;font-size:9.5px;font-weight:700;color:#7d8ca1}
-.qc-line b{font-size:13px;font-weight:900;color:#e6eefa;font-variant-numeric:tabular-nums}
-.qc-line.total{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,210,30,.32);font-size:12px;color:#ffe066}
-.qc-line.total b{font-size:17px;color:var(--yellow);letter-spacing:-.03em}
-.qc-line.net{margin-top:6px}
-.qc-line.net b{color:#8affc0}
-
 /* 자주 묻는 질문 */
 .faq{margin:0;padding:0;list-style:none}
 .faq li{padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
@@ -177,7 +143,6 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
   .strip b{font-size:17px}
   .strip span{font-size:10px}
   .acc-toggle{font-size:11px}
-  .qc-item-name{font-size:11.5px}
 }
 @media (min-width:700px){
   .wrap{max-width:520px}
@@ -248,9 +213,9 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
         <a class="kakao-q" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카카오톡 채널 문의</a>
       </div>
 
-      <section class="acc" aria-label="수당 예시와 5% 계산기">
+      <section class="acc" aria-label="수당 예시">
         <button type="button" class="acc-toggle" id="payToggle" aria-expanded="false" aria-controls="payBody">
-          <span id="payToggleLabel">💰 고속도로 5대 세트 수당 예시 · 5% 계산기 열기 ▾</span>
+          <span id="payToggleLabel">💰 고속도로 5대 세트 · 기간별 수당 예시 보기 ▾</span>
         </button>
         <div class="acc-body" id="payBody" hidden>
           <table class="pay">
@@ -281,90 +246,6 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
             </tbody>
           </table>
           <p class="pay-note">* 2026년 11월 확정 단가(1대·1일, VAT 별도) 기준. 신호수 1인 20만 원, 야간 벌룬·안전펜스는 별도 협의이며 현장 여건에 따라 대수·기간이 달라집니다.</p>
-
-          <div class="calc" aria-label="5% 수당 계산기">
-            <div class="calc-h"><span>5% 수당 계산기</span><button type="button" id="qcPreset">5대 세트로 채우기</button></div>
-
-            <div class="qc-seg" role="group" aria-label="시간대 선택">
-              <button type="button" data-mode="day" aria-pressed="true">주간</button>
-              <button type="button" data-mode="night" aria-pressed="false">야간</button>
-            </div>
-
-            <div class="qc-dayrow">
-              <span class="t">공사 일수</span>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" id="qcDayMinus" aria-label="공사 일수 줄이기">−</button>
-                <input class="qc-num" id="qcDays" type="number" inputmode="numeric" min="1" max="30" step="1" value="10" aria-label="공사 일수">
-                <span class="qc-unit">일</span>
-                <button type="button" class="qc-btn" id="qcDayPlus" aria-label="공사 일수 늘리기">+</button>
-              </div>
-            </div>
-
-            <div class="qc-items" role="group" aria-label="장비·인력 수량">
-              <div class="qc-item" data-name="TMA1" data-unit-label="대" data-day="500000" data-night="600000">
-                <div class="qc-item-main">
-                  <span class="qc-item-name">TMA1 <span>소형</span></span>
-                  <span class="qc-item-price" data-price>1일 50만 원</span>
-                </div>
-                <div class="qc-step">
-                  <button type="button" class="qc-btn" data-step="-1" aria-label="TMA1 수량 줄이기">−</button>
-                  <span class="qc-qty" data-qty>3</span>
-                  <button type="button" class="qc-btn" data-step="1" aria-label="TMA1 수량 늘리기">+</button>
-                </div>
-              </div>
-              <div class="qc-item" data-name="TMA2" data-unit-label="대" data-day="700000" data-night="800000">
-                <div class="qc-item-main">
-                  <span class="qc-item-name">TMA2 <span>중형</span></span>
-                  <span class="qc-item-price" data-price>1일 70만 원</span>
-                </div>
-                <div class="qc-step">
-                  <button type="button" class="qc-btn" data-step="-1" aria-label="TMA2 수량 줄이기">−</button>
-                  <span class="qc-qty" data-qty>0</span>
-                  <button type="button" class="qc-btn" data-step="1" aria-label="TMA2 수량 늘리기">+</button>
-                </div>
-              </div>
-              <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="900000" data-night="1000000">
-                <div class="qc-item-main">
-                  <span class="qc-item-name">TMA3 <span>고속도로 대형</span></span>
-                  <span class="qc-item-price" data-price>1일 90만 원</span>
-                </div>
-                <div class="qc-step">
-                  <button type="button" class="qc-btn" data-step="-1" aria-label="TMA3 수량 줄이기">−</button>
-                  <span class="qc-qty" data-qty>1</span>
-                  <button type="button" class="qc-btn" data-step="1" aria-label="TMA3 수량 늘리기">+</button>
-                </div>
-              </div>
-              <div class="qc-item" data-name="PLCS" data-unit-label="대" data-day="800000" data-night="900000">
-                <div class="qc-item-main">
-                  <span class="qc-item-name">PLCS <span>유도차</span></span>
-                  <span class="qc-item-price" data-price>1일 80만 원</span>
-                </div>
-                <div class="qc-step">
-                  <button type="button" class="qc-btn" data-step="-1" aria-label="PLCS 수량 줄이기">−</button>
-                  <span class="qc-qty" data-qty>1</span>
-                  <button type="button" class="qc-btn" data-step="1" aria-label="PLCS 수량 늘리기">+</button>
-                </div>
-              </div>
-              <div class="qc-item" data-name="신호수" data-unit-label="명" data-day="200000" data-night="200000">
-                <div class="qc-item-main">
-                  <span class="qc-item-name">신호수 <span>1인</span></span>
-                  <span class="qc-item-price" data-price>1일 20만 원</span>
-                </div>
-                <div class="qc-step">
-                  <button type="button" class="qc-btn" data-step="-1" aria-label="신호수 수량 줄이기">−</button>
-                  <span class="qc-qty" data-qty>0</span>
-                  <button type="button" class="qc-btn" data-step="1" aria-label="신호수 수량 늘리기">+</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="qc-out" aria-live="polite">
-              <div class="qc-line"><span>총 견적 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
-              <div class="qc-line total"><span>내 5% 수당</span><b id="qcFee">0원</b></div>
-              <div class="qc-line net"><span>개인 실지급 <em>(3.3% 공제)</em></span><b id="qcNet">0원</b></div>
-            </div>
-            <p class="pay-note" style="margin-top:9px">사업자(팀·법인)는 세금계산서를 발행하면 3.3% 공제 없이 수당 전액을 받습니다.</p>
-          </div>
         </div>
       </section>
 
@@ -560,106 +441,10 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
       if (label) { label.textContent = open ? "▴ 접기" : closedText; }
     });
   }
-  bind("payToggle", "payBody", "payToggleLabel", "💰 고속도로 5대 세트 수당 예시 · 5% 계산기 열기 ▾");
+  bind("payToggle", "payBody", "payToggleLabel", "💰 고속도로 5대 세트 · 기간별 수당 예시 보기 ▾");
   bind("faqToggle", "faqBody", "faqToggleLabel", "❓ 정산 기준 · 자주 묻는 질문 보기 ▾");
 })();
 </script>
 
-<script>
-/* ===================== 5% 수당 계산기 ===================== */
-(function () {
-  "use strict";
-  var MAX_QTY = 20, MIN_DAYS = 1, MAX_DAYS = 30;
-  var mode = "day";
-  var items = Array.prototype.slice.call(document.querySelectorAll(".qc-item"));
-  if (!items.length) { return; }
-  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode]"));
-  var dayInput = document.getElementById("qcDays");
-  var supplyEl = document.getElementById("qcSupply");
-  var feeEl = document.getElementById("qcFee");
-  var netEl = document.getElementById("qcNet");
-  var presetBtn = document.getElementById("qcPreset");
-
-  function comma(n) {
-    var s = String(Math.round(Number(n) || 0));
-    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  }
-  function won(n) { return comma(n) + "원"; }
-  function intAttr(el, name) { var v = parseInt(el.getAttribute(name), 10); return isNaN(v) ? 0 : v; }
-  function qtyEl(it) { return it.querySelector("[data-qty]"); }
-  function qtyOf(it) { return parseInt(qtyEl(it).textContent, 10) || 0; }
-  function setQty(it, q) {
-    if (q < 0) { q = 0; }
-    if (q > MAX_QTY) { q = MAX_QTY; }
-    qtyEl(it).textContent = q;
-    return q;
-  }
-  function getDays() {
-    var d = parseInt(dayInput.value, 10);
-    if (isNaN(d) || d < MIN_DAYS) { d = MIN_DAYS; }
-    if (d > MAX_DAYS) { d = MAX_DAYS; }
-    return d;
-  }
-
-  function render() {
-    var days = getDays();
-    var supply = 0;
-    items.forEach(function (it) {
-      var unit = intAttr(it, mode === "night" ? "data-night" : "data-day");
-      var q = qtyOf(it);
-      var priceEl = it.querySelector("[data-price]");
-      if (priceEl) {
-        priceEl.textContent = "1일 " + comma(unit / 10000) + "만 원" + (q > 1 ? " · " + q + "대" : "");
-      }
-      supply += unit * q * days;
-    });
-    var fee = Math.round(supply * 0.05);
-    var net = Math.round(fee * 0.967);
-    if (supplyEl) { supplyEl.textContent = won(supply); }
-    if (feeEl) { feeEl.textContent = won(fee); }
-    if (netEl) { netEl.textContent = won(net); }
-  }
-
-  modeBtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      mode = b.getAttribute("data-mode") === "night" ? "night" : "day";
-      modeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      render();
-    });
-  });
-
-  var minus = document.getElementById("qcDayMinus");
-  var plus = document.getElementById("qcDayPlus");
-  if (minus) { minus.addEventListener("click", function () { dayInput.value = Math.max(MIN_DAYS, getDays() - 1); render(); }); }
-  if (plus) { plus.addEventListener("click", function () { dayInput.value = Math.min(MAX_DAYS, getDays() + 1); render(); }); }
-  dayInput.addEventListener("input", function () { render(); });
-  dayInput.addEventListener("blur", function () { dayInput.value = getDays(); render(); });
-
-  items.forEach(function (it) {
-    Array.prototype.forEach.call(it.querySelectorAll("[data-step]"), function (b) {
-      b.addEventListener("click", function () {
-        var step = parseInt(b.getAttribute("data-step"), 10) || 0;
-        setQty(it, qtyOf(it) + step);
-        render();
-      });
-    });
-  });
-
-  if (presetBtn) {
-    presetBtn.addEventListener("click", function () {
-      mode = "day";
-      modeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-mode") === "day" ? "true" : "false"); });
-      dayInput.value = 10;
-      items.forEach(function (it) {
-        var n = it.getAttribute("data-name");
-        setQty(it, n === "TMA1" ? 3 : (n === "TMA3" || n === "PLCS" ? 1 : 0));
-      });
-      render();
-    });
-  }
-
-  render();
-})();
-</script>
 </body>
 </html>
