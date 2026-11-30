@@ -109,6 +109,117 @@ h1 .hl{color:var(--yellow)}
 .quick .bar{width:1px;height:11px;background:rgba(255,255,255,.2)}
 .quick a:active{opacity:.7}
 
+/* ---------- 접히는 직접 견적 계산기 ---------- */
+.qcalc{margin:14px 0 0}
+.qcalc-toggle{
+  display:flex;align-items:center;justify-content:center;width:100%;
+  min-height:46px;margin:0;padding:9px 12px;border-radius:12px;
+  background:rgba(255,210,30,.07);border:1px solid rgba(255,210,30,.32);
+  color:#ffe066;font-size:12.5px;font-weight:900;letter-spacing:-.045em;
+  line-height:1.3;text-align:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.qcalc-toggle:active{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.55);color:#fff3a8}
+.qcalc-toggle:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.qcalc-body{
+  margin:9px 0 0;padding:14px 13px 13px;border-radius:var(--radius);
+  background:linear-gradient(168deg,#101d30,#0b1626 72%,#0a1424);
+  border:1px solid rgba(255,210,30,.22);box-shadow:0 14px 32px rgba(0,0,0,.4);
+}
+.qc-lbl{
+  display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+  margin:0 0 7px;font-size:11.5px;font-weight:900;color:#a9b8ca;letter-spacing:-.02em;
+}
+.qc-lbl em{font-style:normal;font-size:10px;font-weight:700;color:#76869b;letter-spacing:-.02em}
+.qc-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 13px}
+.qc-seg button{
+  height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.04);color:#b9c7d9;
+  font-size:13.5px;font-weight:900;letter-spacing:-.03em;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .15s,color .15s;
+}
+.qc-seg button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#ffe14a,var(--yellow) 45%,var(--yellow-deep));
+  border-color:transparent;color:#141a24;box-shadow:0 6px 14px rgba(255,180,0,.22);
+}
+.qc-dayrow{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 11px;padding:7px 9px 7px 11px;border-radius:11px;
+  background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.08);
+}
+.qc-dayrow .t{font-size:12px;font-weight:900;color:#c9d5e6;letter-spacing:-.03em}
+.qc-step{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.qc-btn{
+  width:30px;height:30px;padding:0;border-radius:9px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#fff;font-family:inherit;font-size:16px;font-weight:900;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s;
+}
+.qc-btn:active{background:rgba(255,210,30,.24);border-color:rgba(255,210,30,.6)}
+.qc-btn:disabled{opacity:.3}
+.qc-qty{min-width:24px;text-align:center;font-size:13.5px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.qc-num{
+  width:44px;height:30px;padding:0;text-align:center;font-family:inherit;
+  font-size:14.5px;font-weight:900;color:#fff;background:var(--panel-2);
+  border:1px solid rgba(255,255,255,.16);border-radius:9px;
+  -webkit-appearance:none;appearance:none;-moz-appearance:textfield;
+  font-variant-numeric:tabular-nums;
+}
+.qc-num:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16)}
+.qc-num::-webkit-outer-spin-button,.qc-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qc-unit{font-size:11.5px;font-weight:800;color:#9dabc0;margin:0 2px 0 0}
+.qc-items{margin:0}
+.qc-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 0;border-top:1px solid rgba(255,255,255,.07);
+}
+.qc-item:first-child{border-top:0;padding-top:0}
+.qc-item-main{min-width:0;flex:1 1 auto}
+.qc-item-name{
+  display:block;font-size:12.5px;font-weight:900;color:#e6eefa;letter-spacing:-.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.qc-item-name span{font-size:10.5px;font-weight:700;color:#8fa0b6;margin-left:1px}
+.qc-item-price{display:block;margin-top:1px;font-size:10.5px;font-weight:700;color:#7d8ca1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.qc-item.is-off{opacity:.42}
+.qc-out{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,210,30,.24)}
+.qc-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#a9b8ca;letter-spacing:-.02em}
+.qc-line em{font-style:normal;font-size:10px;font-weight:700;color:#7d8ca1}
+.qc-line b{font-size:13px;font-weight:900;color:#e6eefa;font-variant-numeric:tabular-nums}
+.qc-line+.qc-line{margin-top:5px}
+.qc-line.total{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,210,30,.32);font-size:12.5px;color:#ffe066}
+.qc-line.total b{font-size:17px;color:var(--yellow);letter-spacing:-.03em}
+.qc-memo{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  width:100%;height:46px;margin:11px 0 0;border:0;border-radius:12px;
+  background:linear-gradient(180deg,#ffe14a,var(--yellow) 40%,var(--yellow-deep));
+  color:#141a24;font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.04em;
+  box-shadow:0 8px 18px rgba(255,180,0,.26);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.qc-memo:active{transform:translateY(1px)}
+.qc-memo:focus-visible{outline:2px solid #fff3a8;outline-offset:2px}
+.qc-hint{margin:7px 0 0;min-height:0;font-size:11px;font-weight:800;line-height:1.4;color:#ffb199;text-align:center;letter-spacing:-.02em}
+.qc-hint:empty{display:none}
+.qc-hint.ok{color:#7bf0ad}
+.qc-inq{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  height:40px;margin:7px 0 0;border-radius:11px;
+  border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.1);
+  color:#7bf0ad;font-size:12.5px;font-weight:900;letter-spacing:-.03em;
+}
+.qc-inq:active{background:rgba(61,220,132,.2)}
+.qc-note{margin:9px 0 0;font-size:10.5px;font-weight:600;line-height:1.55;color:#76869b;letter-spacing:-.02em;word-break:keep-all;text-align:center}
+.field input.memo-flash{animation:memoFlash 1.2s ease-out 1}
+@keyframes memoFlash{0%{box-shadow:0 0 0 3px rgba(255,210,30,.5)}100%{box-shadow:0 0 0 0 rgba(255,210,30,0)}}
+@media (max-width:359px){
+  .qcalc-toggle{font-size:11.5px;padding:9px 8px;letter-spacing:-.05em}
+  .qc-item-name{font-size:12px}
+  .qc-item-price{font-size:10px}
+}
+
 /* ---------- 협력사 지명원 ---------- */
 .partners{margin:15px 0 0}
 .p-title{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 9px;font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:-.02em;text-align:center}
@@ -242,6 +353,110 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
         <span class="bar" aria-hidden="true"></span>
         <a class="kakao-q" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널 문의</a>
       </div>
+
+      <section class="qcalc" aria-label="직접 견적 계산기">
+        <button type="button" class="qcalc-toggle" id="qcalcToggle" aria-expanded="false" aria-controls="qcalcBody">
+          <span id="qcalcToggleLabel">📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾</span>
+        </button>
+
+        <div class="qcalc-body" id="qcalcBody" hidden>
+          <p class="qc-lbl">시간대 <em>야간은 단가가 다릅니다</em></p>
+          <div class="qc-seg" role="group" aria-label="시간대 선택">
+            <button type="button" data-mode="day" aria-pressed="true">주간</button>
+            <button type="button" data-mode="night" aria-pressed="false">야간</button>
+          </div>
+
+          <div class="qc-dayrow">
+            <span class="t">작업 일수</span>
+            <div class="qc-step">
+              <button type="button" class="qc-btn" id="qcDayMinus" aria-label="작업 일수 줄이기">−</button>
+              <input class="qc-num" id="qcDays" type="number" inputmode="numeric" min="1" max="30" step="1" value="1" aria-label="작업 일수">
+              <span class="qc-unit">일</span>
+              <button type="button" class="qc-btn" id="qcDayPlus" aria-label="작업 일수 늘리기">+</button>
+            </div>
+          </div>
+
+          <div class="qc-items" role="group" aria-label="장비·인력 수량">
+            <div class="qc-item" data-name="TMA1" data-unit-label="대" data-day="500000" data-night="600000">
+              <div class="qc-item-main">
+                <span class="qc-item-name">TMA1 <span>소형</span></span>
+                <span class="qc-item-price" data-price>1일 50만 원</span>
+              </div>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" data-step="-1" aria-label="TMA1 수량 줄이기">−</button>
+                <span class="qc-qty" data-qty>0</span>
+                <button type="button" class="qc-btn" data-step="1" aria-label="TMA1 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="qc-item" data-name="TMA2" data-unit-label="대" data-day="700000" data-night="800000">
+              <div class="qc-item-main">
+                <span class="qc-item-name">TMA2 <span>중형</span></span>
+                <span class="qc-item-price" data-price>1일 70만 원</span>
+              </div>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" data-step="-1" aria-label="TMA2 수량 줄이기">−</button>
+                <span class="qc-qty" data-qty>0</span>
+                <button type="button" class="qc-btn" data-step="1" aria-label="TMA2 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="qc-item" data-name="PLCS" data-unit-label="대" data-day="800000" data-night="900000">
+              <div class="qc-item-main">
+                <span class="qc-item-name">PLCS <span>유도차</span></span>
+                <span class="qc-item-price" data-price>1일 80만 원</span>
+              </div>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" data-step="-1" aria-label="PLCS 수량 줄이기">−</button>
+                <span class="qc-qty" data-qty>0</span>
+                <button type="button" class="qc-btn" data-step="1" aria-label="PLCS 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="900000" data-night="1000000">
+              <div class="qc-item-main">
+                <span class="qc-item-name">TMA3 <span>고속도로 대형</span></span>
+                <span class="qc-item-price" data-price>1일 90만 원</span>
+              </div>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" data-step="-1" aria-label="TMA3 수량 줄이기">−</button>
+                <span class="qc-qty" data-qty>0</span>
+                <button type="button" class="qc-btn" data-step="1" aria-label="TMA3 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="qc-item" data-name="신호수" data-unit-label="명" data-day="200000" data-night="200000">
+              <div class="qc-item-main">
+                <span class="qc-item-name">신호수 <span>1인</span></span>
+                <span class="qc-item-price" data-price>1일 20만 원</span>
+              </div>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" data-step="-1" aria-label="신호수 수량 줄이기">−</button>
+                <span class="qc-qty" data-qty>0</span>
+                <button type="button" class="qc-btn" data-step="1" aria-label="신호수 수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="qc-item is-off" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="100000" data-night-only="1">
+              <div class="qc-item-main">
+                <span class="qc-item-name">야간 벌룬 <span>조명</span></span>
+                <span class="qc-item-price" data-price>야간 전용 · 1개 10만 원</span>
+              </div>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" data-step="-1" aria-label="야간 벌룬 수량 줄이기" disabled>−</button>
+                <span class="qc-qty" data-qty>0</span>
+                <button type="button" class="qc-btn" data-step="1" aria-label="야간 벌룬 수량 늘리기" disabled>+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="qc-out" aria-live="polite">
+            <div class="qc-line"><span>공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
+            <div class="qc-line"><span>부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
+            <div class="qc-line total"><span>합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
+          </div>
+
+          <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
+          <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
+          <a class="qc-inq" href="tel:01041890001">📞 010-4189-0001 바로 문의</a>
+          <p class="qc-note">2026년 11월 확정 단가 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
+        </div>
+      </section>
 
       <section class="partners" aria-label="전국 통합배차 협력사 지명원">
         <p class="p-title">🤝 전국 통합배차 협력사 지명원 <span>(클릭 시 PDF)</span></p>
@@ -395,6 +610,185 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
       if (addrEl) { addrEl.focus(); }
     });
   }
+})();
+</script>
+
+<script>
+/* ============ 접히는 직접 견적 계산기 (기본 접힘) ============ */
+(function () {
+  "use strict";
+  var toggle = document.getElementById("qcalcToggle");
+  var bodyEl = document.getElementById("qcalcBody");
+  var labelEl = document.getElementById("qcalcToggleLabel");
+  if (!toggle || !bodyEl || !labelEl) { return; }
+
+  var LBL_CLOSED = "📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾";
+  var LBL_OPEN = "▴ 닫기";
+  var MAX_QTY = 20;
+  var mode = "day";
+  var state = { supply: 0, vat: 0, total: 0 };
+
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode]"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".qc-item"));
+  var dayInput = document.getElementById("qcDays");
+  var supplyEl = document.getElementById("qcSupply");
+  var vatEl = document.getElementById("qcVat");
+  var totalEl = document.getElementById("qcTotal");
+  var hintEl = document.getElementById("qcHint");
+  var memoBtn = document.getElementById("qcMemoBtn");
+  var memoInput = document.getElementById("siteMemo");
+
+  function comma(n) {
+    var s = String(Math.round(Number(n) || 0));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function won(n) { return comma(n) + "원"; }
+  function intAttr(el, name, def) {
+    var v = parseInt(el.getAttribute(name), 10);
+    return isNaN(v) ? def : v;
+  }
+  function qtyOf(it) { return parseInt(it.querySelector("[data-qty]").textContent, 10) || 0; }
+  function setQty(it, q) {
+    if (q < 0) { q = 0; }
+    if (q > MAX_QTY) { q = MAX_QTY; }
+    it.querySelector("[data-qty]").textContent = q;
+    return q;
+  }
+  function isNightOnly(it) { return it.getAttribute("data-night-only") === "1"; }
+  function getDays() {
+    var d = parseInt(dayInput.value, 10);
+    if (isNaN(d) || d < 1) { d = 1; }
+    if (d > 30) { d = 30; }
+    return d;
+  }
+  function hint(msg, ok) {
+    if (!hintEl) { return; }
+    hintEl.textContent = msg || "";
+    hintEl.className = ok ? "qc-hint ok" : "qc-hint";
+  }
+
+  function render() {
+    var days = getDays();
+    var supply = 0;
+
+    items.forEach(function (it) {
+      var off = isNightOnly(it) && mode !== "night";
+      var q = qtyOf(it);
+      if (off && q !== 0) { q = setQty(it, 0); }
+      if (off) { it.classList.add("is-off"); } else { it.classList.remove("is-off"); }
+
+      var unit = intAttr(it, mode === "night" ? "data-night" : "data-day", 0);
+      var priceEl = it.querySelector("[data-price]");
+      if (priceEl) {
+        if (off) {
+          priceEl.textContent = "야간 전용 · 1개 10만 원";
+        } else if (q > 0 && days > 1) {
+          priceEl.textContent = "1일 " + comma(unit / 10000) + "만 · " + days + "일 " + comma(unit * q * days / 10000) + "만";
+        } else {
+          priceEl.textContent = "1일 " + comma(unit / 10000) + "만 원";
+        }
+      }
+      Array.prototype.forEach.call(it.querySelectorAll(".qc-btn"), function (b) {
+        b.disabled = off;
+      });
+      if (!off) { supply += unit * q * days; }
+    });
+
+    var vat = Math.round(supply * 0.1);
+    state.supply = supply;
+    state.vat = vat;
+    state.total = supply + vat;
+
+    if (supplyEl) { supplyEl.textContent = won(supply); }
+    if (vatEl) { vatEl.textContent = won(vat); }
+    if (totalEl) { totalEl.textContent = won(supply + vat); }
+  }
+
+  function quoteText() {
+    var days = getDays();
+    var parts = [];
+    items.forEach(function (it) {
+      var q = qtyOf(it);
+      if (q > 0) {
+        parts.push((it.getAttribute("data-name") || "") + " " + q + (it.getAttribute("data-unit-label") || "대"));
+      }
+    });
+    if (!parts.length) { return ""; }
+    return (mode === "night" ? "야간" : "주간") + " " + days + "일 · " + parts.join(", ") +
+           " · 예상 " + won(state.total) + "(VAT 포함)";
+  }
+
+  /* 펼치기 / 접기 */
+  toggle.addEventListener("click", function () {
+    var open = bodyEl.hidden;
+    bodyEl.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    labelEl.textContent = open ? LBL_OPEN : LBL_CLOSED;
+    hint("");
+    if (open) { render(); }
+  });
+
+  /* 시간대 */
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.getAttribute("data-mode") === "night" ? "night" : "day";
+      modeBtns.forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      hint("");
+      render();
+    });
+  });
+
+  /* 작업 일수 */
+  document.getElementById("qcDayMinus").addEventListener("click", function () {
+    dayInput.value = Math.max(1, getDays() - 1);
+    render();
+  });
+  document.getElementById("qcDayPlus").addEventListener("click", function () {
+    dayInput.value = Math.min(30, getDays() + 1);
+    render();
+  });
+  dayInput.addEventListener("input", function () { render(); });
+  dayInput.addEventListener("blur", function () { dayInput.value = getDays(); render(); });
+
+  /* 수량 − / + */
+  items.forEach(function (it) {
+    Array.prototype.forEach.call(it.querySelectorAll("[data-step]"), function (b) {
+      b.addEventListener("click", function () {
+        var step = parseInt(b.getAttribute("data-step"), 10) || 0;
+        setQty(it, qtyOf(it) + step);
+        hint("");
+        render();
+      });
+    });
+  });
+
+  /* 견적 내용을 위 상담 메모에 넣기 */
+  if (memoBtn) {
+    memoBtn.addEventListener("click", function () {
+      var txt = quoteText();
+      if (!txt) {
+        hint("장비·인력을 1개 이상 선택해 주세요.", false);
+        return;
+      }
+      if (!memoInput) { return; }
+      var cur = String(memoInput.value || "").trim();
+      var next = cur ? cur + " / " + txt : txt;
+      if (next.length > 120) { next = next.slice(0, 120); }
+      memoInput.value = next;
+      try {
+        memoInput.dispatchEvent(new Event("input", { bubbles: true }));
+      } catch (e) {}
+      memoInput.classList.add("memo-flash");
+      window.setTimeout(function () { memoInput.classList.remove("memo-flash"); }, 1300);
+      try { memoInput.focus({ preventScroll: true }); } catch (e) { memoInput.focus(); }
+      memoInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      hint("위 '희망 날짜·메모' 칸에 견적 요약을 넣었습니다.", true);
+    });
+  }
+
+  render();
 })();
 </script>
 </body>
