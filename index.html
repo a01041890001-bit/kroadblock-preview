@@ -1161,11 +1161,11 @@ body{word-break:keep-all}
   #dbpPrint .dbp-print-foot{margin-top:4mm;padding-top:1.5mm;border-top:1px solid #94a3b8;font-size:8pt;font-weight:800;color:#111}
 }
 /* ===== 2026-12-01 개선: 히어로 현장 사진 · 한 줄 정체/실적 · 사업자 정보 · 개인정보 동의 ===== */
-.hs-photo{position:absolute;top:0;left:0;right:0;height:clamp(320px,56vh,520px);z-index:-1;pointer-events:none;
-  background:url("hero-night.jpg") center top/cover no-repeat;opacity:.55;
+.hs-photo{position:absolute;top:0;left:0;right:0;height:clamp(320px,58vh,560px);z-index:-1;pointer-events:none;
+  background:url("hero-night.jpg") center 42%/cover no-repeat;opacity:.92;filter:brightness(1.32) saturate(1.08);
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.45) 70%,transparent 100%);
   mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.45) 70%,transparent 100%)}
-.hs-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,20,.55) 0%,rgba(7,12,20,.66) 40%,rgba(7,12,20,.86) 72%,rgba(7,12,20,.96) 100%)}
+.hs-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,20,.42) 0%,rgba(7,12,20,.56) 40%,rgba(7,12,20,.84) 72%,rgba(7,12,20,.97) 100%)}
 #hs .hs-id{display:grid;gap:5px;margin:0 0 12px}
 #hs .hs-id p{margin:0;font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:-.015em;text-shadow:0 1px 12px rgba(0,0,0,.6);word-break:keep-all}
 #hs .id-main{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#eef3fa}
