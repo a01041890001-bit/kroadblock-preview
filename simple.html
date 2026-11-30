@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070c14">
+<title>전국 도로차단 서비스 | 현장 주소만 남기면 24시간 배차 상담</title>
+<meta name="description" content="현장 주소와 전화번호만 남겨주세요. TMA 몇 대가 필요한지 몰라도 됩니다. 필요한 장비·인력은 저희가 산정해 바로 전화 상담드립니다. 24시간 전국 통합 배차 010-4189-0001.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#070c14; --panel:#0f1b2c; --panel-2:#0a1424;
+  --line:rgba(255,255,255,.11); --line-strong:rgba(255,255,255,.2);
+  --txt:#eaf0f9; --muted:#9dabc0; --dim:#7d8ca1;
+  --yellow:#ffd21e; --yellow-deep:#ffb400; --orange:#ff7a18; --green:#3ddc84;
+  --radius:16px;
+}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.45; letter-spacing:-.02em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(120% 60% at 50% -12%,rgba(255,180,0,.16),transparent 62%),
+    radial-gradient(90% 50% at 100% 8%,rgba(255,122,24,.1),transparent 60%),
+    radial-gradient(90% 60% at 0% 30%,rgba(40,90,170,.14),transparent 60%);
+  background-repeat:no-repeat;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:100%;max-width:460px;margin:0 auto;padding:0 16px}
+
+/* ---------- 상단 헤더 ---------- */
+.hazard{height:5px;background:repeating-linear-gradient(135deg,var(--yellow) 0 9px,#121a26 9px 18px);opacity:.85}
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,12,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:32px;height:32px;border-radius:9px;display:block;flex:0 0 auto;box-shadow:0 4px 14px rgba(255,150,0,.25)}
+.brand-t{display:flex;flex-direction:column;font-size:14.5px;font-weight:900;letter-spacing:-.045em;line-height:1.15;white-space:nowrap}
+.brand-t em{font-style:normal;font-size:10px;font-weight:700;color:var(--yellow);letter-spacing:.02em;margin-top:2px}
+.call{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;background:linear-gradient(180deg,#22c46a,#12a052);color:#fff;font-size:13.5px;font-weight:900;letter-spacing:-.03em;box-shadow:0 6px 16px rgba(18,160,82,.34);white-space:nowrap}
+.call svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.call:active{transform:translateY(1px)}
+
+/* ---------- 히어로 ---------- */
+main{padding-bottom:8px}
+.hero{padding:18px 0 0}
+h1{margin:0;font-size:29px;font-weight:900;line-height:1.22;letter-spacing:-.055em}
+h1 .hl{color:var(--yellow)}
+.lead{margin:7px 0 0;font-size:15.5px;font-weight:800;line-height:1.4;color:#dfe7f4;letter-spacing:-.035em;word-break:keep-all}
+.sub{margin:7px 0 0;font-size:13px;font-weight:600;line-height:1.5;color:var(--dim);letter-spacing:-.02em}
+
+/* ---------- 접수 폼 ---------- */
+.card{
+  margin:16px 0 0;padding:16px 15px 14px;border-radius:var(--radius);
+  background:linear-gradient(168deg,#14243a,#0c1727 62%,#0a1424);
+  border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.42);
+}
+.field{margin:0 0 11px}
+.field:last-of-type{margin-bottom:0}
+.field label{display:flex;align-items:center;gap:4px;margin:0 0 6px 2px;font-size:12.5px;font-weight:800;color:#c9d5e6;letter-spacing:-.03em}
+.field label .req{color:var(--yellow);font-size:13px;line-height:1}
+.field label .opt{color:var(--dim);font-weight:700;font-size:11.5px}
+.field input{
+  width:100%;height:50px;padding:0 14px;border-radius:12px;
+  background:var(--panel-2);border:1px solid var(--line-strong);
+  color:var(--txt);font-size:16px;font-weight:600;letter-spacing:-.02em;
+  font-family:inherit;-webkit-appearance:none;appearance:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.field input::placeholder{color:#71829a;font-weight:500;font-size:14.5px;letter-spacing:-.03em}
+.field input:focus{outline:none;border-color:var(--yellow);background:#0b1727;box-shadow:0 0 0 3px rgba(255,210,30,.16)}
+.field input:focus::placeholder{color:#5d6d84}
+.field.tel input{letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.err{margin:0 0 9px;min-height:0;font-size:12.5px;font-weight:800;color:#ff9d8a;letter-spacing:-.02em}
+.err:empty{display:none}
+
+.submit{
+  width:100%;height:57px;margin-top:4px;border:0;border-radius:14px;
+  background:linear-gradient(180deg,#ffe14a,var(--yellow) 38%,var(--yellow-deep));
+  color:#141a24;font-size:18px;font-weight:900;letter-spacing:-.045em;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 12px 26px rgba(255,180,0,.3),inset 0 -2px 0 rgba(140,90,0,.18);
+  cursor:pointer;transition:transform .12s,box-shadow .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.submit:active{transform:translateY(1px);box-shadow:0 6px 16px rgba(255,180,0,.28)}
+.submit .s-ico{font-size:18px;line-height:1}
+.privacy{margin:10px 2px 0;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--dim);letter-spacing:-.02em;text-align:center;word-break:keep-all}
+.privacy b{color:#c3cfe0;font-weight:800}
+
+/* ---------- 보조 1줄 ---------- */
+.quick{display:flex;align-items:center;justify-content:center;gap:10px;margin:13px 0 0;font-size:12.5px;font-weight:800;letter-spacing:-.03em}
+.quick a{display:inline-flex;align-items:center;gap:4px;padding:3px 1px;border-bottom:1px solid transparent}
+.quick a.tel-q{color:#5fe39a}
+.quick a.kakao-q{color:#ffe555}
+.quick .bar{width:1px;height:11px;background:rgba(255,255,255,.2)}
+.quick a:active{opacity:.7}
+
+/* ---------- 협력사 지명원 ---------- */
+.partners{margin:15px 0 0}
+.p-title{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 9px;font-size:11.5px;font-weight:800;color:var(--dim);letter-spacing:-.02em;text-align:center}
+.p-title span{color:#5d6c82;font-weight:600}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.p-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  height:40px;padding:0 8px;border-radius:10px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  font-size:12px;font-weight:800;color:#c4d1e3;letter-spacing:-.035em;
+  white-space:nowrap;transition:background .15s,border-color .15s,color .15s;
+}
+.p-btn svg{width:12px;height:12px;flex:0 0 auto;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.p-btn:active{background:rgba(255,210,30,.13);border-color:rgba(255,210,30,.45);color:#fff}
+
+/* ---------- 푸터 ---------- */
+footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.07)}
+.f-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;color:#6f7f95;letter-spacing:-.02em;text-align:center;line-height:1.5}
+.f-line b{color:#9dabc0;font-weight:800}
+.f-line .dot{color:#3f4d60}
+.f-line a{color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.35)}
+.f-copy{margin:7px 0 0;text-align:center;font-size:10px;font-weight:600;color:#4d5b6e;letter-spacing:.01em}
+
+/* ---------- 접수 완료 ---------- */
+.done{margin:16px 0 0;padding:22px 16px 18px;border-radius:var(--radius);text-align:center;
+  background:linear-gradient(168deg,#122a20,#0c1c2a 70%,#0a1424);
+  border:1px solid rgba(61,220,132,.34);box-shadow:0 18px 40px rgba(0,0,0,.42)}
+.done-ico{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.5)}
+.done-ico svg{width:26px;height:26px;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.done h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.05em;line-height:1.3}
+.done p.dsub{margin:7px 0 0;font-size:13px;font-weight:600;color:#a9bccd;line-height:1.5;letter-spacing:-.02em}
+.summary{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);text-align:left}
+.summary dl{display:grid;grid-template-columns:64px 1fr;gap:6px 8px;margin:0;font-size:12.5px;line-height:1.45}
+.summary dt{color:#7f90a6;font-weight:700;letter-spacing:-.02em}
+.summary dd{margin:0;color:#e2eaf5;font-weight:700;letter-spacing:-.02em;word-break:break-all}
+.done .submit{margin-top:14px;height:53px;font-size:16.5px;background:linear-gradient(180deg,#2fd97a,#12a052);color:#fff;box-shadow:0 10px 24px rgba(18,160,82,.34),inset 0 -2px 0 rgba(0,60,25,.25)}
+.done .submit .dph{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.done .again{display:inline-block;margin:12px 0 0;font-size:12px;font-weight:700;color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.4);padding-bottom:1px}
+.done .kakao-d{margin:11px 0 0;font-size:12px;font-weight:700;color:var(--dim)}
+.done .kakao-d a{color:#ffe555;border-bottom:1px solid rgba(255,229,85,.4)}
+
+@media (max-width:359px){
+  h1{font-size:25px}.lead{font-size:14.5px}
+  .brand-t{font-size:13px}.call{padding:0 10px;font-size:12.5px}
+  .p-btn{font-size:11px}
+}
+@media (min-width:700px){
+  .wrap{max-width:520px}
+  .hero{padding-top:34px}
+  h1{font-size:34px}.lead{font-size:17px}.sub{font-size:13.5px}
+  .card{padding:20px 18px 17px}
+  .brand-t{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="전국 도로차단 서비스">
+      <img src="brand-icon-72.png" alt="" width="32" height="32" decoding="async">
+      <span class="brand-t">전국 도로차단 서비스<em>24시간 전국 통합배차</em></span>
+    </a>
+    <a class="call" href="tel:01041890001" aria-label="직통전화 010-4189-0001 바로 통화">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>
+      010-4189-0001
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <h1>현장 주소만 <span class="hl">남기세요</span></h1>
+      <p class="lead">필요한 장비·인력은 저희가 맞춰 연락드립니다</p>
+      <p class="sub">TMA 몇 대가 필요한지 몰라도 괜찮습니다. 24시간 전국 통합 배차.</p>
+
+      <form class="card" id="simpleForm" name="dispatch-simple" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="dispatch-simple">
+        <p hidden><label>봇 방지: <input name="bot-field"></label></p>
+        <input type="hidden" name="ref" id="refField" value="">
+
+        <div class="field">
+          <label for="siteAddr">현장 주소 <span class="req" aria-hidden="true">*</span><span class="opt">(또는 도로명)</span></label>
+          <input type="text" id="siteAddr" name="site_address" required aria-required="true"
+                 placeholder="예) 서해안고속도로 서평택IC 인근 / 익산시 선화1로"
+                 autocomplete="off" enterkeyhint="next" maxlength="120">
+        </div>
+
+        <div class="field tel">
+          <label for="sitePhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="sitePhone" name="phone" required aria-required="true"
+                 placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20">
+        </div>
+
+        <div class="field">
+          <label for="siteMemo">희망 날짜 · 메모 <span class="opt">(선택 · 모르시면 비워두세요)</span></label>
+          <input type="text" id="siteMemo" name="date_memo" 
+                 placeholder="예) 12/2(화) 주간, 1차로 통제"
+                 autocomplete="off" enterkeyhint="send" maxlength="120">
+        </div>
+
+        <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="submit" id="submitBtn"><span class="s-ico" aria-hidden="true">🚨</span>무료 배차 상담 신청하기</button>
+        <p class="privacy">이름·사업자번호는 받지 않습니다. <b>주소와 연락처만</b> 남기시면 저희가 필요한 TMA·신호수를 산정해 바로 전화드립니다.</p>
+      </form>
+
+      <div class="done" id="doneBox" hidden aria-live="polite">
+        <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h2>상담 신청이 접수되었습니다</h2>
+        <p class="dsub">확인하는 대로 직통으로 전화드립니다.<br>급하신 현장은 아래 번호로 바로 전화 주세요.</p>
+        <div class="summary">
+          <dl>
+            <dt>현장 주소</dt><dd id="dAddr">-</dd>
+            <dt>연락처</dt><dd id="dPhone">-</dd>
+            <dt>희망 일정</dt><dd id="dMemo">-</dd>
+            <dt>접수 시각</dt><dd id="dTime">-</dd>
+          </dl>
+        </div>
+        <a class="submit" id="doneCall" href="tel:01041890001"><svg class="dph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>010-4189-0001 바로 전화</a>
+        <p class="kakao-d"><a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a></p>
+        <a class="again" href="./simple.html" id="againLink">다시 작성하기</a>
+      </div>
+
+      <div class="quick">
+        <a class="tel-q" href="tel:01041890001">전화 바로 걸기 (010-4189-0001)</a>
+        <span class="bar" aria-hidden="true"></span>
+        <a class="kakao-q" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+      </div>
+
+      <section class="partners" aria-label="전국 통합배차 협력사 지명원">
+        <p class="p-title">🤝 전국 통합배차 협력사 지명원 <span>(클릭 시 PDF)</span></p>
+        <div class="p-grid">
+          <a class="p-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>일등도로안전
+          </a>
+          <a class="p-btn" href="barosafety-profile.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>바로안전
+          </a>
+          <a class="p-btn" href="ksafety-profile.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>케이안전
+          </a>
+          <a class="p-btn" href="dbsafety-profile.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>디비 안전차단
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p class="f-line">
+        <b>전국 도로차단 서비스</b>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>직통전화 <a href="tel:01041890001">010-4189-0001</a></span>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널</a>
+      </p>
+      <p class="f-copy">24시간 전국 통합배차 · TMA · PLCS · 신호수</p>
+    </footer>
+  </div>
+</main>
+
+<noscript>
+  <div class="wrap" style="padding-bottom:20px">
+    <p style="font-size:13px;color:#c9d5e6">스크립트가 꺼져 있어 접수 알림이 표시되지 않습니다. 급하시면 <a href="tel:01041890001" style="color:#ffd21e;font-weight:800">010-4189-0001</a>로 바로 전화 주세요.</p>
+  </div>
+</noscript>
+
+<script>
+/* ============ 초간단 상담 접수 (dispatch-simple) ============ */
+(function () {
+  "use strict";
+  var form = document.getElementById("simpleForm");
+  var doneBox = document.getElementById("doneBox");
+  var errEl = document.getElementById("formErr");
+  var addrEl = document.getElementById("siteAddr");
+  var phoneEl = document.getElementById("sitePhone");
+  var memoEl = document.getElementById("siteMemo");
+  var submitBtn = document.getElementById("submitBtn");
+  if (!form || !doneBox) { return; }
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function val(el) { return el ? String(el.value || "").trim() : ""; }
+
+  /* ?ref= 추천인 (화면에 표시하지 않고 함께 전송) */
+  try {
+    var ref = (new URLSearchParams(location.search || "").get("ref") || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    if (ref) { document.getElementById("refField").value = ref; }
+  } catch (e) {}
+
+  function showErr(msg) { if (errEl) { errEl.textContent = msg; } }
+  function clearErr() { showErr(""); }
+
+  /* 전화번호에서 숫자만 (하이픈 자동 정리) */
+  function fmtPhone(raw) {
+    var d = String(raw || "").replace(/[^0-9]/g, "");
+    if (d.length === 11) { return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7); }
+    if (d.length === 10) { return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6); }
+    return String(raw || "").trim();
+  }
+  phoneEl.addEventListener("blur", function () {
+    var v = fmtPhone(phoneEl.value);
+    if (v) { phoneEl.value = v; }
+  });
+  [addrEl, phoneEl].forEach(function (el) {
+    el.addEventListener("input", function () {
+      clearErr();
+      el.style.borderColor = "";
+    });
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var addr = val(addrEl);
+    var phone = val(phoneEl);
+    var memo = val(memoEl);
+
+    if (!addr) {
+      showErr("현장 주소(또는 도로명)를 적어 주세요.");
+      addrEl.focus();
+      return;
+    }
+    if (!phone) {
+      showErr("연락 받으실 전화번호를 적어 주세요.");
+      phoneEl.focus();
+      return;
+    }
+    if (String(phone).replace(/[^0-9]/g, "").length < 9) {
+      showErr("전화번호를 다시 확인해 주세요. (예: 010-0000-0000)");
+      phoneEl.focus();
+      return;
+    }
+    clearErr();
+
+    var now = new Date();
+    var at = now.getFullYear() + "." + pad(now.getMonth() + 1) + "." + pad(now.getDate()) + " " +
+             pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+    var payload = {
+      "form-name": "dispatch-simple",
+      site_address: addr,
+      phone: phone,
+      date_memo: memo || "미정 (협의)",
+      ref: val(document.getElementById("refField"))
+    };
+
+    /* Netlify Forms 로 전송 (Netlify 배포본에서 접수 저장).
+       미리보기(GitHub Pages)처럼 서버가 없는 곳에서는 조용히 건너뜁니다. */
+    if (location.protocol !== "file:") {
+      try {
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(payload).toString()
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    document.getElementById("dAddr").textContent = addr;
+    document.getElementById("dPhone").textContent = phone;
+    document.getElementById("dMemo").textContent = memo || "미정 (협의)";
+    document.getElementById("dTime").textContent = at;
+
+    form.hidden = true;
+    doneBox.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (submitBtn) { submitBtn.disabled = false; }
+  });
+
+  /* 다시 작성하기 → 폼 초기화 */
+  var again = document.getElementById("againLink");
+  if (again) {
+    again.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      form.reset();
+      clearErr();
+      doneBox.hidden = true;
+      form.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (addrEl) { addrEl.focus(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
