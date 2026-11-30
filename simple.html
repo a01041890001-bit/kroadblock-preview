@@ -574,9 +574,9 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
       ref: val(document.getElementById("refField"))
     };
 
-    /* Netlify Forms 로 전송 (Netlify 배포본에서 접수 저장).
-       미리보기(GitHub Pages)처럼 서버가 없는 곳에서는 조용히 건너뜁니다. */
-    if (location.protocol !== "file:") {
+    /* Netlify Forms 로 전송 (Netlify 배포본에서만 접수 저장).
+       미리보기(GitHub Pages)처럼 폼 서버가 없는 곳에서는 보내지 않습니다(405 콘솔 오류 방지). */
+    if (location.protocol !== "file:" && !/\.github\.io$/i.test(location.hostname)) {
       try {
         fetch("/", {
           method: "POST",
@@ -585,6 +585,22 @@ footer{margin:13px 0 0;padding:13px 0 calc(16px + env(safe-area-inset-bottom));b
         }).catch(function () {});
       } catch (e) {}
     }
+
+    /* 구글 폼(배차 상담 접수)으로도 전송 — GitHub Pages 미리보기에서도 실제로 실행됩니다. */
+    try {
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSfTIQ7oU7Ud52o8ulIRejik7iTbrnlppeE9Ua9IrRiAOEzTUQ/formResponse", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "entry.1216660723": "랜딩페이지-간편견적",
+          "entry.43850403": addr,
+          "entry.1194472377": phone,
+          "entry.874221483": (memo || "미정 (협의)") + " / 접수 " + at,
+          "entry.867989702": val(document.getElementById("refField"))
+        }).toString()
+      }).catch(function () {});
+    } catch (e) {}
 
     document.getElementById("dAddr").textContent = addr;
     document.getElementById("dPhone").textContent = phone;

@@ -453,15 +453,29 @@ footer{margin:12px 0 0;padding:12px 0 calc(15px + env(safe-area-inset-bottom));b
   var phoneEl = $("spPhone");
 
   function submitPartnerApply(payload) {
-    if (location.protocol === "file:") { return; }
-    /* 미리보기(GitHub Pages)에는 폼을 받는 서버가 없어 405 가 남으므로 건너뜁니다.
-       Netlify 배포본(kroadblock.netlify.app)에서만 접수됩니다. */
-    if (/\.github\.io$/i.test(location.hostname)) { return; }
+    /* Netlify Forms — Netlify 배포본(kroadblock.netlify.app)에서만 접수.
+       미리보기(GitHub Pages)에는 폼을 받는 서버가 없어 405 가 남으므로 건너뜁니다. */
+    if (location.protocol !== "file:" && !/\.github\.io$/i.test(location.hostname)) {
+      try {
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(payload).toString()
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    /* 구글 폼(영업 파트너 등록)으로도 전송 — GitHub Pages 미리보기에서도 실제로 실행됩니다. */
     try {
-      fetch("/", {
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSdcim6erhGa3MnxaS7LCDctSlkNIPSwl1H98krWBD9fqD2dAw/formResponse", {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(payload).toString()
+        body: new URLSearchParams({
+          "entry.1442948481": payload.partner_name,
+          "entry.1287436968": payload.partner_phone,
+          "entry.1343046680": payload.partner_name,
+          "entry.2013203183": payload.referral_url
+        }).toString()
       }).catch(function () {});
     } catch (e) {}
   }

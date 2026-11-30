@@ -2344,8 +2344,8 @@ body{word-break:keep-all}
       pad(now.getHours()) + ":" + pad(now.getMinutes()) + " 접수";
 
     /* Netlify Forms 'quote-apply' 로 접수 내역 전송 (대시보드 Forms 에 쌓임).
-       로컬 파일로 열었을 때는 서버가 없으므로 조용히 건너뜁니다. */
-    if (location.protocol !== "file:") {
+       Netlify 배포본에서만 보내고, GitHub Pages 미리보기에서는 건너뜁니다(405 방지). */
+    if (location.protocol !== "file:" && !/\.github\.io$/i.test(location.hostname)) {
       try {
         fetch("/", {
           method: "POST",
@@ -2354,6 +2354,22 @@ body{word-break:keep-all}
         }).catch(function () {});
       } catch (e) {}
     }
+
+    /* 구글 폼(배차 상담 접수)으로도 전송 — GitHub Pages 미리보기에서도 실제로 실행됩니다. */
+    try {
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSfTIQ7oU7Ud52o8ulIRejik7iTbrnlppeE9Ua9IrRiAOEzTUQ/formResponse", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "entry.1216660723": "랜딩페이지-견적계산기",
+          "entry.43850403": payload.site_name + (payload.region ? " (" + payload.region + ")" : ""),
+          "entry.1194472377": payload.phone,
+          "entry.874221483": [payload.work_dates, payload.equipment, payload.estimate, payload.work_detail].filter(Boolean).join(" / "),
+          "entry.867989702": payload.referral_name
+        }).toString()
+      }).catch(function () {});
+    } catch (e) {}
 
     render(payload, no, at);
     doneBox.hidden = false;
