@@ -921,6 +921,25 @@ body{word-break:keep-all}
 #hs .qc-item-name span{font-size:10.5px;font-weight:700;color:#8fa0b6;margin-left:1px}
 #hs .qc-item-price{display:block;margin-top:1px;font-size:10.5px;font-weight:700;color:#7d8ca1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #hs .qc-item.is-off{opacity:.42}
+/* ---------- 💰 현장 산안비(안전관리비) 총액 직접 입력 ---------- */
+#hs .qc-sanbi{margin:13px 0 0;padding:11px 11px 10px;border-radius:12px;border:1px dashed rgba(255,210,30,.45);background:rgba(255,210,30,.055)}
+#hs .qc-sanbi-lbl{display:block;margin:0 0 7px;font-size:12px;font-weight:900;color:#ffe066;letter-spacing:-.03em;line-height:1.4}
+#hs .qc-sanbi-lbl .opt2{font-size:10px;font-weight:700;color:#b6a37a}
+#hs .qc-sanbi-row{display:flex;align-items:center;gap:5px}
+#hs .qc-sanbi-row input{flex:1 1 auto;min-width:0;width:100%;height:38px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#080f1a;color:#fff;font-family:inherit;font-size:14.5px;font-weight:900;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+#hs .qc-sanbi-row input::placeholder{color:#5f6e83;font-size:12px;font-weight:700;letter-spacing:-.02em}
+#hs .qc-sanbi-row input:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16)}
+#hs .qc-sanbi-row .u{font-size:11.5px;font-weight:800;color:#9dabc0;flex:0 0 auto}
+#hs .qc-sanbi-clear{flex:0 0 auto;height:38px;padding:0 9px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#c2cfdf;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hs .qc-sanbi-clear:active{background:rgba(255,210,30,.18)}
+#hs .qc-sanbi-quick{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+#hs .qc-sanbi-quick button{appearance:none;-webkit-appearance:none;height:27px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,210,30,.35);background:rgba(255,210,30,.08);color:#ffe066;font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.03em;cursor:pointer}
+#hs .qc-sanbi-quick button:active{background:rgba(255,210,30,.24)}
+#hs .qc-sanbi-note{margin:7px 0 0;font-size:10px;font-weight:600;line-height:1.5;color:#8b9ab0;letter-spacing:-.02em;word-break:keep-all}
+#hs .qc-sanbi-note b{color:#ffd96a;font-weight:800}
+#hs .qc-mode-tag{display:none;margin:0 0 8px;padding:5px 8px;border-radius:8px;background:rgba(255,210,30,.14);border:1px solid rgba(255,210,30,.42);color:#ffe066;font-size:10.5px;font-weight:900;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+#hs .qc-mode-tag.is-on{display:block}
+#hs .qc-out.is-sanbi{border-color:rgba(255,210,30,.55);background:rgba(255,210,30,.08)}
 #hs .qc-out{margin:12px 0 0;padding:11px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,210,30,.24)}
 #hs .qc-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#a9b8ca;letter-spacing:-.02em}
 #hs .qc-line em{font-style:normal;font-size:10px;font-weight:700;color:#7d8ca1}
@@ -1108,6 +1127,39 @@ body{word-break:keep-all}
   .footer-nav a{display:inline-block;margin-right:14px}
 }
 
+/* ---------- 🗺️ 표준 차단 배치도 (실시간 SVG · 접힘) ---------- */
+.dbp{margin:20px 0 0}
+.dbp-toggle{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:11px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(255,210,30,.13),rgba(255,210,30,.05));border:1.5px solid rgba(255,210,30,.5);color:#ffe066;font:inherit;font-size:14px;font-weight:900;letter-spacing:-.04em;line-height:1.35;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.dbp-toggle:active{background:rgba(255,210,30,.2);border-color:rgba(255,210,30,.8)}
+.dbp-toggle:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.dbp-body{margin:12px 0 0;padding:13px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:grid;gap:11px}
+.dbp-body[hidden]{display:none}
+.dbp-lead{margin:0;font-size:12.5px;font-weight:600;line-height:1.65;color:#a9b8ca;letter-spacing:-.02em;word-break:keep-all}
+.dbp-lead b{color:#ffe066;font-weight:800}
+.dbp-stage{background:#fff;border-radius:12px;padding:3px;border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.dbp-stage svg{display:block;width:100%;height:auto}
+.dbp-meta{display:grid;gap:3px}
+.dbp-meta p{margin:0;font-size:11.5px;font-weight:700;line-height:1.6;color:#a9b8ca;letter-spacing:-.02em;word-break:keep-all}
+.dbp-meta p b{color:#ffe066;font-weight:900}
+.dbp-legend{margin:0;font-size:10.5px;font-weight:600;line-height:1.6;color:#8fa0b6;letter-spacing:-.02em;word-break:keep-all}
+.dbp-actions{display:grid}
+.dbp-actions .btn{width:100%;padding:13px 10px;font-size:13.5px;border-radius:12px}
+.dbp-note{margin:0;font-size:10.5px;font-weight:600;line-height:1.55;color:#76869b;letter-spacing:-.02em;word-break:keep-all}
+.qsheet .qs-items .name .qs-sm{display:block;font-size:.86em;font-weight:600;color:#4b5563}
+/* A4 인쇄용 배치도 전용 (화면에서는 숨김) */
+#dbpPrint{display:none}
+#dbpPrint h1{margin:0}
+@media print{
+  body.dbp-print-mode>*{display:none!important}
+  body.dbp-print-mode>#quoteDocModal{display:none!important}
+  body.dbp-print-mode>#dbpPrint{display:block!important;position:static!important;inset:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+  #dbpPrint h1{font-size:15pt;font-weight:900;margin:0 0 1.5mm;letter-spacing:-.01em}
+  #dbpPrint .dbp-print-sub{margin:0 0 3mm;font-size:8.6pt;font-weight:600;color:#333;line-height:1.5}
+  #dbpPrint svg{display:block;width:100%;height:auto;border:1px solid #cbd5e1}
+  #dbpPrint .dbp-print-meta{display:grid;gap:1mm;margin-top:3mm;font-size:8.4pt;line-height:1.5;color:#111}
+  #dbpPrint .dbp-print-meta p{margin:0}
+  #dbpPrint .dbp-print-foot{margin-top:4mm;padding-top:1.5mm;border-top:1px solid #94a3b8;font-size:8pt;font-weight:800;color:#111}
+}
 </style>
 </head>
 <body>
@@ -1312,10 +1364,28 @@ body{word-break:keep-all}
             </div>
           </div>
 
-          <div class="qc-out" aria-live="polite">
-            <div class="qc-line"><span>공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
-            <div class="qc-line"><span>부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
-            <div class="qc-line total"><span>합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
+          <div class="qc-sanbi">
+            <label class="qc-sanbi-lbl" for="qcSanbi">💰 현장 산안비(안전관리비) 총액 직접 입력 <span class="opt2">(선택)</span></label>
+            <div class="qc-sanbi-row">
+              <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5000000 (원)" aria-label="현장 산안비(안전관리비) 총액, 부가세 포함 원 단위">
+              <span class="u">원</span>
+              <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕ 지우기</button>
+            </div>
+            <div class="qc-sanbi-quick" id="qcSanbiQuick" role="group" aria-label="산안비 총액 빠른 입력">
+              <button type="button" data-amt="500000">50만</button>
+              <button type="button" data-amt="1000000">100만</button>
+              <button type="button" data-amt="3000000">300만</button>
+              <button type="button" data-amt="5000000">500만</button>
+              <button type="button" data-amt="10000000">1,000만</button>
+            </div>
+            <p class="qc-sanbi-note">입력한 금액은 <b>부가세 포함(VAT 포함) 총액</b> 기준입니다 · 공급가액 = <b>총액 ÷ 1.1</b>, 부가세 = 총액 − 공급가액. 비우면 장비·인력 수량 계산으로 돌아갑니다.</p>
+          </div>
+
+          <div class="qc-out" id="qcOut" aria-live="polite">
+            <p class="qc-mode-tag" id="qcModeTag">🔎 현장 산안비 총액 기준으로 계산했습니다 (장비 수량 합계는 사용하지 않습니다)</p>
+            <div class="qc-line"><span id="qcSupplyLbl">공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
+            <div class="qc-line"><span id="qcVatLbl">부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
+            <div class="qc-line total"><span id="qcTotalLbl">합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
           </div>
 
           <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
@@ -1606,6 +1676,22 @@ body{word-break:keep-all}
           <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
       </div>
+
+      <div class="dbp" id="dbp">
+        <button type="button" class="dbp-toggle" id="dbpToggle" aria-expanded="false" aria-controls="dbpBody">
+          <span id="dbpToggleLabel">🗺️ 경찰서 제출용 표준 차단 배치도 그림 보기 ▾</span>
+        </button>
+        <div class="dbp-body" id="dbpBody" hidden>
+          <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>에 맞춰 국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 <b>표준 차단 배치도</b>를 바로 그려 드립니다. 차선 수 · 테이퍼 간격 · 표지 거리는 도로 구분에 따라 자동으로 바뀝니다.</p>
+          <div class="dbp-stage" id="dbpStage" role="img" aria-label="도로 구분과 작업 형태에 맞춘 표준 차단 배치도"></div>
+          <div class="dbp-meta" id="dbpMeta"></div>
+          <p class="dbp-legend" id="dbpLegend"></p>
+          <div class="dbp-actions">
+            <button type="button" class="btn btn-primary" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
+          </div>
+          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1709,6 +1795,14 @@ body{word-break:keep-all}
     <p class="tel-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전국 통합 배차 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
   </div>
 </footer>
+
+<div id="dbpPrint" class="dbp-print" aria-hidden="true">
+  <h1 id="dbpPrintTitle">표준 차단 배치도</h1>
+  <p class="dbp-print-sub" id="dbpPrintSub"></p>
+  <div id="dbpPrintStage"></div>
+  <div class="dbp-print-meta" id="dbpPrintMeta"></div>
+  <p class="dbp-print-foot">전국 도로차단 서비스 · 010-4189-0001 · 카카오톡 채널 https://pf.kakao.com/_VYTeX</p>
+</div>
 
 <div class="qdoc" id="quoteDocModal" role="dialog" aria-modal="true" aria-labelledby="quoteDocTitle" hidden>
   <div class="qdoc-panel">
@@ -1946,12 +2040,39 @@ body{word-break:keep-all}
   var hintEl = document.getElementById("qcHint");
   var memoBtn = document.getElementById("qcMemoBtn");
   var memoInput = document.getElementById("sMemo");
+  var sanbiEl = document.getElementById("qcSanbi");
+  var sanbiClear = document.getElementById("qcSanbiClear");
+  var sanbiQuick = document.getElementById("qcSanbiQuick");
+  var modeTag = document.getElementById("qcModeTag");
+  var outBox = document.getElementById("qcOut");
+  var supplyLbl = document.getElementById("qcSupplyLbl");
+  var vatLbl = document.getElementById("qcVatLbl");
+  var totalLbl = document.getElementById("qcTotalLbl");
 
   function comma(n) {
     var s = String(Math.round(Number(n) || 0));
     return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
   function won(n) { return comma(n) + "원"; }
+
+  /* 💰 현장 산안비(안전관리비) 총액 직접 입력 */
+  function digitsOf(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, "").slice(0, 12); }
+  function sanbiTotal() { return parseInt(digitsOf(sanbiEl ? sanbiEl.value : ""), 10) || 0; }
+  function setSanbi(n) {
+    if (!sanbiEl) { return; }
+    var v = parseInt(n, 10) || 0;
+    sanbiEl.value = v > 0 ? comma(v) : "";
+    render();
+  }
+  function syncSanbi() {
+    var on = sanbiTotal() > 0;
+    if (sanbiClear) { sanbiClear.hidden = !on; }
+    if (modeTag) { modeTag.classList.toggle("is-on", on); }
+    if (outBox) { outBox.classList.toggle("is-sanbi", on); }
+    if (supplyLbl) { supplyLbl.innerHTML = on ? '공급가액 <em>(총액 ÷ 1.1)</em>' : '공급가액 <em>(VAT 별도)</em>'; }
+    if (vatLbl) { vatLbl.innerHTML = on ? '부가세 <em>(10% 역산)</em>' : '부가세 <em>(10%)</em>'; }
+    if (totalLbl) { totalLbl.innerHTML = on ? '산안비 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'; }
+  }
   function intAttr(el, name, def) {
     var v = parseInt(el.getAttribute(name), 10);
     return isNaN(v) ? def : v;
@@ -2003,18 +2124,36 @@ body{word-break:keep-all}
       if (!off) { supply += unit * q * days; }
     });
 
-    var vat = Math.round(supply * 0.1);
+    /* 산안비 총액을 입력했으면 그 금액(부가세 포함) 기준으로 공급가액·부가세를 역산 */
+    var sb = sanbiTotal();
+    var vat;
+    var total;
+    if (sb > 0) {
+      total = sb;
+      supply = Math.round(sb / 1.1);
+      vat = total - supply;
+    } else {
+      vat = Math.round(supply * 0.1);
+      total = supply + vat;
+    }
+
     state.supply = supply;
     state.vat = vat;
-    state.total = supply + vat;
+    state.total = total;
+    state.sanbi = sb;
 
     if (supplyEl) { supplyEl.textContent = won(supply); }
     if (vatEl) { vatEl.textContent = won(vat); }
-    if (totalEl) { totalEl.textContent = won(supply + vat); }
+    if (totalEl) { totalEl.textContent = won(total); }
+    syncSanbi();
   }
 
   function quoteText() {
     var days = getDays();
+    var sb = sanbiTotal();
+    if (sb > 0) {
+      return "현장 산안비(안전관리비) 총액 " + won(sb) + " 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + "(VAT 포함)";
+    }
     var parts = [];
     items.forEach(function (it) {
       var q = qtyOf(it);
@@ -2094,6 +2233,52 @@ body{word-break:keep-all}
       try { memoInput.focus({ preventScroll: true }); } catch (e) { memoInput.focus(); }
       memoInput.scrollIntoView({ behavior: "smooth", block: "center" });
       hint("위 '메모' 칸에 견적 요약을 넣었습니다.", true);
+    });
+  }
+
+  /* 💰 산안비 총액 입력 · 빠른 입력 · 지우기 */
+  if (sanbiEl) {
+    sanbiEl.addEventListener("input", function () {
+      var pos = sanbiEl.selectionStart;
+      var before = String(sanbiEl.value).slice(0, pos == null ? 0 : pos).replace(/[^0-9]/g, "").length;
+      var d = digitsOf(sanbiEl.value);
+      var out = d ? comma(d) : "";
+      sanbiEl.value = out;
+      if (sanbiEl.setSelectionRange) {
+        var idx = 0;
+        var seen = 0;
+        if (before > 0) {
+          for (var i = 0; i < out.length; i++) {
+            var ch = out.charAt(i);
+            if (ch >= "0" && ch <= "9") {
+              seen++;
+              if (seen === before) { idx = i + 1; break; }
+            }
+          }
+          if (seen < before) { idx = out.length; }
+        }
+        try { sanbiEl.setSelectionRange(idx, idx); } catch (e) {}
+      }
+      hint("");
+      render();
+    });
+    sanbiEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); sanbiEl.blur(); }
+    });
+  }
+  if (sanbiClear) {
+    sanbiClear.addEventListener("click", function () {
+      setSanbi(0);
+      hint("산안비 총액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
+    });
+  }
+  if (sanbiQuick) {
+    Array.prototype.forEach.call(sanbiQuick.querySelectorAll("[data-amt]"), function (b) {
+      b.addEventListener("click", function () {
+        setSanbi(parseInt(b.getAttribute("data-amt"), 10) || 0);
+        hint("현장 산안비 총액 " + won(sanbiTotal()) + " 기준으로 계산했습니다.", true);
+        if (sanbiEl) { try { sanbiEl.focus({ preventScroll: true }); } catch (e) {} }
+      });
     });
   }
 
@@ -2477,6 +2662,12 @@ body{word-break:keep-all}
     var night = b && b.getAttribute("data-mode") === "night";
     return { key: night ? "night" : "day", label: night ? "야간" : "주간" };
   }
+  /* 💰 계산기에 입력된 현장 산안비(안전관리비) 총액 (부가세 포함) */
+  function sanbiTotal() {
+    var el = $("qcSanbi");
+    var d = el ? String(el.value || "").replace(/[^0-9]/g, "") : "";
+    return parseInt(d, 10) || 0;
+  }
   function calcDays() {
     var d = parseInt(val("qcDays"), 10);
     if (isNaN(d) || d < 1) { d = 1; }
@@ -2536,6 +2727,12 @@ body{word-break:keep-all}
   }
 
   function summaryText() {
+    var sb = sanbiTotal();
+    if (sb > 0) {
+      var sbSupply = Math.round(sb / 1.1);
+      return "현장 산안비(안전관리비) 총액 " + money(sb) + "원 기준 → 공급가액 " + money(sbSupply) +
+             "원 + 부가세 " + money(sb - sbSupply) + "원 (VAT 포함)";
+    }
     var c = calcRows();
     if (!c.rows.length) {
       return "장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.";
@@ -2556,30 +2753,48 @@ body{word-break:keep-all}
   function buildSheet() {
     var c = calcRows();
     var days = c.days;
+    var sb = sanbiTotal();
     var supply = 0;
     var body = "";
     var negoNames = [];
 
-    c.rows.forEach(function (r) {
-      var amount = r.unitPrice * r.qty * days;
-      supply += amount;
-      if (!r.unitPrice) { negoNames.push(r.name + " " + r.qty + r.unitLabel); }
-      body += "<tr>" +
-        '<td class="name">' + esc(r.name) + " " + r.qty + esc(r.unitLabel) + "</td>" +
-        "<td>" + esc(r.spec) + "</td>" +
-        "<td>" + r.qty + "</td>" +
-        "<td>" + days + "</td>" +
-        '<td class="num">' + (r.unitPrice ? money(r.unitPrice) : "별도 협의") + "</td>" +
-        '<td class="num">' + (r.unitPrice ? money(amount) : "별도 협의") + "</td>" +
+    if (sb > 0) {
+      /* 산안비 총액 기준: 품목 1줄로 “현장 안전관리비 예산 기준” 일식 견적 */
+      supply = Math.round(sb / 1.1);
+      body = "<tr>" +
+        '<td class="name" colspan="2">도로안전통제 및 교통안전시설물 운영 일식 <span class="qs-sm">(현장 안전관리비 예산 기준)</span></td>' +
+        "<td>1</td><td>" + days + "</td>" +
+        '<td class="num">' + money(supply) + "</td>" +
+        '<td class="num">' + money(supply) + "</td>" +
         "</tr>";
-    });
-    if (!c.rows.length) {
-      body = '<tr><td class="name" colspan="6" style="text-align:center;color:#777;font-weight:700">' +
-        "아직 선택한 장비가 없습니다. 위 「직접 견적 계산기」에서 장비와 수량을 고르면 이 표에 자동으로 들어갑니다.</td></tr>";
+    } else {
+      c.rows.forEach(function (r) {
+        var amount = r.unitPrice * r.qty * days;
+        supply += amount;
+        if (!r.unitPrice) { negoNames.push(r.name + " " + r.qty + r.unitLabel); }
+        body += "<tr>" +
+          '<td class="name">' + esc(r.name) + " " + r.qty + esc(r.unitLabel) + "</td>" +
+          "<td>" + esc(r.spec) + "</td>" +
+          "<td>" + r.qty + "</td>" +
+          "<td>" + days + "</td>" +
+          '<td class="num">' + (r.unitPrice ? money(r.unitPrice) : "별도 협의") + "</td>" +
+          '<td class="num">' + (r.unitPrice ? money(amount) : "별도 협의") + "</td>" +
+          "</tr>";
+      });
+      if (!c.rows.length) {
+        body = '<tr><td class="name" colspan="6" style="text-align:center;color:#777;font-weight:700">' +
+          "아직 선택한 장비가 없습니다. 위 「직접 견적 계산기」에서 장비와 수량을 고르면 이 표에 자동으로 들어갑니다.</td></tr>";
+      }
     }
 
-    var vat = Math.round(supply * 0.1);
-    var grand = supply + vat;
+    var vat, grand;
+    if (sb > 0) {
+      vat = sb - supply;
+      grand = sb;
+    } else {
+      vat = Math.round(supply * 0.1);
+      grand = supply + vat;
+    }
 
     var client = (inClient ? inClient.value.trim() : "") || "발주처";
     var site = (inSite ? inSite.value.trim() : "") || val("siteAddr") || val("dhPlace") || "현장명 미정";
@@ -2611,7 +2826,9 @@ body{word-break:keep-all}
     h.push('<tr><th>작업형태</th><td colspan="3">' + esc(typeName) + "</td></tr>");
     h.push("</table>");
 
-    h.push('<p class="qs-sec">■ 품목별 산출내역 <span>(1일 기준 단가 × 수량 × 작업일수 ' + days + "일)</span></p>");
+    h.push('<p class="qs-sec">■ 품목별 산출내역 ' + (sb > 0
+      ? '<span>(현장 산안비(안전관리비) 총액 ' + money(sb) + "원 기준 · VAT 포함)</span>"
+      : '<span>(1일 기준 단가 × 수량 × 작업일수 ' + days + "일)</span>") + "</p>");
     h.push('<table class="qs-items">');
     h.push('<colgroup><col style="width:31%"><col style="width:13%"><col style="width:9%"><col style="width:9%"><col style="width:19%"><col style="width:19%"></colgroup>');
     h.push("<thead><tr><th>품목</th><th>규격</th><th>수량</th><th>일수</th><th>단가(원)</th><th>금액(원)</th></tr></thead>");
@@ -2627,6 +2844,9 @@ body{word-break:keep-all}
 
     h.push('<div class="qs-notes">');
     h.push("  <p>※ 부가세 10% 별도 산정 후 합산한 금액입니다. (공급가액 + 부가가치세 = 총 합계금액)</p>");
+    if (sb > 0) {
+      h.push("  <p>※ 현장 산안비(안전관리비) 총액 " + money(sb) + "원(VAT 포함)을 기준으로 공급가액(총액 ÷ 1.1)과 부가세를 역산한 금액입니다.</p>");
+    }
     if (negoNames.length) {
       h.push("  <p>※ 별도 협의 항목(금액 미포함): " + esc(negoNames.join(", ")) + "</p>");
     }
@@ -2663,7 +2883,7 @@ body{word-break:keep-all}
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     if (scrollBox) { scrollBox.scrollTop = 0; }
-    if (!calcRows().rows.length) {
+    if (!calcRows().rows.length && sanbiTotal() <= 0) {
       toast("장비를 아직 고르지 않아 기본 견적서로 열었습니다. 「🧮 직접 견적 계산기 열기」에서 수량을 고르면 금액이 자동으로 채워집니다.");
     }
     var desktop = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
@@ -2704,11 +2924,11 @@ body{word-break:keep-all}
   }
   document.addEventListener("click", function (e) {
     if (!e.target.closest) { return; }
-    if (e.target.closest(".qc-btn, [data-step], [data-mode], .dh-chip")) {
+    if (e.target.closest(".qc-btn, [data-step], [data-mode], .dh-chip, .qc-sanbi-quick button, #qcSanbiClear")) {
       setTimeout(syncAll, 0);
     }
   }, true);
-  ["qcDays", "dhTime", "dhPlace", "dhTypeText", "sDate", "siteAddr"].forEach(function (id) {
+  ["qcDays", "qcSanbi", "dhTime", "dhPlace", "dhTypeText", "sDate", "siteAddr"].forEach(function (id) {
     var el = $(id);
     if (!el) { return; }
     el.addEventListener("input", syncAll);
@@ -2825,6 +3045,347 @@ body{word-break:keep-all}
   }, true);
 })();
 </script>
+<script>
+/* ===================== 🗺️ 표준 차단 배치도 (실시간 SVG · A4 인쇄) =====================
+   서류 도우미(#docs-helper)에서 고른 도로 구분 · 작업 형태로 국토교통부
+   「도로 공사장 교통관리지침(2024.6)」 기준 개념도를 그리고, A4로 인쇄합니다. */
+(function () {
+  "use strict";
+  var toggle = document.getElementById("dbpToggle");
+  var bodyEl = document.getElementById("dbpBody");
+  var labelEl = document.getElementById("dbpToggleLabel");
+  var stage = document.getElementById("dbpStage");
+  var metaEl = document.getElementById("dbpMeta");
+  var legendEl = document.getElementById("dbpLegend");
+  var printBtn = document.getElementById("dbpPrintBtn");
+  var pStage = document.getElementById("dbpPrintStage");
+  var pTitle = document.getElementById("dbpPrintTitle");
+  var pSub = document.getElementById("dbpPrintSub");
+  var pMeta = document.getElementById("dbpPrintMeta");
+  if (!toggle || !bodyEl || !stage) { return; }
+
+  var LBL_CLOSED = "🗺️ 경찰서 제출용 표준 차단 배치도 그림 보기 ▾";
+  var LBL_OPEN = "▴ 배치도 접기";
+
+  /* 도로 구분별 기준값 (국토교통부 「도로 공사장 교통관리지침(2024.6)」) */
+  var ROADP = {
+    hw: { label: "고속도로", lanes: 3, cone: "20", adv: "1.50km", advNote: "1.5km · 1.0km 2단계 배치", speed: "100km/h 이상" },
+    nat: { label: "국도·지방도", lanes: 2, cone: "15", adv: "0.50~1.00km", advNote: "제한속도 60~80km/h 구간별", speed: "60~80km/h" },
+    urban: { label: "도심·시내도로", lanes: 2, cone: "10", adv: "0.20~0.50km", advNote: "제한속도 30~60km/h 구간별", speed: "30~60km/h" }
+  };
+  var TYPE_D = {
+    lane1: { name: "1차로 부분통제", close: 1 },
+    lanes: { name: "2차로·다차로 통제", close: 2 },
+    shoulder: { name: "갓길·노견 작업", close: 0, shoulder: true },
+    tma: { name: "이동·단기 작업(TMA)", close: 1, short: true },
+    bridge: { name: "교량·터널 보수", close: 1, bridge: true },
+    full: { name: "전면통제·우회", close: "all" },
+    night: { name: "야간 집중 작업", close: 1, night: true },
+    custom: { name: "직접 입력", close: 1 }
+  };
+
+  var W = 720, H = 580;
+  var RX0 = 60, RX1 = 660, RW = 600;
+  var RY = 230, RH = 170, SY = RY + RH;
+  var SH = 26;
+  var BANDY = 196, BANDH = 30;
+
+  function chipOf(sel) {
+    var b = document.querySelector(sel + " .dh-chip.is-on");
+    return b ? b.getAttribute(sel === "#dhRoadGroup" ? "data-road" : "data-type") : "";
+  }
+  function curRoad() { var r = chipOf("#dhRoadGroup"); return ROADP[r] ? r : "hw"; }
+  function curType() { var t = chipOf("#dhTypeGroup"); return TYPE_D[t] ? t : "lane1"; }
+  function customName() {
+    var el = document.getElementById("dhTypeText");
+    return el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 26) : "";
+  }
+  function fx(n) { return Math.round(n * 10) / 10; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad2(v) { return v < 10 ? "0" + v : String(v); }
+  function todayText() {
+    var d = new Date();
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+  }
+
+  /* ---------------- SVG 생성 ---------------- */
+  function build(idp) {
+    var road = curRoad(), type = curType();
+    var R = ROADP[road], T = TYPE_D[type];
+    var tName = type === "custom" ? (customName() || T.name) : T.name;
+    var isFull = T.close === "all";
+
+    var lanes = (T.close === 2) ? Math.max(3, R.lanes) : R.lanes;
+    var laneH = RH / lanes;
+    var closeN = isFull ? lanes : (T.close || 0);
+    var closedTop = SY - closeN * laneH;
+
+    var coneX0 = T.short ? 340 : 300;
+    var coneX1 = T.short ? 430 : 420;
+    var WX1 = 600;
+    var zoneTop, zoneBot, yStart, yEnd;
+    if (isFull) {
+      coneX0 = 300; coneX1 = 316;
+      zoneTop = RY; zoneBot = SY; yStart = SY; yEnd = RY;
+    } else if (T.shoulder) {
+      zoneTop = SY; zoneBot = SY + SH; yStart = SY + SH; yEnd = SY;
+    } else {
+      zoneTop = closedTop; zoneBot = SY; yStart = SY; yEnd = closedTop;
+    }
+
+    var INK = "#33414f", RED = "#b91c1c", ORG = "#ea580c";
+    var g = [];
+    function P(s) { g.push(s); }
+
+    /* 배경 · 프레임 · 제목 */
+    P('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>');
+    P('<rect x="7" y="7" width="' + (W - 14) + '" height="' + (H - 14) + '" rx="14" fill="none" stroke="#cbd5e1" stroke-width="2"/>');
+    if (idp !== "dbpp") {
+      P('<text x="26" y="42" font-size="17" font-weight="900" fill="#0f172a">표준 차단 배치도</text>');
+    }
+    P('<text x="694" y="42" text-anchor="end" font-size="12.5" font-weight="700" fill="#475569">' + esc(R.label + " · " + tName) + '</text>');
+
+    /* 반대방향 · 중앙분리대 */
+    P('<rect x="' + RX0 + '" y="' + BANDY + '" width="' + RW + '" height="' + BANDH + '" fill="#eef2f7" stroke="#b8c3d1" stroke-width="1.4"/>');
+    P('<text x="' + (RX1 - 10) + '" y="' + (BANDY + 20) + '" text-anchor="end" font-size="12.5" font-weight="700" fill="#64748b">◀ 반대방향</text>');
+    P('<line x1="' + RX0 + '" y1="' + (RY - 2) + '" x2="' + RX1 + '" y2="' + (RY - 2) + '" stroke="#f2b90c" stroke-width="3" stroke-dasharray="18 10"/>');
+
+    /* 도로 본체 · 차선 */
+    P('<rect x="' + RX0 + '" y="' + RY + '" width="' + RW + '" height="' + RH + '" fill="#e7ebf0" stroke="' + INK + '" stroke-width="3"/>');
+    var i, j;
+    for (i = 1; i < lanes; i++) {
+      var ly = RY + i * laneH;
+      P('<line x1="' + RX0 + '" y1="' + fx(ly) + '" x2="' + RX1 + '" y2="' + fx(ly) + '" stroke="#ffffff" stroke-width="3" stroke-dasharray="18 14"/>');
+    }
+    /* 갓길 */
+    P('<rect x="' + RX0 + '" y="' + SY + '" width="' + RW + '" height="' + SH + '" fill="#f5f7fa" stroke="' + INK + '" stroke-width="1.4"/>');
+    P('<text x="' + (RX0 + 12) + '" y="' + (SY + 18) + '" font-size="11.5" font-weight="700" fill="#8b97a6">갓길</text>');
+
+    /* 차로 이름 · 진행 방향 */
+    for (j = 0; j < lanes; j++) {
+      var cy = RY + j * laneH + laneH - 9;
+      P('<text x="' + (RX0 + 12) + '" y="' + fx(cy) + '" font-size="12" font-weight="700" fill="#7b8794">' + (lanes - j) + '차로</text>');
+    }
+    if (!isFull) {
+      for (j = 0; j < lanes; j++) {
+        if (j >= lanes - closeN) { continue; }
+        var ay = RY + j * laneH + laneH / 2;
+        P('<path d="M120 ' + fx(ay - 8) + ' h30 v-8 l16 12 l-16 12 v-8 h-30 z" fill="#93a2b3" opacity=".85"/>');
+      }
+    }
+
+
+    /* 통제 · 작업 구간 */
+    var zonePath = "M" + fx(coneX0) + " " + fx(yStart) + " L" + fx(coneX1) + " " + fx(yEnd) +
+      " L" + WX1 + " " + fx(zoneTop) + " L" + WX1 + " " + fx(zoneBot) + " Z";
+    P('<path d="' + zonePath + '" fill="url(#' + idp + 'Hatch)" stroke="' + ORG + '" stroke-width="2" stroke-dasharray="9 6"/>');
+
+    /* 라바콘 도류화 테이퍼 */
+    var coneN = 7, coneList = [];
+    for (i = 0; i < coneN; i++) {
+      var t = i / (coneN - 1);
+      var cxp = coneX0 + t * (coneX1 - coneX0);
+      var cyp = yStart + t * (yEnd - yStart);
+      coneList.push([cxp, cyp]);
+      P('<path d="M' + fx(cxp) + ' ' + fx(cyp - 12) + ' l7.5 12 h-15 z" fill="#f97316" stroke="#9a3412" stroke-width="1.1"/>');
+      P('<rect x="' + fx(cxp - 8.5) + '" y="' + fx(cyp - 1) + '" width="17" height="4" rx="1.5" fill="#9a3412"/>');
+    }
+
+    /* TMA 사인카 */
+    var tmaW = 52;
+    var tmaH = Math.min(32, Math.max(22, laneH - 14));
+    var tmaX = coneX1 + 8;
+    var tmaY = zoneBot - 8 - tmaH;
+    if (T.shoulder) { tmaH = 30; tmaY = SY - 15; }
+    P('<rect x="' + fx(tmaX) + '" y="' + fx(tmaY - 12) + '" width="' + (tmaW - 16) + '" height="11" rx="2" fill="#111827"/>');
+    for (i = 0; i < 3; i++) {
+      var chx = tmaX + 19 + i * 10;
+      P('<path d="M' + fx(chx + 5) + ' ' + fx(tmaY - 10) + ' l-5 4.5 l5 4.5" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
+    }
+    P('<rect x="' + fx(tmaX) + '" y="' + fx(tmaY) + '" width="' + tmaW + '" height="' + fx(tmaH) + '" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="1.6"/>');
+    P('<rect x="' + fx(tmaX + 6) + '" y="' + fx(tmaY + 6) + '" width="' + (tmaW - 12) + '" height="' + fx(tmaH * 0.34) + '" rx="2" fill="#fed7aa" opacity=".9"/>');
+    P('<circle cx="' + fx(tmaX + 12) + '" cy="' + fx(tmaY + tmaH) + '" r="5" fill="#1f2937"/>');
+    P('<circle cx="' + fx(tmaX + tmaW - 12) + '" cy="' + fx(tmaY + tmaH) + '" r="5" fill="#1f2937"/>');
+
+    /* 작업구간 */
+    var workX0 = tmaX + tmaW + 12;
+    var workX1 = WX1 - 8;
+    var workY0 = zoneTop + 7;
+    var workY1 = zoneBot - 7;
+    P('<rect x="' + fx(workX0) + '" y="' + fx(workY0) + '" width="' + fx(workX1 - workX0) + '" height="' + fx(workY1 - workY0) + '" rx="4" fill="#fff7ed" stroke="' + ORG + '" stroke-width="2" stroke-dasharray="7 5"/>');
+    var workLbl = isFull ? "전면통제" : "작업구간";
+    if (T.shoulder) {
+      P('<text x="' + fx(workX0 + 72) + '" y="' + (SY - 11) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#9a3412">갓길 작업구간</text>');
+      P('<path d="M' + fx(workX0 + 72) + ' ' + (SY - 6) + ' V' + (SY + 9) + '" stroke="#9a3412" stroke-width="1.6" stroke-dasharray="4 3"/>');
+    } else if (T.night) {
+      P('<text x="' + fx(workX0 + 8) + '" y="' + fx((workY0 + workY1) / 2 + 5) + '" font-size="13" font-weight="900" fill="#9a3412">야간 작업</text>');
+    } else {
+      P('<text x="' + fx((workX0 + workX1) / 2) + '" y="' + fx((workY0 + workY1) / 2 + 5) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#9a3412">' + workLbl + '</text>');
+    }
+
+    /* 원상복구 */
+    if (!T.shoulder) {
+      P('<text x="' + fx((WX1 + RX1) / 2) + '" y="' + fx(zoneTop + 20) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">원상복구</text>');
+    }
+    if (!T.shoulder) {
+      P('<path d="M' + (WX1 + 4) + ' ' + fx(zoneBot - 12) + ' l26 -14" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4"/>');
+    }
+
+    /* 신호수 */
+    function signal(x, y, glow) {
+      var s = "";
+      if (glow) { s += '<circle cx="' + fx(x) + '" cy="' + fx(y) + '" r="16" fill="#fde68a" opacity=".5"/>'; }
+      s += '<circle cx="' + fx(x) + '" cy="' + fx(y) + '" r="11" fill="#c7f000" opacity=".55"/>';
+      s += '<circle cx="' + fx(x) + '" cy="' + fx(y) + '" r="6.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.8"/>';
+      return s;
+    }
+    var w1x = coneX1 - 18, w1y = zoneTop + 17;
+    var w2x = WX1 + 16, w2y = T.shoulder ? SY + 12 : zoneBot - 16;
+    P(signal(w1x, w1y, !!T.night));
+    P(signal(w2x, w2y, !!T.night));
+
+    /* 야간 벌룬 · 투광등 */
+    if (T.night) {
+      function balloon(x, y) {
+        return '<line x1="' + fx(x) + '" y1="' + fx(y) + '" x2="' + fx(x) + '" y2="' + fx(y - 12) + '" stroke="#78716c" stroke-width="1.8"/>' +
+          '<circle cx="' + fx(x) + '" cy="' + fx(y - 18) + '" r="6.5" fill="#fde047" stroke="#a16207" stroke-width="1.5"/>' +
+          '<path d="M' + fx(x - 9) + ' ' + fx(y - 18) + ' h-3 M' + fx(x + 9) + ' ' + fx(y - 18) + ' h3 M' + fx(x) + ' ' + fx(y - 27) + ' v-3" stroke="#eab308" stroke-width="1.8"/>';
+      }
+      P(balloon(workX1 - 28, workY1 - 2));
+      P(balloon(workX1 - 8, workY1 - 2));
+    }
+
+    /* 교량 방호벽 */
+    if (T.bridge) {
+      P('<rect x="' + RX0 + '" y="' + (SY + SH + 2) + '" width="' + RW + '" height="11" fill="#94a3b8" stroke="#64748b" stroke-width="1.2"/>');
+      P('<text x="' + (RX1 - 10) + '" y="' + (SY + SH + 11) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#f8fafc">교량 방호벽</text>');
+    }
+
+    /* 전면통제 우회 */
+    if (isFull) {
+      P('<path d="M' + (coneX0 + 30) + ' ' + (RY - 12) + ' C ' + (coneX0 + 70) + ' 176, ' + (coneX0 + 100) + ' 152, ' + (coneX0 + 140) + ' 152" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="10 6"/>');
+      P('<path d="M' + (coneX0 + 152) + ' 152 l-14 -7 v14 z" fill="' + RED + '"/>');
+      P('<text x="' + (coneX0 + 160) + '" y="157" font-size="13.5" font-weight="900" fill="' + RED + '">우회 · 진입금지</text>');
+    }
+
+    /* 도로공사중 표지 + 주의구간 거리 치수선 */
+    P('<path d="M88 96 l27 47 h-54 z" fill="#fff5f5" stroke="#dc2626" stroke-width="3.6" stroke-linejoin="round"/>');
+    P('<path d="M88 111 v15" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>');
+    P('<circle cx="88" cy="133" r="2.8" fill="#dc2626"/>');
+    P('<text x="88" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + INK + '">도로공사중</text>');
+    P('<line x1="118" y1="176" x2="' + fx(coneX0 - 4) + '" y2="176" stroke="' + INK + '" stroke-width="1.6"/>');
+    P('<path d="M118 176 l10 -5 v10 z" fill="' + INK + '"/>');
+    P('<path d="M' + fx(coneX0 - 4) + ' 176 l-10 -5 v10 z" fill="' + INK + '"/>');
+    var advTxt = R.adv;
+    var advW = advTxt.length * 9.6 + 24;
+    var advCx = (118 + coneX0 - 4) / 2;
+    P('<rect x="' + fx(advCx - advW / 2) + '" y="150" width="' + fx(advW) + '" height="21" rx="4" fill="#ffffff"/>');
+    P('<text x="' + fx(advCx) + '" y="166" text-anchor="middle" font-size="16" font-weight="900" fill="' + RED + '">' + esc(advTxt) + '</text>');
+
+    /* 번호 콜아웃 */
+    function badge(x, y, n) {
+      return '<g><circle cx="' + fx(x) + '" cy="' + fx(y) + '" r="9.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
+        '<text x="' + fx(x) + '" y="' + fx(y + 4) + '" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">' + n + '</text></g>';
+    }
+    P(badge(122, 96, 1));
+    P(badge((coneX0 + coneX1) / 2 + 4, (yStart + yEnd) / 2 - 18, 2));
+    P(badge(tmaX + tmaW - 4, tmaY - 22, 3));
+    P(badge(w1x + 15, w1y - 14, 4));
+    P(T.night ? badge(workX0 + 8, workY0 - 12, 5) : badge(workX0 + 12, workY0 + 14, 5));
+    if (T.night) { P(badge(workX1 - 28, zoneTop - 14, 6)); }
+
+    /* 하단 안내 */
+    P('<text x="40" y="461" font-size="12.5" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 도류화(테이퍼) 라바콘 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + R.adv + '</text>');
+    P('<text x="40" y="479" font-size="11.5" font-weight="700" fill="#475569">제한속도 ' + R.speed + ' 기준 · TMA 사인카는 통제 차로 최후방(완화구간) 배치</text>');
+    P('<text x="40" y="497" font-size="10.5" font-weight="600" fill="#64748b">※ 개념도입니다(축척 아님). 실제 거리 · 차로 수는 현장 여건과 관할 경찰서 · 도로관리청 지침에 따라 조정하세요.</text>');
+
+    /* 체리피킹 방지 워터마크 (중앙 대각선 반투명) */
+    P('<g opacity="0.2" transform="rotate(-15 360 322)"><text x="360" y="330" text-anchor="middle" font-size="24" font-weight="900" fill="#0b2340" letter-spacing=".6">전국 도로차단 서비스 · 010-4189-0001</text></g>');
+
+    /* 하단 워터마크 배너 */
+    P('<rect x="40" y="512" width="640" height="36" rx="8" fill="#0f2744"/>');
+    P('<text x="360" y="536" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 010-4189-0001</text>');
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="표준 차단 배치도">' +
+      '<defs><pattern id="' + idp + 'Hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<line x1="0" y1="0" x2="0" y2="9" stroke="#fdba74" stroke-width="4"/></pattern></defs>' +
+      g.join("") + '</svg>';
+  }
+
+  /* ---------------- 화면 · 인쇄 반영 ---------------- */
+  function typeTitle() {
+    var type = curType(), T = TYPE_D[type];
+    return type === "custom" ? (customName() || T.name) : T.name;
+  }
+  function metaHTML() {
+    var R = ROADP[curRoad()];
+    var L = [];
+    L.push("<p>도로 구분 · 작업 형태 : <b>" + esc(R.label + " · " + typeTitle()) + "</b></p>");
+    L.push("<p>주의구간 표지 거리 : <b>" + R.adv + "</b> (" + R.advNote + ")</p>");
+    L.push("<p>라바콘 도류화 테이퍼 간격 : <b>" + R.cone + "m</b> 이내 · 제한속도 " + R.speed + " 기준</p>");
+    L.push("<p>기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조(도로공사 신고)</p>");
+    return L.join("");
+  }
+  function legendText() {
+    var t = "1 도로공사중 표지 · 2 라바콘 도류화 테이퍼 · 3 TMA 사인카(작업보호차량) · 4 신호수 · 5 작업구간";
+    if (curType() === "night") { t += " · 6 야간 벌룬 · 투광등"; }
+    return t;
+  }
+  function render() {
+    stage.innerHTML = build("dbp");
+    if (metaEl) { metaEl.innerHTML = metaHTML(); }
+    if (legendEl) { legendEl.textContent = "번호 안내 — " + legendText(); }
+  }
+
+  function doPrint() {
+    var R = ROADP[curRoad()];
+    if (pTitle) { pTitle.textContent = "표준 차단 배치도 · " + R.label + " · " + typeTitle(); }
+    if (pSub) {
+      pSub.textContent = "기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 주의구간 표지 " + R.adv +
+        " · 라바콘 간격 " + R.cone + "m · 제한속도 " + R.speed + " · 출력 " + todayText();
+    }
+    if (pStage) { pStage.innerHTML = build("dbpp"); }
+    if (pMeta) { pMeta.innerHTML = metaHTML() + "<p>" + esc("번호 안내 — " + legendText()) + "</p>"; }
+    document.body.classList.add("dbp-print-mode");
+    window.setTimeout(function () { window.print(); }, 80);
+  }
+
+  /* 접기 / 펼치기 */
+  toggle.addEventListener("click", function () {
+    var open = bodyEl.hidden;
+    bodyEl.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    labelEl.textContent = open ? LBL_OPEN : LBL_CLOSED;
+    if (open) { render(); }
+  });
+
+  if (printBtn) {
+    printBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      doPrint();
+    });
+  }
+  window.addEventListener("afterprint", function () {
+    document.body.classList.remove("dbp-print-mode");
+  });
+
+  /* 도로 구분 · 작업 형태 · 직접 입력이 바뀌면 도면도 즉시 갱신 */
+  Array.prototype.forEach.call(document.querySelectorAll("#dhRoadGroup .dh-chip, #dhTypeGroup .dh-chip"), function (b) {
+    b.addEventListener("click", function () { window.setTimeout(render, 0); });
+  });
+  ["dhTypeText", "dhPlace", "dhTime"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", function () { render(); }); }
+  });
+
+  render();
+})();
+</script>
+
 <!-- build: 2026-11-30 final merge (simple 첫 화면 + 시공사진 · 단가표 · 서류도우미+ A4 견적서 · QR · 정산) -->
 </body>
 </html>
