@@ -167,13 +167,13 @@ textarea{min-height:64px;resize:vertical;line-height:1.5}
 .item-opt > span > span{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px;font-weight:600}
 .item-opt > span > span b{color:#cfd9e8;font-weight:800}
 
-/* ---------- tabs ---------- */
+/* ---------- tabs (헤더 안에 포함되어 함께 고정됨) ---------- */
 .tabbar{
-  position:sticky;top:calc(var(--hdh,62px) - 2px);z-index:58;margin-top:2px;
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:rgba(7,12,20,.94);backdrop-filter:blur(12px);
-  border:1px solid var(--line-strong);border-radius:14px;padding:4px;margin:0 0 12px;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);
+  width:calc(100% - 24px);max-width:796px;margin:0 auto 8px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line-strong);border-radius:14px;padding:4px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
 }
 .tabbar button{
   border:0;background:transparent;color:#9fb0c6;border-radius:10px;
@@ -419,6 +419,13 @@ table.attend-tb th{text-align:center;white-space:nowrap}
 </head>
 <body>
 
+<div class="proto-bar" role="note">
+  <div class="inner">
+    <span class="proto-tag">🧪 프로토타입 시안</span>
+    <p>메인 페이지에 <b>아직 반영하지 않은 테스트용</b> 페이지입니다. 써 보시고 괜찮으면 본사이트에 붙입니다.</p>
+  </div>
+</div>
+
 <header class="app-header">
   <div class="inner">
     <div class="brand"><b>전국 도로차단 서비스</b><span>공무팀 준공·정산 서류 도우미 (시안)</span></div>
@@ -427,14 +434,14 @@ table.attend-tb th{text-align:center;white-space:nowrap}
       <a class="hd-call" href="tel:01041890001">📞 010-4189-0001</a>
     </div>
   </div>
-</header>
-
-<div class="proto-bar" role="note">
-  <div class="inner">
-    <span class="proto-tag">🧪 프로토타입 시안</span>
-    <p>메인 페이지에 <b>아직 반영하지 않은 테스트용</b> 페이지입니다. 써 보시고 괜찮으면 본사이트에 붙입니다.</p>
+  <!-- ================= 탭 (헤더와 함께 상단 고정) ================= -->
+  <div class="tabbar" role="tablist" aria-label="준공 서류 종류">
+    <button type="button" role="tab" id="tab1" aria-controls="pane1" aria-selected="true"><i>📋</i><span class="num">탭1</span>작업확인서</button>
+    <button type="button" role="tab" id="tab2" aria-controls="pane2" aria-selected="false"><i>📷</i><span class="num">탭2</span>사진대지</button>
+    <button type="button" role="tab" id="tab3" aria-controls="pane3" aria-selected="false"><i>🦺</i><span class="num">탭3</span>TBM 일지</button>
+    <button type="button" role="tab" id="tab4" aria-controls="pane4" aria-selected="false"><i>🧾</i><span class="num">탭4</span>정산·체크</button>
   </div>
-</div>
+</header>
 
 <main>
   <div class="lede">
@@ -549,13 +556,6 @@ table.attend-tb th{text-align:center;white-space:nowrap}
     </div>
   </section>
 
-  <!-- ================= 탭 ================= -->
-  <div class="tabbar" role="tablist" aria-label="준공 서류 종류">
-    <button type="button" role="tab" id="tab1" aria-controls="pane1" aria-selected="true"><i>📋</i><span class="num">탭1</span>작업확인서</button>
-    <button type="button" role="tab" id="tab2" aria-controls="pane2" aria-selected="false"><i>📷</i><span class="num">탭2</span>사진대지</button>
-    <button type="button" role="tab" id="tab3" aria-controls="pane3" aria-selected="false"><i>🦺</i><span class="num">탭3</span>TBM 일지</button>
-    <button type="button" role="tab" id="tab4" aria-controls="pane4" aria-selected="false"><i>🧾</i><span class="num">탭4</span>정산·체크</button>
-  </div>
 
   <!-- ---------- 탭1 작업확인서 ---------- -->
   <section class="pane is-on" id="pane1" role="tabpanel" aria-labelledby="tab1">
@@ -1315,8 +1315,9 @@ table.attend-tb th{text-align:center;white-space:nowrap}
     $$('.pane').forEach(function(p){ p.classList.toggle('is-on', p.id === id); });
     if(scroll){
       var bar = $('.tabbar');
-      var y = bar.getBoundingClientRect().top + window.scrollY - 4;
-      window.scrollTo({ top: y, behavior: 'auto' });
+      var hd = $('.app-header');
+      var y = bar.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 6;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
     }
   }
   tabs.forEach(function(t){
