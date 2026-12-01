@@ -134,6 +134,7 @@ textarea{min-height:60px;resize:vertical;line-height:1.5}
 }
 .qty-row .qn{font-size:11.5px;font-weight:800;flex:1;min-width:0;line-height:1.25}
 .qty-row .qn em{display:block;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600}
+.qtag{display:inline-block;font-size:9px;font-weight:900;color:#ffb3b3;border:1px solid rgba(255,90,90,.35);background:rgba(255,90,90,.12);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap;vertical-align:1px}
 .stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#0a1421;flex:0 0 auto}
 .stepper button{width:30px;height:32px;border:0;background:transparent;color:var(--txt);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
 .stepper button:active{background:rgba(255,210,30,.18)}
@@ -274,13 +275,12 @@ details.acc .accbody{padding:0 10px 10px}
 }
 .sheet > *{position:relative;z-index:1}
 .sheet::before{
-  content:"전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001 · 참고용 초안";
-  position:absolute;inset:0;z-index:0;
-  display:flex;align-items:center;justify-content:center;
-  transform:rotate(-26deg);
-  font-size:19px;font-weight:900;letter-spacing:1px;white-space:nowrap;
-  color:rgba(20,24,31,.045);text-align:center;line-height:1.5;
-  padding:0 10px;pointer-events:none;
+  content:"전국 도로차단 서비스 · 일등도로안전 · 참고용 초안";
+  position:absolute;top:50%;left:50%;z-index:0;
+  transform:translate(-50%,-50%) rotate(-24deg);
+  font-size:20px;font-weight:900;letter-spacing:1px;white-space:nowrap;
+  color:rgba(20,24,31,.05);text-align:center;line-height:1.5;
+  pointer-events:none;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
 .doc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:2px solid #14181f;padding-bottom:5px}
@@ -338,6 +338,7 @@ table.sign td .si{display:block;margin-top:auto;font-size:8.5px;color:#7b8492}
 .ph-cap .r1{font-weight:900;font-size:9.3px;color:#14181f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ph-cap .r2{display:flex;gap:3px;align-items:center;color:#4c5665;font-weight:700}
 .ph-cap .r3{color:#4c5665;font-weight:700;display:flex;gap:2px;align-items:center}
+.ph-cap .r3 .lb{flex:0 0 auto;white-space:nowrap}
 .ph-cap input,.ph-cap select{
   border:0;border-bottom:1px dotted #b9c1cc;border-radius:0;background:transparent;color:#14181f;
   font-size:8.6px;padding:1px 1px;min-height:0;height:15px;font-weight:700;width:100%;
@@ -454,7 +455,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
     page-break-after:always;break-after:page;
   }
   .pane.is-print .sheet:last-of-type{page-break-after:auto;break-after:auto}
-  .sheet::before{font-size:23pt;color:rgba(0,0,0,.03)}
+  .sheet::before{font-size:13pt;color:rgba(0,0,0,.038)}
   .doc-title{font-size:17pt;margin-top:8mm}
   .doc-sub{font-size:8pt}
   table.tb th,table.tb td{font-size:8.2pt;padding:2.4mm 1.8mm}
@@ -1179,16 +1180,16 @@ function setAll(sel, text, blank){
 
 /* ===================== 품목 · 비목 정의 ===================== */
 var EQUIP = [
-  {k:'tma3', name:'TMA 3종', spec:'충격흡수시설 3종 · 15톤 덤프 장착', unit:'대', perDay:true, day:90, night:100, pos:'최후미 (테이퍼 후방)'},
-  {k:'tma2', name:'TMA 2종', spec:'충격흡수시설 2종 · 80km/h', unit:'대', perDay:true, day:70, night:80, pos:'테이퍼 후방'},
-  {k:'tma1', name:'TMA 1종', spec:'충격흡수시설 1종 · 1~2.5톤', unit:'대', perDay:true, day:50, night:60, pos:'테이퍼 후방'},
-  {k:'plcs', name:'PLCS', spec:'이동식 속도제한 표지(PVMS)', unit:'대', perDay:true, day:80, night:90, pos:'테이퍼 전방 감속유도'},
-  {k:'sign', name:'신호수', spec:'교통통제수 · 기초안전보건교육 4h 이수', unit:'인', perDay:true, day:20, night:20, pos:'전방 60~90m · 테이퍼 진입부'},
-  {k:'cone', name:'라바콘', spec:'도류화 설치·철거 (제한속도별 5~20m 간격)', unit:'개', perDay:false, day:0, night:0, pos:'테이퍼 · 종결구간'},
-  {k:'drum', name:'PE드럼', spec:'일체형 · 고속도로용', unit:'개', perDay:false, day:0, night:0, pos:'테이퍼 진입부'},
-  {k:'beacon', name:'점멸등·경광등', spec:'LED 충전식', unit:'개', perDay:false, day:0, night:0, pos:'주의구간 · 테이퍼'},
-  {k:'board', name:'공사안내표지판', spec:'900×1800 / 1200×2400', unit:'개', perDay:false, day:0, night:0, pos:'주의구간 시점'},
-  {k:'fence', name:'안전펜스', spec:'PE 1500×900', unit:'m', perDay:false, day:0, night:0, pos:'작업구간 경계'}
+  {k:'tma3', name:'TMA 3종', spec:'충격흡수시설 3종 · 15톤 덤프 장착', unit:'대', perDay:true, day:90, night:100, pos:'최후미 (테이퍼 후방)', road:true},
+  {k:'tma2', name:'TMA 2종', spec:'충격흡수시설 2종 · 80km/h', unit:'대', perDay:true, day:70, night:80, pos:'테이퍼 후방', road:true},
+  {k:'tma1', name:'TMA 1종', spec:'충격흡수시설 1종 · 1~2.5톤', unit:'대', perDay:true, day:50, night:60, pos:'테이퍼 후방', road:true},
+  {k:'plcs', name:'PLCS', spec:'이동식 속도제한 표지(PVMS)', unit:'대', perDay:true, day:80, night:90, pos:'테이퍼 전방 감속유도', road:true},
+  {k:'sign', name:'신호수', spec:'교통통제수 · 기초안전보건교육 4h 이수', unit:'인', perDay:true, day:20, night:20, pos:'전방 60~90m · 테이퍼 진입부', road:false},
+  {k:'cone', name:'라바콘', spec:'도류화 설치·철거 (제한속도별 5~20m 간격)', unit:'개', perDay:false, day:0, night:0, pos:'테이퍼 · 종결구간', road:true},
+  {k:'drum', name:'PE드럼', spec:'일체형 · 고속도로용', unit:'개', perDay:false, day:0, night:0, pos:'테이퍼 진입부', road:true},
+  {k:'beacon', name:'점멸등·경광등', spec:'LED 충전식', unit:'개', perDay:false, day:0, night:0, pos:'주의구간 · 테이퍼', road:true},
+  {k:'board', name:'공사안내표지판', spec:'900×1800 / 1200×2400', unit:'개', perDay:false, day:0, night:0, pos:'주의구간 시점', road:true},
+  {k:'fence', name:'안전펜스', spec:'PE 1500×900', unit:'m', perDay:false, day:0, night:0, pos:'작업구간 경계', road:true}
 ];
 
 var MODES = {
@@ -1356,8 +1357,9 @@ function buildRows(t){
     if(!q) return;
     var per = e.perDay ? t.days : 1;
     var name = e.k === 'sign' ? M.signName : e.name;
-    var spec = e.k === 'sign' ? (e.spec.replace('교통통제수','') + M.signRole).replace(/^ · /,'') : e.spec;
+    var spec = e.spec;
     if(e.k === 'sign'){ spec = M.signRole + ' · 기초안전보건교육 4h'; }
+    if(t.mode === 'asan' && e.road && e.k !== 'sign'){ spec += ' · ⚠ 산안비 부적격(건진법 4호)'; }
     rows.push({
       key:e.k, name:name, spec:spec,
       unit: e.perDay ? (e.unit + '·일') : e.unit,
@@ -1384,6 +1386,8 @@ function econ(t){
 /* ===================== 렌더 ===================== */
 function renderWarn(mode){
   var box = $('#warnBox');
+  if(box.__mode === mode) return;
+  box.__mode = mode;
   var ws = MODES[mode].warns;
   box.innerHTML = ws.map(function(w){
     return '<div class="wcard '+w.tone+'"><h4>'+esc(w.h)+'</h4><p>'+w.p+'</p></div>';
@@ -1546,6 +1550,7 @@ function render(){
   setAll('[data-b="signCnt"]', (t.qty.sign ? (t.qty.sign + '명') : '—'));
 
   renderWarn(t.mode);
+  markQty(t.mode);
   renderPreview(t);
   renderSheetMoney(t);
   renderEquip(t);
@@ -1609,7 +1614,7 @@ function buildQty(){
     var step = (e.k === 'cone' || e.k === 'drum') ? 10 : 1;
     var max = e.k === 'sign' ? 20 : (e.k === 'cone' ? 500 : (e.k === 'drum' ? 200 : 20));
     return '<div class="qty-row">'
-      + '<span class="qn">'+esc(e.name)+'<em>'+esc(e.spec)+(e.perDay?' · 일수 자동 곱셈':' · 1회 설치')+'</em></span>'
+      + '<span class="qn">'+esc(e.name)+'<span class="qtag" hidden>산안비 부적격</span><em>'+esc(e.spec)+(e.perDay?' · 일수 자동 곱셈':' · 1회 설치')+'</em></span>'
       + '<div class="stepper">'
       + '<button type="button" data-step="-'+step+'" data-for="fq_'+e.k+'" aria-label="'+esc(e.name)+' 감소">−</button>'
       + '<input type="number" id="fq_'+e.k+'" value="0" min="0" max="'+max+'" step="'+step+'" inputmode="numeric">'
@@ -1619,6 +1624,16 @@ function buildQty(){
   $('#fq_tma1').value = '1';
   $('#fq_sign').value = '2';
   $('#fq_cone').value = '40';
+}
+
+function markQty(mode){
+  var rows = $$('#qtyList .qty-row');
+  rows.forEach(function(row, i){
+    var e = EQUIP[i];
+    if(!e) return;
+    var b = row.querySelector('.qtag');
+    if(b) b.hidden = !(mode === 'asan' && e.road);
+  });
 }
 
 function buildPrice(){
@@ -1635,8 +1650,7 @@ function buildPrice(){
   });
 }
 
-function initPrice(force, night){
-  EQUIP.forEach(function(e){
+function initPrice(force, night){  EQUIP.forEach(function(e){
     var inp = $('[data-up="'+e.k+'"]');
     if(!inp) return;
     if(force || !priceDirty[e.k]){
@@ -1730,7 +1744,7 @@ function renderPhotos(){
       + '<div class="ph-cap">'
       + '<div class="r1 cap-site">'+esc(t.site || '(현장명 미입력)')+'</div>'
       + '<div class="r2"><input type="text" class="cap-date" data-f="date" value="'+esc(dateV)+'" maxlength="17"><select data-f="kind">'+opts+'</select></div>'
-      + '<div class="r3">위치 <input type="text" class="cap-loc" data-f="loc" value="'+esc(loc)+'" maxlength="22"></div>'
+      + '<div class="r3"><span class="lb">위치</span><input type="text" class="cap-loc" data-f="loc" value="'+esc(loc)+'" maxlength="22"></div>'
       + '</div></div>';
   }).join('');
 
