@@ -1530,7 +1530,7 @@ function renderEquip(t){
       var name = e.k === 'sign' ? M.signName : e.name;
       html += '<tr>'
         + '<td class="l">'+esc(name)+'</td>'
-        + '<td class="l">'+esc(e.spec)+'</td>'
+        + '<td class="l">'+esc(e.k === 'sign' ? (M.signRole + ' · 기초안전보건교육 4h 이수') : e.spec)+'</td>'
         + '<td class="tc">1' + (e.k==='sign'?'명':'대') + '</td>'
         + '<td><input type="text" data-veh="'+key+'" value="'+esc(veh[key]||'')+'" maxlength="12" placeholder="차량번호" aria-label="'+esc(name)+' 차량번호"></td>'
         + '<td class="l">'+esc(e.pos)+'</td></tr>';
