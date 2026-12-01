@@ -2251,9 +2251,7 @@ var TABMAP = {calc:'pane0', sheet:'pane1', work:'pane2', photo:'pane3', tbm:'pan
   }
   var pr = qs.get('print');
   if(pr && TABMAP[pr]){
-    activate(TABMAP[pr], false);
-    $$('.pane').forEach(function(p){ p.classList.toggle('is-print', p.id === TABMAP[pr]); });
-    window.setTimeout(function(){ window.print(); }, 600);
+    activate(TABMAP[pr], true);
   }
 })();
 
