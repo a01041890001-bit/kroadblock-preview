@@ -1680,6 +1680,13 @@ function markQty(mode){
     if(!e) return;
     var b = row.querySelector('.qtag');
     if(b) b.classList.toggle('on', !!(mode === 'asan' && e.road));
+    if(e.k === 'sign'){
+      var qn = row.querySelector('.qn');
+      var first = qn ? qn.firstChild : null;
+      if(first && first.nodeType === 3){ first.nodeValue = MODES[mode].signName; }
+      var em = row.querySelector('.qn em');
+      if(em) em.textContent = MODES[mode].signRole + ' · 기초안전보건교육 4h · 일수 자동 곱셈';
+    }
   });
 }
 
