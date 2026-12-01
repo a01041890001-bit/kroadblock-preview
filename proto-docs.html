@@ -169,7 +169,7 @@ textarea{min-height:64px;resize:vertical;line-height:1.5}
 
 /* ---------- tabs ---------- */
 .tabbar{
-  position:sticky;top:var(--hdh,62px);z-index:58;margin-top:2px;
+  position:sticky;top:calc(var(--hdh,62px) - 2px);z-index:58;margin-top:2px;
   display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
   background:rgba(7,12,20,.94);backdrop-filter:blur(12px);
   border:1px solid var(--line-strong);border-radius:14px;padding:4px;margin:0 0 12px;
@@ -1369,6 +1369,8 @@ table.attend-tb th{text-align:center;white-space:nowrap}
     if(h) document.documentElement.style.setProperty('--hdh', Math.round(h.getBoundingClientRect().height) + 'px');
   }
   window.addEventListener('resize', syncHeaderHeight);
+  window.addEventListener('load', syncHeaderHeight);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncHeaderHeight); }
 
   /* ---------- 초기화 ---------- */
   var today = new Date();
