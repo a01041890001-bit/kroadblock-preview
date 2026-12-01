@@ -4322,7 +4322,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var advW = 64;                                      /* 갓길에 세우는 선행 차량 아이콘 폭 */
     var advH = Math.max(24, Math.min(34, SH - 20));     /* 갓길 안에 들어가는 차량 높이 */
     var lcsW = lcsUp ? advW : 0;
-    var tmaInline = tmaAdv && signs.length >= 7;        /* 간판이 많은 경우 : 선행 TMA 를 간판 사이 대신 PLCS 바로 뒤에 세워 간판 자리를 지킨다 */
+    var tmaInline = tmaAdv && signs.length >= 8;        /* 간판이 아주 많은 경우 : 선행 TMA 를 간판 사이 대신 PLCS 바로 뒤에 세워 간판 자리를 지킨다 */
     var tmaSlot = (tmaAdv && !tmaInline) ? (advW + 52) : 0;   /* 1km 간판 ~ 700m 간판 사이에 비워 둘 선행 TMA 자리 */
     var lcsX = RX0 + 14;
     var tmaAdvX0 = lcsUp ? (lcsX + lcsW + 18) : (RX0 + 26);
@@ -4711,7 +4711,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     if (lcsUp) { chain.push("PLCS 1대 · 전방 1.5km 갓길"); }
     signs.forEach(function (sg) {
       chain.push(sg.kind === "robot" ? "로봇신호수" : sg.label);
-      if (tmaAdv && sg.kind === "dist" && sg.label === "1km") { chain.push("TMA 1대 · 전방 1.0km 갓길"); }
+      if (tmaAdv && !tmaInline && sg.kind === "dist" && sg.label === "1km") { chain.push("TMA 1대 · 전방 1.0km 갓길"); }
     });
     if (tmaAdv && !s1k) { chain.splice(lcsUp ? 1 : 0, 0, "TMA 1대 · 전방 1.0km 갓길"); }
     var signChain = chain.join(" → ");
