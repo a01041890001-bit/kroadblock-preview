@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070c14">
-<title>🧪 [프로토타입 시안] 공무팀 준공·정산 서류 원클릭 생성기 | 전국 도로차단 서비스</title>
-<meta name="description" content="현장명과 작업일자만 한 번 입력하면 작업확인서·사진대지·TBM 안전보건교육 일지·정산 내역서가 A4로 바로 나오는 공무팀 준공·정산 서류 도우미 (프로토타입 시안).">
+<title>🧪 [프로토타입 시안] 산안비·통행안전 정산 계산기 + 공무팀 서류 5종 | 전국 도로차단 서비스</title>
+<meta name="description" content="비목(건진법 통행안전 vs 산안비)부터 구분하고, 예산 총액을 역산해 품목별 정산 내역서·작업확인서·사진대지·TBM 일지·준공 체크리스트까지 A4로 바로 뽑는 공무팀 서류 도우미 (프로토타입 시안).">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -15,7 +15,7 @@
   --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
   --txt:#e9eef7; --muted:#9aa9bd;
   --yellow:#ffd21e; --yellow-deep:#ffb400; --orange:#ff7a18;
-  --green:#3ddc84; --kakao:#fee500;
+  --green:#3ddc84; --kakao:#fee500; --blue:#5aa9ff;
   --radius:18px;
   --shadow:0 24px 60px rgba(0,0,0,.45);
 }
@@ -39,24 +39,24 @@ a{color:inherit}
 .app-header{
   position:sticky;top:0;z-index:60;
   backdrop-filter:blur(14px);
-  background:linear-gradient(180deg, rgba(7,12,20,.995), rgba(7,12,20,.975));
+  background:linear-gradient(180deg, rgba(7,12,20,.99), rgba(7,12,20,.97));
   border-bottom:1px solid var(--line);
 }
-.app-header .inner{max-width:820px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.app-header .inner{max-width:840px;margin:0 auto;padding:9px 12px;display:flex;align-items:center;gap:8px}
 .brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.brand b{font-size:14.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
-.brand span{font-size:10.5px;color:var(--muted);font-weight:600}
-.hd-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.brand b{font-size:14px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.brand span{font-size:10px;color:var(--muted);font-weight:600}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .hd-call{
-  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;text-decoration:none;
   background:linear-gradient(180deg,var(--yellow),var(--yellow-deep));
-  color:#241a00;font-weight:900;font-size:12.5px;
-  padding:7px 11px;border-radius:999px;white-space:nowrap;
+  color:#241a00;font-weight:900;font-size:12px;
+  padding:7px 10px;border-radius:999px;white-space:nowrap;
   box-shadow:0 6px 18px rgba(255,180,0,.22);
 }
 .hd-back{
-  text-decoration:none;font-size:11.5px;font-weight:700;color:var(--muted);
-  border:1px solid var(--line-strong);padding:6px 9px;border-radius:999px;white-space:nowrap;
+  text-decoration:none;font-size:11px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line-strong);padding:6px 8px;border-radius:999px;white-space:nowrap;
 }
 
 /* ---------- proto banner ---------- */
@@ -66,315 +66,373 @@ a{color:inherit}
     repeating-linear-gradient(135deg, rgba(255,210,30,.10) 0 10px, rgba(255,210,30,.04) 10px 20px),
     rgba(255,210,30,.06);
 }
-.proto-bar .inner{max-width:820px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.proto-bar .inner{max-width:840px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .proto-tag{
-  display:inline-flex;align-items:center;gap:5px;background:var(--yellow);color:#241a00;
-  font-weight:900;font-size:11.5px;padding:3px 8px;border-radius:6px;letter-spacing:-.02em;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;background:var(--yellow);color:#241a00;
+  font-weight:900;font-size:11px;padding:3px 7px;border-radius:6px;letter-spacing:-.02em;white-space:nowrap;
 }
-.proto-bar p{margin:0;font-size:11.5px;color:#f3e6b0;font-weight:600;flex:1;min-width:180px}
+.proto-bar p{margin:0;font-size:11px;color:#f3e6b0;font-weight:600;flex:1;min-width:170px}
 .proto-bar p b{color:var(--yellow)}
 
 /* ---------- layout ---------- */
-main{max-width:820px;margin:0 auto;padding:14px 12px 40px}
-.lede{margin:0 0 12px}
-.lede h1{margin:0 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.03em;font-weight:900}
-.lede h1 small{display:block;font-size:11.5px;color:var(--yellow);font-weight:800;letter-spacing:.02em;margin-bottom:4px}
-.lede p{margin:0;font-size:12.5px;color:var(--muted)}
+main{max-width:840px;margin:0 auto;padding:12px 10px 40px}
+.lede{margin:0 0 10px}
+.lede h1{margin:0 0 6px;font-size:18px;line-height:1.35;letter-spacing:-.03em;font-weight:900}
+.lede h1 small{display:block;font-size:11px;color:var(--yellow);font-weight:800;letter-spacing:.02em;margin-bottom:4px}
+.lede p{margin:0;font-size:12px;color:var(--muted)}
 .lede p b{color:var(--txt)}
 
-/* ---------- step card ---------- */
+/* ---------- cards ---------- */
 .step-card{
   background:linear-gradient(180deg,var(--panel),var(--bg-soft));
   border:1px solid var(--line-strong);border-radius:var(--radius);
-  padding:14px 13px;box-shadow:var(--shadow);margin-bottom:12px;
+  padding:13px 12px;box-shadow:var(--shadow);margin-bottom:11px;
 }
-.step-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.step-head{display:flex;align-items:center;gap:7px;margin-bottom:3px;flex-wrap:wrap}
 .step-num{
-  width:22px;height:22px;border-radius:7px;background:var(--yellow);color:#241a00;
-  display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto;
+  width:21px;height:21px;border-radius:7px;background:var(--yellow);color:#241a00;
+  display:grid;place-items:center;font-size:11.5px;font-weight:900;flex:0 0 auto;
 }
-.step-head h2{margin:0;font-size:15px;font-weight:900;letter-spacing:-.02em}
+.step-head h2{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.02em}
 .step-head .sync{
-  margin-left:auto;font-size:10.5px;font-weight:800;color:var(--green);
+  margin-left:auto;font-size:10px;font-weight:800;color:var(--green);
   border:1px solid rgba(61,220,132,.35);background:rgba(61,220,132,.10);
-  padding:2px 7px;border-radius:999px;white-space:nowrap;
+  padding:2px 6px;border-radius:999px;white-space:nowrap;
 }
-.step-lead{margin:0 0 11px;font-size:11.5px;color:var(--muted);line-height:1.5}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.step-lead{margin:0 0 10px;font-size:11px;color:var(--muted);line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .field{min-width:0}
-.field + .field{margin-top:9px}
+.field + .field{margin-top:8px}
 .grid2 .field + .field,.grid3 .field + .field{margin-top:0}
-.field > label,.flabel{display:block;font-size:11px;font-weight:800;color:#cfd9e8;margin-bottom:4px;letter-spacing:-.01em}
+.field > label,.flabel{display:block;font-size:10.5px;font-weight:800;color:#cfd9e8;margin-bottom:4px;letter-spacing:-.01em}
 .field .opt{color:var(--muted);font-weight:600}
 input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
   width:100%;background:#0a1421;border:1px solid var(--line-strong);color:var(--txt);
-  border-radius:9px;padding:9px 10px;font-size:13px;font-family:inherit;
-  appearance:none;-webkit-appearance:none;min-height:40px;
+  border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;
+  appearance:none;-webkit-appearance:none;min-height:38px;
 }
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.14)}
 input::placeholder,textarea::placeholder{color:#61748c}
-select{background-image:linear-gradient(45deg,transparent 49%,#8fa3bb 50%),linear-gradient(-45deg,transparent 49%,#8fa3bb 50%);background-position:calc(100% - 16px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:26px}
-textarea{min-height:64px;resize:vertical;line-height:1.5}
+select{background-image:linear-gradient(45deg,transparent 49%,#8fa3bb 50%),linear-gradient(-45deg,transparent 49%,#8fa3bb 50%);background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+textarea{min-height:60px;resize:vertical;line-height:1.5}
 
 /* chips */
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{
   border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:#cfd9e8;
-  border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer;
-  display:inline-flex;align-items:center;gap:5px;line-height:1.2;min-height:38px;
+  border-radius:9px;padding:8px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;line-height:1.2;min-height:36px;
 }
 .chip[aria-pressed="true"]{background:linear-gradient(180deg,var(--yellow),var(--yellow-deep));color:#241a00;border-color:transparent;box-shadow:0 6px 16px rgba(255,180,0,.2)}
-.chip small{font-weight:700;opacity:.75;font-size:10px}
 
-/* quantity row */
-.qty-list{display:grid;gap:7px;margin-top:2px}
+/* quantity rows */
+.qty-list{display:grid;gap:6px;margin-top:2px}
 .qty-row{
-  display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);
-  border:1px solid var(--line);border-radius:10px;padding:7px 9px;
+  display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:10px;padding:6px 8px;
 }
-.qty-row .qn{font-size:12px;font-weight:800;flex:1;min-width:0;line-height:1.25}
-.qty-row .qn em{display:block;font-style:normal;font-size:10px;color:var(--muted);font-weight:600}
-.stepper{display:flex;align-items:center;gap:0;flex:0 0 auto;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#0a1421}
-.stepper button{
-  width:32px;height:34px;border:0;background:transparent;color:var(--txt);font-size:17px;font-weight:800;cursor:pointer;line-height:1;
-}
+.qty-row .qn{font-size:11.5px;font-weight:800;flex:1;min-width:0;line-height:1.25}
+.qty-row .qn em{display:block;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600}
+.stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#0a1421;flex:0 0 auto}
+.stepper button{width:30px;height:32px;border:0;background:transparent;color:var(--txt);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
 .stepper button:active{background:rgba(255,210,30,.18)}
 .stepper input{
-  width:42px;height:34px;min-height:0;border:0;border-radius:0;text-align:center;
-  font-size:13px;font-weight:800;padding:0;background:transparent;
+  width:40px;height:32px;min-height:0;border:0;border-radius:0;text-align:center;
+  font-size:12.5px;font-weight:800;padding:0;background:transparent;
 }
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
 /* item select */
-.item-box{margin-top:9px;border-top:1px dashed var(--line);padding-top:10px}
-.item-box > .flabel{margin-bottom:6px}
 .item-opts{display:grid;gap:6px}
 .item-opt{
   display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line-strong);
-  border-radius:10px;padding:9px 10px;cursor:pointer;background:rgba(255,255,255,.02);
+  border-radius:10px;padding:8px 9px;cursor:pointer;background:rgba(255,255,255,.02);
 }
 .item-opt input{position:absolute;opacity:0;pointer-events:none}
 .item-opt .dot{
-  width:16px;height:16px;border-radius:50%;border:2px solid #6b8099;flex:0 0 auto;margin-top:2px;
+  width:15px;height:15px;border-radius:50%;border:2px solid #6b8099;flex:0 0 auto;margin-top:2px;
   display:grid;place-items:center;
 }
-.item-opt .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);transform:scale(0);transition:.15s}
+.item-opt .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow);transform:scale(0);transition:.15s}
 .item-opt[data-on="1"]{border-color:rgba(255,210,30,.7);background:rgba(255,210,30,.08)}
 .item-opt[data-on="1"] .dot{border-color:var(--yellow)}
 .item-opt[data-on="1"] .dot::after{transform:scale(1)}
-.item-opt > span > b{display:block;font-size:12px;font-weight:800;line-height:1.35}
-.item-opt > span > span{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px;font-weight:600}
+.item-opt > span > b{display:block;font-size:11.5px;font-weight:800;line-height:1.35}
+.item-opt > span > span{display:block;font-size:10px;color:var(--muted);line-height:1.45;margin-top:2px;font-weight:600}
 .item-opt > span > span b{color:#cfd9e8;font-weight:800}
 
-/* ---------- tabs (헤더 안에 포함되어 함께 고정됨) ---------- */
+/* warning cards */
+.warns{display:grid;gap:7px;margin-top:9px}
+.wcard{border-radius:11px;padding:9px 10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.025)}
+.wcard h4{margin:0 0 4px;font-size:11px;font-weight:900;display:flex;gap:5px;align-items:center;line-height:1.35}
+.wcard p{margin:0;font-size:10.5px;line-height:1.55;color:#b9c6d6}
+.wcard p + p{margin-top:3px}
+.wcard b{color:#e9eef7}
+.wcard .law{display:inline-block;font-size:9.5px;color:#8fa3bb;font-weight:700;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-top:5px}
+.wcard.ok{border-color:rgba(61,220,132,.4);background:rgba(61,220,132,.07)}
+.wcard.ok h4{color:#8ff0bb}
+.wcard.warn{border-color:rgba(255,122,24,.45);background:rgba(255,122,24,.08)}
+.wcard.warn h4{color:#ffc79b}
+.wcard.info{border-color:rgba(90,169,255,.38);background:rgba(90,169,255,.07)}
+.wcard.info h4{color:#a9d3ff}
+
+/* tabs */
 .tabbar{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  width:calc(100% - 24px);max-width:796px;margin:0 auto 8px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:3px;
+  width:calc(100% - 20px);max-width:820px;margin:0 auto 6px;
   background:rgba(255,255,255,.045);
-  border:1px solid var(--line-strong);border-radius:14px;padding:4px;
+  border:1px solid var(--line-strong);border-radius:13px;padding:4px;
   box-shadow:0 10px 24px rgba(0,0,0,.35);
 }
 .tabbar button{
-  border:0;background:transparent;color:#9fb0c6;border-radius:10px;
-  padding:8px 2px 7px;font-size:11px;font-weight:800;cursor:pointer;line-height:1.25;
-  display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:-.03em;
+  border:0;background:transparent;color:#9fb0c6;border-radius:9px;
+  padding:6px 1px 5px;font-size:9.5px;font-weight:800;cursor:pointer;line-height:1.2;
+  display:flex;flex-direction:column;align-items:center;gap:1px;letter-spacing:-.04em;
 }
-.tabbar button i{font-size:15px;font-style:normal;line-height:1}
+.tabbar button i{font-size:14px;font-style:normal;line-height:1}
 .tabbar button[aria-selected="true"]{
   background:linear-gradient(180deg,var(--yellow),var(--yellow-deep));color:#241a00;
   box-shadow:0 6px 16px rgba(255,180,0,.22);
 }
-.tabbar button .num{font-size:9.5px;opacity:.7;font-weight:900;letter-spacing:0}
 .pane{display:none}
 .pane.is-on{display:block}
-.pane-head{display:flex;align-items:flex-start;gap:8px;margin:2px 2px 9px}
-.pane-head h2{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.03em}
-.pane-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
-.pane-tools{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.pane-head{display:flex;align-items:flex-start;gap:7px;margin:2px 2px 8px}
+.pane-head h2{margin:0;font-size:15px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.pane-head p{margin:3px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+.pane-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
 
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:0;border-radius:10px;padding:11px 14px;font-size:12.5px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:0;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:900;
   cursor:pointer;line-height:1.2;text-decoration:none;letter-spacing:-.02em;
 }
 .btn-primary{background:linear-gradient(180deg,var(--yellow),var(--yellow-deep));color:#241a00;box-shadow:0 8px 20px rgba(255,180,0,.22)}
 .btn-ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line-strong)}
-.btn-sm{padding:9px 11px;font-size:11.5px;border-radius:9px}
+.btn-sm{padding:8px 10px;font-size:11px;border-radius:9px}
 .btn-danger{background:rgba(255,90,90,.12);color:#ffb3b3;border:1px solid rgba(255,90,90,.3)}
 .btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
 
 .hint{
-  font-size:10.5px;color:var(--muted);line-height:1.5;margin:0 0 10px;
-  border-left:2px solid var(--line-strong);padding-left:8px;
+  font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 9px;
+  border-left:2px solid var(--line-strong);padding-left:7px;
 }
 .hint b{color:#cfd9e8}
 
+/* mini summary */
+.minisum{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 0;
+}
+.minisum div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}
+.minisum span{display:block;font-size:9.5px;color:var(--muted);font-weight:700;line-height:1.3}
+.minisum b{display:block;font-size:13px;font-weight:900;letter-spacing:-.03em;margin-top:2px;word-break:break-all}
+.minisum b.pos{color:#8ff0bb}
+.minisum b.neg{color:#ffb3b3}
+
+/* budget */
+.budget-box{border:1px solid rgba(255,210,30,.3);background:rgba(255,210,30,.06);border-radius:12px;padding:10px;margin-top:9px}
+.budget-box .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.budget-box .row input{flex:1;min-width:130px;text-align:right;font-weight:800}
+.budget-box .res{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.budget-box .res div{background:rgba(0,0,0,.25);border-radius:8px;padding:6px 8px}
+.budget-box .res span{display:block;font-size:9.5px;color:#cbbd82;font-weight:700}
+.budget-box .res b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.03em;word-break:break-all}
+.budget-box .act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+
+details.acc{border:1px solid var(--line-strong);border-radius:11px;margin-top:9px;background:rgba(255,255,255,.02)}
+details.acc > summary{cursor:pointer;padding:9px 10px;font-size:11.5px;font-weight:900;list-style:none;display:flex;align-items:center;gap:6px}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary::before{content:"▸";color:var(--yellow);font-size:11px}
+details.acc[open] > summary::before{content:"▾"}
+details.acc .accbody{padding:0 10px 10px}
+
+/* price rows */
+.price-edit{display:grid;gap:5px;margin-top:6px}
+.price-row{display:flex;align-items:center;gap:7px;font-size:11px}
+.price-row label{flex:1;color:var(--muted);font-weight:700;min-width:0}
+.price-row label em{font-style:normal;font-size:9.5px;color:#61748c}
+.price-row input{width:82px;text-align:right;min-height:32px;padding:4px 7px;font-size:11.5px;flex:0 0 auto}
+
+/* misc rows */
+.misc-row{display:grid;grid-template-columns:1.2fr 1.2fr .55fr .55fr 1fr;gap:4px;margin-bottom:5px}
+.misc-row input{min-height:32px;padding:4px 6px;font-size:11px}
+@media(max-width:520px){
+  .misc-row{grid-template-columns:1fr 1fr .6fr .6fr;gap:4px}
+  .misc-row .mprice{grid-column:1 / -1}
+}
+
 /* ---------- A4 sheet ---------- */
-.sheet-scroll{margin:0 0 14px}
+.sheet-scroll{margin:0 0 12px}
 .sheet{
   position:relative;background:#fff;color:#14181f;
   width:100%;max-width:210mm;margin:0 auto;
-  border-radius:10px;padding:16px 13px 12px;
+  border-radius:10px;padding:15px 12px 11px;
   font-size:11.5px;line-height:1.45;letter-spacing:-.01em;
   box-shadow:0 18px 40px rgba(0,0,0,.5);
   overflow:hidden;
 }
 .sheet > *{position:relative;z-index:1}
 .sheet::before{
-  content:"전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001";
+  content:"전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001 · 참고용 초안";
   position:absolute;inset:0;z-index:0;
   display:flex;align-items:center;justify-content:center;
   transform:rotate(-26deg);
-  font-size:20px;font-weight:900;letter-spacing:1px;white-space:nowrap;
+  font-size:19px;font-weight:900;letter-spacing:1px;white-space:nowrap;
   color:rgba(20,24,31,.045);text-align:center;line-height:1.5;
   padding:0 10px;pointer-events:none;
   -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
-.doc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:2px solid #14181f;padding-bottom:6px}
+.doc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:2px solid #14181f;padding-bottom:5px}
 .doc-logo{font-size:11px;font-weight:900;line-height:1.25}
 .doc-logo em{display:block;font-style:normal;font-size:9px;font-weight:700;color:#5a6472}
 .doc-code{font-size:9px;color:#5a6472;text-align:right;font-weight:700;white-space:nowrap}
 .doc-title{
-  margin:10px 0 2px;text-align:center;font-size:20px;font-weight:900;letter-spacing:.16em;
+  margin:9px 0 2px;text-align:center;font-size:19px;font-weight:900;letter-spacing:.16em;
 }
-.doc-sub{margin:0 0 10px;text-align:center;font-size:9.5px;color:#5a6472;font-weight:700;letter-spacing:.04em}
+.doc-sub{margin:0 0 9px;text-align:center;font-size:9.5px;color:#5a6472;font-weight:700;letter-spacing:.04em}
 
 table.tb{width:100%;border-collapse:collapse;table-layout:fixed}
 table.tb th,table.tb td{
-  border:1px solid #b9c1cc;padding:5px 6px;font-size:10.5px;vertical-align:middle;
+  border:1px solid #b9c1cc;padding:5px 5px;font-size:10.5px;vertical-align:middle;
   word-break:keep-all;overflow-wrap:anywhere;
 }
 table.tb th{background:#eef1f5;font-weight:800;text-align:left;color:#28313d}
 table.tb td.tc{text-align:center}
-table.info th{width:26%;white-space:nowrap}
-table.info th br{display:none}
-.sec{margin:11px 0 4px;font-size:10.5px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
+table.info th{width:25%;white-space:nowrap}
+.sec{margin:10px 0 4px;font-size:10.5px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
 .sec::before{content:"";width:3px;height:11px;background:#14181f;border-radius:1px;display:inline-block}
-table.equip th{text-align:center;white-space:nowrap}
+table.equip th{text-align:center;white-space:nowrap;font-size:9.5px}
 table.equip th:first-child{white-space:normal}
-.numline{color:#8f98a6;letter-spacing:2px;font-size:9.5px}
-table.equip td{text-align:center}
+table.equip td{text-align:center;font-size:9.8px}
 table.equip td.l{text-align:left}
-.blank-line{color:#8f98a6;font-size:9.5px;letter-spacing:0}
 .memo-box{
-  border:1px solid #b9c1cc;min-height:52px;padding:6px 7px;font-size:10.5px;
+  border:1px solid #b9c1cc;min-height:48px;padding:5px 7px;font-size:10.5px;
   white-space:pre-wrap;line-height:1.55;background:#fff;
 }
 .memo-box .ph{color:#aab2be}
 table.sign th{text-align:center;background:#eef1f5;font-size:9.5px}
-table.sign td{height:54px;text-align:center;vertical-align:bottom;padding-bottom:7px;font-size:9px;color:#28313d}
+table.sign td{height:50px;text-align:center;vertical-align:bottom;padding-bottom:6px;font-size:9px;color:#28313d}
 table.sign td .si{display:block;margin-top:auto;font-size:8.5px;color:#7b8492}
-.sign-role{font-size:9.5px;font-weight:800;color:#28313d;text-align:center;padding:4px 2px;border-right:1px solid #b9c1cc;background:#f7f8fa}
 .doc-foot{
-  margin-top:10px;border-top:1px solid #b9c1cc;padding-top:5px;
-  display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;
+  margin-top:9px;border-top:1px solid #b9c1cc;padding-top:5px;
+  display:flex;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;
   font-size:8.5px;color:#4c5665;font-weight:700;line-height:1.4;
 }
 .doc-foot span{white-space:nowrap}
-.doc-caution{margin:4px 0 0;font-size:8px;color:#7b8492;line-height:1.45}
+.doc-caution{margin:4px 0 0;font-size:7.8px;color:#7b8492;line-height:1.45}
 
 /* photo sheet */
-.ph-info{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;border:1px solid #b9c1cc;padding:5px 7px;margin-bottom:8px;background:#f7f8fa}
+.ph-info{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;border:1px solid #b9c1cc;padding:5px 7px;margin-bottom:7px;background:#f7f8fa}
 .ph-info span b{font-weight:800}
-.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.ph{
-  border:1px solid #b9c1cc;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;background:#fff;
-}
-.ph-frame{position:relative;background:#f2f4f7;height:104px;display:grid;place-items:center;overflow:hidden}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ph{border:1px solid #b9c1cc;border-radius:2px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.ph-frame{position:relative;background:#eef1f5;height:99px;display:grid;place-items:center;overflow:hidden}
 .ph-frame img{width:100%;height:100%;object-fit:cover}
-.ph-frame .empty{font-size:9.5px;color:#98a2b0;font-weight:700;text-align:center;line-height:1.4;padding:6px}
-.ph-cap{padding:4px 5px 5px;border-top:1px solid #d5dae1;font-size:9px;line-height:1.45}
-.ph-cap .r1{font-weight:900;font-size:9.5px;color:#14181f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ph-cap .r2{display:flex;gap:4px;align-items:center;color:#4c5665;font-weight:700;flex-wrap:nowrap}
-.ph-cap .r3{color:#4c5665;font-weight:700;display:flex;gap:3px;align-items:center;white-space:nowrap}
+.ph-frame .empty{font-size:9px;color:#8d97a5;font-weight:700;text-align:center;line-height:1.45;padding:6px}
+.ph-frame .empty b{display:block;font-size:10px;color:#5a6472;margin-bottom:2px}
+.ph-tag{position:absolute;left:3px;top:3px;background:rgba(20,24,31,.72);color:#fff;font-size:7.5px;font-weight:800;padding:1px 4px;border-radius:2px;letter-spacing:-.02em}
+.ph-btns{position:absolute;right:3px;bottom:3px;display:flex;gap:3px}
+.ph-btns button{border:0;background:rgba(20,24,31,.72);color:#fff;font-size:7.5px;font-weight:800;padding:2px 5px;border-radius:3px;cursor:pointer}
+.ph-cap{padding:4px 5px 4px;border-top:1px solid #d5dae1;font-size:9px;line-height:1.45}
+.ph-cap .r1{font-weight:900;font-size:9.3px;color:#14181f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-cap .r2{display:flex;gap:3px;align-items:center;color:#4c5665;font-weight:700}
+.ph-cap .r3{color:#4c5665;font-weight:700;display:flex;gap:2px;align-items:center}
 .ph-cap input,.ph-cap select{
   border:0;border-bottom:1px dotted #b9c1cc;border-radius:0;background:transparent;color:#14181f;
-  font-size:9px;padding:1px 1px;min-height:0;height:16px;font-weight:700;width:100%;
+  font-size:8.6px;padding:1px 1px;min-height:0;height:15px;font-weight:700;width:100%;
 }
 .ph-cap input:focus,.ph-cap select:focus{box-shadow:none;border-bottom-color:#14181f}
 .ph-cap select{padding-right:0;background-image:none;text-align:left}
-.ph-cap .r2 input{width:74px;flex:0 0 auto}
-.ph-cap .r2 select{width:auto;flex:1;min-width:52px}
-.ph-upload{border:1px dashed #9aa4b2;border-radius:4px;background:#fafbfc;padding:9px;text-align:center;font-size:9.5px;color:#7b8492;font-weight:700}
+.ph-cap .r2 input{width:70px;flex:0 0 auto}
+.ph-cap .r2 select{width:auto;flex:1;min-width:48px}
 
-/* checklist */
-.chk-list{display:grid;gap:6px;margin-top:2px}
+/* checklist live */
+.chk-list{display:grid;gap:5px;margin-top:2px}
 .chk{
-  display:flex;gap:8px;align-items:flex-start;font-size:11px;border:1px solid var(--line);
-  border-radius:9px;padding:8px 9px;background:rgba(255,255,255,.02);cursor:pointer;line-height:1.45;
+  display:flex;gap:7px;align-items:flex-start;font-size:11px;border:1px solid var(--line);
+  border-radius:9px;padding:7px 8px;background:rgba(255,255,255,.02);cursor:pointer;line-height:1.45;
 }
 .chk input{position:absolute;opacity:0;pointer-events:none}
 .chk .bx{
-  width:17px;height:17px;border:1.5px solid #6b8099;border-radius:4px;flex:0 0 auto;margin-top:1px;
-  display:grid;place-items:center;font-size:11px;font-weight:900;color:#241a00;line-height:1;
+  width:16px;height:16px;border:1.5px solid #6b8099;border-radius:4px;flex:0 0 auto;margin-top:1px;
+  display:grid;place-items:center;font-size:10px;font-weight:900;color:#241a00;line-height:1;
 }
 .chk b{font-weight:800;color:var(--txt)}
-.chk small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:1px}
+.chk small{display:block;color:var(--muted);font-size:9.5px;font-weight:600;margin-top:1px}
+.chk small b{color:#cfd9e8}
 .chk[data-on="1"]{border-color:rgba(61,220,132,.5);background:rgba(61,220,132,.07)}
 .chk[data-on="1"] .bx{background:var(--green);border-color:var(--green)}
 .chk[data-on="1"] .bx::after{content:"✓"}
+.progress{height:7px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin:6px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--yellow),var(--green));width:0;transition:width .25s}
+.progress-label{font-size:10.5px;color:var(--muted);font-weight:700;margin:0 0 2px}
 
 /* sheet checklist (print) */
 .pchk{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:2px 0 0;padding:0;list-style:none}
-.pchk li{display:flex;gap:5px;font-size:9px;align-items:flex-start;line-height:1.4;color:#28313d}
+.pchk li{display:flex;gap:5px;font-size:8.8px;align-items:flex-start;line-height:1.4;color:#28313d}
 .pchk .cb{
   width:10px;height:10px;border:1px solid #14181f;flex:0 0 auto;margin-top:1px;display:grid;place-items:center;
   font-size:8px;font-weight:900;line-height:1;border-radius:1px;
 }
 .pchk li[data-on="1"] .cb{background:#14181f;color:#fff}
 .pchk li[data-on="1"] .cb::after{content:"✓"}
+ul.plain{margin:0;padding-left:14px;font-size:9px;line-height:1.5;color:#28313d}
+ul.plain li + li{margin-top:1px}
 
-/* money */
-.money-tb td,.money-tb th{font-variant-numeric:tabular-nums;padding:5px 3px;font-size:10px;letter-spacing:-.03em}
-.money-tb th{padding:5px 3px}
-.money-tb td.l{text-align:left;white-space:normal;line-height:1.35}
+/* sheet money */
+.money-tb td,.money-tb th{font-variant-numeric:tabular-nums;padding:4px 3px;font-size:9.6px;letter-spacing:-.03em}
+.money-tb th{padding:4px 2px;text-align:center;font-size:9px}
+.money-tb td.l{text-align:left;white-space:normal;line-height:1.3}
+.money-tb td.c{text-align:center}
 .money-tb td.num{text-align:right;white-space:nowrap;font-weight:700}
-.money-tb tr.sum th{background:#e3e8ee}
-.money-tb tr.total th,.money-tb tr.total td{background:#14181f;color:#fff;font-weight:900;font-size:10.5px;border-color:#14181f;letter-spacing:-.04em}
-.price-edit{display:grid;gap:6px;margin-top:8px}
-.price-row{display:flex;align-items:center;gap:8px;font-size:11.5px}
-.price-row label{flex:1;color:var(--muted);font-weight:700}
-.price-row input{width:78px;text-align:right;min-height:34px;padding:5px 8px;font-size:12px}
-
-/* guide cards */
-.guide{display:grid;gap:8px;margin:0 0 12px}
-.gcard{
-  border:1px solid var(--line-strong);border-radius:12px;padding:11px 12px;
-  background:rgba(255,255,255,.025);
+.money-tb tr.sum th{background:#e3e8ee;text-align:right}
+.money-tb tr.total th,.money-tb tr.total td{background:#14181f;color:#fff;font-weight:900;font-size:10px;border-color:#14181f;letter-spacing:-.04em}
+.money-tb input{
+  width:100%;border:0;border-bottom:1px dotted #c2c8d2;border-radius:0;background:transparent;color:#14181f;
+  font-size:9.6px;padding:1px 2px;min-height:0;height:19px;text-align:right;font-weight:700;
 }
-.gcard h3{margin:0 0 5px;font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px;letter-spacing:-.02em}
-.gcard p{margin:0;font-size:11px;color:#b9c6d6;line-height:1.6}
+.money-tb input:focus{box-shadow:none;border-bottom-color:#14181f}
+.money-tb td.c input{text-align:center}
+.pneg{font-size:8.6px;color:#5a6472;line-height:1.4;margin:3px 0 0}
+
+/* guide */
+.guide{display:grid;gap:7px;margin:0 0 11px}
+.gcard{border:1px solid var(--line-strong);border-radius:12px;padding:10px 11px;background:rgba(255,255,255,.025)}
+.gcard h3{margin:0 0 4px;font-size:11.5px;font-weight:900;display:flex;align-items:center;gap:5px;letter-spacing:-.02em;line-height:1.35}
+.gcard p{margin:0;font-size:10.5px;color:#b9c6d6;line-height:1.6}
 .gcard p + p{margin-top:4px}
-.gcard .law{display:inline-block;font-size:10px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-top:5px}
-.gcard.warn{border-color:rgba(255,122,24,.4);background:rgba(255,122,24,.07)}
-.gcard.warn h3{color:#ffc79b}
-.gcard.ok{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.06)}
-.gcard.ok h3{color:#8ff0bb}
+.gcard .law{display:inline-block;font-size:9.5px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-top:5px}
 
 /* footer */
-.foot{
-  margin-top:18px;border-top:1px solid var(--line);padding-top:14px;
-  display:flex;gap:8px;flex-wrap:wrap;
-}
+.foot{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:flex;gap:7px;flex-wrap:wrap}
 .foot a{text-decoration:none}
-.foot .btn{flex:1;min-width:140px;white-space:nowrap;font-size:12px;padding:12px 8px}
-.biz{margin:12px 0 0;font-size:10.5px;color:#6f819a;line-height:1.6}
+.foot .btn{flex:1;min-width:140px;white-space:nowrap;font-size:11.5px;padding:11px 8px}
+.biz{margin:10px 0 0;font-size:10px;color:#6f819a;line-height:1.6}
 .biz b{color:#a9b8ca}
 
-/* sheet 내부 입력칸 (서명란 등) */
-.sheet input[type=text],.sheet input[type=date],.sheet select,.sheet textarea{
+/* sheet internal inputs */
+.sheet input[type=text],.sheet input[type=date],.sheet input[type=time],.sheet select,.sheet textarea{
   background:#fff;border:0;border-bottom:1px dotted #c2c8d2;border-radius:0;
-  color:#14181f;font-size:10.5px;padding:2px 3px;min-height:0;height:22px;font-weight:600;
+  color:#14181f;font-size:10px;padding:1px 3px;min-height:0;height:20px;font-weight:600;
 }
-.sheet input[type=text]:focus,.sheet input[type=date]:focus,.sheet select:focus{border-bottom-color:#14181f;box-shadow:none}
-table.attend-tb td{padding:2px 3px;height:24px}
-table.attend-tb td.tc{color:#7b8492;font-weight:700;font-size:9.5px}
+.sheet input:focus,.sheet select:focus{border-bottom-color:#14181f;box-shadow:none}
+table.attend-tb td{padding:2px 3px;height:23px}
+table.attend-tb td.tc{color:#7b8492;font-weight:700;font-size:9.2px}
 table.attend-tb th{text-align:center;white-space:nowrap}
+.save-note{font-size:9.5px;color:#6f819a;margin:0 0 8px;text-align:right}
 
-.print-only{display:none}
-@media print{
-  .sheet input[type=text],.sheet input[type=date],.sheet select{border-bottom:0!important}
+@media(max-width:430px){
+  .sheet{padding:12px 8px 9px;border-radius:6px}
+  .sheet::before{font-size:13px}
+  table.tb th,table.tb td{padding:3px 2px;font-size:8.8px}
+  .money-tb td,.money-tb th{font-size:8.2px;padding:3px 1px}
+  .money-tb th{font-size:7.6px}
+  .money-tb input{font-size:8.2px;height:17px}
+  .doc-title{font-size:15px;letter-spacing:.1em}
+  .ph-frame{height:76px}
+  .minisum b{font-size:11.5px}
+  .budget-box .res b{font-size:11.5px}
 }
 
 /* ================= 인쇄 (A4) ================= */
@@ -382,38 +440,43 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   @page{size:A4 portrait;margin:0}
   html,body{background:#fff!important;color:#000}
   body{font-size:10pt}
-  .app-header,.proto-bar,.lede,.step-card,.tabbar,
-  .pane-head,.pane-tools,.hint,.foot,.biz,.guide,.chk-list,.price-edit,
-  .noprint,header.app-header{display:none!important}
+  .app-header,.proto-bar,.lede,.step-card,.tabbar,.save-note,
+  .pane-head,.pane-tools,.hint,.foot,.biz,.guide,.chk-list,.price-edit,.progress,.progress-label,
+  .noprint{display:none!important}
   main{max-width:none;margin:0;padding:0}
   .pane{display:none!important}
   .pane.is-print{display:block!important}
-  .sheet-scroll{margin:0}
+  .sheet-scroll{margin:0;overflow:visible}
   .sheet{
-    width:210mm;max-width:none;min-height:0;margin:0;padding:13mm 12mm 10mm;
+    width:210mm;max-width:none;min-height:0;margin:0;padding:12mm 11mm 9mm;
     border-radius:0;box-shadow:none;overflow:visible;
-    font-size:9.6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+    font-size:9.4pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+    page-break-after:always;break-after:page;
   }
-  .sheet::before{font-size:24pt;color:rgba(0,0,0,.032)}
-  .doc-title{font-size:19pt;margin-top:10mm}
+  .pane.is-print .sheet:last-of-type{page-break-after:auto;break-after:auto}
+  .sheet::before{font-size:23pt;color:rgba(0,0,0,.03)}
+  .doc-title{font-size:17pt;margin-top:8mm}
   .doc-sub{font-size:8pt}
-  table.tb th,table.tb td{font-size:8.4pt;padding:2.8mm 2mm}
-  .sec{font-size:8.6pt;margin-top:5mm}
-  .memo-box{min-height:30mm;font-size:8.4pt}
-  table.sign td{height:26mm}
+  table.tb th,table.tb td{font-size:8.2pt;padding:2.4mm 1.8mm}
+  .sec{font-size:8.4pt;margin-top:4.5mm}
+  .memo-box{min-height:26mm;font-size:8.2pt}
+  table.sign td{height:24mm}
   .ph-info{font-size:8pt}
   .ph-grid{gap:4mm}
-  .ph-frame{height:74mm}
-  .ph-cap{font-size:7.6pt;padding:1.4mm 1.8mm}
-  .ph-cap .r1{font-size:8pt}
-  .ph-cap input,.ph-cap select{font-size:7.6pt;border-bottom:1px dotted #b9c1cc;height:auto;color:#14181f}
-  .ph-cap .r2 input{width:21mm}
+  .ph-frame{height:68mm}
+  .ph-cap{font-size:7.4pt;padding:1.2mm 1.6mm}
+  .ph-cap .r1{font-size:7.8pt}
+  .ph-cap input,.ph-cap select{font-size:7.4pt;border-bottom:1px dotted #b9c1cc;height:auto;color:#14181f}
+  .ph-cap .r2 input{width:20mm}
   .pchk{grid-template-columns:1fr 1fr;gap:1mm 6mm}
-  .pchk li{font-size:8pt}
-  .money-tb td,.money-tb th{font-size:8.4pt}
-  .doc-foot{font-size:7pt}
-  .doc-caution{font-size:6.6pt}
+  .pchk li{font-size:7.8pt}
+  .money-tb td,.money-tb th{font-size:8pt;padding:1.8mm 1.2mm}
+  .money-tb th{font-size:7.6pt}
+  .money-tb input{font-size:8pt;height:auto}
+  .doc-foot{font-size:6.8pt}
+  .doc-caution{font-size:6.4pt}
   input,select,textarea{background:#fff!important;color:#14181f!important}
+  input[type=text],input[type=date],input[type=time],.sheet select,.money-tb input,.ph-cap input,.ph-cap select{border-bottom:0!important}
 }
 </style>
 </head>
@@ -428,150 +491,381 @@ table.attend-tb th{text-align:center;white-space:nowrap}
 
 <header class="app-header">
   <div class="inner">
-    <div class="brand"><b>전국 도로차단 서비스</b><span>공무팀 준공·정산 서류 도우미 (시안)</span></div>
+    <div class="brand"><b>전국 도로차단 서비스</b><span>산안비 정산 계산기 + 공무팀 서류 5종 (시안)</span></div>
     <div class="hd-right">
       <a class="hd-back" href="index.html">메인</a>
       <a class="hd-call" href="tel:01041890001">📞 010-4189-0001</a>
     </div>
   </div>
-  <!-- ================= 탭 (헤더와 함께 상단 고정) ================= -->
-  <div class="tabbar" role="tablist" aria-label="준공 서류 종류">
-    <button type="button" role="tab" id="tab1" aria-controls="pane1" aria-selected="true"><i>📋</i><span class="num">탭1</span>작업확인서</button>
-    <button type="button" role="tab" id="tab2" aria-controls="pane2" aria-selected="false"><i>📷</i><span class="num">탭2</span>사진대지</button>
-    <button type="button" role="tab" id="tab3" aria-controls="pane3" aria-selected="false"><i>🦺</i><span class="num">탭3</span>TBM 일지</button>
-    <button type="button" role="tab" id="tab4" aria-controls="pane4" aria-selected="false"><i>🧾</i><span class="num">탭4</span>정산·체크</button>
+  <div class="tabbar" role="tablist" aria-label="계산기와 서류 종류">
+    <button type="button" role="tab" id="tab0" aria-controls="pane0" aria-selected="true"><i>🧮</i>계산기</button>
+    <button type="button" role="tab" id="tab1" aria-controls="pane1" aria-selected="false"><i>🧾</i>정산서</button>
+    <button type="button" role="tab" id="tab2" aria-controls="pane2" aria-selected="false"><i>📋</i>작업확인</button>
+    <button type="button" role="tab" id="tab3" aria-controls="pane3" aria-selected="false"><i>📷</i>사진대지</button>
+    <button type="button" role="tab" id="tab4" aria-controls="pane4" aria-selected="false"><i>🦺</i>TBM</button>
+    <button type="button" role="tab" id="tab5" aria-controls="pane5" aria-selected="false"><i>✅</i>체크</button>
   </div>
 </header>
 
 <main>
   <div class="lede">
-    <h1><small>공무팀 준공·정산 서류 원클릭 생성기</small>현장 정보 한 번만 입력하면<br>서류 4종이 A4로 바로 나옵니다</h1>
-    <p>작업확인서 · 사진대지 · TBM 일지 · 정산 내역서가 같은 <b>현장명·날짜·투입 내역</b>으로 자동 통일됩니다.</p>
+    <h1><small>비목부터 구분하는 공무팀 서류 도우미</small>비목·예산·투입만 정하면<br>서류 5종이 A4로 한 번에 나옵니다</h1>
+    <p>정산 내역서 · 작업확인서 · 사진대지 · TBM 일지 · 준공 체크리스트가 같은 <b>현장명·날짜·일수·투입 내역</b>으로 자동 통일됩니다.</p>
   </div>
 
-  <!-- ================= STEP 1 공통 현장 정보 ================= -->
-  <section class="step-card" id="step1" aria-labelledby="step1-title">
-    <div class="step-head">
-      <span class="step-num">1</span>
-      <h2 id="step1-title">현장 정보 입력</h2>
-      <span class="sync">↓ 4종 서류 자동 반영</span>
-    </div>
-    <p class="step-lead">여기 값이 아래 4개 서류에 <b>전부 동일하게</b> 들어갑니다. 서류마다 날짜·현장명이 어긋나면 감액 사유가 되니, 한 번만 입력하세요.</p>
-
-    <div class="field">
-      <label for="fSite">현장명 (공사명)</label>
-      <input type="text" id="fSite" placeholder="예) 국도 21호선 익산~군산 확장공사 3공구" autocomplete="off" maxlength="70">
+  <!-- ============================================================
+       PANE 0 — 산안비·통행안전 정산 계산기 (마스터)
+       ============================================================ -->
+  <section class="pane is-on" id="pane0" role="tabpanel" aria-labelledby="tab0">
+    <div class="pane-head">
+      <div>
+        <h2>🧮 산안비·통행안전 정산 계산기</h2>
+        <p>여기서 정한 현장 정보·비목·투입 내역·단가가 아래 서류 5종에 그대로 들어갑니다.</p>
+      </div>
     </div>
 
-    <div class="grid2" style="margin-top:9px">
+    <!-- 1. 현장 정보 -->
+    <div class="step-card">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h2>현장 정보</h2>
+        <span class="sync">↓ 5종 서류 자동 반영</span>
+      </div>
+      <p class="step-lead">서류마다 날짜·현장명이 어긋나면 그 자체가 감액 사유입니다. <b>한 번만</b> 입력하세요.</p>
+
       <div class="field">
-        <label for="fDate">작업일자</label>
-        <input type="date" id="fDate">
+        <label for="fSite">현장명 (공사명)</label>
+        <input type="text" id="fSite" placeholder="예) 국도 21호선 익산~군산 확장공사 3공구" autocomplete="off" maxlength="70">
       </div>
-      <div class="field">
-        <label for="fClient">원청 · 발주처 <span class="opt">(선택)</span></label>
-        <input type="text" id="fClient" list="clientList" placeholder="예) 한국도로공사" autocomplete="off" maxlength="40">
-        <datalist id="clientList">
-          <option value="한국도로공사"></option>
-          <option value="국토교통부 익산지방국토관리청"></option>
-          <option value="국토교통부 서울지방국토관리청"></option>
-          <option value="국토교통부 원주지방국토관리청"></option>
-          <option value="전북특별자치도 도로관리사업소"></option>
-          <option value="익산시청"></option>
-          <option value="군산시청"></option>
-        </datalist>
+
+      <div class="grid3" style="margin-top:8px">
+        <div class="field">
+          <label for="fDate">작업 시작일</label>
+          <input type="date" id="fDate">
+        </div>
+        <div class="field">
+          <label for="fDays">작업 일수</label>
+          <input type="number" id="fDays" value="1" min="1" max="90" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="fNight">주·야간</label>
+          <select id="fNight">
+            <option value="0">☀️ 주간</option>
+            <option value="1">🌙 야간</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px">
+        <div class="field">
+          <label for="fClient">발주처 <span class="opt">(선택)</span></label>
+          <input type="text" id="fClient" list="clientList" placeholder="예) 한국도로공사" autocomplete="off" maxlength="40">
+          <datalist id="clientList">
+            <option value="한국도로공사"></option>
+            <option value="국토교통부 익산지방국토관리청"></option>
+            <option value="국토교통부 서울지방국토관리청"></option>
+            <option value="전북특별자치도 도로관리사업소"></option>
+            <option value="익산시청"></option>
+            <option value="군산시청"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="fContractor">시공사 <span class="opt">(원도급)</span></label>
+          <input type="text" id="fContractor" placeholder="예) ○○건설(주)" autocomplete="off" maxlength="40">
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px">
+        <div class="field">
+          <label for="fRoute">노선</label>
+          <input type="text" id="fRoute" placeholder="예) 국도21호선" autocomplete="off" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="fChain">이정표 <span class="opt">(No.)</span></label>
+          <input type="text" id="fChain" placeholder="예) 12+300 ~ 13+100" autocomplete="off" maxlength="30">
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px">
+        <div class="field">
+          <label for="fStart">작업 시작</label>
+          <input type="time" id="fStart" value="09:00">
+        </div>
+        <div class="field">
+          <label for="fEnd">작업 종료</label>
+          <input type="time" id="fEnd" value="18:00">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:8px">
+        <label for="fLanes">작업 구간 (차로·위치)</label>
+        <input type="text" id="fLanes" placeholder="예) 2차로 부분통제" autocomplete="off" maxlength="40" value="2차로 부분통제">
+      </div>
+
+      <div class="field" style="margin-top:8px">
+        <label for="fMemo">특이사항 <span class="opt">(작업확인서·TBM에 들어갑니다)</span></label>
+        <textarea id="fMemo" placeholder="예) 우천으로 14:00~15:00 작업 중단 / 인근 민원 1건 대응"></textarea>
       </div>
     </div>
 
-    <div class="grid2" style="margin-top:9px">
-      <div class="field">
-        <label for="fStart">작업 시작</label>
-        <input type="time" id="fStart" value="09:00">
+    <!-- 2. 비목 -->
+    <div class="step-card">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>비목 구분</h2>
+        <span class="sync">⚠️ 이게 틀리면 정산이 통째로 깎입니다</span>
       </div>
-      <div class="field">
-        <label for="fEnd">작업 종료</label>
-        <input type="time" id="fEnd" value="18:00">
-      </div>
-    </div>
+      <p class="step-lead">같은 TMA·같은 신호수라도 <b>누구를 지키는 시설인지</b>로 비목이 갈립니다. 먼저 정하고 서류를 뽑으세요.</p>
 
-    <div class="field" style="margin-top:10px">
-      <span class="flabel">작업 구간 (주·야간 · 차로)</span>
-      <div class="chips" id="fDayGroup" role="group" aria-label="주간 야간 선택">
-        <button type="button" class="chip" data-day="1" aria-pressed="true">☀️ 주간</button>
-        <button type="button" class="chip" data-day="0" aria-pressed="false">🌙 야간</button>
-      </div>
-      <input type="text" id="fLanes" placeholder="예) 2차로 부분통제" autocomplete="off" maxlength="40" style="margin-top:6px" value="2차로 부분통제">
-    </div>
-
-    <div class="field" style="margin-top:10px">
-      <span class="flabel">투입 내역</span>
-      <div class="qty-list">
-        <div class="qty-row">
-          <span class="qn">TMA 1종<em>충격완화시설 1종</em></span>
-          <div class="stepper"><button type="button" data-step="-1" data-for="fTma1" aria-label="TMA1 감소">−</button><input type="number" id="fTma1" value="1" min="0" max="9" inputmode="numeric"><button type="button" data-step="1" data-for="fTma1" aria-label="TMA1 증가">+</button></div>
-        </div>
-        <div class="qty-row">
-          <span class="qn">TMA 2종<em>충격완화시설 2종</em></span>
-          <div class="stepper"><button type="button" data-step="-1" data-for="fTma2" aria-label="TMA2 감소">−</button><input type="number" id="fTma2" value="0" min="0" max="9" inputmode="numeric"><button type="button" data-step="1" data-for="fTma2" aria-label="TMA2 증가">+</button></div>
-        </div>
-        <div class="qty-row">
-          <span class="qn">TMA 3종<em>충격완화시설 3종</em></span>
-          <div class="stepper"><button type="button" data-step="-1" data-for="fTma3" aria-label="TMA3 감소">−</button><input type="number" id="fTma3" value="0" min="0" max="9" inputmode="numeric"><button type="button" data-step="1" data-for="fTma3" aria-label="TMA3 증가">+</button></div>
-        </div>
-        <div class="qty-row">
-          <span class="qn">PLCS<em>이동식 속도제한 표지</em></span>
-          <div class="stepper"><button type="button" data-step="-1" data-for="fPlcs" aria-label="PLCS 감소">−</button><input type="number" id="fPlcs" value="0" min="0" max="9" inputmode="numeric"><button type="button" data-step="1" data-for="fPlcs" aria-label="PLCS 증가">+</button></div>
-        </div>
-        <div class="qty-row">
-          <span class="qn">신호수 인원<em>1인 기준 검지</em></span>
-          <div class="stepper"><button type="button" data-step="-1" data-for="fSignal" aria-label="신호수 감소">−</button><input type="number" id="fSignal" value="2" min="0" max="20" inputmode="numeric"><button type="button" data-step="1" data-for="fSignal" aria-label="신호수 증가">+</button></div>
-        </div>
-        <div class="qty-row">
-          <span class="qn">라바콘 수량<em>도류화 간격 기준 설치</em></span>
-          <div class="stepper"><button type="button" data-step="-10" data-for="fCone" aria-label="라바콘 10개 감소">−</button><input type="number" id="fCone" value="40" min="0" max="500" step="10" inputmode="numeric"><button type="button" data-step="10" data-for="fCone" aria-label="라바콘 10개 증가">+</button></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="item-box">
-      <span class="flabel">비목 구분 <span class="opt">— 이게 틀리면 정산이 통째로 깎입니다</span></span>
       <div class="item-opts" id="fItemGroup" role="radiogroup" aria-label="비목 구분">
         <label class="item-opt" data-on="1">
           <input type="radio" name="fItem" value="gunjin" checked>
           <span class="dot"></span>
           <span>
             <b>건진법 통행안전관리대책 (외부 도로차단)</b>
-            <span>공사장 주변 도로 차로 통제 — TMA·라바콘·외부 신호수. 발주처 <b>안전관리비</b>로 정산.</span>
+            <span>공사장 <b>주변 도로</b>의 차로 통제 — TMA·라바콘·외부 신호수. 발주처 <b>안전관리비</b> §60①4로 정산.</span>
           </span>
         </label>
         <label class="item-opt" data-on="0">
           <input type="radio" name="fItem" value="asan">
           <span class="dot"></span>
           <span>
-            <b>산안비 (현장 내 유도·안전시설)</b>
-            <span>현장 내부 장비 유도·보호구·교육. <b>산업안전보건관리비</b>로 정산.</span>
+            <b>산업안전보건관리비 (현장 안 근로자 보호)</b>
+            <span>장비유도원·보호구·TBM·내부 안전시설. <b>산안비</b>로 정산. 도로 통제용 시설은 못 넣습니다.</span>
+          </span>
+        </label>
+        <label class="item-opt" data-on="0">
+          <input type="radio" name="fItem" value="mix">
+          <span class="dot"></span>
+          <span>
+            <b>혼합 · 일반 도급 (비목 분리 발행)</b>
+            <span>외부 통제 + 내부 유도를 한 현장에서 같이. <b>견적서를 비목별 2장</b>으로 나눠 발행합니다.</span>
           </span>
         </label>
       </div>
+
+      <div class="warns" id="warnBox"></div>
     </div>
+
+    <!-- 3. 예산 -->
+    <div class="step-card">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h2>예산 · 역산</h2>
+        <span class="sync">발주처 배정액에 맞추기</span>
+      </div>
+      <p class="step-lead">“예산이 얼마인데 그 안에서 맞춰 달라”는 요청은 <b>예산 총액을 넣고 역산</b>하면 끝납니다.</p>
+
+      <details class="acc">
+        <summary>산안비 계상액 자동 산출 (공사 종류 × 대상액)</summary>
+        <div class="accbody">
+          <p class="hint" style="margin-top:0">고용노동부고시 제2025-11호 별표1 요율. <b>대상액</b> = 직접재료비+간접재료비+직접노무비(경비·일반관리비·이윤 제외). 모르면 총공사금액의 <b>70%</b>를 넣으세요.</p>
+          <div class="grid2">
+            <div class="field">
+              <label for="bType">공사 종류</label>
+              <select id="bType">
+                <option value="civil">토목공사</option>
+                <option value="build">건축공사</option>
+                <option value="heavy">중건설공사</option>
+                <option value="special">특수건설공사</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bBase">대상액 (원)</label>
+              <input type="number" id="bBase" placeholder="예) 700000000" inputmode="numeric" min="0" step="1000000">
+            </div>
+          </div>
+          <div class="minisum" style="grid-template-columns:1fr 1fr">
+            <div><span>산안비 계상액 (VAT 별도)</span><b id="bCalc">—</b></div>
+            <div><span>적용 요율</span><b id="bRate" style="font-size:11px">—</b></div>
+          </div>
+          <p class="hint" style="margin:8px 0 0">⚠️ 계상액은 <b>그 현장 전체</b>의 산안비입니다. 도로차단 몫은 그중 통행안전·안전시설 항목에 배정된 금액이니, 발주처 안전관리계획서의 <b>배정액</b>을 예산란에 넣으세요.</p>
+          <div class="act" style="display:flex;gap:6px;margin-top:7px">
+            <button type="button" class="btn btn-ghost btn-sm" id="bUse" disabled>이 계상액을 예산란에 넣기</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="budget-box">
+        <div class="row">
+          <label for="fBudget" style="font-size:11px;font-weight:800;color:#f3e6b0;flex:0 0 auto">예산 총액 (VAT 포함)</label>
+          <input type="number" id="fBudget" placeholder="예) 12000000" inputmode="numeric" min="0" step="10000">
+          <button type="button" class="btn btn-ghost btn-sm" id="fBudgetClear">지우기</button>
+        </div>
+        <div class="res">
+          <div><span>공급가액 (총액 ÷ 1.1)</span><b id="bSupply">—</b></div>
+          <div><span>부가세 (역산)</span><b id="bVat">—</b></div>
+        </div>
+        <div class="act">
+          <button type="button" class="btn btn-ghost btn-sm" id="bFit" disabled>예산에 맞춰 일수 맞추기</button>
+          <span id="bFitNote" style="font-size:9.5px;color:#cbbd82;align-self:center"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 투입 내역 -->
+    <div class="step-card">
+      <div class="step-head">
+        <span class="step-num">4</span>
+        <h2>투입 내역 (수량)</h2>
+        <span class="sync">1일 기준 입력</span>
+      </div>
+      <p class="step-lead">수량은 <b>1일 투입량</b>으로 넣으세요. 일수(위 1번)를 곱해 <b>대·일 / 인·일</b>로 정산서에 자동 환산됩니다.</p>
+
+      <div class="qty-list" id="qtyList"></div>
+
+      <div class="field" style="margin-top:10px">
+        <span class="flabel">기타 품목 <span class="opt">(싸인카·야간 벌룬·현수막 등 직접 입력)</span></span>
+        <div id="miscList"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="miscAdd" style="margin-top:4px">＋ 품목 추가</button>
+      </div>
+    </div>
+
+    <!-- 5. 단가 -->
+    <div class="step-card">
+      <div class="step-head">
+        <span class="step-num">5</span>
+        <h2>단가 조정</h2>
+        <span class="sync">계약 단가 반영</span>
+      </div>
+      <p class="step-lead">기본값은 <b>당사 표준 단가</b>(1대·1일 / 1인·1일, 원). 실제 계약 단가가 다르면 고치세요. 주·야간을 바꾸면 표준 단가로 다시 채워집니다(직접 고친 값은 유지).</p>
+      <div class="price-edit" id="priceEdit"></div>
+      <p class="hint" style="margin:9px 0 0">소모품(라바콘·PE드럼·점멸등·표지판·펜스)은 표준 단가가 <b>0원</b>입니다. 실제로는 자재 구입비가 아니라 <b>설치·철거 품</b> 또는 “교통안전시설비 1식”으로 계상하는 경우가 많아, 단가를 비워 두면 정산서에서 <b>별도 협의</b> 줄로 빠집니다. 시중 자재가 참고: 라바콘 8,000~15,000 · PE드럼 16,600~25,500 · 경광등 3,300~25,000원.</p>
+    </div>
+
+    <!-- 6. 미리보기 -->
+    <div class="step-card">
+      <div class="step-head">
+        <span class="step-num">6</span>
+        <h2>정산 미리보기</h2>
+        <span class="sync">품목별 세액까지</span>
+      </div>
+      <div class="minisum">
+        <div><span>공급가액</span><b id="sSupply">0원</b></div>
+        <div><span>부가세(10%)</span><b id="sVat">0원</b></div>
+        <div><span>합계</span><b id="sTotal">0원</b></div>
+      </div>
+      <div id="budgetCmp" style="margin-top:7px"></div>
+
+      <div class="sheet-scroll" style="margin-top:9px">
+        <div style="background:#fff;border-radius:9px;padding:9px 7px;box-shadow:0 10px 24px rgba(0,0,0,.35)">
+          <table class="tb money-tb" style="color:#14181f">
+            <colgroup><col style="width:17%"><col style="width:26%"><col style="width:7%"><col style="width:8%"><col style="width:14%"><col style="width:12%"><col style="width:6%"><col style="width:10%"></colgroup>
+            <thead><tr><th>품명</th><th>규격</th><th>단위</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th><th>합계</th></tr></thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+          <p class="pneg" id="previewNeg" style="display:none"></p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">
+        <button type="button" class="btn btn-primary" data-goto-tab="pane1">🧾 정산 내역서로 →</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="pane2">📋 작업확인서 →</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="pane3">📷 사진대지 →</button>
+      </div>
+    </div>
+
+    <p class="save-note" id="saveNote">이 브라우저에만 자동 저장됩니다</p>
   </section>
 
-
-  <!-- ---------- 탭1 작업확인서 ---------- -->
-  <section class="pane is-on" id="pane1" role="tabpanel" aria-labelledby="tab1">
+  <!-- ============================================================
+       PANE 1 — 정산 내역서 (계산기 연동 + 수동 보정)
+       ============================================================ -->
+  <section class="pane" id="pane1" role="tabpanel" aria-labelledby="tab1">
     <div class="pane-head">
       <div>
-        <h2>📋 작업확인서 (배차·신호수 배치 일지)</h2>
-        <p>공무팀이 가장 먼저 찾는 서류입니다. 공사대장·세금계산서 날짜와 하루라도 다르면 감액 사유가 됩니다.</p>
+        <h2>🧾 정산 내역서 (안전관리비 사용내역)</h2>
+        <p>계산기 값을 그대로 받되, <b>수량·단가는 이 표에서 직접 고칠 수 있습니다</b>. 고친 값은 이 서류에만 적용됩니다.</p>
       </div>
     </div>
     <div class="pane-tools">
-      <button type="button" class="btn btn-primary" data-print="pane1">🖨️ A4 인쇄 / PDF 저장</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-goto="step1">✏️ 현장 정보 수정</button>
+      <button type="button" class="btn btn-primary" data-print="pane1">🖨️ A4 인쇄 / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="pane0">✏️ 계산기로</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="sheetReset">↩️ 계산기 값으로 되돌리기</button>
     </div>
+    <p class="hint">표의 <b>수량·단가</b>를 누르면 바로 고칠 수 있습니다. 세액·합계는 자동으로 다시 계산됩니다.</p>
 
     <div class="sheet-scroll">
       <article class="sheet" id="sheet1">
+        <div class="doc-top">
+          <div class="doc-logo">전국 도로차단 서비스<em>일등도로안전 · 010-4189-0001</em></div>
+          <div class="doc-code">문서번호 <span data-b="docno">-</span></div>
+        </div>
+        <h2 class="doc-title">정 산 내 역 서</h2>
+        <p class="doc-sub">도로차단 · 교통안전시설 설치 (준공·기성 제출용)</p>
+
+        <table class="tb info">
+          <tbody>
+            <tr><th>현장명(공사명)</th><td colspan="3" data-b="site"></td></tr>
+            <tr>
+              <th>작업기간</th><td data-b="period"></td>
+              <th style="width:17%">일수</th><td data-b="daysText"></td>
+            </tr>
+            <tr>
+              <th>발주처</th><td data-b="client"></td>
+              <th>시공사</th><td data-b="contractor"></td>
+            </tr>
+            <tr><th>공급자</th><td colspan="3">일등도로안전 · 사업자등록번호 612-26-15475 · 대표 방철원 · 010-4189-0001</td></tr>
+            <tr><th>비목 구분</th><td colspan="3" data-b="item"></td></tr>
+            <tr><th>산출 근거</th><td colspan="3" data-b="basis"></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sec">1. 정산 내역</h3>
+        <table class="tb money-tb">
+          <colgroup><col style="width:17%"><col style="width:26%"><col style="width:7%"><col style="width:8%"><col style="width:14%"><col style="width:12%"><col style="width:6%"><col style="width:10%"></colgroup>
+          <thead><tr><th>품명</th><th>규격 · 비고</th><th>단위</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th><th>합계</th></tr></thead>
+          <tbody id="sheetMoneyBody"></tbody>
+          <tbody>
+            <tr class="sum"><th colspan="7">공급가액 (VAT 별도)</th><td class="num" data-b="supply"></td></tr>
+            <tr class="sum"><th colspan="7">부가세 (10%)</th><td class="num" data-b="vat"></td></tr>
+            <tr class="total"><th colspan="7">합계 금액</th><td class="num" data-b="total"></td></tr>
+          </tbody>
+        </table>
+        <p class="pneg" id="sheetNeg" style="display:none"></p>
+        <p class="pneg" data-b="budgetNote"></p>
+
+        <h3 class="sec">2. 확인</h3>
+        <table class="tb sign">
+          <tbody>
+            <tr><th style="width:33%">현장대리인 (시공사)</th><th style="width:33%">공무담당·감리</th><th style="width:34%">시공업체 (일등도로안전)</th></tr>
+            <tr>
+              <td><span class="si">서명 또는 인</span></td>
+              <td><span class="si">서명 또는 인</span></td>
+              <td><span class="si">서명 또는 인</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="doc-caution">※ 위 금액은 입력한 투입 내역·단가 기준 참고 금액입니다. 실제 정산은 발주처 계약단가·확인된 활동실적에 따릅니다.</p>
+
+        <div class="doc-foot">
+          <span>전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001</span>
+          <span>일등도로안전 · 대표 방철원 · 612-26-15475</span>
+        </div>
+        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분(건진법 통행안전 vs 산안비)과 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANE 2 — 작업확인서(차단일지)
+       ============================================================ -->
+  <section class="pane" id="pane2" role="tabpanel" aria-labelledby="tab2">
+    <div class="pane-head">
+      <div>
+        <h2>📋 작업확인서 (배차·신호수 배치 일지)</h2>
+        <p>공무팀이 가장 먼저 찾는 서류입니다. <b>노선·이정표·차량번호</b>까지 있어야 “그날 그 구간”이 증명됩니다.</p>
+      </div>
+    </div>
+    <div class="pane-tools">
+      <button type="button" class="btn btn-primary" data-print="pane2">🖨️ A4 인쇄 / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="pane0">✏️ 계산기로</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="vehClear">↩️ 차량번호 지우기</button>
+    </div>
+    <p class="hint">차량번호·배치 위치는 표 안에서 직접 입력합니다(태블릿에서 바로). 인쇄 후 손으로 써도 되게 점선으로 남습니다.</p>
+
+    <div class="sheet-scroll">
+      <article class="sheet" id="sheet2">
         <div class="doc-top">
           <div class="doc-logo">전국 도로차단 서비스<em>일등도로안전 · 010-4189-0001</em></div>
           <div class="doc-code">문서번호 <span data-b="docno">-</span></div>
@@ -584,32 +878,37 @@ table.attend-tb th{text-align:center;white-space:nowrap}
             <tr><th>현장명(공사명)</th><td colspan="3" data-b="site"></td></tr>
             <tr>
               <th>작업일자</th><td data-b="date"></td>
-              <th style="width:20%">작업시간</th><td data-b="time"></td>
+              <th style="width:17%">작업시간</th><td data-b="time"></td>
             </tr>
             <tr>
-              <th>원청(발주처)</th><td data-b="client"></td>
-              <th>작업구간</th><td data-b="section"></td>
+              <th>발주처</th><td data-b="client"></td>
+              <th>시공사(원도급)</th><td data-b="contractor"></td>
             </tr>
             <tr>
-              <th>차단(시공)업체</th><td colspan="3">일등도로안전 (사업자등록번호 612-26-15475) · 대표 방철원 · 010-4189-0001</td>
+              <th>노선</th><td data-b="route"></td>
+              <th>이정표(No.)</th><td data-b="chain"></td>
             </tr>
-            <tr><th>비목 구분</th><td colspan="3" data-b="item"></td></tr>
+            <tr><th>작업구간</th><td colspan="3" data-b="section"></td></tr>
+            <tr>
+              <th>차단(시공)업체</th><td data-b="vendor"></td>
+              <th>비목 구분</th><td data-b="itemShort"></td>
+            </tr>
           </tbody>
         </table>
 
         <h3 class="sec">1. 투입 장비 · 차량 및 인력</h3>
         <table class="tb equip">
-          <colgroup><col style="width:21%"><col style="width:31%"><col style="width:8%"><col style="width:22%"><col style="width:18%"></colgroup>
+          <colgroup><col style="width:19%"><col style="width:33%"><col style="width:7%"><col style="width:23%"><col style="width:18%"></colgroup>
           <thead>
-            <tr><th>장비·인력</th><th>용도</th><th>수량</th><th>차량번호<br>(현장 기재)</th><th>배치 위치</th></tr>
+            <tr><th>장비·인력</th><th>용도 · 규격</th><th>수량</th><th>차량번호</th><th>배치 위치</th></tr>
           </thead>
           <tbody id="equipBody"></tbody>
         </table>
 
         <h3 class="sec">2. 설치 안전시설 및 특이사항</h3>
-        <table class="tb" style="margin-bottom:5px">
+        <table class="tb" style="margin-bottom:4px">
           <tbody>
-            <tr><th style="width:26%">설치 안전시설</th><td data-b="facility"></td></tr>
+            <tr><th style="width:25%">설치 안전시설</th><td data-b="facility"></td></tr>
           </tbody>
         </table>
         <div class="memo-box" id="memoPrint"><span class="ph">특이사항 없음</span></div>
@@ -618,11 +917,13 @@ table.attend-tb th{text-align:center;white-space:nowrap}
         <table class="tb sign">
           <tbody>
             <tr>
-              <th style="width:33%">현장대리인 (원청·감리)</th>
-              <th style="width:33%">공무담당</th>
-              <th style="width:34%">시공업체 (일등도로안전)</th>
+              <th style="width:25%">현장대리인 (시공사)</th>
+              <th style="width:25%">감리·공무담당</th>
+              <th style="width:25%">안전관리자</th>
+              <th style="width:25%">시공업체 (일등도로안전)</th>
             </tr>
             <tr>
+              <td><span class="si">서명 또는 인</span></td>
               <td><span class="si">서명 또는 인</span></td>
               <td><span class="si">서명 또는 인</span></td>
               <td><span class="si">서명 또는 인</span></td>
@@ -635,30 +936,33 @@ table.attend-tb th{text-align:center;white-space:nowrap}
           <span>전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001</span>
           <span>일등도로안전 · 대표 방철원 · 612-26-15475</span>
         </div>
-        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분(건진법 통행안전 vs 산안비) 및 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
+        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분 및 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
       </article>
     </div>
-    <p class="hint"><b>차량번호·서명은 손으로 쓰는 칸</b>으로 비워 두었습니다. 인쇄 후 현장에서 기재하거나, PDF로 저장해 태블릿에서 서명받으세요.</p>
   </section>
 
-  <!-- ---------- 탭2 사진대지 ---------- -->
-  <section class="pane" id="pane2" role="tabpanel" aria-labelledby="tab2">
+  <!-- ============================================================
+       PANE 3 — 사진대지 (2×2, 워터마크)
+       ============================================================ -->
+  <section class="pane" id="pane3" role="tabpanel" aria-labelledby="tab3">
     <div class="pane-head">
       <div>
         <h2>📷 시공 전·중·후 사진대지</h2>
-        <p>폰에 있는 사진을 고르면 A4 양식에 자동으로 들어갑니다. 사진 아래 현장명·촬영일자·공종·위치가 함께 찍힙니다.</p>
+        <p>사진을 고르면 <b>촬영일시가 자동으로 찍히고</b>, 현장명·일시·위치가 사진 위에 새겨집니다. 감리 지적 1순위가 “촬영일”입니다.</p>
       </div>
     </div>
     <div class="pane-tools">
-      <button type="button" class="btn btn-primary" data-print="pane2">🖨️ A4 인쇄 / PDF 저장</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="pickPhoto">＋ 사진 선택</button>
+      <button type="button" class="btn btn-primary" data-print="pane3">🖨️ A4 인쇄 / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="pickPhoto">＋ 앨범에서</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="shotPhoto">📸 바로 촬영</button>
       <button type="button" class="btn btn-danger btn-sm" id="clearPhoto">전체 삭제</button>
       <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
     </div>
-    <p class="hint">사진은 <b>서버로 전송되지 않고</b> 이 브라우저 안에서만 처리됩니다. 2~4장을 권장하며, 사진 없이 <b>빈 틀만 인쇄</b>해 현장에서 붙여도 됩니다.</p>
+    <p class="hint">사진은 <b>서버로 전송되지 않고</b> 이 브라우저 안에서만 처리됩니다. 칸을 누르면 그 칸에만 넣을 수 있고, 빈 칸은 안내 프레임으로 인쇄됩니다.</p>
 
     <div class="sheet-scroll">
-      <article class="sheet" id="sheet2">
+      <article class="sheet" id="sheet3">
         <div class="doc-top">
           <div class="doc-logo">전국 도로차단 서비스<em>일등도로안전 · 010-4189-0001</em></div>
           <div class="doc-code">문서번호 <span data-b="docno">-</span></div>
@@ -668,33 +972,36 @@ table.attend-tb th{text-align:center;white-space:nowrap}
         <div class="ph-info">
           <span><b>현장명</b> <span data-b="site"></span></span>
           <span><b>작업일자</b> <span data-b="date"></span></span>
-          <span><b>작업구간</b> <span data-b="section"></span></span>
+          <span><b>구간</b> <span data-b="section"></span></span>
         </div>
         <div class="ph-grid" id="phGrid"></div>
         <div class="doc-foot">
           <span>전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001</span>
           <span>촬영자 ______________ (인)</span>
         </div>
-        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분(건진법 통행안전 vs 산안비) 및 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
+        <p class="doc-caution">※ 사진 촬영일이 검사일보다 앞서야 합니다. 전 차수 사진 재사용은 그 부분만 인정되지 않습니다.</p>
       </article>
     </div>
   </section>
 
-  <!-- ---------- 탭3 TBM ---------- -->
-  <section class="pane" id="pane3" role="tabpanel" aria-labelledby="tab3">
+  <!-- ============================================================
+       PANE 4 — TBM · 안전보건교육 일지
+       ============================================================ -->
+  <section class="pane" id="pane4" role="tabpanel" aria-labelledby="tab4">
     <div class="pane-head">
       <div>
         <h2>🦺 TBM · 안전보건교육 일지</h2>
-        <p>작업 전 위험요인과 대책을 체크하고 참석자 서명을 받는 일지입니다. 도로차단 현장 맞춤 4개 항목이 기본으로 들어갑니다.</p>
+        <p>작업 전 위험요인·보호구·신호수 배치를 확인하고 참석자 서명을 받습니다. 항목은 눌러서 켜고 끌 수 있습니다.</p>
       </div>
     </div>
     <div class="pane-tools">
-      <button type="button" class="btn btn-primary" data-print="pane3">🖨️ A4 인쇄 / PDF 저장</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-goto="step1">✏️ 현장 정보 수정</button>
+      <button type="button" class="btn btn-primary" data-print="pane4">🖨️ A4 인쇄 / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-goto-tab="pane0">✏️ 계산기로</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="tbmReset">↩️ 서명·메모 지우기</button>
     </div>
 
     <div class="sheet-scroll">
-      <article class="sheet" id="sheet3">
+      <article class="sheet" id="sheet4">
         <div class="doc-top">
           <div class="doc-logo">전국 도로차단 서비스<em>일등도로안전 · 010-4189-0001</em></div>
           <div class="doc-code">문서번호 <span data-b="docno">-</span></div>
@@ -706,7 +1013,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
           <tbody>
             <tr>
               <th>교육일자</th><td data-b="date"></td>
-              <th style="width:18%">시간</th><td data-b="time"></td>
+              <th style="width:16%">시간</th><td data-b="time"></td>
             </tr>
             <tr><th>현장명</th><td colspan="3" data-b="site"></td></tr>
             <tr><th>작업내용</th><td colspan="3" data-b="work"></td></tr>
@@ -719,20 +1026,26 @@ table.attend-tb th{text-align:center;white-space:nowrap}
         </table>
 
         <h3 class="sec">1. 위험요인 및 안전대책</h3>
-        <ul class="pchk" id="riskPrint">
-          <li data-r="1"><span class="cb"></span><span>후방 추돌 예방 — TMA 후방 배치, 경광등·점멸등 작동 확인</span></li>
-          <li data-r="2"><span class="cb"></span><span>신호수 사각지대 금지 — 운전자 눈높이 신호, 무전 교신 유지</span></li>
-          <li data-r="3"><span class="cb"></span><span>라바콘 도류화 간격 준수 — 제한속도별 20·15·10·5m 유지</span></li>
-          <li data-r="4"><span class="cb"></span><span>야간 점멸등·반사조끼 착용 — 고휘도 반사복·점멸등 필수</span></li>
-        </ul>
-        <div class="memo-box" id="riskMemoPrint" style="margin-top:5px;min-height:34px"><span class="ph">기타 위험요인 및 조치사항</span></div>
+        <ul class="pchk" id="riskPrint"></ul>
+        <div class="memo-box" id="riskMemoPrint" style="margin-top:4px;min-height:28px"><span class="ph">기타 위험요인 및 조치사항</span></div>
 
-        <h3 class="sec">2. 교육 내용</h3>
-        <div class="memo-box" style="min-height:44px" data-b="eduText"></div>
+        <h3 class="sec">2. 보호구 착용 및 신호수 배치 확인</h3>
+        <ul class="pchk" id="ppePrint"></ul>
+        <table class="tb" style="margin-top:4px">
+          <tbody>
+            <tr>
+              <th style="width:22%">신호수 배치 위치</th><td data-b="signPos"></td>
+              <th style="width:16%">인원</th><td data-b="signCnt"></td>
+            </tr>
+          </tbody>
+        </table>
 
-        <h3 class="sec">3. 참석자 서명</h3>
+        <h3 class="sec">3. 교육 내용</h3>
+        <div class="memo-box" style="min-height:38px" data-b="eduText"></div>
+
+        <h3 class="sec">4. 참석자 서명</h3>
         <table class="tb attend-tb" id="attendTb">
-          <colgroup><col style="width:9%"><col style="width:26%"><col style="width:29%"><col style="width:36%"></colgroup>
+          <colgroup><col style="width:8%"><col style="width:25%"><col style="width:29%"><col style="width:38%"></colgroup>
           <thead><tr><th>No</th><th>성명</th><th>소속 · 직종</th><th>서명</th></tr></thead>
           <tbody id="attendBody"></tbody>
         </table>
@@ -741,122 +1054,68 @@ table.attend-tb th{text-align:center;white-space:nowrap}
           <span>전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001</span>
           <span>일등도로안전 · 대표 방철원 · 612-26-15475</span>
         </div>
-        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분(건진법 통행안전 vs 산안비) 및 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
+        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분 및 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
       </article>
     </div>
-    <p class="hint">체크 상태는 <b>아래 탭에서 바로 눌러 바꿀 수 있습니다</b> — 누른 항목이 인쇄물에 ☑로 찍힙니다.</p>
-    <div class="chk-list" id="riskLive">
-      <label class="chk" data-r="1" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>① 후방 추돌 예방</b><small>TMA 후방 배치, 경광등·점멸등 작동 확인</small></span></label>
-      <label class="chk" data-r="2" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>② 신호수 사각지대 금지</b><small>운전자 눈높이 신호, 무전 교신 유지</small></span></label>
-      <label class="chk" data-r="3" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>③ 라바콘 도류화 간격 준수</b><small>제한속도별 20·15·10·5m 유지</small></span></label>
-      <label class="chk" data-r="4" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>④ 야간 점멸등·반사조끼 착용</b><small>고휘도 반사복·점멸등 필수</small></span></label>
+
+    <h3 class="noprint" style="margin:4px 2px 7px;font-size:12.5px;font-weight:900">위험요인 · 보호구 (눌러서 인쇄물에 반영)</h3>
+    <div class="chk-list" id="riskLive"></div>
+    <div class="chk-list" id="ppeLive" style="margin-top:6px"></div>
+    <div class="field" style="margin-top:9px">
+      <label for="fSignPos">신호수 배치 위치</label>
+      <input type="text" id="fSignPos" value="공사구간 전방 60~90m (고속도로 500m 전방 1명 추가)" maxlength="60">
+    </div>
+    <div class="field" style="margin-top:8px">
+      <label for="fRiskMemo">기타 위험요인·조치사항</label>
+      <textarea id="fRiskMemo" placeholder="예) 인근 마을 진입로 — 보행자 통행 시간대 안내 후 통제"></textarea>
     </div>
   </section>
 
-  <!-- ---------- 탭4 정산 ---------- -->
-  <section class="pane" id="pane4" role="tabpanel" aria-labelledby="tab4">
+  <!-- ============================================================
+       PANE 5 — 준공 증빙 6종 체크리스트
+       ============================================================ -->
+  <section class="pane" id="pane5" role="tabpanel" aria-labelledby="tab5">
     <div class="pane-head">
       <div>
-        <h2>🧾 정산 내역 요약 · 제출 체크리스트</h2>
-        <p>투입 내역으로 공급가액·부가세·합계를 계산하고, 준공 때 빠지기 쉬운 서류 6종을 한 번에 확인합니다.</p>
+        <h2>✅ 준공 증빙 6종 체크리스트</h2>
+        <p>준공 정산에서 빠져 되돌아오는 서류를 순서대로 묶었습니다. 체크 상태가 인쇄물에 그대로 찍힙니다.</p>
       </div>
     </div>
     <div class="pane-tools">
-      <button type="button" class="btn btn-primary" data-print="pane4">🖨️ A4 인쇄 / PDF 저장</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="priceToggle" aria-expanded="false">💲 단가 조정</button>
+      <button type="button" class="btn btn-primary" data-print="pane5">🖨️ A4 인쇄 / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="chkAllOn">전체 체크</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="chkAllOff">전체 해제</button>
     </div>
-
-    <div class="price-edit noprint" id="priceEdit" hidden style="margin-bottom:12px">
-      <p class="hint" style="margin:0 0 6px">기본값은 <b>당사 표준 단가</b>(1대·1일, 만원)입니다. 실제 계약 단가가 다르면 고쳐 주세요. 주·야간을 바꾸면 표준 단가로 다시 채워집니다.</p>
-      <div class="price-row"><label for="upTma1">TMA 1종</label><input type="number" id="upTma1" data-up="tma1" inputmode="numeric" min="0" step="1"></div>
-      <div class="price-row"><label for="upTma2">TMA 2종</label><input type="number" id="upTma2" data-up="tma2" inputmode="numeric" min="0" step="1"></div>
-      <div class="price-row"><label for="upTma3">TMA 3종</label><input type="number" id="upTma3" data-up="tma3" inputmode="numeric" min="0" step="1"></div>
-      <div class="price-row"><label for="upPlcs">PLCS</label><input type="number" id="upPlcs" data-up="plcs" inputmode="numeric" min="0" step="1"></div>
-      <div class="price-row"><label for="upSignal">신호수 (1인)</label><input type="number" id="upSignal" data-up="signal" inputmode="numeric" min="0" step="1"></div>
-      <div class="price-row"><label for="upCone">라바콘 (10개)</label><input type="number" id="upCone" data-up="cone" inputmode="numeric" min="0" step="1"></div>
-    </div>
+    <p class="progress-label" id="chkLabel">0 / 0 완료</p>
+    <div class="progress"><i id="chkBar"></i></div>
 
     <div class="sheet-scroll">
-      <article class="sheet" id="sheet4">
+      <article class="sheet" id="sheet5">
         <div class="doc-top">
           <div class="doc-logo">전국 도로차단 서비스<em>일등도로안전 · 010-4189-0001</em></div>
           <div class="doc-code">문서번호 <span data-b="docno">-</span></div>
         </div>
-        <h2 class="doc-title">정 산 내 역 서</h2>
-        <p class="doc-sub">도로차단 · 교통안전시설 설치 (준공 제출용)</p>
-
-        <table class="tb info">
-          <tbody>
-            <tr><th>현장명</th><td colspan="3" data-b="site"></td></tr>
-            <tr>
-              <th>작업일자</th><td data-b="date"></td>
-              <th style="width:18%">작업구간</th><td data-b="section"></td>
-            </tr>
-            <tr><th>공급자</th><td colspan="3">일등도로안전 · 사업자등록번호 612-26-15475 · 대표 방철원</td></tr>
-            <tr><th>비목 구분</th><td colspan="3" data-b="item"></td></tr>
-            <tr><th>세금계산서</th><td colspan="3">☐ 영수 &nbsp; ☐ 청구 &nbsp;— 발행 시 확인 (공급가액 기준 발행, 부가세 별도)</td></tr>
-          </tbody>
+        <h2 class="doc-title">준 공 증 빙 체 크 리 스 트</h2>
+        <p class="doc-sub">도로차단 · 교통안전시설 (준공·기성 정산 제출)</p>
+        <div class="ph-info">
+          <span><b>현장명</b> <span data-b="site"></span></span>
+          <span><b>작업일자</b> <span data-b="date"></span></span>
+          <span><b>비목</b> <span data-b="itemShort"></span></span>
+        </div>
+        <table class="tb" style="margin-bottom:5px">
+          <thead><tr><th style="width:8%">No</th><th style="width:34%">증빙 서류</th><th>확인 포인트</th><th style="width:12%">제출</th></tr></thead>
+          <tbody id="chkSheetBody"></tbody>
         </table>
-
-        <h3 class="sec">1. 정산 내역</h3>
-        <table class="tb money-tb">
-          <colgroup><col style="width:20%"><col style="width:29%"><col style="width:9%"><col style="width:18%"><col style="width:24%"></colgroup>
-          <thead><tr><th>품명</th><th>규격 · 비고</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>
-          <tbody id="moneyBody"></tbody>
-          <tbody>
-            <tr class="sum"><th colspan="4">공급가액 (VAT 별도)</th><td class="num" data-b="supply"></td></tr>
-            <tr class="sum"><th colspan="4">부가세 (10%)</th><td class="num" data-b="vat"></td></tr>
-            <tr class="total"><th colspan="4">합계 금액</th><td class="num" data-b="total"></td></tr>
-          </tbody>
-        </table>
-        <p class="doc-caution" style="margin-top:4px">※ 금액은 입력한 투입 내역과 단가 기준으로 계산된 참고 금액입니다. 실제 계약 단가·일수·할인 조건에 따라 달라질 수 있습니다.</p>
-
-        <h3 class="sec">2. 준공 제출 서류 체크리스트 (6종)</h3>
-        <ul class="pchk" id="submitPrint">
-          <li data-c="1"><span class="cb"></span><span>① 작업확인서 (배차·신호수 배치 일지)</span></li>
-          <li data-c="2"><span class="cb"></span><span>② 시공 전·중·후 사진대지</span></li>
-          <li data-c="3"><span class="cb"></span><span>③ TBM · 안전보건교육 일지 (서명 포함)</span></li>
-          <li data-c="4"><span class="cb"></span><span>④ 전자세금계산서(영수/청구 확인) · 거래명세서</span></li>
-          <li data-c="5"><span class="cb"></span><span>⑤ 지명원 · 사업자등록증 · 통장사본</span></li>
-          <li data-c="6"><span class="cb"></span><span>⑥ 차량등록증 · 보험증권 · 신호수 이수증</span></li>
-        </ul>
-
+        <p class="pneg">※ 순서대로 편철하면 검토가 빠릅니다: ①작업확인서 → ②사진대지 → ③TBM 일지 → ④세금계산서·거래명세서·이체확인증 → ⑤사업자 서류 → ⑥차량·인력 자격</p>
         <div class="doc-foot">
           <span>전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001</span>
-          <span>정산 문의 010-4189-0001</span>
+          <span>확인자 ______________ (인)</span>
         </div>
-        <p class="doc-caution">※ 본 양식은 참고용 초안이며 비목 구분(건진법 통행안전 vs 산안비) 및 최종 제출 여부는 현장 감리단·발주처 기준에 따라 확인하시기 바랍니다.</p>
       </article>
     </div>
 
-    <h3 class="noprint" style="margin:4px 2px 8px;font-size:13px;font-weight:900">비목 구분 가이드 — 이 한 줄로 정산이 갈립니다</h3>
-    <div class="guide">
-      <div class="gcard ok">
-        <h3>✅ 건진법 통행안전관리대책 (외부 도로 차단)</h3>
-        <p>공사장 <b>주변 도로</b>의 차로를 막고 차량을 유도하는 비용 — TMA, 라바콘·표지판, <b>외부 교통통제 신호수</b>. 발주처가 계상하는 <b>안전관리비</b>로 집행·정산됩니다.</p>
-        <p class="law">건설기술 진흥법 시행규칙 §60①4 · §60②4 (시설 설치비용 및 신호수 배치비용)</p>
-      </div>
-      <div class="gcard">
-        <h3>🧰 산업안전보건관리비 (현장 내부)</h3>
-        <p><b>현장 안 근로자</b>를 지키는 비용 — 장비 유도원, 보호구, 안전교육, 안전시설. 도급인이 별도 계상·집행하는 산안비입니다.</p>
-        <p class="law">고용노동부 「건설업 산업안전보건관리비 계상 및 사용기준」 §7①</p>
-      </div>
-      <div class="gcard warn">
-        <h3>⚠️ 섞으면 전액 감액될 수 있습니다</h3>
-        <p>외부 교통통제를 <b>겸하는</b> 신호수의 인건비는 산안비로 쓸 수 없다는 것이 고용노동부 해석입니다. 같은 신호수라도 <b>도로 통제인지, 현장 내부 유도인지</b>로 비목이 갈리니, 이 페이지의 <b>비목 구분</b>을 먼저 정하고 서류 4종을 뽑으세요.</p>
-        <p>작업일자·현장명·투입 장비/인원은 <b>작업확인서·사진대지·TBM·세금계산서에서 100% 일치</b>해야 합니다.</p>
-      </div>
-    </div>
-
-    <h3 class="noprint" style="margin:14px 2px 8px;font-size:13px;font-weight:900">준공 제출 서류 체크 (누르면 인쇄물에 반영)</h3>
-    <div class="chk-list" id="submitLive">
-      <label class="chk" data-c="1" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>① 작업확인서</b><small>배차·신호수 배치 일지 — 원청·공무담당 확인 서명</small></span></label>
-      <label class="chk" data-c="2" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>② 사진대지</b><small>시공 전(표지판) → 중(TMA·라바콘·신호수) → 후(해제)</small></span></label>
-      <label class="chk" data-c="3" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>③ TBM · 안전보건교육 일지</b><small>작업자 서명부 포함</small></span></label>
-      <label class="chk" data-c="4" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>④ 세금계산서 · 거래명세서</b><small>영수/청구 구분, 공급가액 일치 확인</small></span></label>
-      <label class="chk" data-c="5" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>⑤ 지명원 · 사업자등록증 · 통장사본</b><small>최초 거래처는 1회 제출</small></span></label>
-      <label class="chk" data-c="6" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>⑥ 차량등록증 · 보험증권 · 신호수 이수증</b><small>기초안전보건교육 이수증 포함</small></span></label>
-    </div>
+    <h3 class="noprint" style="margin:4px 2px 7px;font-size:12.5px;font-weight:900">증빙 체크 (누르면 인쇄물에 반영)</h3>
+    <div class="chk-list" id="chkLive"></div>
   </section>
 
   <!-- ================= CTA ================= -->
@@ -873,516 +1132,1052 @@ table.attend-tb th{text-align:center;white-space:nowrap}
 
 <script>
 (function(){
-  "use strict";
-  var $ = function(s, r){ return (r||document).querySelector(s); };
-  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var won = function(n){ return (Math.round(n)||0).toLocaleString('ko-KR'); };
+"use strict";
 
-  var EQUIP = [
-    { key:'tma1', name:'TMA 1종', spec:'충격완화시설 1종', pos:'테이퍼 후방 1차로' },
-    { key:'tma2', name:'TMA 2종', spec:'충격완화시설 2종', pos:'테이퍼 후방 2차로' },
-    { key:'tma3', name:'TMA 3종', spec:'충격완화시설 3종', pos:'고속·다차로 후방' },
-    { key:'plcs', name:'PLCS', spec:'이동식 속도제한 표지', pos:'테이퍼 전방 감속유도' }
-  ];
-  var PRICE = {
-    tma1:{day:50, night:60}, tma2:{day:70, night:80}, tma3:{day:90, night:100},
-    plcs:{day:80, night:90}, signal:{day:20, night:20}, cone:{day:0, night:0}
+/* ===================== 공통 유틸 ===================== */
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function won(n){ n = Math.round(Number(n)||0); return n.toLocaleString('ko-KR'); }
+function num(v){ var n = parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isNaN(n)||n<0 ? 0 : n; }
+function pad(n){ return (n<10?'0':'')+n; }
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function parseDate(v){
+  if(!v) return null;
+  var p = String(v).split('-');
+  if(p.length!==3) return null;
+  return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function fmtLong(v){
+  var d = parseDate(v);
+  if(!d) return '________년 __월 __일';
+  return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')';
+}
+function fmtShort(v){
+  var d = parseDate(v);
+  if(!d) return '';
+  return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
+}
+function addDaysShort(v,n){
+  var d = parseDate(v);
+  if(!d) return '';
+  var x = new Date(d.getTime()); x.setDate(x.getDate()+n);
+  return x.getFullYear()+'.'+pad(x.getMonth()+1)+'.'+pad(x.getDate());
+}
+function docNo(v){
+  var d = parseDate(v);
+  if(!d) return '-';
+  return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-01';
+}
+function setAll(sel, text, blank){
+  $$(sel).forEach(function(el){
+    if(!text){ el.innerHTML = '<span style="color:#aab2be">' + (blank||'—') + '</span>'; }
+    else { el.textContent = text; }
+  });
+}
+
+/* ===================== 품목 · 비목 정의 ===================== */
+var EQUIP = [
+  {k:'tma3', name:'TMA 3종', spec:'충격흡수시설 3종 · 15톤 덤프 장착', unit:'대', perDay:true, day:90, night:100, pos:'최후미 (테이퍼 후방)'},
+  {k:'tma2', name:'TMA 2종', spec:'충격흡수시설 2종 · 80km/h', unit:'대', perDay:true, day:70, night:80, pos:'테이퍼 후방'},
+  {k:'tma1', name:'TMA 1종', spec:'충격흡수시설 1종 · 1~2.5톤', unit:'대', perDay:true, day:50, night:60, pos:'테이퍼 후방'},
+  {k:'plcs', name:'PLCS', spec:'이동식 속도제한 표지(PVMS)', unit:'대', perDay:true, day:80, night:90, pos:'테이퍼 전방 감속유도'},
+  {k:'sign', name:'신호수', spec:'교통통제수 · 기초안전보건교육 4h 이수', unit:'인', perDay:true, day:20, night:20, pos:'전방 60~90m · 테이퍼 진입부'},
+  {k:'cone', name:'라바콘', spec:'도류화 설치·철거 (제한속도별 5~20m 간격)', unit:'개', perDay:false, day:0, night:0, pos:'테이퍼 · 종결구간'},
+  {k:'drum', name:'PE드럼', spec:'일체형 · 고속도로용', unit:'개', perDay:false, day:0, night:0, pos:'테이퍼 진입부'},
+  {k:'beacon', name:'점멸등·경광등', spec:'LED 충전식', unit:'개', perDay:false, day:0, night:0, pos:'주의구간 · 테이퍼'},
+  {k:'board', name:'공사안내표지판', spec:'900×1800 / 1200×2400', unit:'개', perDay:false, day:0, night:0, pos:'주의구간 시점'},
+  {k:'fence', name:'안전펜스', spec:'PE 1500×900', unit:'m', perDay:false, day:0, night:0, pos:'작업구간 경계'}
+];
+
+var MODES = {
+  gunjin:{
+    short:'건진법 통행안전관리대책',
+    long:'건설기술 진흥법 시행규칙 §60①4호 · 공사장 주변 통행안전관리대책 비용',
+    basis:'「건설공사 안전관리 업무수행 지침」 별표7 제4호 — 공사기간 중 공사장 외부에 임시 설치하는 안전시설과 신호수 배치비용',
+    signName:'신호수(교통통제수)',
+    signRole:'통행안전관리 · 외부 차로',
+    warns:[
+      {tone:'ok', h:'✅ 이 비목이면 맞습니다', p:'TMA·작업보호차량·라바콘·표지판·점멸등과 <b>공사장 밖 도로의 신호수</b>는 §60①4 통행안전관리대책으로 정산합니다.'},
+      {tone:'warn', h:'⚠️ 단서 — “공사장 외부에 임시 설치”만 인정', p:'같은 라바콘·펜스라도 <b>현장 안</b>에 세운 것은 이 항목으로 못 받습니다(별표7 4호 단서). 현장 내부는 “건설기계·장비 전담유도원 배치 비용”만 별도 인정됩니다.'},
+      {tone:'info', h:'📌 정산 근거는 “확인된 활동실적”', p:'§60④에 따라 발주자·감리가 확인한 실적만 정산됩니다. <b>작업확인서(배치일지)·사진(촬영일)·신호수 인원</b>이 금액보다 먼저입니다.'}
+    ]
+  },
+  asan:{
+    short:'산업안전보건관리비(현장 내)',
+    long:'산업안전보건법 §72 · 「건설업 산업안전보건관리비 계상 및 사용기준」 §7①',
+    basis:'고시 §7①제1호(유도자·신호자 임금) · 제2호(안전시설비) · 제3호(보호구) · 제5호(안전보건교육비)',
+    signName:'장비유도원(신호자)',
+    signRole:'건설기계 유도 · 현장 내부',
+    warns:[
+      {tone:'ok', h:'✅ 현장 안 근로자 보호만', p:'건설기계 유도원·보호구·TBM·안전난간처럼 <b>현장에서 일하는 근로자</b>를 지키는 비용만 넣으세요.'},
+      {tone:'warn', h:'⛔ 도로 교통안전시설은 넣으면 감액', p:'일반차량 유도용 라바콘·PE드럼·점멸등·공사안내표지판·외부 신호수는 <b>산안비 사용 불가</b>입니다(고용노동부 회시). 넣으면 준공 정산에서 그 행이 빠지고 <b>목적 외 사용액</b>으로 감액·반환 대상이 됩니다.'},
+      {tone:'warn', h:'⛔ 겸업하면 전액 불가', p:'유도자·신호수가 <b>외부 교통통제를 겸하거나</b>, 오전 시공·오후 신호수처럼 업무가 섞이면 산안비로 쓸 수 없습니다. 안전관리자를 선임한 현장에서 산재예방 업무만 전담할 때만 인정됩니다.'},
+      {tone:'info', h:'📌 증빙 3종 일치', p:'출역일보 + 노무비명세서 + 작업일보의 <b>인원·날짜·작업내용</b>이 맞아야 합니다. 안전모·반사조끼 착용 사진은 <b>인원수와 같은 수</b>로. 4천만 원 이상 현장은 매월 사용명세서 작성·1년 보존.'}
+    ]
+  },
+  mix:{
+    short:'혼합(비목 분리 발행)',
+    long:'건진법 §60①4 통행안전관리대책 + 산업안전보건관리비 — 비목별 분리 청구',
+    basis:'비목 구분표를 착공 시 감독관·감리와 합의하고, 견적서·세금계산서를 비목별로 2장 발행',
+    signName:'신호수 · 유도원',
+    signRole:'외부 통제 + 내부 유도(비목 분리)',
+    warns:[
+      {tone:'warn', h:'⚠️ 한 장에 섞으면 통째로 반려되기 쉽습니다', p:'건진법 안전관리비와 산안비는 <b>근거 법·계상 방법·정산 방식</b>이 다릅니다. 한 견적서에 섞으면 발주처가 어느 쪽으로도 처리하지 못합니다 — <b>비목별로 견적서를 2장</b> 발행하세요.'},
+      {tone:'info', h:'📌 이렇게 나눕니다', p:'TMA·PLCS·외부 신호수·도로 라바콘 → <b>건진법 4호</b> / 장비유도원·보호구·TBM·내부 안전시설 → <b>산안비</b>.'},
+      {tone:'warn', h:'⚠️ 중복 계상 주의', p:'같은 신호수 임금을 안전관리비와 직접노무비 <b>양쪽에 계상</b>하면 기성에서 공제됩니다. 지급 경로가 달라도 두 번 계상되면 중복입니다.'}
+    ]
+  }
+};
+
+var RATES = {
+  civil:{label:'토목공사', a:0.0315, b:0.0253, base:3300000, c:0.0260},
+  build:{label:'건축공사', a:0.0311, b:0.0228, base:4325000, c:0.0237},
+  heavy:{label:'중건설공사', a:0.0364, b:0.0305, base:2975000, c:0.0311},
+  special:{label:'특수건설공사', a:0.0207, b:0.0159, base:2450000, c:0.0164}
+};
+
+var RISK = [
+  {id:'r1', t:'후방 추돌 예방', d:'TMA 후방 배치, 경광등·점멸등 작동 확인'},
+  {id:'r2', t:'신호수 사각지대 금지', d:'운전자 눈높이 신호, 무전 교신 유지'},
+  {id:'r3', t:'라바콘 도류화 간격 준수', d:'100km/h↑ 20m · 70~90 15m · 40~60 10m · 30↓ 5m'},
+  {id:'r4', t:'야간 점멸등·반사조끼 착용', d:'고휘도 반사복·야간 신호봉 필수'},
+  {id:'r5', t:'근로자·장비 동선 분리', d:'장비 후진 시 유도자 배치, 작업자 접근금지'}
+];
+var PPE = [
+  {id:'p1', t:'안전모 (반사체 부착)', d:'야간 반사 스티커 확인'},
+  {id:'p2', t:'안전화', d:'미끄럼·충격 방지'},
+  {id:'p3', t:'고휘도 반사조끼', d:'야광밴드 포함'},
+  {id:'p4', t:'야간 신호봉·호각·깃발', d:'수신호 장비 휴대'}
+];
+var CHK = [
+  {id:'c1', t:'작업확인서 (배차·신호수 배치 일지)', d:'원청·공무담당 확인 서명, 차량번호, 노선·이정표'},
+  {id:'c2', t:'시공 전·중·후 사진대지', d:'촬영일시 표시 · 촬영일이 검사일보다 앞서야 · 전 차수 재사용 금지'},
+  {id:'c3', t:'TBM·안전보건교육 일지', d:'위험요인·보호구 확인, 참석자 전원 서명'},
+  {id:'c4', t:'세금계산서 · 거래명세서 · 이체확인증', d:'공급가액 일치, 영수/청구 구분, 품목별 발행'},
+  {id:'c5', t:'사업자등록증 · 통장사본 · 지명원', d:'최초 거래처 1회, 계좌 예금주 일치'},
+  {id:'c6', t:'차량등록증 · 보험증권 · 신호수 이수증', d:'건설업 기초안전보건교육 4시간 이수증 포함'}
+];
+
+/* ===================== 상태 ===================== */
+var ov = {};            /* 정산서 수동 보정 {key:{q,p}} */
+var priceDirty = {};
+var veh = {};           /* 차량번호 {key-idx: ''} */
+var photos = [null,null,null,null];
+var PH_KIND = ['시공 전','시공 중','시공 후','전경'];
+var riskOn = {}, ppeOn = {}, chkOn = {};
+var pendingSlot = 0;
+var LSKEY = 'kroadblock-proto-docs-v3';
+
+/* ===================== 마스터 읽기 ===================== */
+function modeKey(){
+  var el = $('#fItemGroup input[name="fItem"]:checked');
+  return el ? el.value : 'gunjin';
+}
+function priceOf(k){
+  var el = $('[data-up="'+k+'"]');
+  return el ? num(el.value) : 0;
+}
+function miscRows(){
+  var out = [];
+  $$('#miscList .misc-row').forEach(function(row){
+    var name = row.querySelector('.mname').value.trim();
+    var q = num(row.querySelector('.mqty').value);
+    if(!name || !q) return;
+    out.push({
+      name: name,
+      spec: row.querySelector('.mspec').value.trim(),
+      unit: row.querySelector('.munit').value.trim() || '식',
+      q: q,
+      p: num(row.querySelector('.mprice').value)
+    });
+  });
+  return out;
+}
+function readState(){
+  var m = modeKey();
+  var t = {
+    mode: m,
+    site: $('#fSite').value.trim(),
+    date: $('#fDate').value,
+    days: Math.max(1, Math.min(90, parseInt($('#fDays').value,10) || 1)),
+    night: $('#fNight').value === '1',
+    client: $('#fClient').value.trim(),
+    contractor: $('#fContractor').value.trim(),
+    route: $('#fRoute').value.trim(),
+    chain: $('#fChain').value.trim(),
+    start: $('#fStart').value,
+    end: $('#fEnd').value,
+    lanes: $('#fLanes').value.trim(),
+    memo: $('#fMemo').value.trim(),
+    budget: num($('#fBudget').value),
+    qty: {}, price: {}, misc: miscRows()
   };
-  var price = {};           // 만원 단위 현재 적용 단가
-  var priceDirty = {};      // 사용자가 고친 단가
+  EQUIP.forEach(function(e){
+    t.qty[e.k] = num($('#fq_'+e.k) ? $('#fq_'+e.k).value : 0);
+    t.price[e.k] = priceOf(e.k);
+  });
+  t.daySub = 0; t.onceSub = 0;
+  EQUIP.forEach(function(e){
+    var v = t.qty[e.k] * t.price[e.k];
+    if(e.perDay){ t.daySub += v; } else { t.onceSub += v; }
+  });
+  t.misc.forEach(function(m){ t.onceSub += m.q * m.p; });
+  t.vehicles = t.qty.tma1 + t.qty.tma2 + t.qty.tma3 + t.qty.plcs;
+  t.timeText = (t.start && t.end) ? (t.start + ' ~ ' + t.end) : (t.start || t.end || '____:____ ~ ____:____');
+  t.sectionText = (t.night ? '야간' : '주간') + (t.lanes ? ' · ' + t.lanes : ' · 차로 미입력');
+  t.routeText = [t.route, t.chain].filter(Boolean).join(' ') || '— (미입력)';
+  t.periodText = fmtShort(t.date)
+    ? (t.days > 1 ? (fmtShort(t.date) + ' ~ ' + addDaysShort(t.date, t.days-1)) : fmtShort(t.date))
+    : '________.__.__';
+  t.attendAuto = t.qty.sign + t.vehicles + (t.qty.sign ? 1 : 0);
+  var fac = [];
+  if(t.qty.cone) fac.push('라바콘 ' + t.qty.cone + '개');
+  if(t.qty.drum) fac.push('PE드럼 ' + t.qty.drum + '개');
+  if(t.qty.beacon) fac.push('점멸등 ' + t.qty.beacon + '개');
+  if(t.qty.board) fac.push('공사안내표지판 ' + t.qty.board + '개');
+  if(t.qty.fence) fac.push('안전펜스 ' + t.qty.fence + 'm');
+  if(t.qty.plcs) fac.push('PLCS ' + t.qty.plcs + '대');
+  fac.push('안전표지판(전방 경고·공사중) 설치·철거');
+  t.facility = fac.join(' · ');
+  t.workText = t.sectionText + ' · ' + (t.vehicles ? ('TMA·PLCS ' + t.vehicles + '대') : 'TMA 미배치')
+    + (t.qty.sign ? (', 신호수 ' + t.qty.sign + '명') : '')
+    + (t.qty.cone ? (', 라바콘 ' + t.qty.cone + '개') : '');
+  return t;
+}
 
-  var pad = function(n){ return (n<10?'0':'')+n; };
-  function parseDate(v){
-    if(!v) return null;
-    var p = v.split('-');
-    if(p.length!==3) return null;
-    return new Date(+p[0], +p[1]-1, +p[2]);
+/* ===================== 행 생성 ===================== */
+function buildRows(t){
+  var M = MODES[t.mode];
+  var rows = [];
+  EQUIP.forEach(function(e){
+    var q = t.qty[e.k];
+    if(!q) return;
+    var per = e.perDay ? t.days : 1;
+    var name = e.k === 'sign' ? M.signName : e.name;
+    var spec = e.k === 'sign' ? (e.spec.replace('교통통제수','') + M.signRole).replace(/^ · /,'') : e.spec;
+    if(e.k === 'sign'){ spec = M.signRole + ' · 기초안전보건교육 4h'; }
+    rows.push({
+      key:e.k, name:name, spec:spec,
+      unit: e.perDay ? (e.unit + '·일') : e.unit,
+      q: q * per, p: t.price[e.k], pos: e.pos, perDay: e.perDay
+    });
+  });
+  t.misc.forEach(function(m,i){
+    rows.push({key:'misc'+i, name:m.name, spec:m.spec, unit:m.unit, q:m.q, p:m.p, pos:'', perDay:false});
+  });
+  return rows;
+}
+function econ(t){
+  var rows = buildRows(t);
+  var priced = [], neg = [], supply = 0, vat = 0;
+  rows.forEach(function(r){
+    r.amt = Math.round(r.q * r.p);
+    r.tax = Math.round(r.amt * 0.1);
+    if(r.p > 0 || r.amt > 0){ priced.push(r); supply += r.amt; vat += r.tax; }
+    else { neg.push(r); }
+  });
+  return {rows:rows, priced:priced, neg:neg, supply:supply, vat:vat, total:supply+vat};
+}
+
+/* ===================== 렌더 ===================== */
+function renderWarn(mode){
+  var box = $('#warnBox');
+  var ws = MODES[mode].warns;
+  box.innerHTML = ws.map(function(w){
+    return '<div class="wcard '+w.tone+'"><h4>'+esc(w.h)+'</h4><p>'+w.p+'</p></div>';
+  }).join('') + '<div class="wcard" style="border-style:dashed"><h4>📚 근거</h4><p>'+esc(MODES[mode].basis)+'</p></div>';
+}
+
+function renderPreview(t){
+  var e = econ(t);
+  var body = $('#previewBody');
+  var html = '';
+  if(!e.priced.length){
+    html = '<tr><td colspan="8" class="tc" style="color:#8f98a6">투입 내역을 입력하면 금액이 자동 계산됩니다</td></tr>';
+  } else {
+    e.priced.forEach(function(r){
+      html += '<tr><td>'+esc(r.name)+'</td><td class="l">'+esc(r.spec)+'</td><td class="c">'+esc(r.unit)+'</td>'
+        + '<td class="num">'+won(r.q)+'</td><td class="num">'+won(r.p)+'</td>'
+        + '<td class="num">'+won(r.amt)+'</td><td class="num">'+won(r.tax)+'</td><td class="num">'+won(r.amt+r.tax)+'</td></tr>';
+    });
   }
-  function fmtLong(v){
-    var d = parseDate(v);
-    if(!d) return '________년 __월 __일';
-    return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')';
+  body.innerHTML = html;
+  var neg = $('#previewNeg');
+  if(e.neg.length){
+    neg.style.display = '';
+    neg.textContent = '※ 별도 협의: ' + e.neg.map(function(r){ return r.name + ' ' + won(r.q) + r.unit.replace('·일',''); }).join(' · ') + ' (단가 미입력)';
+  } else { neg.style.display = 'none'; }
+  $('#sSupply').textContent = won(e.supply) + '원';
+  $('#sVat').textContent = won(e.vat) + '원';
+  $('#sTotal').textContent = won(e.total) + '원';
+
+  /* 예산 비교 */
+  var cmp = $('#budgetCmp');
+  if(t.budget > 0){
+    var bSupply = Math.round(t.budget / 1.1);
+    var diff = bSupply - e.supply;
+    var maxDays = t.daySub > 0 ? Math.floor((bSupply - t.onceSub) / t.daySub) : 0;
+    if(maxDays < 0) maxDays = 0;
+    cmp.innerHTML = '<div class="minisum" style="grid-template-columns:1fr 1fr 1fr">'
+      + '<div><span>예산 공급가액</span><b>'+won(bSupply)+'원</b></div>'
+      + '<div><span>현재 투입</span><b>'+won(e.supply)+'원</b></div>'
+      + '<div><span>'+(diff>=0?'예산 여유':'예산 초과')+'</span><b class="'+(diff>=0?'pos':'neg')+'">'+won(Math.abs(diff))+'원</b></div>'
+      + '</div>'
+      + '<p class="hint" style="margin:7px 0 0">이 예산으로 <b>최대 ' + maxDays + '일</b>(1일 '+won(t.daySub)+'원 기준) 가능합니다.</p>';
+    $('#bFit').disabled = maxDays < 1;
+    $('#bFitNote').textContent = maxDays >= 1 ? ('최대 ' + maxDays + '일') : '1일 단가가 예산을 넘습니다';
+  } else {
+    cmp.innerHTML = '';
+    $('#bFit').disabled = true;
+    $('#bFitNote').textContent = '';
   }
-  function fmtShort(v){
-    var d = parseDate(v);
-    if(!d) return '';
-    return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate());
+}
+
+function renderSheetMoney(t){
+  var e = econ(t);
+  var M = MODES[t.mode];
+  var body = $('#sheetMoneyBody');
+  var html = '';
+  if(!e.priced.length){
+    html = '<tr><td colspan="8" class="tc" style="color:#8f98a6">투입 내역을 입력하면 금액이 자동 계산됩니다</td></tr>';
+  } else {
+    e.priced.forEach(function(r){
+      var o = ov[r.key] || {};
+      var q = (o.q != null ? o.q : r.q);
+      var p = (o.p != null ? o.p : r.p);
+      html += '<tr data-key="'+r.key+'">'
+        + '<td class="l">'+esc(r.name)+'</td>'
+        + '<td class="l">'+esc(r.spec)+'</td>'
+        + '<td class="c">'+esc(r.unit)+'</td>'
+        + '<td class="c"><input type="number" data-q value="'+q+'" min="0" step="0.5" aria-label="'+esc(r.name)+' 수량"></td>'
+        + '<td class="num"><input type="number" data-p value="'+p+'" min="0" step="1000" aria-label="'+esc(r.name)+' 단가"></td>'
+        + '<td class="num amt">0</td><td class="num tax">0</td><td class="num tot">0</td></tr>';
+    });
   }
-  function docNo(v){
-    var d = parseDate(v);
-    if(!d) return '-';
-    return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-01';
+  body.innerHTML = html;
+
+  var neg = $('#sheetNeg');
+  if(e.neg.length){
+    neg.style.display = '';
+    neg.textContent = '※ 별도 협의 품목: ' + e.neg.map(function(r){ return r.name + ' ' + won(r.q) + r.unit.replace('·일',''); }).join(' · ') + ' (단가 미입력 — 발주처 협의 후 기재)';
+  } else { neg.style.display = 'none'; }
+
+  var note = '';
+  if(t.budget > 0){
+    var bSupply = Math.round(t.budget/1.1);
+    var diff = bSupply - e.supply;
+    note = '※ 발주처 배정 예산 ' + won(t.budget) + '원(VAT 포함) 대비 ' + (diff>=0 ? ('잔액 ' + won(diff) + '원') : ('초과 ' + won(-diff) + '원'));
+  } else {
+    note = '※ 금액은 입력한 투입 내역·단가 기준 참고 금액입니다.';
   }
-  function val(id, fallback){
-    var el = document.getElementById(id);
-    var v = el ? String(el.value||'').trim() : '';
-    return v || (fallback===undefined ? '' : fallback);
+  setAll('[data-b="budgetNote"]', note);
+  updateSheetTotals();
+}
+
+function updateSheetTotals(){
+  var supply = 0, vat = 0;
+  $$('#sheetMoneyBody tr[data-key]').forEach(function(tr){
+    var qi = tr.querySelector('[data-q]'), pi = tr.querySelector('[data-p]');
+    if(!qi || !pi) return;
+    var q = num(qi.value), p = num(pi.value);
+    var amt = Math.round(q * p), tax = Math.round(amt * 0.1);
+    tr.querySelector('.amt').textContent = won(amt);
+    tr.querySelector('.tax').textContent = won(tax);
+    tr.querySelector('.tot').textContent = won(amt + tax);
+    supply += amt; vat += tax;
+  });
+  setAll('[data-b="supply"]', won(supply) + '원');
+  setAll('[data-b="vat"]', won(vat) + '원');
+  setAll('[data-b="total"]', won(supply + vat) + '원');
+}
+
+function renderEquip(t){
+  var M = MODES[t.mode];
+  var body = $('#equipBody');
+  if(!body) return;
+  var html = '', n = 0;
+  EQUIP.forEach(function(e){
+    if(!e.perDay) return;
+    for(var i=0;i<t.qty[e.k];i++){
+      var key = e.k + '-' + i;
+      var name = e.k === 'sign' ? M.signName : e.name;
+      html += '<tr>'
+        + '<td class="l">'+esc(name)+'</td>'
+        + '<td class="l">'+esc(e.spec)+'</td>'
+        + '<td class="tc">1' + (e.k==='sign'?'명':'대') + '</td>'
+        + '<td><input type="text" data-veh="'+key+'" value="'+esc(veh[key]||'')+'" maxlength="12" placeholder="차량번호" aria-label="'+esc(name)+' 차량번호"></td>'
+        + '<td class="l">'+esc(e.pos)+'</td></tr>';
+      n++;
+    }
+  });
+  if(!n){
+    html = '<tr><td class="l">—</td><td class="l">투입 장비 없음</td><td class="tc">0</td><td class="tc">—</td><td class="l">—</td></tr>';
   }
-  function num(id){
-    var el = document.getElementById(id);
-    var n = el ? parseInt(el.value, 10) : 0;
-    return isNaN(n) || n < 0 ? 0 : n;
+  body.innerHTML = html;
+  $$('#equipBody [data-veh]').forEach(function(inp){
+    inp.addEventListener('input', function(){ veh[inp.getAttribute('data-veh')] = inp.value; scheduleSave(); });
+  });
+}
+
+function render(){
+  var t = readState();
+  var M = MODES[t.mode];
+
+  setAll('[data-b="site"]', t.site, '(현장명 미입력)');
+  setAll('[data-b="date"]', fmtLong(t.date));
+  setAll('[data-b="period"]', t.periodText);
+  setAll('[data-b="daysText"]', t.days + '일' + (t.days>1?' (1일 기준 × '+t.days+')':''));
+  setAll('[data-b="time"]', t.timeText);
+  setAll('[data-b="client"]', t.client, '— (미입력)');
+  setAll('[data-b="contractor"]', t.contractor, '— (미입력)');
+  setAll('[data-b="route"]', t.route, '— (미입력)');
+  setAll('[data-b="chain"]', t.chain, '— (미입력)');
+  setAll('[data-b="section"]', t.sectionText);
+  setAll('[data-b="item"]', M.long);
+  setAll('[data-b="itemShort"]', M.short);
+  setAll('[data-b="basis"]', M.basis);
+  setAll('[data-b="docno"]', docNo(t.date));
+  setAll('[data-b="facility"]', t.facility);
+  setAll('[data-b="work"]', t.workText);
+  setAll('[data-b="vendor"]', '일등도로안전 (612-26-15475 · 대표 방철원)');
+  setAll('[data-b="signPos"]', $('#fSignPos').value.trim() || '공사구간 전방 60~90m');
+  setAll('[data-b="signCnt"]', (t.qty.sign ? (t.qty.sign + '명') : '—'));
+
+  renderWarn(t.mode);
+  renderPreview(t);
+  renderSheetMoney(t);
+  renderEquip(t);
+
+  var att = $('#fAttend');
+  if(att && att.getAttribute('data-auto') === '1'){ att.value = String(t.attendAuto); }
+  setAll('[data-b="attend"]', (att ? (att.value || String(t.attendAuto)) : String(t.attendAuto)) + '명' + (t.qty.sign ? (' (신호수 '+t.qty.sign+'명 포함)') : ''));
+
+  setAll('[data-b="eduText"]', eduText(t));
+  var et = $('[data-b="eduText"]');
+  if(et) et.style.whiteSpace = 'pre-line';
+
+  var mp = $('#memoPrint');
+  if(mp){
+    if(t.memo){ mp.textContent = t.memo; mp.style.whiteSpace = 'pre-line'; }
+    else { mp.innerHTML = '<span class="ph">특이사항 없음 (민원·우회·기상 등 필요 시 기재)</span>'; }
+  }
+  var rm = $('#riskMemoPrint');
+  if(rm){
+    var rv = $('#fRiskMemo').value.trim();
+    if(rv){ rm.textContent = rv; rm.style.whiteSpace='pre-line'; }
+    else { rm.innerHTML = '<span class="ph">기타 위험요인 및 조치사항</span>'; }
   }
 
-  /* ---------- state read ---------- */
-  function read(){
-    var night = $('#fDayGroup .chip[data-day="0"]').getAttribute('aria-pressed') === 'true';
-    var itemEl = $('#fItemGroup input[name="fItem"]:checked');
-    var item = itemEl ? itemEl.value : 'gunjin';
-    var t = {
-      site: val('fSite'),
-      date: val('fDate'),
-      client: val('fClient'),
-      start: val('fStart'),
-      end: val('fEnd'),
-      lanes: val('fLanes'),
-      night: night,
-      tma1: num('fTma1'), tma2: num('fTma2'), tma3: num('fTma3'), plcs: num('fPlcs'),
-      signal: num('fSignal'), cone: num('fCone'),
-      item: item
+  /* 사진 캡션 현장명 */
+  $$('.cap-site').forEach(function(el){ el.textContent = t.site || '(현장명 미입력)'; });
+  $$('.cap-date').forEach(function(inp){ if(!inp.value) inp.value = fmtShort(t.date); });
+  $$('.cap-loc').forEach(function(inp){ if(!inp.value && t.lanes) inp.value = t.lanes; });
+
+  renderBudget(t);
+  scheduleSave();
+}
+
+/* ===================== 유틸(빈 함수 대체) ===================== */
+
+function eduText(t){
+  return '1. ' + t.sectionText + ' 통제 절차 및 신호수 배치 위치\n'
+    + '2. TMA·라바콘 설치 순서와 철거 순서 (전방 경고 → 도류화 → TMA)\n'
+    + '3. 차량 유도 신호 방법 및 무전 교신 체계\n'
+    + '4. 돌발상황(접촉사고·민원·기상 악화) 시 보고 및 대피 요령\n'
+    + '5. 보호구 착용 상태 및 장비 후진 시 유도자 배치 확인';
+}
+
+function renderBudget(t){
+  var b = num($('#fBudget').value);
+  $('#fBudgetClear').hidden = !(b > 0);
+  if(b > 0){
+    var s = Math.round(b/1.1);
+    $('#bSupply').textContent = won(s) + '원';
+    $('#bVat').textContent = won(b - s) + '원';
+  } else {
+    $('#bSupply').textContent = '—';
+    $('#bVat').textContent = '—';
+  }
+}
+
+/* ===================== 리스트 빌드 ===================== */
+function buildQty(){
+  var list = $('#qtyList');
+  list.innerHTML = EQUIP.map(function(e){
+    var step = (e.k === 'cone' || e.k === 'drum') ? 10 : 1;
+    var max = e.k === 'sign' ? 20 : (e.k === 'cone' ? 500 : (e.k === 'drum' ? 200 : 20));
+    return '<div class="qty-row">'
+      + '<span class="qn">'+esc(e.name)+'<em>'+esc(e.spec)+(e.perDay?' · 일수 자동 곱셈':' · 1회 설치')+'</em></span>'
+      + '<div class="stepper">'
+      + '<button type="button" data-step="-'+step+'" data-for="fq_'+e.k+'" aria-label="'+esc(e.name)+' 감소">−</button>'
+      + '<input type="number" id="fq_'+e.k+'" value="0" min="0" max="'+max+'" step="'+step+'" inputmode="numeric">'
+      + '<button type="button" data-step="'+step+'" data-for="fq_'+e.k+'" aria-label="'+esc(e.name)+' 증가">＋</button>'
+      + '</div></div>';
+  }).join('');
+  $('#fq_tma1').value = '1';
+  $('#fq_sign').value = '2';
+  $('#fq_cone').value = '40';
+}
+
+function buildPrice(){
+  $('#priceEdit').innerHTML = EQUIP.map(function(e){
+    var u = e.perDay ? ('1'+e.unit+'·1일') : ('1'+e.unit);
+    return '<div class="price-row"><label for="up_'+e.k+'">'+esc(e.name)+' <em>('+u+')</em></label>'
+      + '<input type="number" id="up_'+e.k+'" data-up="'+e.k+'" inputmode="numeric" min="0" step="10000"></div>';
+  }).join('');
+  $$('#priceEdit input[data-up]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      priceDirty[inp.getAttribute('data-up')] = true;
+      render();
+    });
+  });
+}
+
+function initPrice(force, night){
+  EQUIP.forEach(function(e){
+    var inp = $('[data-up="'+e.k+'"]');
+    if(!inp) return;
+    if(force || !priceDirty[e.k]){
+      inp.value = (night ? e.night : e.day) * 10000;
+    }
+  });
+}
+
+function addMiscRow(v){
+  v = v || {};
+  var row = document.createElement('div');
+  row.className = 'misc-row';
+  row.innerHTML = '<input type="text" class="mname" placeholder="품명 (예: 싸인카)" maxlength="20" value="'+esc(v.name||'')+'">'
+    + '<input type="text" class="mspec" placeholder="규격 · 비고" maxlength="26" value="'+esc(v.spec||'')+'">'
+    + '<input type="text" class="munit" placeholder="단위" maxlength="4" value="'+esc(v.unit||'')+'">'
+    + '<input type="number" class="mqty" placeholder="수량" min="0" value="'+(v.q||'')+'">'
+    + '<input type="number" class="mprice" placeholder="단가(원)" min="0" step="10000" value="'+(v.p||'')+'">';
+  $('#miscList').appendChild(row);
+  $$('#miscList .misc-row input').forEach(function(inp){
+    if(inp.__bound) return;
+    inp.__bound = 1;
+    inp.addEventListener('input', render);
+  });
+}
+
+/* ===================== 사진 ===================== */
+function nowStamp(){
+  var d = new Date();
+  return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function fileStamp(f){
+  if(!f || !f.lastModified) return nowStamp();
+  var d = new Date(f.lastModified);
+  return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function compress(file, meta){
+  return new Promise(function(resolve){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var max = 1400;
+          var s = Math.min(1, max/Math.max(img.width, img.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width*s);
+          c.height = Math.round(img.height*s);
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          if(meta && meta.on){
+            var fs = Math.max(13, Math.round(c.width*0.026));
+            var pad2 = Math.round(fs*0.55);
+            var line = (meta.site || '현장명 미입력') + '  |  ' + meta.date + '  |  ' + (meta.loc || '-');
+            ctx.font = '700 ' + fs + 'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+            var w = Math.min(c.width, ctx.measureText(line).width + pad2*2);
+            var h = fs + pad2*2;
+            ctx.fillStyle = 'rgba(0,0,0,.58)';
+            ctx.fillRect(0, c.height-h, w, h);
+            ctx.fillStyle = '#fff';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(line, pad2, c.height - h/2);
+          }
+          resolve(c.toDataURL('image/jpeg', 0.82));
+        }catch(err){ resolve(reader.result); }
+      };
+      img.onerror = function(){ resolve(reader.result); };
+      img.src = reader.result;
     };
-    var qty = t.tma1 + t.tma2 + t.tma3 + t.plcs;
-    t.vehicles = qty;
-    t.itemName = item === 'asan'
-      ? '산업안전보건관리비 (현장 내 장비유도·안전시설)'
-      : '건설기술 진흥법 시행규칙 §60①4호 통행안전관리대책 비용 (외부 도로차단)';
-    t.itemShort = item === 'asan' ? '산안비 (현장 내 유도·안전시설)' : '건진법 통행안전관리대책';
-    t.role = item === 'asan' ? '장비유도 (현장 내부)' : '통행안전관리 (외부 차로)';
-    t.timeText = (t.start && t.end) ? (t.start + ' ~ ' + t.end) : (t.start || t.end || '____:____ ~ ____:____');
-    t.sectionText = (night ? '야간' : '주간') + (t.lanes ? ' · ' + t.lanes : ' · 차로 미입력');
-    t.facility = [];
-    if(t.cone) t.facility.push('라바콘 ' + t.cone + '개');
-    t.facility.push('안전표지판(전방 경고·공사중) 설치·철거');
-    if(t.plcs) t.facility.push('PLCS ' + t.plcs + '대');
-    t.facility = t.facility.join(' · ');
-    t.workText = t.sectionText + ' · ' + (qty ? ('TMA·PLCS ' + qty + '대') : 'TMA 미배치')
-      + (t.signal ? (', 신호수 ' + t.signal + '명') : '') + (t.cone ? (', 라바콘 ' + t.cone + '개') : '');
-    t.attendAuto = t.signal + qty;
-    return t;
-  }
+    reader.readAsDataURL(file);
+  });
+}
 
-  /* ---------- render ---------- */
-  var memoText = '';
-  var riskMemo = '';
-
-  function setAll(sel, text, blank){
-    $$(sel).forEach(function(el){
-      if(!text){ el.innerHTML = '<span style="color:#aab2be">' + (blank||'—') + '</span>'; }
-      else { el.textContent = text; }
-    });
-  }
-
-  function render(){
-    var t = read();
-
-    // 공통 바인딩
-    setAll('[data-b="site"]', t.site, '(현장명 미입력)');
-    setAll('[data-b="date"]', fmtLong(t.date));
-    setAll('[data-b="time"]', t.timeText);
-    setAll('[data-b="client"]', t.client, '— (미입력)');
-    setAll('[data-b="section"]', t.sectionText);
-    setAll('[data-b="item"]', t.itemName);
-    setAll('[data-b="docno"]', docNo(t.date));
-    setAll('[data-b="facility"]', t.facility);
-    setAll('[data-b="work"]', t.workText);
-
-    // 탭1 장비 표
-    var body = $('#equipBody');
-    var rows = '', i, e, unit;
-    for(i=0;i<EQUIP.length;i++){
-      e = EQUIP[i];
-      for(unit=0; unit<t[e.key]; unit++){
-        rows += '<tr><td class="l">' + e.name + '</td><td class="l">' + e.spec + '</td>'
-          + '<td class="tc">1대</td><td class="blank-line">＿＿＿＿＿＿</td><td class="l">' + e.pos + '</td></tr>';
-      }
-    }
-    for(unit=0; unit<t.signal; unit++){
-      rows += '<tr><td class="l">신호수</td><td class="l">' + t.role + '</td><td class="tc">1명</td>'
-        + '<td class="tc">—</td><td class="l">테이퍼 진입부</td></tr>';
-    }
-    if(!rows){
-      rows = '<tr><td class="l">—</td><td class="l">투입 장비 없음</td><td class="tc">0</td><td class="tc">—</td><td class="l">—</td></tr>';
-    }
-    body.innerHTML = rows;
-
-    // 탭3 참석 인원 / 교육내용
-    var att = $('#fAttend');
-    if(att && att.getAttribute('data-auto') === '1'){ att.value = String(t.attendAuto); }
-    setAll('[data-b="attend"]', (att ? (att.value || String(t.attendAuto)) : String(t.attendAuto)) + '명 (신호수 '+t.signal+'명 포함)');
-
-    var edu = '1. 도로차단 작업 구간 통제 절차 및 신호수 배치 위치\n'
-      + '2. TMA·라바콘 설치 순서와 철거 순서 (전방 경고 → 도류화 → TMA)\n'
-      + '3. 차량 유도 신호 방법 및 무전 교신 체계\n'
-      + '4. 돌발상황(접촉사고·민원·기상 악화) 시 보고 및 대피 요령';
-    setAll('[data-b="eduText"]', edu);
-    var et = $('[data-b="eduText"]');
-    if(et) et.style.whiteSpace = 'pre-line';
-
-    // 특이사항 (인쇄용)
-    var mp = $('#memoPrint');
-    if(mp){
-      if(memoText.trim()){ mp.textContent = memoText; mp.style.whiteSpace='pre-line'; }
-      else { mp.innerHTML = '<span class="ph">특이사항 없음 (민원·우회·기상 등 필요 시 기재)</span>'; }
-    }
-    var rmp = $('#riskMemoPrint');
-    if(rmp){
-      if(riskMemo.trim()){ rmp.textContent = riskMemo; rmp.style.whiteSpace='pre-line'; }
-      else { rmp.innerHTML = '<span class="ph">기타 위험요인 및 조치사항</span>'; }
-    }
-
-    // 탭4 금액
-    var bodyM = $('#moneyBody');
-    var mrows = '', supply = 0, q, p;
-    var items = [
-      {k:'tma1', n:'TMA 1종', s:'충격완화시설 1종 · 1대 1일', qty:t.tma1},
-      {k:'tma2', n:'TMA 2종', s:'충격완화시설 2종 · 1대 1일', qty:t.tma2},
-      {k:'tma3', n:'TMA 3종', s:'충격완화시설 3종 · 1대 1일', qty:t.tma3},
-      {k:'plcs', n:'PLCS', s:'이동식 속도제한 표지 · 1대 1일', qty:t.plcs},
-      {k:'signal', n:'신호수', s:t.role + ' · 1인 1일', qty:t.signal}
-    ];
-    items.forEach(function(it){
-      if(!it.qty) return;
-      p = (price[it.k]||0) * 10000;
-      q = it.qty;
-      var amt = p*q;
-      supply += amt;
-      mrows += '<tr><td>' + it.n + '</td><td class="l">' + it.s + '</td><td class="tc">' + q + '</td>'
-        + '<td class="num">' + won(p) + '</td><td class="num">' + won(amt) + '</td></tr>';
-    });
-    if(t.cone){
-      var coneUnits = Math.ceil(t.cone/10);
-      p = (price.cone||0) * 10000 * coneUnits;
-      if(p > 0){
-        supply += p;
-        mrows += '<tr><td>라바콘</td><td class="l">도류화 설치 · ' + t.cone + '개</td><td class="tc">' + coneUnits + '</td>'
-          + '<td class="num">' + won(price.cone*10000) + '</td><td class="num">' + won(p) + '</td></tr>';
-      } else {
-        mrows += '<tr><td>라바콘</td><td class="l">도류화 설치 · ' + t.cone + '개</td><td class="tc">—</td>'
-          + '<td class="num">—</td><td class="num">별도 협의</td></tr>';
-      }
-    }
-    if(!mrows){
-      mrows = '<tr><td colspan="5" class="tc" style="color:#aab2be">투입 내역을 입력하면 금액이 자동 계산됩니다</td></tr>';
-    }
-    bodyM.innerHTML = mrows;
-    var vat = Math.round(supply*0.1);
-    setAll('[data-b="supply"]', won(supply) + '원');
-    setAll('[data-b="vat"]', won(vat) + '원');
-    setAll('[data-b="total"]', won(supply+vat) + '원');
-
-    // 사진 캡션 현장명 반영
-    $$('.cap-site').forEach(function(el){ el.textContent = t.site || '(현장명 미입력)'; });
-    $$('.cap-date').forEach(function(inp){
-      if(!inp.value){ inp.value = fmtShort(t.date); }
-    });
-    $$('.cap-loc').forEach(function(inp){
-      if(!inp.value && t.lanes){ inp.value = t.lanes; }
-    });
-  }
-
-  // 단가 초기화 (주·야간 표준단가)
-  function initPrice(force, night){
-    ['tma1','tma2','tma3','plcs','signal','cone'].forEach(function(k){
-      if(force || !priceDirty[k]){
-        price[k] = PRICE[k][night ? 'night' : 'day'];
-        var inp = document.querySelector('[data-up="'+k+'"]');
-        if(inp) inp.value = price[k];
-      }
-    });
-  }
-
-  /* ---------- 남은 신규 필드 ---------- */
-  // 특이사항 입력용 필드와 참석 인원 필드 (스크립트에서 동적 삽입)
-  (function injectExtras(){
-    var s1 = $('#step1');
-    var wrap = document.createElement('div');
-    wrap.className = 'field';
-    wrap.style.marginTop = '10px';
-    wrap.innerHTML = '<label for="fMemo">특이사항 <span class="opt">(선택 · 작업확인서·TBM에 들어갑니다)</span></label>'
-      + '<textarea id="fMemo" placeholder="예) 우천으로 14:00~15:00 작업 중단 / 인근 민원 1건 대응"></textarea>';
-    s1.appendChild(wrap);
-    var w2 = document.createElement('div');
-    w2.className = 'field';
-    w2.style.marginTop = '10px';
-    w2.innerHTML = '<label for="fAttend">TBM 참석 인원 <span class="opt">(자동 계산 · 직접 고칠 수 있습니다)</span></label>'
-      + '<input type="number" id="fAttend" value="3" min="0" max="50" inputmode="numeric" data-auto="1">';
-    s1.appendChild(w2);
-
-    $('#fMemo').addEventListener('input', function(){ memoText = this.value; render(); });
-    $('#fAttend').addEventListener('input', function(){ this.setAttribute('data-auto','0'); render(); });
-  })();
-
-  /* ---------- 사진대지 ---------- */
-  var photos = [];
-  var MAXP = 4;
-
-  function phSlotHTML(idx, p){
-    var dateV = p && p.date ? p.date : fmtShort(val('fDate'));
-    var kind = p && p.kind ? p.kind : ['시공 전','시공 중','시공 중','해제 후'][idx] || '시공 중';
-    var loc = p && p.loc ? p.loc : (val('fLanes') || '');
-    var img = p && p.src
-      ? '<img src="' + p.src + '" alt="현장 사진 ' + (idx+1) + '">'
-      : '<span class="empty">사진 미등록<br>(인쇄 시 빈 틀)</span>';
-    var opts = ['시공 전','시공 중','해제 후','기타'].map(function(k){
+function renderPhotos(){
+  var grid = $('#phGrid');
+  if(!grid) return;
+  var t = readState();
+  var wmOn = $('#wmOn') ? $('#wmOn').checked : true;
+  grid.innerHTML = photos.map(function(p, idx){
+    var kind = (p && p.kind) || PH_KIND[idx];
+    var dateV = (p && p.date) || fmtShort(t.date);
+    var loc = (p && p.loc) || t.lanes || '';
+    var inner = (p && p.src)
+      ? '<img src="'+p.src+'" alt="현장 사진 '+(idx+1)+'"><span class="ph-tag">'+esc(kind)+'</span><div class="ph-btns"><button type="button" data-del="'+idx+'">삭제</button></div>'
+      : '<span class="empty"><b>'+esc(PH_KIND[idx])+'</b>사진을 넣으세요<br>(인쇄 시 빈 틀)</span>';
+    var opts = ['시공 전','시공 중','시공 후','전경','해제 후','기타'].map(function(k){
       return '<option value="'+k+'"'+(k===kind?' selected':'')+'>'+k+'</option>';
     }).join('');
     return '<div class="ph" data-idx="'+idx+'">'
-      + '<div class="ph-frame">'+img+'</div>'
+      + '<div class="ph-frame" data-pick="'+idx+'">'+inner+'</div>'
       + '<div class="ph-cap">'
-      +   '<div class="r1 cap-site">'+(val('fSite')||'(현장명 미입력)')+'</div>'
-      +   '<div class="r2"><input type="text" class="cap-date" data-f="date" value="'+dateV+'" maxlength="14" inputmode="numeric"><select data-f="kind">'+opts+'</select></div>'
-      +   '<div class="r3">위치 <input type="text" class="cap-loc" data-f="loc" value="'+(loc||'')+'" maxlength="26"></div>'
+      + '<div class="r1 cap-site">'+esc(t.site || '(현장명 미입력)')+'</div>'
+      + '<div class="r2"><input type="text" class="cap-date" data-f="date" value="'+esc(dateV)+'" maxlength="17"><select data-f="kind">'+opts+'</select></div>'
+      + '<div class="r3">위치 <input type="text" class="cap-loc" data-f="loc" value="'+esc(loc)+'" maxlength="22"></div>'
       + '</div></div>';
-  }
+  }).join('');
 
-  function renderPhotos(){
-    var grid = $('#phGrid');
-    var html = '';
-    for(var i=0;i<MAXP;i++){ html += phSlotHTML(i, photos[i]); }
-    grid.innerHTML = html;
-    $$('#phGrid [data-f]').forEach(function(inp){
-      inp.addEventListener('change', function(){
-        var slot = inp.closest('.ph');
-        var idx = +slot.getAttribute('data-idx');
-        photos[idx] = photos[idx] || {};
-        photos[idx][inp.getAttribute('data-f')] = inp.value;
-      });
-      inp.addEventListener('input', function(){
-        var slot = inp.closest('.ph');
-        var idx = +slot.getAttribute('data-idx');
-        photos[idx] = photos[idx] || {};
-        photos[idx][inp.getAttribute('data-f')] = inp.value;
-      });
-    });
-  }
-
-  function compress(file){
-    return new Promise(function(resolve){
-      var reader = new FileReader();
-      reader.onload = function(){
-        var img = new Image();
-        img.onload = function(){
-          try{
-            var max = 1500;
-            var s = Math.min(1, max/Math.max(img.width, img.height));
-            var c = document.createElement('canvas');
-            c.width = Math.round(img.width*s);
-            c.height = Math.round(img.height*s);
-            var ctx = c.getContext('2d');
-            ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
-            ctx.drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', 0.85));
-          }catch(err){ resolve(reader.result); }
-        };
-        img.onerror = function(){ resolve(reader.result); };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  $('#pickPhoto').addEventListener('click', function(){ $('#photoInput').click(); });
-  $('#clearPhoto').addEventListener('click', function(){
-    photos = []; renderPhotos();
-    $('#photoInput').value = '';
-  });
-  $('#photoInput').addEventListener('change', function(e){
-    var files = Array.prototype.slice.call(e.target.files || []);
-    if(!files.length) return;
-    var free = [];
-    for(var i=0;i<MAXP;i++){ if(!photos[i] || !photos[i].src) free.push(i); }
-    if(!free.length){ alert('사진은 최대 4장까지 넣을 수 있습니다. 먼저 전체 삭제 후 다시 선택해 주세요.'); return; }
-    var picks = files.slice(0, free.length);
-    Promise.all(picks.map(compress)).then(function(srcs){
-      srcs.forEach(function(src, k){
-        var idx = free[k];
-        photos[idx] = photos[idx] || {};
-        photos[idx].src = src;
-        if(!photos[idx].date) photos[idx].date = fmtShort(val('fDate'));
-      });
-      renderPhotos();
-      $('#photoInput').value = '';
+  $$('#phGrid [data-pick]').forEach(function(fr){
+    fr.addEventListener('click', function(ev){
+      if(ev.target.closest('[data-del]')) return;
+      pendingSlot = parseInt(fr.getAttribute('data-pick'),10) || 0;
+      $('#photoInput').click();
     });
   });
-
-  /* ---------- 위험요인 / 체크리스트 연동 ---------- */
-  function syncRisk(){
-    $$('#riskLive .chk').forEach(function(l){
-      var r = l.getAttribute('data-c') || l.getAttribute('data-r');
-      var on = l.getAttribute('data-on') === '1';
-      var v = l.querySelector('input');
-      if(v) v.checked = on;
-      var target = $('#riskPrint li[data-r="'+r+'"]');
-      if(target) target.setAttribute('data-on', on ? '1' : '0');
-    });
-  }
-  function syncSubmit(){
-    $$('#submitLive .chk').forEach(function(l){
-      var c = l.getAttribute('data-c');
-      var on = l.getAttribute('data-on') === '1';
-      var v = l.querySelector('input');
-      if(v) v.checked = on;
-      var target = $('#submitPrint li[data-c="'+c+'"]');
-      if(target) target.setAttribute('data-on', on ? '1' : '0');
-    });
-  }
-  $$('#riskLive .chk, #submitLive .chk').forEach(function(l){
-    l.addEventListener('click', function(e){
-      e.preventDefault();
-      l.setAttribute('data-on', l.getAttribute('data-on') === '1' ? '0' : '1');
-      syncRisk(); syncSubmit();
+  $$('#phGrid [data-del]').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var i = parseInt(b.getAttribute('data-del'),10);
+      photos[i] = null; renderPhotos(); scheduleSave();
     });
   });
-  // 위험요인 인쇄본도 눌러서 토글
+  $$('#phGrid [data-f]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var slot = inp.closest('.ph');
+      var i = parseInt(slot.getAttribute('data-idx'),10);
+      photos[i] = photos[i] || {};
+      photos[i][inp.getAttribute('data-f')] = inp.value;
+      scheduleSave();
+    });
+    inp.addEventListener('change', function(){
+      var slot = inp.closest('.ph');
+      var i = parseInt(slot.getAttribute('data-idx'),10);
+      if(inp.getAttribute('data-f') === 'kind' && photos[i]){
+        photos[i].kind = inp.value;
+        var tag = slot.querySelector('.ph-tag');
+        if(tag) tag.textContent = inp.value;
+      }
+      scheduleSave();
+    });
+  });
+}
+
+function addPhotoFiles(files){
+  var list = Array.prototype.slice.call(files || []).filter(function(f){ return /^image\//.test(f.type); });
+  if(!list.length) return;
+  var t = readState();
+  var wmOn = $('#wmOn') ? $('#wmOn').checked : true;
+  var jobs = [];
+  var start = pendingSlot;
+  for(var n=0; n<4 && list.length; n++){
+    var i = (start + n) % 4;
+    if(photos[i] && photos[i].src) continue;
+    var f = list.shift();
+    (function(slotIdx, file){
+      var meta = {on:wmOn, site:t.site, date:fileStamp(file), loc:t.lanes};
+      jobs.push(compress(file, meta).then(function(src){
+        return {i:slotIdx, src:src, f:file};
+      }));
+    })(i, f);
+  }
+  if(!jobs.length){ alert('이미 사진 4장이 있습니다. 칸을 삭제한 뒤 다시 넣어 주세요.'); return; }
+  Promise.all(jobs).then(function(res){
+    var tt = readState();
+    res.forEach(function(r){
+      if(!r || r.i == null) return;
+      photos[r.i] = photos[r.i] || {};
+      photos[r.i].src = r.src;
+      photos[r.i].date = fileStamp(r.f);
+      if(!photos[r.i].kind) photos[r.i].kind = PH_KIND[r.i];
+      if(!photos[r.i].loc) photos[r.i].loc = tt.lanes || '';
+    });
+    renderPhotos();
+    scheduleSave();
+  });
+}
+
+/* ===================== TBM · 체크 ===================== */
+function buildRisk(){
+  $('#riskLive').innerHTML = RISK.map(function(r){
+    return '<label class="chk" data-r="'+r.id+'" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>'+esc(r.t)+'</b><small>'+esc(r.d)+'</small></span></label>';
+  }).join('');
+  $('#riskPrint').innerHTML = RISK.map(function(r){
+    return '<li data-r="'+r.id+'" data-on="1"><span class="cb"></span><span>'+esc(r.t)+' — '+esc(r.d)+'</span></li>';
+  }).join('');
+  $('#ppeLive').innerHTML = PPE.map(function(r){
+    return '<label class="chk" data-p="'+r.id+'" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>'+esc(r.t)+'</b><small>'+esc(r.d)+'</small></span></label>';
+  }).join('');
+  $('#ppePrint').innerHTML = PPE.map(function(r){
+    return '<li data-p="'+r.id+'" data-on="1"><span class="cb"></span><span>'+esc(r.t)+'</span></li>';
+  }).join('');
+
+  $$('#riskLive .chk').forEach(function(l){
+    l.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var on = l.getAttribute('data-on') === '1' ? '0' : '1';
+      l.setAttribute('data-on', on);
+      riskOn[l.getAttribute('data-r')] = on === '1';
+      syncRisk();
+    });
+  });
+  $$('#ppeLive .chk').forEach(function(l){
+    l.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var on = l.getAttribute('data-on') === '1' ? '0' : '1';
+      l.setAttribute('data-on', on);
+      ppeOn[l.getAttribute('data-p')] = on === '1';
+      syncRisk();
+    });
+  });
   $$('#riskPrint li').forEach(function(li){
     li.style.cursor = 'pointer';
     li.addEventListener('click', function(){
       var r = li.getAttribute('data-r');
       var live = $('#riskLive .chk[data-r="'+r+'"]');
-      if(live){ live.setAttribute('data-on', live.getAttribute('data-on')==='1'?'0':'1'); syncRisk(); }
+      if(live){ live.setAttribute('data-on', live.getAttribute('data-on')==='1'?'0':'1'); riskOn[r] = live.getAttribute('data-on')==='1'; syncRisk(); }
     });
   });
-  $$('#submitPrint li').forEach(function(li){
-    li.style.cursor = 'pointer';
-    li.addEventListener('click', function(){
-      var c = li.getAttribute('data-c');
-      var live = $('#submitLive .chk[data-c="'+c+'"]');
-      if(live){ live.setAttribute('data-on', live.getAttribute('data-on')==='1'?'0':'1'); syncSubmit(); }
-    });
-  });
-
-  /* ---------- 비목 선택 ---------- */
-  $$('#fItemGroup input[name="fItem"]').forEach(function(r){
-    r.addEventListener('change', function(){
-      $$('#fItemGroup .item-opt').forEach(function(o){
-        var inp = o.querySelector('input');
-        o.setAttribute('data-on', inp.checked ? '1' : '0');
-      });
-      render();
-    });
-  });
-
-  /* ---------- 주/야간 ---------- */
-  $$('#fDayGroup .chip').forEach(function(b){
-    b.addEventListener('click', function(){
-      $$('#fDayGroup .chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-      b.setAttribute('aria-pressed','true');
-      var night = b.getAttribute('data-day') === '0';
-      initPrice(false, night);
-      render();
-    });
-  });
-
-  /* ---------- 수량 스테퍼 ---------- */
-  $$('.stepper button').forEach(function(b){
-    b.addEventListener('click', function(){
-      var inp = document.getElementById(b.getAttribute('data-for'));
-      if(!inp) return;
-      var step = parseInt(b.getAttribute('data-step'),10) || 1;
-      var min = parseInt(inp.min,10) || 0;
-      var max = parseInt(inp.max,10) || 99;
-      var v = (parseInt(inp.value,10) || 0) + step;
-      if(v < min) v = min;
-      if(v > max) v = max;
-      inp.value = v;
-      // 참석 인원 자동값 갱신
-      var att = $('#fAttend');
-      if(att && att.getAttribute('data-auto') === '1'){ att.value = ''; }
-      render();
-    });
-  });
-
-  /* ---------- 단가 조정 ---------- */
-  $('#priceToggle').addEventListener('click', function(){
-    var box = $('#priceEdit');
-    var open = box.hasAttribute('hidden');
-    if(open){ box.removeAttribute('hidden'); this.setAttribute('aria-expanded','true'); }
-    else { box.setAttribute('hidden',''); this.setAttribute('aria-expanded','false'); }
-  });
-  $$('#priceEdit input[data-up]').forEach(function(inp){
-    inp.addEventListener('input', function(){
-      var k = inp.getAttribute('data-up');
-      price[k] = parseInt(inp.value,10) || 0;
-      priceDirty[k] = true;
-      render();
-    });
-  });
-
-  /* ---------- 탭 ---------- */
-  var tabs = $$('.tabbar button');
-  function activate(id, scroll){
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('aria-controls') === id ? 'true' : 'false'); });
-    $$('.pane').forEach(function(p){ p.classList.toggle('is-on', p.id === id); });
-    if(scroll){
-      var bar = $('.tabbar');
-      var hd = $('.app-header');
-      var y = bar.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 6;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
-    }
-  }
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){ activate(t.getAttribute('aria-controls'), true); });
-  });
-  $$('[data-goto]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var el = document.getElementById(b.getAttribute('data-goto'));
-      if(el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60 });
-    });
-  });
-
-  /* ---------- 인쇄 ---------- */
-  $$('[data-print]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var paneId = b.getAttribute('data-print');
-      $$('.pane').forEach(function(p){ p.classList.toggle('is-print', p.id === paneId); });
-      window.setTimeout(function(){ window.print(); }, 40);
-    });
-  });
-  window.addEventListener('afterprint', function(){
-    $$('.pane').forEach(function(p){ p.classList.remove('is-print'); });
-  });
-
-  /* ---------- 입력 변경 ---------- */
-  ['fSite','fDate','fClient','fStart','fEnd','fLanes','fTma1','fTma2','fTma3','fPlcs','fSignal','fCone']
-    .forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) el.addEventListener('input', render);
-      if(el) el.addEventListener('change', render);
-    });
-
-  /* ---------- 참석자 서명 표 (8줄, 한 번만 생성) ---------- */
-  function buildAttend(){
-    var ab = $('#attendBody');
-    if(!ab) return;
-    var html = '';
-    for(var i=1;i<=8;i++){
-      html += '<tr><td class="tc">'+i+'</td>'
-        + '<td><input type="text" maxlength="12" aria-label="참석자 '+i+' 성명" autocomplete="off"></td>'
-        + '<td><input type="text" maxlength="20" aria-label="참석자 '+i+' 소속·직종" autocomplete="off"></td>'
-        + '<td></td></tr>';
-    }
-    ab.innerHTML = html;
-  }
-
-  /* ---------- 헤더 높이 → 탭바 고정 위치 ---------- */
-  function syncHeaderHeight(){
-    var h = document.querySelector('.app-header');
-    if(h) document.documentElement.style.setProperty('--hdh', Math.round(h.getBoundingClientRect().height) + 'px');
-  }
-  window.addEventListener('resize', syncHeaderHeight);
-  window.addEventListener('load', syncHeaderHeight);
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncHeaderHeight); }
-
-  /* ---------- 초기화 ---------- */
-  var today = new Date();
-  $('#fDate').value = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
-  initPrice(true, false);
-  buildAttend();
-  renderPhotos();
   syncRisk();
-  syncSubmit();
-  syncHeaderHeight();
+}
+function syncRisk(){
+  $$('#riskLive .chk').forEach(function(l){
+    var id = l.getAttribute('data-r');
+    var on = l.getAttribute('data-on') === '1';
+    var inp = l.querySelector('input'); if(inp) inp.checked = on;
+    var t = $('#riskPrint li[data-r="'+id+'"]'); if(t) t.setAttribute('data-on', on?'1':'0');
+    riskOn[id] = on;
+  });
+  $$('#ppeLive .chk').forEach(function(l){
+    var id = l.getAttribute('data-p');
+    var on = l.getAttribute('data-on') === '1';
+    var inp = l.querySelector('input'); if(inp) inp.checked = on;
+    var t = $('#ppePrint li[data-p="'+id+'"]'); if(t) t.setAttribute('data-on', on?'1':'0');
+    ppeOn[id] = on;
+  });
+  scheduleSave();
+}
+
+function buildChk(){
+  $('#chkLive').innerHTML = CHK.map(function(c){
+    return '<label class="chk" data-c="'+c.id+'" data-on="1"><input type="checkbox" checked><span class="bx"></span><span><b>'+esc(c.t)+'</b><small>'+esc(c.d)+'</small></span></label>';
+  }).join('');
+  $$('#chkLive .chk').forEach(function(l){
+    l.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var on = l.getAttribute('data-on') === '1' ? '0' : '1';
+      l.setAttribute('data-on', on);
+      chkOn[l.getAttribute('data-c')] = on === '1';
+      syncChk();
+    });
+  });
+  syncChk();
+}
+function syncChk(){
+  var done = 0;
+  var rows = '';
+  CHK.forEach(function(c, i){
+    var live = $('#chkLive .chk[data-c="'+c.id+'"]');
+    var on = live ? live.getAttribute('data-on') === '1' : true;
+    var inp = live ? live.querySelector('input') : null;
+    if(inp) inp.checked = on;
+    chkOn[c.id] = on;
+    if(on) done++;
+    rows += '<tr><td class="tc">'+(i+1)+'</td><td class="l"><b>'+esc(c.t)+'</b></td><td class="l" style="font-size:8.6px;color:#4c5665">'+esc(c.d)+'</td>'
+      + '<td class="tc" style="font-weight:900">'+(on?'☑':'☐')+'</td></tr>';
+  });
+  var body = $('#chkSheetBody');
+  if(body) body.innerHTML = rows;
+  var label = $('#chkLabel');
+  if(label) label.textContent = done + ' / ' + CHK.length + ' 완료' + (done<CHK.length ? (' — 남은 것: ' + CHK.filter(function(c){ return !chkOn[c.id]; }).map(function(c){ return c.t.split(' ')[0]; }).join(', ')) : '');
+  var bar = $('#chkBar');
+  if(bar) bar.style.width = Math.round(done / CHK.length * 100) + '%';
+  scheduleSave();
+}
+
+function buildAttend(){
+  var ab = $('#attendBody');
+  if(!ab) return;
+  var html = '';
+  for(var i=1;i<=8;i++){
+    html += '<tr><td class="tc">'+i+'</td>'
+      + '<td><input type="text" maxlength="12" aria-label="참석자 '+i+' 성명" autocomplete="off"></td>'
+      + '<td><input type="text" maxlength="20" aria-label="참석자 '+i+' 소속·직종" autocomplete="off"></td>'
+      + '<td></td></tr>';
+  }
+  ab.innerHTML = html;
+  $$('#attendBody input').forEach(function(inp){ inp.addEventListener('input', scheduleSave); });
+}
+
+/* ===================== 저장 ===================== */
+var saveTimer = null;
+function scheduleSave(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 500);
+}
+function snapshot(withPhotos){
+  var s = {
+    site:$('#fSite').value, date:$('#fDate').value, days:$('#fDays').value,
+    night:$('#fNight').value, client:$('#fClient').value, contractor:$('#fContractor').value,
+    route:$('#fRoute').value, chain:$('#fChain').value, start:$('#fStart').value, end:$('#fEnd').value,
+    lanes:$('#fLanes').value, memo:$('#fMemo').value, budget:$('#fBudget').value,
+    mode:modeKey(), qty:{}, price:{}, misc:[], veh:veh, ov:ov,
+    risk:riskOn, ppe:ppeOn, chk:chkOn,
+    signPos:$('#fSignPos').value, riskMemo:$('#fRiskMemo').value,
+    attend:$$('#attendBody input').map(function(i){ return i.value; })
+  };
+  EQUIP.forEach(function(e){ s.qty[e.k] = $('#fq_'+e.k).value; s.price[e.k] = priceOf(e.k); });
+  $$('#miscList .misc-row').forEach(function(row){
+    s.misc.push({
+      name:row.querySelector('.mname').value, spec:row.querySelector('.mspec').value,
+      unit:row.querySelector('.munit').value, q:row.querySelector('.mqty').value, p:row.querySelector('.mprice').value
+    });
+  });
+  if(withPhotos){ s.photos = photos; }
+  return s;
+}
+function save(){
+  try{
+    localStorage.setItem(LSKEY, JSON.stringify(snapshot(true)));
+    var note = $('#saveNote');
+    if(note) note.textContent = '이 브라우저에 자동 저장됨 · ' + nowStamp();
+  }catch(err){
+    try{ localStorage.setItem(LSKEY, JSON.stringify(snapshot(false))); }catch(e2){}
+  }
+}
+function load(){
+  var raw;
+  try{ raw = localStorage.getItem(LSKEY); }catch(e){ return; }
+  if(!raw) return;
+  var s;
+  try{ s = JSON.parse(raw); }catch(e){ return; }
+  if(!s) return;
+  if(s.site!=null) $('#fSite').value = s.site;
+  if(s.date) $('#fDate').value = s.date;
+  if(s.days) $('#fDays').value = s.days;
+  if(s.night!=null) $('#fNight').value = s.night;
+  if(s.client!=null) $('#fClient').value = s.client;
+  if(s.contractor!=null) $('#fContractor').value = s.contractor;
+  if(s.route!=null) $('#fRoute').value = s.route;
+  if(s.chain!=null) $('#fChain').value = s.chain;
+  if(s.start) $('#fStart').value = s.start;
+  if(s.end) $('#fEnd').value = s.end;
+  if(s.lanes!=null) $('#fLanes').value = s.lanes;
+  if(s.memo!=null) $('#fMemo').value = s.memo;
+  if(s.budget!=null) $('#fBudget').value = s.budget;
+  if(s.signPos!=null) $('#fSignPos').value = s.signPos;
+  if(s.riskMemo!=null) $('#fRiskMemo').value = s.riskMemo;
+  if(s.mode){
+    var r = $('#fItemGroup input[value="'+s.mode+'"]');
+    if(r){ r.checked = true; syncItem(); }
+  }
+  if(s.qty) EQUIP.forEach(function(e){ if(s.qty[e.k]!=null) $('#fq_'+e.k).value = s.qty[e.k]; });
+  if(s.price) EQUIP.forEach(function(e){
+    if(s.price[e.k]!=null){ var inp=$('[data-up="'+e.k+'"]'); if(inp){ inp.value = s.price[e.k]; priceDirty[e.k]=true; } }
+  });
+  if(s.misc){
+    $('#miscList').innerHTML = '';
+    s.misc.forEach(function(m){ addMiscRow({name:m.name, spec:m.spec, unit:m.unit, q:m.q, p:m.p}); });
+  }
+  if(s.veh) veh = s.veh;
+  if(s.ov) ov = s.ov;
+  if(s.risk) riskOn = s.risk;
+  if(s.ppe) ppeOn = s.ppe;
+  if(s.chk) chkOn = s.chk;
+  if(s.attend){
+    var ins = $$('#attendBody input');
+    s.attend.forEach(function(v,i){ if(ins[i] && v) ins[i].value = v; });
+  }
+  if(s.photos){ photos = s.photos.slice(0,4); while(photos.length<4) photos.push(null); }
+}
+function applyState(){
+  if(riskOn){ $$('#riskLive .chk').forEach(function(l){ var id=l.getAttribute('data-r'); if(riskOn[id]!=null) l.setAttribute('data-on', riskOn[id]?'1':'0'); }); syncRisk(); }
+  if(ppeOn){ $$('#ppeLive .chk').forEach(function(l){ var id=l.getAttribute('data-p'); if(ppeOn[id]!=null) l.setAttribute('data-on', ppeOn[id]?'1':'0'); }); syncRisk(); }
+  if(chkOn){ $$('#chkLive .chk').forEach(function(l){ var id=l.getAttribute('data-c'); if(chkOn[id]!=null) l.setAttribute('data-on', chkOn[id]?'1':'0'); }); syncChk(); }
+}
+
+/* ===================== 비목 · 탭 · 인쇄 ===================== */
+function syncItem(){
+  $$('#fItemGroup .item-opt').forEach(function(o){
+    var inp = o.querySelector('input');
+    o.setAttribute('data-on', inp.checked ? '1' : '0');
+  });
+}
+$$('#fItemGroup input[name="fItem"]').forEach(function(r){
+  r.addEventListener('change', function(){ syncItem(); render(); });
+});
+
+var tabs = $$('.tabbar button');
+function activate(id, scroll){
+  tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('aria-controls') === id ? 'true' : 'false'); });
+  $$('.pane').forEach(function(p){ p.classList.toggle('is-on', p.id === id); });
+  if(scroll){
+    var bar = $('.tabbar'), hd = $('.app-header');
+    var y = bar.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 4;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+}
+tabs.forEach(function(t){ t.addEventListener('click', function(){ activate(t.getAttribute('aria-controls'), true); }); });
+$$('[data-goto-tab]').forEach(function(b){
+  b.addEventListener('click', function(){ activate(b.getAttribute('data-goto-tab'), true); });
+});
+$$('[data-print]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var paneId = b.getAttribute('data-print');
+    $$('.pane').forEach(function(p){ p.classList.toggle('is-print', p.id === paneId); });
+    window.setTimeout(function(){ window.print(); }, 60);
+  });
+});
+window.addEventListener('afterprint', function(){
+  $$('.pane').forEach(function(p){ p.classList.remove('is-print'); });
+});
+
+/* ===================== 이벤트 ===================== */
+$('#fNight').addEventListener('change', function(){
+  initPrice(false, this.value === '1');
   render();
+});
+$$('.stepper button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var inp = document.getElementById(b.getAttribute('data-for'));
+    if(!inp) return;
+    var step = parseInt(b.getAttribute('data-step'),10) || 1;
+    var min = parseInt(inp.min,10) || 0;
+    var max = parseInt(inp.max,10) || 99;
+    var v = (parseInt(inp.value,10) || 0) + step;
+    if(v < min) v = min;
+    if(v > max) v = max;
+    inp.value = v;
+    var att = $('#fAttend');
+    if(att && att.getAttribute('data-auto') === '1'){ att.value = ''; }
+    render();
+  });
+});
+
+['fSite','fDate','fDays','fClient','fContractor','fRoute','fChain','fStart','fEnd','fLanes','fMemo','fBudget','fSignPos','fRiskMemo']
+  .forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+/* 산안비 계상액 */
+function calcAsan(){
+  var type = $('#bType').value;
+  var base = num($('#bBase').value);
+  var r = RATES[type];
+  var amt = 0, rateTxt = '';
+  if(!base){ $('#bCalc').textContent = '—'; $('#bRate').textContent = '—'; $('#bUse').disabled = true; return; }
+  if(base < 5e8){ amt = base * r.a; rateTxt = (r.a*100).toFixed(2) + '% (5억 미만)'; }
+  else if(base < 5e9){ amt = base * r.b + r.base; rateTxt = (r.b*100).toFixed(2) + '% + ' + won(r.base) + '원'; }
+  else { amt = base * r.c; rateTxt = (r.c*100).toFixed(2) + '% (50억 이상)'; }
+  amt = Math.round(amt/10000)*10000;
+  $('#bCalc').textContent = won(amt) + '원';
+  $('#bRate').textContent = r.label + ' ' + rateTxt;
+  $('#bUse').disabled = !(amt > 0);
+  $('#bUse').__amt = amt;
+}
+$('#bType').addEventListener('change', calcAsan);
+$('#bBase').addEventListener('input', calcAsan);
+$('#bUse').addEventListener('click', function(){
+  var v = $('#bUse').__amt || 0;
+  if(v > 0){ $('#fBudget').value = v; render(); }
+});
+$('#fBudgetClear').addEventListener('click', function(){ $('#fBudget').value = ''; render(); });
+$('#bFit').addEventListener('click', function(){
+  var t = readState();
+  if(t.budget <= 0 || t.daySub <= 0) return;
+  var bSupply = Math.round(t.budget/1.1);
+  var maxDays = Math.floor((bSupply - t.onceSub) / t.daySub);
+  if(maxDays >= 1){ $('#fDays').value = Math.min(90, maxDays); render(); }
+});
+
+/* 정산서 표 직접 수정 */
+$('#sheetMoneyBody').addEventListener('input', function(ev){
+  var inp = ev.target;
+  var tr = inp.closest('tr[data-key]');
+  if(!tr) return;
+  var key = tr.getAttribute('data-key');
+  ov[key] = ov[key] || {};
+  if(inp.hasAttribute('data-q')) ov[key].q = num(inp.value);
+  if(inp.hasAttribute('data-p')) ov[key].p = num(inp.value);
+  updateSheetTotals();
+  scheduleSave();
+});
+$('#sheetReset').addEventListener('click', function(){
+  ov = {};
+  render();
+});
+$('#vehClear').addEventListener('click', function(){
+  veh = {};
+  renderEquip(readState());
+  scheduleSave();
+});
+$('#tbmReset').addEventListener('click', function(){
+  $$('#attendBody input').forEach(function(i){ i.value=''; });
+  $('#fRiskMemo').value = '';
+  render();
+});
+
+/* 사진 */
+$('#pickPhoto').addEventListener('click', function(){ pendingSlot = 0; $('#photoInput').click(); });
+$('#shotPhoto').addEventListener('click', function(){ pendingSlot = 0; $('#cameraInput').click(); });
+$('#clearPhoto').addEventListener('click', function(){
+  photos = [null,null,null,null]; renderPhotos(); scheduleSave();
+});
+$('#photoInput').addEventListener('change', function(e){
+  addPhotoFiles(e.target.files);
+  e.target.value = '';
+});
+$('#cameraInput').addEventListener('change', function(e){
+  addPhotoFiles(e.target.files);
+  e.target.value = '';
+});
+
+/* 체크리스트 전체 */
+$('#chkAllOn').addEventListener('click', function(){
+  $$('#chkLive .chk').forEach(function(l){ l.setAttribute('data-on','1'); });
+  syncChk();
+});
+$('#chkAllOff').addEventListener('click', function(){
+  $$('#chkLive .chk').forEach(function(l){ l.setAttribute('data-on','0'); });
+  syncChk();
+});
+
+$('#miscAdd').addEventListener('click', function(){ addMiscRow(); });
+
+/* ===================== 초기화 ===================== */
+var today = new Date();
+$('#fDate').value = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
+buildQty();
+buildPrice();
+addMiscRow();
+initPrice(true, false);
+buildRisk();
+buildChk();
+buildAttend();
+calcAsan();
+load();
+applyState();
+renderPhotos();
+render();
+
+/* 헤더 높이 저장 */
+function syncHeaderHeight(){
+  var h = $('.app-header');
+  if(h) document.documentElement.style.setProperty('--hdh', Math.round(h.getBoundingClientRect().height)+'px');
+}
+window.addEventListener('resize', syncHeaderHeight);
+window.addEventListener('load', syncHeaderHeight);
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncHeaderHeight); }
+
 })();
 </script>
 </body>
