@@ -4953,7 +4953,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var lcsX = RX0 + 14;
     var signX0 = lcsUp ? (lcsX + lcsW + 24) : (RX0 + 36);
     var signX1 = taperX0 - (isSh ? 152 : 118);
-    placeSigns(signs, signX0, Math.max(signX0 + 92, signX1), 44);
+    placeSigns(signs, signX0, Math.max(signX0 + 92, signX1), 50);   /* 간판 폭 36 + 사이 14 이상 */
 
     /* ---------- 표제부 ---------- */
     P('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>');
