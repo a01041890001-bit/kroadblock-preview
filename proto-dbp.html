@@ -4322,9 +4322,12 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var advW = 64;                                      /* 갓길에 세우는 선행 차량 아이콘 폭 */
     var advH = Math.max(24, Math.min(34, SH - 20));     /* 갓길 안에 들어가는 차량 높이 */
     var lcsW = lcsUp ? advW : 0;
-    var tmaSlot = tmaAdv ? (advW + 52) : 0;             /* 1km 간판 ~ 700m 간판 사이에 비워 둘 선행 TMA 자리 */
+    var tmaInline = tmaAdv && signs.length >= 7;        /* 간판이 많은 경우 : 선행 TMA 를 간판 사이 대신 PLCS 바로 뒤에 세워 간판 자리를 지킨다 */
+    var tmaSlot = (tmaAdv && !tmaInline) ? (advW + 52) : 0;   /* 1km 간판 ~ 700m 간판 사이에 비워 둘 선행 TMA 자리 */
     var lcsX = RX0 + 14;
-    var zoneNeed = 12 + (lcsUp ? advW + 26 : 0) + (signs.length ? signs.length * 48 + 26 : 0) + tmaSlot + 98;
+    var tmaAdvX0 = lcsUp ? (lcsX + lcsW + 18) : (RX0 + 26);
+    var zoneNeed = 12 + (lcsUp ? advW + 20 : 0) + (tmaInline ? advW + 18 : 0) +
+      (signs.length ? signs.length * 48 + 26 : 0) + tmaSlot + 98;
     var taperRun = Math.max(96, Math.min(260, (bandH + 46) * 1.15 * (T.short ? 0.8 : 1)));
     var zoneMin = Math.max(T.short ? 300 : 262, RX0 + (lcsUp ? advW + 26 : 0) + tmaSlot + 190);
     var taperX0 = Math.max(zoneMin, RX0 + zoneNeed);
@@ -4334,13 +4337,15 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var rightNeed = taperRun + 26 + 88 + 26 + boxFix + 10 + relFix + 14;
     taperX0 = Math.min(taperX0, Math.max(zoneMin, RX1 - rightNeed));
     var taperX1 = taperX0 + taperRun;
-    var signX0 = lcsUp ? (lcsX + lcsW + 26) : (RX0 + 36);
+    var signX0 = tmaInline ? (tmaAdvX0 + advW + 18) : (lcsUp ? (lcsX + lcsW + 26) : (RX0 + 36));
     var signX1 = taperX0 - (isSh ? 152 : 118) - tmaSlot;
     placeSigns(signs, signX0, Math.max(signX0 + 92, signX1), 50);   /* 간판 폭 36 + 사이 14 이상 */
     /* 거리 흐름 : PLCS(1.5km) → 80 → 1km → TMA(1.0km) → 700m → 로봇신호수 → 400m
        선행 TMA 는 1km 간판 바로 뒤 갓길에 세우고, 그 뒤쪽 간판들은 자리만큼 밀어 둔다. */
     var tmaAdvX = signX0 + 10, s1k = null;
-    if (tmaAdv) {
+    if (tmaInline) {
+      tmaAdvX = tmaAdvX0;
+    } else if (tmaAdv) {
       signs.forEach(function (sg) { if (sg.kind === "dist" && sg.label === "1km") { s1k = sg; } });
       if (s1k) {
         tmaAdvX = s1k.x + 24;
