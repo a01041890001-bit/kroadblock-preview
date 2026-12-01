@@ -2247,11 +2247,7 @@ var TABMAP = {calc:'pane0', sheet:'pane1', work:'pane2', photo:'pane3', tbm:'pan
   if(!qs) return;
   var qp = qs.get('tab');
   if(qp && TABMAP[qp]){
-    activate(TABMAP[qp], false);
-    window.setTimeout(function(){
-      var sh = $('#' + TABMAP[qp] + ' .sheet');
-      if(sh) window.scrollTo(0, sh.getBoundingClientRect().top + window.scrollY - 8);
-    }, 150);
+    activate(TABMAP[qp], true);
   }
   var pr = qs.get('print');
   if(pr && TABMAP[pr]){
