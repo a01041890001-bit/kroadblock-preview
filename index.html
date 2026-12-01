@@ -3757,14 +3757,17 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var bandBot = closed.length ? (TOP + hi * laneH) : (isSh ? SHB : BOT);
     var bandH = Math.max(24, bandBot - bandTop);
 
-    /* 교통이 붙는(열린 차로 쪽) 경계 : 위쪽이 열려 있으면 위 경계, 아래쪽이 열려 있으면 아래 경계 */
+    /* 열린 차로(교통이 붙는 쪽)가 위쪽이면 mergeUp = true, 아래쪽이면 false.
+       라바콘 테이퍼는 진행 방향(왼→오)으로 갈수록 열린 차로 경계로 비스듬히 들어와야
+       주행 차량이 통제 차로에 갇히지 않고 열린 차로로 밀려난다.
+       → 진입 테이퍼는 통제 차로 바깥 벽(중앙분리대 또는 갓길)에서 시작한다. */
     var mergeUp;
-    if (isFull) { mergeUp = true; }
+    if (isFull || isSh) { mergeUp = true; }        /* 전면통제·갓길 작업 = 열린 차로가 위 */
     else if (lo === 1 || !closed.length) { mergeUp = false; }
     else if (hi === lanes) { mergeUp = true; }
     else { mergeUp = (lanes - hi) >= (lo - 1); }
-    var yA = isFull ? bandBot : (mergeUp ? bandTop : bandBot);   /* 테이퍼 시작 · 해제 끝 */
-    var yB = isFull ? bandTop : (mergeUp ? bandBot : bandTop);   /* 반대쪽 경계 */
+    var yA = mergeUp ? bandBot : bandTop;   /* 진입 테이퍼 시작 · 해제 테이퍼 끝 = 바깥 벽(중앙분리대/갓길) */
+    var yB = mergeUp ? bandTop : bandBot;   /* 진입 테이퍼 끝 · 해제 테이퍼 시작 = 열린 차로 경계 */
 
     /* ---------- 전방 안내 구간 폭 (LCS → 간판 → 유도표지 → 테이퍼) ---------- */
     var lcsW = lcsUp ? 76 : 0;
@@ -3838,7 +3841,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var nc = (closed.length ? closed.length : (isFull ? lanes : 0));
     var boxLbl = isFull ? "전면통제 · 우회" : (isSh ? "갓길 작업구간" : "실공사구간");
     var boxW = Math.max(128, Math.min(176, boxLbl.length * 15 + 30));
-    var relRun = Math.max(46, Math.min(120, (yB - yA) * 0.85 + 18));
+    var relRun = Math.max(46, Math.min(120, Math.abs(yB - yA) * 0.85 + 18));
     var minRight = RX1 - relRun - 22;
     var boxX0max = minRight - boxW;
     var vehX0 = taperX1 + 26;
@@ -3893,7 +3896,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     }
     var boxY = boxCy - boxH2 / 2;
 
-    /* ---------- 통제구간 음영 ---------- */
+    /* ---------- 통제구간 음영 (진입·해제 테이퍼 사선을 그대로 따라간다) ---------- */
     P('<path d="M' + fx(taperX0) + ' ' + fx(yA) + ' L' + fx(taperX1) + ' ' + fx(yB) +
       ' L' + fx(boxX1 + 10) + ' ' + fx(yB) + ' L' + fx(boxX1 + 10 + relRun) + ' ' + fx(yA) +
       ' Z" fill="#0f172a" opacity=".085"/>');
