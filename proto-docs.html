@@ -134,8 +134,8 @@ textarea{min-height:60px;resize:vertical;line-height:1.5}
 }
 .qty-row .qn{font-size:11.5px;font-weight:800;flex:1;min-width:0;line-height:1.25}
 .qty-row .qn em{display:block;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600}
-.qtag{display:inline-block;font-size:9px;font-weight:900;color:#ffb3b3;border:1px solid rgba(255,90,90,.35);background:rgba(255,90,90,.12);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap;vertical-align:1px}
-.qtag[hidden]{display:none}
+.qtag{display:none;font-size:9px;font-weight:900;color:#ffb3b3;border:1px solid rgba(255,90,90,.35);background:rgba(255,90,90,.12);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap;vertical-align:1px}
+.qtag.on{display:inline-block}
 .stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#0a1421;flex:0 0 auto}
 .stepper button{width:30px;height:32px;border:0;background:transparent;color:var(--txt);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
 .stepper button:active{background:rgba(255,210,30,.18)}
@@ -1622,7 +1622,7 @@ function buildQty(){
     var step = (e.k === 'cone' || e.k === 'drum') ? 10 : 1;
     var max = e.k === 'sign' ? 20 : (e.k === 'cone' ? 500 : (e.k === 'drum' ? 200 : 20));
     return '<div class="qty-row">'
-      + '<span class="qn">'+esc(e.name)+'<span class="qtag" hidden>산안비 부적격</span><em>'+esc(e.spec)+(e.perDay?' · 일수 자동 곱셈':' · 1회 설치')+'</em></span>'
+      + '<span class="qn">'+esc(e.name)+'<span class="qtag">산안비 부적격</span><em>'+esc(e.spec)+(e.perDay?' · 일수 자동 곱셈':' · 1회 설치')+'</em></span>'
       + '<div class="stepper">'
       + '<button type="button" data-step="-'+step+'" data-for="fq_'+e.k+'" aria-label="'+esc(e.name)+' 감소">−</button>'
       + '<input type="number" id="fq_'+e.k+'" value="0" min="0" max="'+max+'" step="'+step+'" inputmode="numeric">'
@@ -1640,7 +1640,7 @@ function markQty(mode){
     var e = EQUIP[i];
     if(!e) return;
     var b = row.querySelector('.qtag');
-    if(b) b.hidden = !(mode === 'asan' && e.road);
+    if(b) b.classList.toggle('on', !!(mode === 'asan' && e.road));
   });
 }
 
