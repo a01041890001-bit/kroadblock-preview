@@ -432,10 +432,18 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   .money-tb td,.money-tb th{font-size:8.2px;padding:3px 1px}
   .money-tb th{font-size:7.6px}
   .money-tb input{font-size:8.2px;height:17px}
-  table.money-tb{table-layout:auto}
+  table.money-tb{table-layout:fixed}
   .money-tb col{width:auto!important}
+  .money-tb col:nth-child(1){width:13%!important}
+  .money-tb col:nth-child(2){width:27%!important}
+  .money-tb col:nth-child(3){width:7%!important}
+  .money-tb col:nth-child(4){width:6%!important}
+  .money-tb col:nth-child(5){width:12%!important}
+  .money-tb col:nth-child(6){width:12%!important}
+  .money-tb col:nth-child(7){width:10%!important}
+  .money-tb col:nth-child(8){width:13%!important}
   .money-tb td.num,.money-tb th{white-space:nowrap}
-  .money-tb td.l{word-break:normal;overflow-wrap:anywhere}
+  .money-tb td.l{word-break:keep-all}
   .money-tb input{min-width:0;padding:1px 0}
   .doc-title{font-size:15px;letter-spacing:.1em}
   .ph-frame{height:76px}
