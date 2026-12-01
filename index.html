@@ -3465,9 +3465,9 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   var SIGN_DEF = {
     "80": { m: 9999, label: "80", kind: "speed" },   /* 정렬용 : 항상 맨 앞 */
     "1km": { m: 1000, label: "1km", kind: "dist" },
-    "700m": { m: 700, label: "700m", kind: "dist" },
+    "700m": { m: 700, label: "700m", kind: "dist", merge: true },   /* 차선 합류 방향 표시 */
     "500m": { m: 500, label: "500m", kind: "dist" },
-    "400m": { m: 400, label: "400m", kind: "dist" },
+    "400m": { m: 400, label: "400m", kind: "dist", merge: true },   /* 차선 합류 방향 표시 */
     "300m": { m: 300, label: "300m", kind: "dist" },
     "200m": { m: 200, label: "200m", kind: "dist" },
     "100m": { m: 100, label: "100m", kind: "dist" },
@@ -3559,7 +3559,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var out = [];
     for (var k in SIGN_DEF) {
       if (SIGN_DEF.hasOwnProperty(k) && signSet[k]) {
-        out.push({ key: k, m: SIGN_DEF[k].m, label: SIGN_DEF[k].label, kind: SIGN_DEF[k].kind });
+        out.push({ key: k, m: SIGN_DEF[k].m, label: SIGN_DEF[k].label, kind: SIGN_DEF[k].kind, merge: !!SIGN_DEF[k].merge });
       }
     }
     out.sort(function (a, b) { return b.m - a.m; });
@@ -3741,7 +3741,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var TOP = 220;
     var BOT = TOP + lanes * laneH;
     var SH = (isSh ? 46 : 30);
-    if (signs.length || lcsUp) { SH = Math.max(SH, 60); }
+    if (signs.length || lcsUp) { SH = Math.max(SH, 66); }   /* 실물형 간판(공사중 띠 + 거리) 높이 확보 */
     var SHB = BOT + SH;
     var bridgeH = T.bridge ? 16 : 0;
     var notesY = SHB + bridgeH + 46;
@@ -3964,10 +3964,29 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     function signPost(x, feetY, top) {
       return '<line x1="' + fx(x) + '" y1="' + fx(top) + '" x2="' + fx(x) + '" y2="' + fx(feetY) + '" stroke="#475569" stroke-width="2"/>';
     }
-    function distBoard(x, feetY) {
-      var bw = 31, bh = 20, top = feetY - 6 - bh;
-      return signPost(x, feetY, top + bh) +
-        '<rect x="' + fx(x - bw / 2) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>';
+    /* 거리 안내 간판 : 실제 공사장 표지판처럼 위 칸은 주황 「공사중」 띠, 아래 칸은 거리.
+       700m·400m 는 위 칸에 차선 합류(차선 축소) 방향 표시 — up=true 이면 위(중앙분리대)쪽 합류. */
+    function distBoard(x, feetY, label, merge, up) {
+      var bw = 36, bh = 32, hh = 14, top = feetY - 6 - bh;
+      var x0 = x - bw / 2, x1 = x + bw / 2, yb = top + bh;
+      var s = signPost(x, feetY, yb);
+      s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>';
+      s += '<path d="M' + fx(x0 + 0.7) + ' ' + fx(top + hh) + ' V' + fx(top + 3.7) +
+        ' a3 3 0 0 1 3 -3 H' + fx(x1 - 3.7) + ' a3 3 0 0 1 3 3 V' + fx(top + hh) + ' Z" fill="#ea580c"/>';
+      if (merge) {
+        var dir = up ? -1 : 1, hc = top + hh / 2;
+        var e1 = hc + dir * 4.6, e2 = hc - dir * 4.6, ay = hc + dir * 1.8;
+        s += '<g stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round">';
+        s += '<path d="M' + fx(x - 13) + ' ' + fx(e1) + ' H' + fx(x + 13) + '" stroke-width="1.2"/>';
+        s += '<path d="M' + fx(x - 13) + ' ' + fx(e2) + ' H' + fx(x - 4) + ' L' + fx(x + 3) + ' ' + fx(ay) + '" stroke-width="1.2"/>';
+        s += '<path d="M' + fx(x - 10.5) + ' ' + fx(ay) + ' H' + fx(x + 7) + '" stroke-width="2.4"/>';
+        s += '</g>';
+        s += '<path d="M' + fx(x + 12.2) + ' ' + fx(ay) + ' l-5.2 -2.6 v5.2 z" fill="#ffffff"/>';
+      } else {
+        s += '<text x="' + fx(x) + '" y="' + fx(top + 10.5) + '" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffffff" letter-spacing="-.4">공사중</text>';
+      }
+      s += '<text x="' + fx(x) + '" y="' + fx(top + hh + 12.3) + '" text-anchor="middle" font-size="9" font-weight="900" fill="#111827" letter-spacing="-.3">' + esc(label) + '</text>';
+      return s;
     }
     function speedBoard(x, feetY) {
       var r = 11.5, cy = feetY - 6 - r;
@@ -4004,8 +4023,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
         P(robotSign(sg.x, feet));
         P(cap(sg.x, "로봇신호수"));
       } else {
-        P(distBoard(sg.x, feet));
-        P('<text x="' + fx(sg.x) + '" y="' + fx(feet - 6 - 20 + 14) + '" text-anchor="middle" font-size="8.6" font-weight="900" fill="#111827">' + esc(sg.label) + '</text>');
+        P(distBoard(sg.x, feet, sg.label, !!sg.merge, mergeUp));
         P(cap(sg.x, "전방 " + sg.label));
       }
     });
