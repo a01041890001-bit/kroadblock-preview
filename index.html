@@ -847,17 +847,18 @@ body{word-break:keep-all}
 #hs .docs-link{
   display:flex;align-items:center;justify-content:center;
   width:-moz-fit-content;width:fit-content;min-width:52%;max-width:100%;
-  min-height:50px;margin:10px auto 0;padding:10px 10px;border-radius:999px;
-  background:linear-gradient(180deg,rgba(61,220,132,.22),rgba(61,220,132,.10));
-  border:1.5px solid rgba(61,220,132,.75);
-  color:#8dffbc;font-size:15px;font-weight:800;letter-spacing:-.05em;
+  min-height:50px;margin:10px auto 0;padding:10px 12px;border-radius:999px;
+  background:linear-gradient(180deg,#2fd97a,#12a052 92%);
+  border:1.5px solid #36e085;
+  color:#fff;font-size:15px;font-weight:900;letter-spacing:-.05em;
   line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;
-  box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+  text-shadow:0 1px 0 rgba(0,60,28,.35);
+  box-shadow:0 10px 22px rgba(18,160,82,.38),inset 0 1px 0 rgba(255,255,255,.22);
   -webkit-tap-highlight-color:transparent;
   transition:background .15s,border-color .15s,color .15s,transform .12s;
 }
-#hs .docs-link .d-arrow{font-weight:900;margin-left:2px}
-#hs .docs-link:active{background:rgba(61,220,132,.30);border-color:rgba(61,220,132,.95);color:#dcffec;transform:translateY(1px)}
+#hs .docs-link .d-arrow{font-weight:900;margin-left:2px;color:#fff}
+#hs .docs-link:active{background:linear-gradient(180deg,#28c26e,#0f8c47);border-color:#2fd97a;color:#fff;transform:translateY(1px)}
 #hs .docs-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 #hs .qcalc-body{
   margin:9px 0 0;padding:14px 13px 13px;border-radius:var(--radius);
@@ -3125,7 +3126,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     try {
       var note = document.getElementById("refNote");
       if (note) {
-        note.textContent = "🤝 " + ref + " 님 추천 링크로 접속하셨습니다 · 전화 시 성함 말씀하시면 빠른 배차 도와드립니다.";
+        note.textContent = "🤝 " + ref.replace(/_[0-9]{4}(_[0-9]+)?$/, "") + " 님 추천 링크로 접속하셨습니다 · 전화 시 성함 말씀하시면 빠른 배차 도와드립니다.";
         note.hidden = false;
       }
     } catch (e) {}
