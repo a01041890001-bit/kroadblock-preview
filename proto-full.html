@@ -4703,8 +4703,13 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
         laneState.mode = "lane"; laneState.lo = k; laneState.hi = k; laneTouched = true; return;
       }
       var lo = laneState.lo, hi = laneState.hi;
-      if (k < lo) { laneState.lo = k; }
-      else if (k > hi) { laneState.hi = k; }
+      if (k < lo || k > hi) {
+        if (k === lo - 1 || k === hi + 1) {               /* 바로 옆 차로 → 구간 늘리기 */
+          if (k < lo) { laneState.lo = k; } else { laneState.hi = k; }
+        } else {                                          /* 떨어진 차로 → 그 차로만 */
+          laneState.lo = k; laneState.hi = k;
+        }
+      }
       else if (lo === hi) { return; }                      /* 최소 1개 차로는 유지 */
       else if (k === lo) { laneState.lo = lo + 1; }
       else if (k === hi) { laneState.hi = hi - 1; }
