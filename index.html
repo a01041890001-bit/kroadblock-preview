@@ -4277,9 +4277,11 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
         : (laneTxt || T.name));
     if (isFull) { tName = (lm === "full") ? laneTxt : (T.name); laneDt = lm === "full" ? laneDt : ""; }
 
-    /* ---- 전방 안내 간판·구조물 : 고속도로는 LCS 1.5km 갓길 + 5종 ---- */
+    /* ---- 전방 안내 간판·구조물 : 고속도로는 갓길 선행 PLCS(1.5km)·TMA(1.0km) + 5종 ---- */
     var signs = activeSigns();
-    var lcsUp = (road === "hw" && eqQty("PLCS") > 0);
+    var hwAdv = (road === "hw");                       /* 고속도로 전용 : 갓길 선행차량 */
+    var lcsUp = (hwAdv && eqQty("PLCS") > 0);          /* PLCS 차량 → 테이퍼 1.5km 전방 갓길 */
+    var tmaAdv = hwAdv;                                 /* TMA 1대 → 테이퍼 1.0km 전방 갓길 */
 
     var lanes = L ? L.total() : ((T.close === 2) ? Math.max(3, R.lanes) : R.lanes);
     if (isFull) { lanes = Math.max(R.lanes, L ? L.total() : R.lanes); }
@@ -4288,7 +4290,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var TOP = 220;
     var BOT = TOP + lanes * laneH;
     var SH = (isSh ? 46 : 30);
-    if (signs.length || lcsUp) { SH = Math.max(SH, 66); }   /* 실물형 간판(공사중 띠 + 거리) 높이 확보 */
+    if (signs.length || lcsUp || tmaAdv) { SH = Math.max(SH, 66); }   /* 실물형 간판(공사중 띠 + 거리)·갓길 차량 높이 확보 */
     var SHB = BOT + SH;
     var bridgeH = T.bridge ? 16 : 0;
     var notesY = SHB + bridgeH + 46;
@@ -4316,16 +4318,42 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var yA = mergeUp ? bandBot : bandTop;   /* 진입 테이퍼 시작 · 해제 테이퍼 끝 = 바깥 벽(중앙분리대/갓길) */
     var yB = mergeUp ? bandTop : bandBot;   /* 진입 테이퍼 끝 · 해제 테이퍼 시작 = 열린 차로 경계 */
 
-    /* ---------- 전방 안내 구간 폭 (LCS → 간판 → 유도표지 → 테이퍼) ---------- */
-    var lcsW = lcsUp ? 76 : 0;
-    var zoneNeed = 12 + lcsW + (lcsUp ? 22 : 0) + (signs.length ? signs.length * 48 + 26 : 0) + 98;
-    var taperX0 = Math.max(T.short ? 300 : 262, RX0 + zoneNeed);
-    var taperRun = Math.max(96, Math.min(260, (bandH + 46) * 1.15 * (T.short ? 0.8 : 1)));
-    var taperX1 = taperX0 + taperRun;
+    /* ---------- 전방 안내 구간 폭 (갓길 선행차량 → 간판 → 유도표지 → 테이퍼) ---------- */
+    var advW = 64;                                      /* 갓길에 세우는 선행 차량 아이콘 폭 */
+    var advH = Math.max(24, Math.min(34, SH - 20));     /* 갓길 안에 들어가는 차량 높이 */
+    var lcsW = lcsUp ? advW : 0;
+    var tmaInline = tmaAdv && signs.length >= 8;        /* 간판이 아주 많은 경우 : 선행 TMA 를 간판 사이 대신 PLCS 바로 뒤에 세워 간판 자리를 지킨다 */
+    var tmaSlot = (tmaAdv && !tmaInline) ? (advW + 52) : 0;   /* 1km 간판 ~ 700m 간판 사이에 비워 둘 선행 TMA 자리 */
     var lcsX = RX0 + 14;
-    var signX0 = lcsUp ? (lcsX + lcsW + 24) : (RX0 + 36);
-    var signX1 = taperX0 - (isSh ? 152 : 118);
+    var tmaAdvX0 = lcsUp ? (lcsX + lcsW + 18) : (RX0 + 26);
+    var zoneNeed = 12 + (lcsUp ? advW + 20 : 0) + (tmaInline ? advW + 18 : 0) +
+      (signs.length ? signs.length * 48 + 26 : 0) + tmaSlot + 98;
+    var taperRun = Math.max(96, Math.min(260, (bandH + 46) * 1.15 * (T.short ? 0.8 : 1)));
+    var zoneMin = Math.max(T.short ? 300 : 262, RX0 + (lcsUp ? advW + 26 : 0) + tmaSlot + 190);
+    var taperX0 = Math.max(zoneMin, RX0 + zoneNeed);
+    /* 오른쪽(테이퍼 → 작업차량 → 실공사구간 → 해제 테이퍼)이 도로 폭을 넘지 않도록 앞 구간 폭에 상한을 둔다 */
+    var relFix = Math.max(46, Math.min(120, Math.abs(yB - yA) * 0.85 + 18));
+    var boxFix = isFull ? 165 : (isSh ? 135 : 128);
+    var rightNeed = taperRun + 26 + 88 + 26 + boxFix + 10 + relFix + 14;
+    taperX0 = Math.min(taperX0, Math.max(zoneMin, RX1 - rightNeed));
+    var taperX1 = taperX0 + taperRun;
+    var signX0 = tmaInline ? (tmaAdvX0 + advW + 18) : (lcsUp ? (lcsX + lcsW + 26) : (RX0 + 36));
+    var signX1 = taperX0 - (isSh ? 152 : 118) - tmaSlot;
     placeSigns(signs, signX0, Math.max(signX0 + 92, signX1), 50);   /* 간판 폭 36 + 사이 14 이상 */
+    /* 거리 흐름 : PLCS(1.5km) → 80 → 1km → TMA(1.0km) → 700m → 로봇신호수 → 400m
+       선행 TMA 는 1km 간판 바로 뒤 갓길에 세우고, 그 뒤쪽 간판들은 자리만큼 밀어 둔다. */
+    var tmaAdvX = signX0 + 10, s1k = null;
+    if (tmaInline) {
+      tmaAdvX = tmaAdvX0;
+    } else if (tmaAdv) {
+      signs.forEach(function (sg) { if (sg.kind === "dist" && sg.label === "1km") { s1k = sg; } });
+      if (s1k) {
+        tmaAdvX = s1k.x + 24;
+        signs.forEach(function (sg) { if (sg.m < 1000) { sg.x += tmaSlot; } });
+      } else {
+        signs.forEach(function (sg) { sg.x += tmaSlot; });
+      }
+    }
 
     /* ---------- 표제부 ---------- */
     P('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>');
@@ -4557,9 +4585,12 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     }
 
     if (lcsUp) {
-      var lvH = Math.min(34, SH - 20);
-      P(vehIcon(lcsX, SHB - 6, lcsW, lvH, "PLCS", "LCS"));
-      P(cap(lcsX + lcsW / 2, "LCS · 전방 1.5km"));
+      P(vehIcon(lcsX, SHB - 6, advW, advH, "PLCS", "LCS"));
+      P(cap(lcsX + advW / 2, "PLCS · 전방 1.5km 갓길"));
+    }
+    if (tmaAdv) {
+      P(vehIcon(tmaAdvX, SHB - 6, advW, advH, "TMA", "TMA"));
+      P(cap(tmaAdvX + advW / 2, "TMA · 전방 1.0km 갓길"));
     }
     signs.forEach(function (sg) {
       var feet = SHB - 6;
@@ -4667,18 +4698,25 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       var v0 = vehUsed[0], bx3 = v0.x + vw / 2, by3 = Math.max(TOP + 14, bandTop - 20);
       P('<line x1="' + fx(bx3) + '" y1="' + fx(by3 + 9) + '" x2="' + fx(bx3) + '" y2="' + fx(v0.yBot - v0.vh - 2) + '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>');
       P(badge(bx3, by3, 4));
-    } else if (lcsUp) {
-      P(badge(lcsX + lcsW / 2, BOT + 9, 4));
+    } else if (lcsUp || tmaAdv) {
+      P(badge((lcsUp ? lcsX : tmaAdvX) + advW / 2, BOT + 9, 4));
     }
     P(badge(sPos[0][0] - 17, sPos[0][1] - 21, 5));
     P(badge(boxX0 - 15, boxCy, 6));
     if (T.night) { P(badge(boxX0 + boxW / 2 - (EQ.balloon > 0 ? Math.min(3, EQ.balloon) : 2) * 10 - 20, SHB - 24, 7)); }
 
     /* ---------- 하단 안내 ---------- */
-    var signChain = signs.length ? signs.map(function (sg) { return sg.kind === "robot" ? "로봇신호수" : sg.label; }).join(" → ") : "";
+    /* 하단 전방 안내 순서 : 갓길 선행차량 + 간판을 도면에 놓인 순서대로 */
+    var chain = [];
+    if (lcsUp) { chain.push("PLCS 1대 · 전방 1.5km 갓길"); }
+    signs.forEach(function (sg) {
+      chain.push(sg.kind === "robot" ? "로봇신호수" : sg.label);
+      if (tmaAdv && !tmaInline && sg.kind === "dist" && sg.label === "1km") { chain.push("TMA 1대 · 전방 1.0km 갓길"); }
+    });
+    if (tmaAdv && !s1k) { chain.splice(lcsUp ? 1 : 0, 0, "TMA 1대 · 전방 1.0km 갓길"); }
+    var signChain = chain.join(" → ");
     P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + R.adv + '</text>');
     P('<text x="40" y="' + (notesY + 18) + '" font-size="11.5" font-weight="800" fill="#b91c1c">전방 안내 : ' +
-      (lcsUp ? "LCS(PLCS) 1대 · 전방 1.5km 갓길 → " : "") +
       esc(signChain || "간판 없음") + ' → 라바콘 테이퍼 → 작업보호차량 → 실공사구간</text>');
     var noteBox = isFull ? "전면통제구간" : (isSh ? "갓길 작업구간" : "실공사구간");
     var vehNote = (drawN > 1)
@@ -4686,7 +4724,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       : (drawN === 1 ? "TMA 사인카는 통제 차로 최후방(완화구간) 배치" : "본선 통제 차로에는 작업보호차량 없이 라바콘 도류만 배치");
     var laneNote = (L && lm === "lane" && closed.length) ? ((lo === hi ? lo + "차로" : lo + "·" + hi + "차로") + " 통제 (전체 " + lanes + "차로 중 " + closed.length + "차로) · ") : (isFull ? "전면통제 · " : (isSh ? "갓길 작업 · " : ""));
     P('<text x="40" y="' + (notesY + 36) + '" font-size="11" font-weight="700" fill="#475569">' + esc(laneNote) + '제한속도 ' + R.speed + ' 기준 · ' + esc(vehNote) +
-      (lcsUp ? " · PLCS 1대는 전방 1.5km 갓길 LCS" : "") + '</text>');
+      (hwAdv ? " · 갓길 선행 : PLCS(1.5km)·TMA(1.0km)" + (lcsUp ? "" : " — PLCS 미선택") : "") + '</text>');
     P('<text x="40" y="' + (notesY + 54) + '" font-size="10.5" font-weight="600" fill="#64748b">※ 개념도입니다(축척 아님). 실제 거리 · 차로 수는 현장 여건과 관할 경찰서 · 도로관리청 지침에 따라 조정하세요.</text>');
 
     /* ---------- 워터마크 ---------- */
@@ -4724,8 +4762,9 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var sg = activeSigns();
     L.push("<p>전방 안내 간판·구조물 : <b>" + (sg.length ? esc(sg.map(function (s) { return s.kind === "robot" ? "로봇신호수" : s.label; }).join(" → ")) : "없음") + "</b>" +
       (sg.length ? " (" + sg.length + "개 · 경찰서 신고서 공사안내판 " + distSignCount() + "개 자동 반영)" : "") + "</p>");
-    if (curRoad() === "hw" && eqQty("PLCS") > 0) {
-      L.push("<p>LCS(PLCS) : <b>공사 시작 지점 전방 1.5km 갓길</b> 1대 배치 (본선 라바콘 안쪽에는 TMA 방호차량)</p>");
+    if (curRoad() === "hw") {
+      L.push("<p>전방 갓길 선행차량 : <b>PLCS 1대(테이퍼 1.5km 전방) · TMA 1대(테이퍼 1.0km 전방)</b> 갓길 정차 — 본선 차로가 아니라 갓길에 세우고, 라바콘 테이퍼 안쪽 작업보호 TMA와는 별도" +
+        (eqQty("PLCS") > 0 ? "" : " (PLCS 미선택 시 도면 미표기)") + "</p>");
     }
     L.push("<p>주의구간 표지 거리 : <b>" + R.adv + "</b> (" + R.advNote + ")</p>");
     L.push("<p>라바콘 도류화 테이퍼 간격 : <b>" + R.cone + "m</b> 이내 · 제한속도 " + R.speed + " 기준</p>");
@@ -4741,6 +4780,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var vn = vehicleList().length;
     t += " · 차량 " + vn + "대 구성";
     if (drawn && drawn < vn) { t += "(도면 " + drawn + "대 표기)"; }
+    if (curRoad() === "hw") { t += " · 전방 갓길 PLCS·TMA 각 1대"; }
     return t;
   }
   function drawnCount(el) {
