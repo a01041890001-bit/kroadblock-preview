@@ -1180,6 +1180,8 @@ body{word-break:keep-all}
 .dbc-em{font-style:normal;font-weight:700;color:#9fb0c4;font-size:9.5px;letter-spacing:-.02em}
 .dbc-chip-sm{min-height:34px;padding:6px 4px;font-size:11px;line-height:1.32;word-break:keep-all}
 #dbcSignChips{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dbcLaneChips{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dbc-lane-state{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
 .dbc-signstate{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
 @media (min-width:560px){
   .dbc-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -2479,13 +2481,18 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
               </div>
             </div>
             <div class="dbc-row">
-              <span class="dbc-lbl">차단 형태</span>
-              <div class="dbc-chips" id="dbcType" role="group" aria-label="배치도 차단 형태">
-                <button type="button" class="dbc-chip" data-type="lane1" aria-pressed="false">1차로 부분통제</button>
-                <button type="button" class="dbc-chip" data-type="lanes" aria-pressed="false">2차로 부분통제</button>
-                <button type="button" class="dbc-chip" data-type="shoulder" aria-pressed="false">갓길 작업</button>
-                <button type="button" class="dbc-chip" data-type="full" aria-pressed="false">전면통제·우회</button>
+              <span class="dbc-lbl">차단 형태 <em class="dbc-em">(1~4차로 중복 선택 · 도로 위쪽이 1차로)</em></span>
+              <div class="dbc-chips" id="dbcLaneChips" role="group" aria-label="통제 차로 선택 (중복 가능)">
+                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="1" aria-pressed="false">1차로</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="2" aria-pressed="false">2차로</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="3" aria-pressed="false">3차로</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="4" aria-pressed="false">4차로</button>
               </div>
+              <div class="dbc-chips" id="dbcModeChips" role="group" aria-label="갓길 작업 · 전면통제">
+                <button type="button" class="dbc-chip dbc-chip-sm" data-mode="shoulder" aria-pressed="false">갓길 작업</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-mode="full" aria-pressed="false">전면통제·우회</button>
+              </div>
+              <p class="dbc-lane-state" id="dbcLaneState"></p>
             </div>
             <div class="dbc-row">
               <span class="dbc-lbl">투입 차량·인원 <em style="font-style:normal;font-weight:700;color:#9fb0c4;font-size:9.5px">(견적 계산기 수량과 연동)</em></span>
@@ -4046,6 +4053,15 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     toastTimer = setTimeout(function () { el.classList.remove("is-show"); }, 2800);
   }
 
+  /* 배치도에서 고른 통제 차로(1~4차로 중복)를 문구에도 그대로 */
+  function laneSuffix() {
+    var LN = window.__DBP_LANES;
+    if (!LN) { return ""; }
+    var t = STATE.type;
+    if (t !== "lane1" && t !== "lanes" && t !== "shoulder" && t !== "full") { return ""; }
+    return " ／ " + LN.title() + (LN.mode() === "lane" ? " " + LN.detail() : "");
+  }
+
   function buildText() {
     var r = ROADS[STATE.road];
     var isCustom = STATE.type === "custom";
@@ -4060,7 +4076,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     L.push("  ○ 공사구간 : " + place);
     L.push("  ○ 작업시간 : " + time);
     L.push("  ○ 도로 구분 : " + r.name);
-    L.push("  ○ 작업 형태 : " + (isCustom ? (customText() || "직접 입력 (작업 내용 미기재 · 현장 여건에 맞게 작성)") : t.name));
+    L.push("  ○ 작업 형태 : " + (isCustom ? (customText() || "직접 입력 (작업 내용 미기재 · 현장 여건에 맞게 작성)") : t.name) + laneSuffix());
     L.push("  ○ 적용 기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」");
     L.push("");
     L.push("2. 전방 예고 및 정보 제공");
@@ -4645,6 +4661,70 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   var signSet = {};
   var signRoadKey = "";
 
+  /* ===================== 🚧 통제 차로 (1~4차로 중복 선택) =====================
+     도로 위쪽(중앙분리대·반대방향 쪽)이 1차로, 아래로 2·3차로, 갓길 바로 위가 4차로.
+     lo~hi 는 이어진 한 덩어리로 통제하는 차로 구간(예: 3·4차로 → lo=3, hi=4). */
+  var laneState = { lo: 1, hi: 1, mode: "lane" };
+  var laneTouched = false;   /* 사용자가 차로 칩을 직접 누른 뒤에는 구간 늘리기/줄이기로 동작 */
+  function laneBase(road) { return (ROADP[road] || ROADP.hw).lanes; }
+  function laneActive() {
+    var a = [];
+    for (var k = laneState.lo; k <= laneState.hi; k++) { a.push(k); }
+    return a;
+  }
+  function laneTotalNow() {
+    var n = laneBase(curRoad());
+    if (laneState.mode === "lane") { n = Math.max(n, laneState.hi); }
+    return n;
+  }
+  function laneTitleNow() {
+    if (laneState.mode === "shoulder") { return "갓길·노견 작업"; }
+    if (laneState.mode === "full") { return "전면통제·우회"; }
+    return laneActive().join("·") + "차로 통제";
+  }
+  function laneDetailNow() {
+    if (laneState.mode !== "lane") { return ""; }
+    return "(전체 " + laneTotalNow() + "차로 중 " + (laneState.hi - laneState.lo + 1) + "차로)";
+  }
+  window.__DBP_LANES = {
+    mode: function () { return laneState.mode; },
+    lo: function () { return laneState.lo; },
+    hi: function () { return laneState.hi; },
+    on: function (k) { return laneState.mode === "lane" && k >= laneState.lo && k <= laneState.hi; },
+    active: laneActive,
+    count: function () { return laneState.hi - laneState.lo + 1; },
+    total: laneTotalNow,
+    title: laneTitleNow,
+    detail: laneDetailNow,
+    /* 차로 칩 : 누르면 그 차로까지 구간을 늘리고, 이미 들어 있으면 그 차로를 뺀다 */
+    toggle: function (k) {
+      k = Math.max(1, Math.min(4, k));
+      if (laneState.mode !== "lane" || !laneTouched) {
+        laneState.mode = "lane"; laneState.lo = k; laneState.hi = k; laneTouched = true; return;
+      }
+      var lo = laneState.lo, hi = laneState.hi;
+      if (k < lo) { laneState.lo = k; }
+      else if (k > hi) { laneState.hi = k; }
+      else if (lo === hi) { return; }                      /* 최소 1개 차로는 유지 */
+      else if (k === lo) { laneState.lo = lo + 1; }
+      else if (k === hi) { laneState.hi = hi - 1; }
+      else if (k - lo >= hi - k) { laneState.hi = k - 1; }
+      else { laneState.lo = k + 1; }
+      var n = laneTotalNow();
+      if (laneState.hi > n) { laneState.hi = n; }
+    },
+    setMode: function (m) {
+      laneState.mode = (m === "shoulder") ? "shoulder" : (m === "full" ? "full" : "lane");
+    },
+    /* 서류 도우미의 작업 형태(단일 선택)를 차로 상태로 옮긴다 */
+    setFromType: function (t) {
+      if (t === "shoulder") { laneState.mode = "shoulder"; }
+      else if (t === "full") { laneState.mode = "full"; }
+      else if (t === "lane1") { laneState.mode = "lane"; laneState.lo = 1; laneState.hi = 1; }
+      else if (t === "lanes") { laneState.mode = "lane"; laneState.lo = 1; laneState.hi = 2; }
+    }
+  };
+
   function activeSigns() {
     var out = [];
     for (var k in SIGN_DEF) {
@@ -4805,19 +4885,32 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   function build(idp) {
     var road = curRoad(), type = curType();
     var R = ROADP[road], T = TYPE_D[type];
-    var tName = type === "custom" ? (customName() || T.name) : T.name;
-    var isFull = T.close === "all";
+    var L = window.__DBP_LANES;
+    var lm = L ? L.mode() : "lane";
+    var isFull = (lm === "full") || T.close === "all";
+    var isSh = !isFull && ((lm === "shoulder") || !!T.shoulder);
+    var closed = (L && lm === "lane" && !isFull) ? L.active() : [];
+    var lo = closed.length ? closed[0] : 0;
+    var hi = closed.length ? closed[closed.length - 1] : 0;
+    var laneTxt = L ? L.title() : "";
+    var laneDt = L ? L.detail() : "";
+    var tName = (type === "custom") ? (customName() || T.name)
+      : ((type === "bridge" || type === "night" || type === "tma")
+        ? (T.name + (lm === "lane" ? " · " + laneTxt : ""))
+        : (laneTxt || T.name));
+    if (isFull) { tName = (lm === "full") ? laneTxt : (T.name); laneDt = lm === "full" ? laneDt : ""; }
 
     /* ---- 전방 안내 간판·구조물 : 고속도로는 LCS 1.5km 갓길 + 5종 ---- */
-    var signs = activeSigns();                          /* 앞(먼 거리) → 테이퍼 순 */
-    var lcsUp = (road === "hw" && eqQty("PLCS") > 0);   /* 고속도로 PLCS 1대 = 전방 1.5km 갓길 LCS */
+    var signs = activeSigns();
+    var lcsUp = (road === "hw" && eqQty("PLCS") > 0);
 
-    var lanes = (T.close === 2) ? Math.max(3, R.lanes) : R.lanes;
+    var lanes = L ? L.total() : ((T.close === 2) ? Math.max(3, R.lanes) : R.lanes);
+    if (isFull) { lanes = Math.max(R.lanes, L ? L.total() : R.lanes); }
     var laneH = lanes >= 4 ? 54 : (lanes === 3 ? 64 : 76);
     var W = 1200, RX0 = 40, RX1 = 1160, RW = RX1 - RX0, CX = W / 2;
     var TOP = 220;
     var BOT = TOP + lanes * laneH;
-    var SH = (T.shoulder ? 46 : 30);
+    var SH = (isSh ? 46 : 30);
     if (signs.length || lcsUp) { SH = Math.max(SH, 60); }
     var SHB = BOT + SH;
     var bridgeH = T.bridge ? 16 : 0;
@@ -4829,20 +4922,29 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var g = [];
     function P(s) { g.push(s); }
 
-    var closeN = isFull ? lanes : (T.close || 0);
-    var yEnd = T.shoulder ? BOT : BOT - closeN * laneH;   /* 통제구간 위쪽 경계(라바콘 일렬) */
-    var yStart = T.shoulder ? SHB : BOT;                  /* 통제구간 아래쪽 경계 */
-    var dy = Math.max(22, yStart - yEnd);
+    if (isFull) { closed = []; lo = 1; hi = lanes; }
+    var bandTop = closed.length ? (TOP + (lo - 1) * laneH) : (isSh ? BOT : TOP);
+    var bandBot = closed.length ? (TOP + hi * laneH) : (isSh ? SHB : BOT);
+    var bandH = Math.max(24, bandBot - bandTop);
+
+    /* 교통이 붙는(열린 차로 쪽) 경계 : 위쪽이 열려 있으면 위 경계, 아래쪽이 열려 있으면 아래 경계 */
+    var mergeUp;
+    if (isFull) { mergeUp = true; }
+    else if (lo === 1 || !closed.length) { mergeUp = false; }
+    else if (hi === lanes) { mergeUp = true; }
+    else { mergeUp = (lanes - hi) >= (lo - 1); }
+    var yA = isFull ? bandBot : (mergeUp ? bandTop : bandBot);   /* 테이퍼 시작 · 해제 끝 */
+    var yB = isFull ? bandTop : (mergeUp ? bandBot : bandTop);   /* 반대쪽 경계 */
 
     /* ---------- 전방 안내 구간 폭 (LCS → 간판 → 유도표지 → 테이퍼) ---------- */
     var lcsW = lcsUp ? 76 : 0;
     var zoneNeed = 12 + lcsW + (lcsUp ? 22 : 0) + (signs.length ? signs.length * 48 + 26 : 0) + 98;
     var taperX0 = Math.max(T.short ? 300 : 262, RX0 + zoneNeed);
-    var taperRun = Math.max(72, Math.min(isFull ? 240 : 300, dy * (T.short ? 1.05 : (isFull ? 1.15 : 1.85))));
+    var taperRun = Math.max(96, Math.min(260, (bandH + 46) * 1.15 * (T.short ? 0.8 : 1)));
     var taperX1 = taperX0 + taperRun;
     var lcsX = RX0 + 14;
     var signX0 = lcsUp ? (lcsX + lcsW + 24) : (RX0 + 36);
-    var signX1 = taperX0 - (T.shoulder ? 152 : 118);
+    var signX1 = taperX0 - (isSh ? 152 : 118);
     placeSigns(signs, signX0, Math.max(signX0 + 92, signX1), 44);
 
     /* ---------- 표제부 ---------- */
@@ -4857,15 +4959,18 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     P('<text x="28" y="88" font-size="11.5" font-weight="700" fill="#475569">공사일자 : ' + esc(dateLabel()) + '</text>');
     P('<text x="' + (RX1 + 12) + '" y="68" text-anchor="end" font-size="11.5" font-weight="900" fill="#9a3412">장비 구성 : ' + esc(EQ.text) + '</text>');
     P('<text x="' + (RX1 + 12) + '" y="88" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」</text>');
-    P('<line x1="28" y1="108" x2="' + (RX1 + 12) + '" y2="108" stroke="#e2e8f0" stroke-width="1.2"/>');
+    if (laneDt) {
+      P('<text x="' + (RX1 + 12) + '" y="107" text-anchor="end" font-size="11.5" font-weight="900" fill="#b91c1c">' + esc(laneDt) + '</text>');
+    }
+    P('<line x1="28" y1="' + (laneDt ? 116 : 108) + '" x2="' + (RX1 + 12) + '" y2="' + (laneDt ? 116 : 108) + '" stroke="#e2e8f0" stroke-width="1.2"/>');
 
     /* ---------- 주의구간 표지 + 전방 거리 ---------- */
-    P('<path d="M68 116 l24 44 h-48 z" fill="#fff5f5" stroke="#dc2626" stroke-width="3.6" stroke-linejoin="round"/>');
-    P('<path d="M68 131 v16" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>');
-    P('<circle cx="68" cy="156" r="2.9" fill="#dc2626"/>');
-    P('<text x="96" y="142" font-size="12" font-weight="900" fill="' + INK + '">도로공사중</text>');
-    P('<text x="96" y="157" font-size="10.5" font-weight="700" fill="#64748b">주의구간 표지</text>');
-    var dimX0 = lcsUp ? (lcsX + lcsW + 10) : 150, dimX1 = taperX0 - 10, dimY = 186;
+    P('<path d="M68 122 l24 44 h-48 z" fill="#fff5f5" stroke="#dc2626" stroke-width="3.6" stroke-linejoin="round"/>');
+    P('<path d="M68 137 v16" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>');
+    P('<circle cx="68" cy="162" r="2.9" fill="#dc2626"/>');
+    P('<text x="96" y="148" font-size="12" font-weight="900" fill="' + INK + '">도로공사중</text>');
+    P('<text x="96" y="163" font-size="10.5" font-weight="700" fill="#64748b">주의구간 표지</text>');
+    var dimX0 = lcsUp ? (lcsX + lcsW + 10) : 150, dimX1 = taperX0 - 10, dimY = 192;
     P('<line x1="' + dimX0 + '" y1="' + dimY + '" x2="' + dimX1 + '" y2="' + dimY + '" stroke="' + INK + '" stroke-width="1.5"/>');
     P('<path d="M' + dimX0 + ' ' + dimY + ' l10 -4.6 v9.2 z" fill="' + INK + '"/>');
     P('<path d="M' + dimX1 + ' ' + dimY + ' l-10 -4.6 v9.2 z" fill="' + INK + '"/>');
@@ -4873,8 +4978,8 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     P('<text x="' + fx(advCx) + '" y="' + (dimY - 6) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b91c1c">' + esc(advTxt) + '</text>');
 
     /* ---------- 반대방향 · 중앙 경계 ---------- */
-    P('<rect x="' + RX0 + '" y="190" width="' + RW + '" height="22" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1.2"/>');
-    P('<text x="' + (RX1 - 10) + '" y="206" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">◀ 반대방향</text>');
+    P('<rect x="' + RX0 + '" y="196" width="' + RW + '" height="22" fill="#eef2f7" stroke="#cbd5e1" stroke-width="1.2"/>');
+    P('<text x="' + (RX1 - 10) + '" y="212" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">◀ 반대방향 (중앙분리대)</text>');
     P('<rect x="' + RX0 + '" y="' + (TOP - 8) + '" width="' + RW + '" height="8" fill="#1f2937"/>');
     P('<line x1="' + RX0 + '" y1="' + (TOP - 6) + '" x2="' + RX1 + '" y2="' + (TOP - 6) + '" stroke="#ffffff" stroke-width="1.6" opacity=".9"/>');
 
@@ -4885,9 +4990,14 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       var ly = TOP + i * laneH;
       P('<line x1="' + RX0 + '" y1="' + fx(ly) + '" x2="' + RX1 + '" y2="' + fx(ly) + '" stroke="#ffffff" stroke-width="3.6" stroke-dasharray="38 22"/>');
     }
+    /* 차로 번호 (위가 1차로) */
     for (j = 0; j < lanes; j++) {
-      if (isFull || j >= lanes - closeN) { continue; }
-      var ay = TOP + j * laneH + laneH / 2, ax = RX0 + 64;
+      P('<text x="' + (RX0 + 8) + '" y="' + fx(TOP + j * laneH + 15) + '" font-size="10.5" font-weight="900" fill="#94a3b8">' + (j + 1) + '차로</text>');
+    }
+    for (j = 0; j < lanes; j++) {
+      var isClosedLane = isFull || (closed.length && (j + 1) >= lo && (j + 1) <= hi);
+      if (isClosedLane) { continue; }
+      var ay = TOP + j * laneH + laneH / 2, ax = RX0 + 74;
       P('<path d="M' + ax + ' ' + fx(ay - 8.5) + ' h34 v-10.5 l19 14.5 l-19 14.5 v-10.5 h-34 z" fill="#ffffff" opacity=".95"/>');
     }
     /* 갓길 */
@@ -4895,9 +5005,10 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     P('<text x="' + (RX1 - 10) + '" y="' + (BOT + 15) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8b97a6">갓길</text>');
 
     /* ---------- 라바콘 배치 계산 ---------- */
-    var boxLbl = isFull ? "전면통제 · 우회" : (T.shoulder ? "갓길 작업구간" : "실공사구간");
+    var nc = (closed.length ? closed.length : (isFull ? lanes : 0));
+    var boxLbl = isFull ? "전면통제 · 우회" : (isSh ? "갓길 작업구간" : "실공사구간");
     var boxW = Math.max(128, Math.min(176, boxLbl.length * 15 + 30));
-    var relRun = Math.max(46, Math.min(120, dy * 0.85));
+    var relRun = Math.max(46, Math.min(120, (yB - yA) * 0.85 + 18));
     var minRight = RX1 - relRun - 22;
     var boxX0max = minRight - boxW;
     var vehX0 = taperX1 + 26;
@@ -4905,14 +5016,13 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 
     var vehAll = vehicleList();
     if (lcsUp) {
-      /* PLCS 1대는 전방 1.5km 갓길 LCS로 빠지고, 추가 PLCS는 본선(라바콘 안쪽)에 남는다 */
       for (var pi = 0; pi < vehAll.length; pi++) {
         if (vehAll[pi].label === "PLCS") { vehAll.splice(pi, 1); break; }
       }
     }
     var nAll = vehAll.length, drawN = Math.min(nAll, 5), over = nAll - drawN;
-    var rowCap = T.shoulder ? 1 : Math.min(3, Math.max(1, closeN));
-    var useRows = (T.shoulder || drawN < 4 || closeN < 2) ? 1 : 2;
+    var rowCap = isSh ? 1 : Math.min(3, Math.max(1, nc));
+    var useRows = (isSh || drawN < 2 || nc < 2) ? 1 : 2;
     var perRow = drawN > 0 ? Math.ceil(drawN / useRows) : 1;
     var vw = drawN > 0 ? Math.round((avail - 16 * (perRow - 1)) / perRow) : 64;
     while (drawN > 0 && vw < 46 && useRows < rowCap) { useRows++; perRow = Math.ceil(drawN / useRows); vw = Math.round((avail - 16 * (perRow - 1)) / perRow); }
@@ -4920,11 +5030,15 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var vGap = perRow > 1 ? Math.max(8, Math.min(118, (avail - perRow * vw) / (perRow - 1))) : 0;
 
     var rows = [];
-    if (T.shoulder) {
+    if (isSh) {
       rows.push({ yBot: SHB - 4, vh: Math.max(20, Math.min(30, SH - 16)) });
+    } else if (isFull) {
+      for (var rf = lanes - 1; rf >= 0 && rows.length < useRows; rf--) {
+        rows.push({ yBot: TOP + (rf + 1) * laneH - 5, vh: Math.min(42, laneH - 20) });
+      }
     } else {
-      var topClosed = lanes - closeN;
-      for (var rr = lanes - 1; rr >= topClosed && rows.length < useRows; rr--) {
+      /* 통제 차로(lo~hi) 안쪽, 갓길에 가까운 차로부터 */
+      for (var rr = hi - 1; rr >= lo - 1 && rows.length < useRows; rr--) {
         rows.push({ yBot: TOP + (rr + 1) * laneH - 5, vh: Math.min(42, laneH - 20) });
       }
       if (!rows.length) { rows.push({ yBot: BOT - 5, vh: Math.min(42, laneH - 20) }); }
@@ -4939,21 +5053,22 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var boxX0 = Math.min(lastX1 + 26, boxX0max);
     if (boxX0 < lastX1 + 8) { boxX0 = lastX1 + 8; }
     var boxX1 = boxX0 + boxW;
-    var boxCy, boxH;
-    if (T.shoulder) {
-      boxCy = BOT + SH / 2; boxH = Math.min(30, SH - 12);
+    var boxCy, boxH2;
+    if (isSh) {
+      boxCy = BOT + SH / 2; boxH2 = Math.min(30, SH - 12);
     } else {
-      boxH = Math.max(26, Math.min(46, closeN * laneH - 26));
-      boxCy = (useRows === 1 && rows.length) ? (rows[0].yBot - rows[0].vh / 2) : ((yEnd + BOT) / 2);
+      boxH2 = Math.max(24, Math.min(46, bandH - 26));
+      boxCy = (nc >= 2) ? ((bandTop + bandBot) / 2)
+        : ((rows.length && useRows === 1) ? (rows[0].yBot - rows[0].vh / 2) : ((bandTop + bandBot) / 2));
     }
-    var boxY = boxCy - boxH / 2;
+    var boxY = boxCy - boxH2 / 2;
 
     /* ---------- 통제구간 음영 ---------- */
-    P('<path d="M' + fx(taperX0) + ' ' + fx(yStart) + ' L' + fx(taperX1) + ' ' + fx(yEnd) +
-      ' L' + fx(boxX1 + 10) + ' ' + fx(yEnd) + ' L' + fx(boxX1 + 10 + relRun) + ' ' + fx(yStart) +
-      ' Z" fill="#0f172a" opacity=".055"/>');
+    P('<path d="M' + fx(taperX0) + ' ' + fx(yA) + ' L' + fx(taperX1) + ' ' + fx(yB) +
+      ' L' + fx(boxX1 + 10) + ' ' + fx(yB) + ' L' + fx(boxX1 + 10 + relRun) + ' ' + fx(yA) +
+      ' Z" fill="#0f172a" opacity=".085"/>');
 
-    /* ---------- 라바콘 : 진입 테이퍼 → 일렬 도류 → 해제 테이퍼 ---------- */
+    /* ---------- 라바콘 : 진입 테이퍼 → 경계 도류 → 해제 테이퍼 ---------- */
     function cone(x, y, s) {
       s = s || 1;
       return '<path d="M' + fx(x - 4.6 * s) + ' ' + fx(y) + ' L' + fx(x - 1.7 * s) + ' ' + fx(y - 12 * s) +
@@ -4963,14 +5078,21 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     var taperN = 7;
     for (i = 0; i < taperN; i++) {
       var t1 = i / (taperN - 1);
-      P(cone(taperX0 + t1 * taperRun, yStart + t1 * (yEnd - yStart), 1));
+      P(cone(taperX0 + t1 * taperRun, yA + t1 * (yB - yA), 1));
     }
     for (i = 1; i <= 4; i++) {
       var t2 = i / 4;
-      P(cone(boxX1 + 10 + t2 * relRun, yEnd + t2 * (yStart - yEnd), 0.86));
+      P(cone(boxX1 + 10 + t2 * relRun, yB + t2 * (yA - yB), 0.86));
     }
-    for (var dxx = taperX1; dxx <= boxX1 + 9; dxx += 26) {
-      P('<circle cx="' + fx(dxx) + '" cy="' + fx(yEnd) + '" r="3.7" fill="' + RED + '"/>');
+    /* 경계 콘 일렬 (차로 경계가 도로 밖으로 나가지 않는 곳마다) */
+    function dotRow(yy) {
+      for (var dxx = taperX1; dxx <= boxX1 + 9; dxx += 26) {
+        P('<circle cx="' + fx(dxx) + '" cy="' + fx(yy) + '" r="3.7" fill="' + RED + '"/>');
+      }
+    }
+    if (!isSh) {
+      if (bandTop > TOP + 0.5) { dotRow(bandTop); }
+      if (bandBot < BOT - 0.5) { dotRow(bandBot); }
     }
 
     /* ---------- 투입 차량 (TMA 스타일) ---------- */
@@ -4979,38 +5101,30 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       TMA3: ["#f97316", "#c2410c"], PLCS: ["#fde047", "#ca8a04"], TMA: ["#fdba74", "#ea580c"]
     };
     function vehIcon(x, yBot, vv, vh, label, plate) {
-      var st = VSTYLE[label] || VSTYLE.TMA1;
       var yTop = yBot - vh;
-      var pw = Math.max(9, Math.min(12, vv * 0.15));          /* 노란 TMA 라벨판 */
-      var cw = Math.max(12, Math.min(18, vv * 0.22));         /* 충격흡수장치 */
-      var bx = x + pw + cw;                                   /* 차체 시작 */
+      var pw = Math.max(9, Math.min(12, vv * 0.15));
+      var cw = Math.max(12, Math.min(18, vv * 0.22));
+      var bx = x + pw + cw;
       var cabW = Math.max(10, Math.min(16, vv * 0.2));
       var s = "";
-      /* 후미 충격흡수장치 (빨강·노랑 빗금) */
       s += '<rect x="' + fx(x + pw) + '" y="' + fx(yTop) + '" width="' + fx(cw) + '" height="' + fx(vh) + '" rx="1.5" fill="url(#' + idp + 'Cushion)" stroke="' + DKR + '" stroke-width="1.2"/>';
-      /* 차체 */
       s += '<rect x="' + fx(bx) + '" y="' + fx(yTop) + '" width="' + fx(x + vv - bx) + '" height="' + fx(vh) + '" rx="2.5" fill="url(#' + idp + 'Veh)" stroke="#9a3412" stroke-width="1.3"/>';
-      /* 조수석 캡 (노랑) */
       s += '<rect x="' + fx(x + vv - cabW) + '" y="' + fx(yTop + 3) + '" width="' + fx(cabW - 3) + '" height="' + fx(Math.max(6, vh - 8)) + '" rx="1.5" fill="#fde68a" stroke="#b45309" stroke-width="1"/>';
-      /* 노란 라벨판 */
       s += '<rect x="' + fx(x) + '" y="' + fx(yTop) + '" width="' + fx(pw) + '" height="' + fx(vh) + '" rx="1.5" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>';
       s += '<text transform="translate(' + fx(x + pw / 2 + 2.6) + ',' + fx(yTop + vh / 2) + ') rotate(-90)" text-anchor="middle" font-size="7.4" font-weight="900" fill="#111827">' + esc(plate || "TMA") + '</text>';
-      /* 파란 원형 진행방향 유도 화살표 표지판 */
       var cir = Math.max(6.5, Math.min(9, vv * 0.12));
       s += '<circle cx="' + fx(bx + cir + 2) + '" cy="' + fx(yTop + vh * 0.42) + '" r="' + fx(cir) + '" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>';
       s += '<path d="M' + fx(bx + cir + 2 - cir * 0.5) + ' ' + fx(yTop + vh * 0.42) + ' h' + fx(cir * 0.85) +
         ' m' + fx(cir * 0.28) + ' 0 l-' + fx(cir * 0.42) + ' -' + fx(cir * 0.38) + ' m' + fx(cir * 0.42) + ' ' + fx(cir * 0.38) +
         ' l-' + fx(cir * 0.42) + ' ' + fx(cir * 0.38) + '" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
-      /* 바퀴 */
       s += '<circle cx="' + fx(bx + 7) + '" cy="' + fx(yBot + 1) + '" r="4.2" fill="#111827"/>';
       s += '<circle cx="' + fx(x + vv - 9) + '" cy="' + fx(yBot + 1) + '" r="4.2" fill="#111827"/>';
-      /* 차종 라벨 */
       s += '<text x="' + fx((bx + x + vv - cabW) / 2) + '" y="' + fx(yTop + vh - 5) + '" text-anchor="middle" font-size="7.6" font-weight="900" fill="#ffffff" stroke="#7c2d12" stroke-width=".6" paint-order="stroke">' + esc(label) + '</text>';
       return '<g data-veh="' + esc(label) + '">' + s + '</g>';
     }
 
     /* ---------- 전방 안내 간판 · 구조물 (갓길 위 · 앞 → 테이퍼 순) ---------- */
-    var CAP_Y = SHB + bridgeH + 14;     /* 간판 이름 (갓길 아래 여백) */
+    var CAP_Y = SHB + bridgeH + 14;
     function cap(x, txt) {
       return '<text x="' + fx(x) + '" y="' + fx(CAP_Y) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">' + esc(txt) + '</text>';
     }
@@ -5030,30 +5144,24 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     }
     function robotSign(x, feetY) {
       var s = "", by = feetY - 30;
-      /* 바퀴 · 받침 */
       s += '<rect x="' + fx(x - 9) + '" y="' + fx(feetY - 6) + '" width="18" height="6" rx="2" fill="#334155"/>';
       s += '<circle cx="' + fx(x - 5) + '" cy="' + fx(feetY) + '" r="2.6" fill="#111827"/>';
       s += '<circle cx="' + fx(x + 5) + '" cy="' + fx(feetY) + '" r="2.6" fill="#111827"/>';
-      /* 몸체 (노랑·검정) */
       s += '<rect x="' + fx(x - 8) + '" y="' + fx(by) + '" width="16" height="21" rx="3" fill="#facc15" stroke="#a16207" stroke-width="1.4"/>';
       for (var k = 0; k < 3; k++) {
         s += '<rect x="' + fx(x - 8) + '" y="' + fx(by + 4 + k * 5.4) + '" width="16" height="2.2" fill="#111827"/>';
       }
-      /* 경광등 */
       s += '<circle cx="' + fx(x) + '" cy="' + fx(by - 3.6) + '" r="3.4" fill="#f97316" stroke="#b45309" stroke-width="1"/>';
-      /* 깃발 팔 */
       s += '<line x1="' + fx(x + 8) + '" y1="' + fx(by + 7) + '" x2="' + fx(x + 15) + '" y2="' + fx(by - 5) + '" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>';
       s += '<path d="M' + fx(x + 15) + ' ' + fx(by - 5) + ' l8 3 l-8 4 z" fill="#dc2626"/>';
       return s;
     }
 
-    /* LCS(PLCS) : 고속도로 전방 1.5km 갓길 */
     if (lcsUp) {
       var lvH = Math.min(34, SH - 20);
       P(vehIcon(lcsX, SHB - 6, lcsW, lvH, "PLCS", "LCS"));
       P(cap(lcsX + lcsW / 2, "LCS · 전방 1.5km"));
     }
-    /* 간판·구조물 */
     signs.forEach(function (sg) {
       var feet = SHB - 6;
       if (sg.kind === "speed") {
@@ -5069,7 +5177,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       }
     });
 
-    /* ---------- 본선 라바콘 안쪽 : TMA·유도차 ---------- */
+    /* ---------- 통제 차로 안쪽 : TMA·유도차 ---------- */
     var vehUsed = [];
     for (i = 0; i < drawN; i++) {
       var rowIdx = i % useRows, colIdx = Math.floor(i / useRows);
@@ -5080,8 +5188,12 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     }
 
     /* ---------- 실공사구간 ---------- */
-    P('<rect x="' + fx(boxX0) + '" y="' + fx(boxY) + '" width="' + fx(boxW) + '" height="' + fx(boxH) + '" rx="9" fill="#111827"/>');
-    P('<text x="' + fx(boxX0 + boxW / 2) + '" y="' + fx(boxY + boxH / 2 + 5) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">' + esc(boxLbl) + '</text>');
+    P('<rect x="' + fx(boxX0) + '" y="' + fx(boxY) + '" width="' + fx(boxW) + '" height="' + fx(boxH2) + '" rx="9" fill="#111827"/>');
+    P('<text x="' + fx(boxX0 + boxW / 2) + '" y="' + fx(boxY + boxH2 / 2 + 5) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">' + esc(boxLbl) + '</text>');
+    if (!isSh && !isFull) {
+      /* 차로 번호 라벨을 실공사구간 위에도 표시 */
+      P('<text x="' + fx(boxX0 + boxW / 2) + '" y="' + fx(boxY + boxH2 / 2 + 20) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#cbd5e1">' + esc(lo === hi ? lo + "차로" : lo + "·" + hi + "차로") + '</text>');
+    }
 
     /* ---------- 진입 유도표지 3개 · 신호수 (갓길) ---------- */
     function board(bx0, feetY, kind) {
@@ -5103,7 +5215,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       }
       return s;
     }
-    var signShift = T.shoulder ? -32 : 0;
+    var signShift = isSh ? -32 : 0;
     var signX = [taperX0 - 78 + signShift, taperX0 - 44 + signShift, taperX0 - 10 + signShift];
     for (i = 0; i < 3; i++) { P(board(signX[i], SHB - 5, i + 1)); }
 
@@ -5150,11 +5262,11 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       return '<g><circle cx="' + fx(x) + '" cy="' + fx(y) + '" r="8.6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>' +
         '<text x="' + fx(x) + '" y="' + fx(y + 3.8) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">' + n + '</text></g>';
     }
-    P(badge(102, 118, 1));
+    P(badge(102, 124, 1));
     if (signs.length) { P(badge(signs[0].x, BOT + 9, 2)); }
-    P(badge(taperX0 + taperRun * 0.5 - 42, yStart + (yEnd - yStart) * 0.5 - 14, 3));
+    P(badge(taperX0 + taperRun * 0.5 - 42, (yA + yB) / 2 - 14, 3));
     if (vehUsed.length) {
-      var v0 = vehUsed[0], bx3 = v0.x + vw / 2, by3 = Math.max(TOP + 16, yEnd - 22);
+      var v0 = vehUsed[0], bx3 = v0.x + vw / 2, by3 = Math.max(TOP + 14, bandTop - 20);
       P('<line x1="' + fx(bx3) + '" y1="' + fx(by3 + 9) + '" x2="' + fx(bx3) + '" y2="' + fx(v0.yBot - v0.vh - 2) + '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>');
       P(badge(bx3, by3, 4));
     } else if (lcsUp) {
@@ -5170,11 +5282,12 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     P('<text x="40" y="' + (notesY + 18) + '" font-size="11.5" font-weight="800" fill="#b91c1c">전방 안내 : ' +
       (lcsUp ? "LCS(PLCS) 1대 · 전방 1.5km 갓길 → " : "") +
       esc(signChain || "간판 없음") + ' → 라바콘 테이퍼 → 작업보호차량 → 실공사구간</text>');
-    var noteBox = isFull ? "전면통제구간" : (T.shoulder ? "갓길 작업구간" : "실공사구간");
+    var noteBox = isFull ? "전면통제구간" : (isSh ? "갓길 작업구간" : "실공사구간");
     var vehNote = (drawN > 1)
       ? "TMA·유도차 " + drawN + "대를 통제 차로 안쪽에 간격 배치(진입 테이퍼 뒤 · " + noteBox + " 직전)" + (over > 0 ? " · 외 " + over + "대 생략" : "")
       : (drawN === 1 ? "TMA 사인카는 통제 차로 최후방(완화구간) 배치" : "본선 통제 차로에는 작업보호차량 없이 라바콘 도류만 배치");
-    P('<text x="40" y="' + (notesY + 36) + '" font-size="11" font-weight="700" fill="#475569">제한속도 ' + R.speed + ' 기준 · ' + esc(vehNote) +
+    var laneNote = (L && lm === "lane" && closed.length) ? ((lo === hi ? lo + "차로" : lo + "·" + hi + "차로") + " 통제 (전체 " + lanes + "차로 중 " + closed.length + "차로) · ") : (isFull ? "전면통제 · " : (isSh ? "갓길 작업 · " : ""));
+    P('<text x="40" y="' + (notesY + 36) + '" font-size="11" font-weight="700" fill="#475569">' + esc(laneNote) + '제한속도 ' + R.speed + ' 기준 · ' + esc(vehNote) +
       (lcsUp ? " · PLCS 1대는 전방 1.5km 갓길 LCS" : "") + '</text>');
     P('<text x="40" y="' + (notesY + 54) + '" font-size="10.5" font-weight="600" fill="#64748b">※ 개념도입니다(축척 아님). 실제 거리 · 차로 수는 현장 여건과 관할 경찰서 · 도로관리청 지침에 따라 조정하세요.</text>');
 
@@ -5196,7 +5309,12 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   /* ---------------- 화면 · 인쇄 반영 ---------------- */
   function typeTitle() {
     var type = curType(), T = TYPE_D[type];
-    return type === "custom" ? (customName() || T.name) : T.name;
+    var base = type === "custom" ? (customName() || T.name) : T.name;
+    var L = window.__DBP_LANES;
+    if (L && (type === "lane1" || type === "lanes" || type === "shoulder" || type === "full")) {
+      return L.title() + (L.mode() === "lane" ? " " + L.detail() : "");
+    }
+    return base;
   }
   function metaHTML() {
     var R = ROADP[curRoad()];
@@ -5218,8 +5336,9 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   }
   function legendText(drawn) {
     var sg = activeSigns();
-    var t = "1 도로공사중 표지 · 2 전방 안내 간판·구조물" + (sg.length ? "(" + sg.length + "개)" : "(없음)") +
-      " · 3 라바콘 도류화 테이퍼 · 4 작업보호차량(TMA·유도차) · 5 신호수 · 6 실공사구간 · 진입 유도표지 3개";
+    var L = window.__DBP_LANES;
+    var t = (L ? "[" + L.title() + (L.mode() === "lane" ? " " + L.detail() : "") + "] " : "") + "1 도로공사중 표지 · 2 전방 안내 간판·구조물" + (sg.length ? "(" + sg.length + "개)" : "(없음)") +
+      " · 3 라바콘 도류화(테이퍼·경계 콘) · 4 작업보호차량(TMA·유도차) · 5 신호수 · 6 실공사구간 · 진입 유도표지 3개";
     if (curType() === "night") { t += " · 7 야간 벌룬 · 투광등"; }
     var vn = vehicleList().length;
     t += " · 차량 " + vn + "대 구성";
@@ -6751,11 +6870,7 @@ window.__PF = { render: render, activate: activate, readState: readState };
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    $$("#dbcType .dbc-chip").forEach(function (b) {
-      var on = b.getAttribute("data-type") === t;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+    syncLaneChips();
     $$("#dbcSteps .dbc-step").forEach(function (st) {
       var n = qty(st.getAttribute("data-eq"));
       var v = st.querySelector("[data-v]");
@@ -6776,6 +6891,45 @@ window.__PF = { render: render, activate: activate, readState: readState };
     syncSignChips(r);
   }
 
+  /* ---------------- 통제 차로 칩 (1~4차로 중복 선택) ---------------- */
+  function laneApi() { return window.__DBP_LANES || null; }
+  var laneGuard = false;
+  function setDhTypeFromLanes() {
+    var L = laneApi();
+    if (!L) { return; }
+    var t = (L.mode() === "shoulder") ? "shoulder"
+      : (L.mode() === "full") ? "full"
+        : (L.count() >= 2 ? "lanes" : "lane1");
+    var b = $('#dhTypeGroup .dh-chip[data-type="' + t + '"]');
+    if (!b || b.classList.contains("is-on")) { return; }
+    laneGuard = true;
+    b.click();
+    window.setTimeout(function () { laneGuard = false; }, 0);
+  }
+  function syncLaneChips() {
+    var L = laneApi();
+    if (!L) { return; }
+    $$("#dbcLaneChips .dbc-chip").forEach(function (b) {
+      var k = parseInt(b.getAttribute("data-lane"), 10) || 0;
+      var on = L.on(k);
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$("#dbcModeChips .dbc-chip").forEach(function (b) {
+      var on = L.mode() === b.getAttribute("data-mode");
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var el = document.getElementById("dbcLaneState");
+    if (el) {
+      el.textContent = (L.mode() === "lane")
+        ? L.title() + " " + L.detail()
+        : (L.mode() === "full")
+          ? "전면통제·우회 (전체 " + L.total() + "차로 전면 통제)"
+          : "갓길·노견 작업 (차로 통제 없음 · 전체 " + L.total() + "차로 유지)";
+    }
+  }
+
   /* ---------------- 간판 칩 (켜고 끄기 · 개수 프리셋) ---------------- */
   function signApi() { return window.__DBP_SIGNS || null; }
   function dbpRender() { if (window.__DBP_RENDER) { window.__DBP_RENDER(); } }
@@ -6785,6 +6939,8 @@ window.__PF = { render: render, activate: activate, readState: readState };
     return S.active().map(function (s) { return s.kind === "robot" ? "로봇신호수" : s.label; }).join(" → ");
   }
   function signCount() { var S = signApi(); return S ? S.count() : 0; }
+  function laneTitle() { var L = laneApi(); return L ? L.title() : typeName(); }
+  function laneDetail() { var L = laneApi(); return L ? L.detail() : ""; }
   function syncSignChips(road) {
     var S = signApi();
     if (!S) { return; }
@@ -6817,7 +6973,7 @@ window.__PF = { render: render, activate: activate, readState: readState };
 
   if (bar) {
     bar.addEventListener("click", function (ev) {
-      var S = signApi();
+      var S = signApi(), S2 = laneApi();
       var pBtn = (S && ev.target.closest) ? ev.target.closest("[data-preset]") : null;
       if (pBtn) {
         var pv = pBtn.getAttribute("data-preset");
@@ -6828,6 +6984,20 @@ window.__PF = { render: render, activate: activate, readState: readState };
       var sBtn = (S && ev.target.closest) ? ev.target.closest("[data-sign]") : null;
       if (sBtn) {
         S.toggle(sBtn.getAttribute("data-sign"));
+        syncBar(); dbpRender(); syncPolice();
+        return;
+      }
+      var lBtn = (S2 && ev.target.closest) ? ev.target.closest("[data-lane]") : null;
+      if (lBtn) {
+        S2.toggle(parseInt(lBtn.getAttribute("data-lane"), 10) || 1);
+        setDhTypeFromLanes();
+        syncBar(); dbpRender(); syncPolice();
+        return;
+      }
+      var mBtn = (S2 && ev.target.closest) ? ev.target.closest("[data-mode]") : null;
+      if (mBtn) {
+        S2.setMode(mBtn.getAttribute("data-mode"));
+        setDhTypeFromLanes();
         syncBar(); dbpRender(); syncPolice();
         return;
       }
@@ -6858,7 +7028,17 @@ window.__PF = { render: render, activate: activate, readState: readState };
   /* 기존 컨트롤(도로·형태·계산기)을 직접 만졌을 때도 컨트롤 바가 따라오게 */
   ["#dhRoadGroup", "#dhTypeGroup"].forEach(function (sel) {
     var g = $(sel);
-    if (g) { g.addEventListener("click", function () { window.setTimeout(function () { syncBar(); syncPolice(); }, 0); }); }
+    if (g) {
+      g.addEventListener("click", function () {
+        window.setTimeout(function () {
+          if (sel === "#dhTypeGroup" && !laneGuard && window.__DBP_LANES) {
+            var b = $('#dhTypeGroup .dh-chip.is-on');
+            if (b) { window.__DBP_LANES.setFromType(b.getAttribute("data-type")); }
+          }
+          syncBar(); syncPolice();
+        }, 0);
+      });
+    }
   });
   var qcBody = document.getElementById("qcalcBody");
   if (qcBody) {
@@ -6908,11 +7088,17 @@ window.__PF = { render: render, activate: activate, readState: readState };
     var t1 = "09:00", t2 = "17:00";
     var m = String(inVal("dhTime")).match(/(\d{1,2})\s*[:시]?\s*(\d{2})?\s*[~\-–∼]\s*(\d{1,2})\s*[:시]?\s*(\d{2})?/);
     if (m) { t1 = pad2(m[1]) + ":" + (m[2] || "00"); t2 = pad2(m[3]) + ":" + (m[4] || "00"); }
-    var close = TYPE_CLOSE[t];
-    if (close == null) { close = 1; }
-    var lanesAll = R.lanes;
-    if (close === 2) { lanesAll = Math.max(3, R.lanes); }
-    var lanesClose = close === -1 ? lanesAll : close;
+    var LN = laneApi();
+    var lanesAll, lanesClose;
+    if (LN) {
+      lanesAll = LN.total();
+      lanesClose = (LN.mode() === "full") ? lanesAll : ((LN.mode() === "shoulder") ? 0 : LN.count());
+    } else {
+      var close0 = TYPE_CLOSE[t];
+      if (close0 == null) { close0 = 1; }
+      lanesAll = (close0 === 2) ? Math.max(3, R.lanes) : R.lanes;
+      lanesClose = close0 === -1 ? lanesAll : close0;
+    }
     var from = "", to = "";
     var mm = place.match(/^(.{1,24}?)\s*[~∼]\s*(.{1,18})$/);
     if (mm) { from = mm[1].trim(); to = mm[2].trim(); }
@@ -6936,8 +7122,8 @@ window.__PF = { render: render, activate: activate, readState: readState };
       builder: "일등도로안전", builderMgr: "방철원", builderTel: "010-4189-0001",
       chief: "방철원", chiefTel: "010-4189-0001",
       gubun: "pre",
-      workName: (ROAD_LABEL[r] || "") + " " + typeName() + " 도로차단·교통안전시설 설치공사" +
-        (place ? " (" + place.slice(0, 30) + ")" : ""),
+      workName: (ROAD_LABEL[r] || "") + " " + laneTitle() + (laneDetail() ? " " + laneDetail() : "") +
+        " 도로차단·교통안전시설 설치공사" + (place ? " (" + place.slice(0, 30) + ")" : ""),
       purpose: "도로 포장·시설 보수 공사에 따른 차로 통제와 교통안전시설 설치로 공사구간 통행 안전 확보",
       startDate: start,
       endDate: end,
@@ -7152,7 +7338,7 @@ window.__PF = { render: render, activate: activate, readState: readState };
       stage.innerHTML = live ? live.outerHTML : "";
     }
     var title = document.getElementById("psDbpTitle");
-    if (title) { title.textContent = "공사 현장 위치도 및 세부 도면 · " + ROAD_LABEL[curRoad()] + " · " + typeName(); }
+    if (title) { title.textContent = "공사 현장 위치도 및 세부 도면 · " + ROAD_LABEL[curRoad()] + " · " + laneTitle() + (laneDetail() ? " " + laneDetail() : ""); }
     var sub = document.getElementById("psDbpSub");
     if (sub) {
       sub.textContent = "현장: " + (inVal("dhPlace") || inVal("siteAddr") || "미입력(협의)") +
@@ -7164,7 +7350,7 @@ window.__PF = { render: render, activate: activate, readState: readState };
     if (meta) {
       var R = ROAD_BASE[curRoad()] || ROAD_BASE.hw;
       var lines = [];
-      lines.push("<p>도로 구분 · 차단 형태 : <b>" + esc(ROAD_LABEL[curRoad()] + " · " + typeName()) + "</b></p>");
+      lines.push("<p>도로 구분 · 차단 형태 : <b>" + esc(ROAD_LABEL[curRoad()] + " · " + laneTitle() + (laneDetail() ? " " + laneDetail() : "")) + "</b></p>");
       lines.push("<p>공사장소 : <b>" + esc(V.place || "미입력(협의)") + "</b> · 공사기간 : <b>" + esc((dotOf(V.startDate) || "미정") + " ~ " + (dotOf(V.endDate) || "미정")) + "</b> (" + esc(String(V.dayCount || "1")) + "일간)</p>");
       lines.push("<p>투입 장비 : <b>" + esc(equipText()) + "</b></p>");
       var sch = signChainText();
