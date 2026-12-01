@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://chadan.co.kr/partner.html">
 <meta name="theme-color" content="#070c14">
 <title>영업 파트너(추천인) · 전체 견적의 5% | 전국 도로차단 서비스</title>
 <meta name="description" content="현장 한 건 소개하면 전체 견적의 5%. 고속도로 5대 세트 주간 하루 16만 원, 주간 10일 공사 160만 원. 성함과 연락처만 넣으면 내 5% 추천 링크가 바로 만들어집니다.">
@@ -489,7 +490,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   function submitPartnerApply(payload) {
     /* Netlify Forms 백업 기록 — Netlify 배포본(kroadblock.netlify.app)에서만 접수.
        실제 등록과 중복 차단은 Apps Script 서버가 처리합니다. */
-    if (location.protocol !== "file:" && !/\.github\.io$/i.test(location.hostname)) {
+    if (/\.netlify\.app$/i.test(location.hostname)) {
       try {
         fetch("/", {
           method: "POST",
