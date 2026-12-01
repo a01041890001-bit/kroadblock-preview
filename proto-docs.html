@@ -817,6 +817,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
       <button type="button" class="btn btn-ghost btn-sm" id="sheetReset">↩️ 계산기 값으로 되돌리기</button>
     </div>
     <p class="hint">표의 <b>수량·단가</b>를 누르면 바로 고칠 수 있습니다. 세액·합계는 자동으로 다시 계산됩니다.</p>
+    <div class="wcard warn noprint" id="sheetWarn" style="display:none;margin-bottom:10px"></div>
 
     <div class="sheet-scroll">
       <article class="sheet" id="sheet1">
@@ -1391,11 +1392,10 @@ function buildRows(t){
     var name = e.k === 'sign' ? M.signName : e.name;
     var spec = e.spec;
     if(e.k === 'sign'){ spec = M.signRole + ' · 기초안전보건교육 4h'; }
-    if(t.mode === 'asan' && e.road && e.k !== 'sign'){ spec += ' · ⚠ 산안비 부적격(건진법 4호)'; }
     rows.push({
       key:e.k, name:name, spec:spec,
       unit: e.perDay ? (e.unit + '·일') : e.unit,
-      q: q * per, p: t.price[e.k], pos: e.pos, perDay: e.perDay
+      q: q * per, p: t.price[e.k], pos: e.pos, perDay: e.perDay, road: !!e.road
     });
   });
   t.misc.forEach(function(m,i){
@@ -1434,7 +1434,8 @@ function renderPreview(t){
     html = '<tr><td colspan="8" class="tc" style="color:#8f98a6">투입 내역을 입력하면 금액이 자동 계산됩니다</td></tr>';
   } else {
     e.priced.forEach(function(r){
-      html += '<tr><td>'+esc(r.name)+'</td><td class="l">'+esc(r.spec)+'</td><td class="c">'+esc(r.unit)+'</td>'
+      var bad = (t.mode === 'asan' && r.road) ? ' · ⚠ 산안비 부적격(건진법 4호)' : '';
+      html += '<tr><td>'+esc(r.name)+'</td><td class="l">'+esc(r.spec + bad)+'</td><td class="c">'+esc(r.unit)+'</td>'
         + '<td class="num">'+won(r.q)+'</td><td class="num">'+won(r.p)+'</td>'
         + '<td class="num">'+won(r.amt)+'</td><td class="num">'+won(r.tax)+'</td><td class="num">'+won(r.amt+r.tax)+'</td></tr>';
     });
@@ -1509,6 +1510,20 @@ function renderSheetMoney(t){
     note = '※ 금액은 입력한 투입 내역·단가 기준 참고 금액입니다.';
   }
   setAll('[data-b="budgetNote"]', note);
+
+  /* 산안비 모드인데 도로 시설이 섮여 있으면 화면에서 경고 (인쇄물에는 미표기) */
+  var w = $('#sheetWarn');
+  if(w){
+    var bad = e.priced.concat(e.neg).filter(function(r){ return t.mode === 'asan' && r.road; });
+    if(bad.length){
+      w.style.display = '';
+      w.innerHTML = '<h4>⚠️ 이 서류에 산안비 부적격 품목이 들어 있습니다</h4><p>'
+        + bad.map(function(r){ return esc(r.name); }).join(' · ')
+        + ' — 일반차량 유도용 시설은 <b>산안비 사용 불가</b>(고용노동부 회시)입니다. 그대로 제출하면 준공 정산에서 빠지고 감액됩니다. <b>건진법 통행안전(§60①4)으로 비목을 바꾸거나 품목을 빼세요.</b></p>'
+        + '<p>이 경고는 화면에만 보이고 인쇄물에는 안 찍힙니다.</p>';
+    } else { w.style.display = 'none'; }
+  }
+
   updateSheetTotals();
 }
 
