@@ -135,6 +135,7 @@ textarea{min-height:60px;resize:vertical;line-height:1.5}
 .qty-row .qn{font-size:11.5px;font-weight:800;flex:1;min-width:0;line-height:1.25}
 .qty-row .qn em{display:block;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600}
 .qtag{display:inline-block;font-size:9px;font-weight:900;color:#ffb3b3;border:1px solid rgba(255,90,90,.35);background:rgba(255,90,90,.12);border-radius:4px;padding:0 4px;margin-left:3px;white-space:nowrap;vertical-align:1px}
+.qtag[hidden]{display:none}
 .stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#0a1421;flex:0 0 auto}
 .stepper button{width:30px;height:32px;border:0;background:transparent;color:var(--txt);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
 .stepper button:active{background:rgba(255,210,30,.18)}
@@ -227,6 +228,7 @@ textarea{min-height:60px;resize:vertical;line-height:1.5}
 }
 .minisum div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0}
 .minisum span{display:block;font-size:9.5px;color:var(--muted);font-weight:700;line-height:1.3}
+.minisum.ms3{grid-template-columns:1fr 1fr 1fr}
 .minisum b{display:block;font-size:13px;font-weight:900;letter-spacing:-.03em;margin-top:2px;word-break:break-all}
 .minisum b.pos{color:#8ff0bb}
 .minisum b.neg{color:#ffb3b3}
@@ -434,6 +436,12 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   .ph-frame{height:76px}
   .minisum b{font-size:11.5px}
   .budget-box .res b{font-size:11.5px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid3 .f-date{grid-column:1 / -1}
+  .minisum{grid-template-columns:1fr 1fr}
+  .minisum > div:last-child{grid-column:auto}
+  .minisum.ms3{grid-template-columns:1fr 1fr}
+  .minisum.ms3 > div:last-child{grid-column:1 / -1}
 }
 
 /* ================= 인쇄 (A4) ================= */
@@ -540,7 +548,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
       </div>
 
       <div class="grid3" style="margin-top:8px">
-        <div class="field">
+        <div class="field f-date">
           <label for="fDate">작업 시작일</label>
           <input type="date" id="fDate">
         </div>
@@ -1424,7 +1432,7 @@ function renderPreview(t){
     var diff = bSupply - e.supply;
     var maxDays = t.daySub > 0 ? Math.floor((bSupply - t.onceSub) / t.daySub) : 0;
     if(maxDays < 0) maxDays = 0;
-    cmp.innerHTML = '<div class="minisum" style="grid-template-columns:1fr 1fr 1fr">'
+    cmp.innerHTML = '<div class="minisum ms3">'
       + '<div><span>예산 공급가액</span><b>'+won(bSupply)+'원</b></div>'
       + '<div><span>현재 투입</span><b>'+won(e.supply)+'원</b></div>'
       + '<div><span>'+(diff>=0?'예산 여유':'예산 초과')+'</span><b class="'+(diff>=0?'pos':'neg')+'">'+won(Math.abs(diff))+'원</b></div>'
