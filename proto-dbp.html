@@ -4338,7 +4338,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       signs.forEach(function (sg) { if (sg.kind === "dist" && sg.label === "1km") { s1k = sg; } });
       if (s1k) {
         tmaAdvX = s1k.x + 24;
-        signs.forEach(function (sg) { if (sg.kind === "dist" && sg.m < 1000) { sg.x += tmaSlot; } });
+        signs.forEach(function (sg) { if (sg.m < 1000) { sg.x += tmaSlot; } });
       } else {
         signs.forEach(function (sg) { sg.x += tmaSlot; });
       }
@@ -4578,7 +4578,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       P(cap(lcsX + advW / 2, "PLCS · 전방 1.5km 갓길"));
     }
     if (tmaAdv) {
-      P(vehIcon(tmaAdvX, SHB - 6, advW, advH, "TMA1", "TMA"));
+      P(vehIcon(tmaAdvX, SHB - 6, advW, advH, "TMA", "TMA"));
       P(cap(tmaAdvX + advW / 2, "TMA · 전방 1.0km 갓길"));
     }
     signs.forEach(function (sg) {
