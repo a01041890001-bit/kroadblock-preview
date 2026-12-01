@@ -1075,6 +1075,9 @@ table.attend-tb th{text-align:center;white-space:nowrap}
     $$('.cap-date').forEach(function(inp){
       if(!inp.value){ inp.value = fmtShort(t.date); }
     });
+    $$('.cap-loc').forEach(function(inp){
+      if(!inp.value && t.lanes){ inp.value = t.lanes; }
+    });
   }
 
   // 단가 초기화 (주·야간 표준단가)
@@ -1116,7 +1119,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   function phSlotHTML(idx, p){
     var dateV = p && p.date ? p.date : fmtShort(val('fDate'));
     var kind = p && p.kind ? p.kind : ['시공 전','시공 중','시공 중','해제 후'][idx] || '시공 중';
-    var loc = p && p.loc ? p.loc : '';
+    var loc = p && p.loc ? p.loc : (val('fLanes') || '');
     var img = p && p.src
       ? '<img src="' + p.src + '" alt="현장 사진 ' + (idx+1) + '">'
       : '<span class="empty">사진 미등록<br>(인쇄 시 빈 틀)</span>';
@@ -1128,7 +1131,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
       + '<div class="ph-cap">'
       +   '<div class="r1 cap-site">'+(val('fSite')||'(현장명 미입력)')+'</div>'
       +   '<div class="r2"><input type="text" class="cap-date" data-f="date" value="'+dateV+'" maxlength="14" inputmode="numeric"><select data-f="kind">'+opts+'</select></div>'
-      +   '<div class="r3">위치 <input type="text" data-f="loc" value="'+(loc||'')+'" placeholder="예) 1차로 테이퍼 전방" maxlength="26"></div>'
+      +   '<div class="r3">위치 <input type="text" class="cap-loc" data-f="loc" value="'+(loc||'')+'" maxlength="26"></div>'
       + '</div></div>';
   }
 
