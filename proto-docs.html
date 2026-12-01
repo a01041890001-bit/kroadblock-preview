@@ -2216,14 +2216,23 @@ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncHeader
 /* 링크로 특정 서류 바로 열기 (?tab=sheet|work|photo|tbm|chk) */
 var TABMAP = {calc:'pane0', sheet:'pane1', work:'pane2', photo:'pane3', tbm:'pane4', chk:'pane5'};
 (function(){
-  var qp = null;
-  try{ qp = new URLSearchParams(location.search).get('tab'); }catch(e){}
-  if(!qp || !TABMAP[qp]) return;
-  activate(TABMAP[qp], false);
-  window.setTimeout(function(){
-    var sh = $('#' + TABMAP[qp] + ' .sheet');
-    if(sh) window.scrollTo(0, sh.getBoundingClientRect().top + window.scrollY - 8);
-  }, 150);
+  var qs = null;
+  try{ qs = new URLSearchParams(location.search); }catch(e){}
+  if(!qs) return;
+  var qp = qs.get('tab');
+  if(qp && TABMAP[qp]){
+    activate(TABMAP[qp], false);
+    window.setTimeout(function(){
+      var sh = $('#' + TABMAP[qp] + ' .sheet');
+      if(sh) window.scrollTo(0, sh.getBoundingClientRect().top + window.scrollY - 8);
+    }, 150);
+  }
+  var pr = qs.get('print');
+  if(pr && TABMAP[pr]){
+    activate(TABMAP[pr], false);
+    $$('.pane').forEach(function(p){ p.classList.toggle('is-print', p.id === TABMAP[pr]); });
+    window.setTimeout(function(){ window.print(); }, 600);
+  }
 })();
 
 })();
