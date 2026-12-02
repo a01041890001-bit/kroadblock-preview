@@ -4614,7 +4614,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>');
     P('<rect x="8" y="8" width="' + (W - 16) + '" height="' + (H - 16) + '" rx="14" fill="none" stroke="#cbd5e1" stroke-width="2"/>');
     if (idp !== "dbpp") {
-      P('<text x="28" y="40" font-size="21" font-weight="900" fill="#0f172a">표준 차단 배치도</text>');
+      P('<text x="28" y="40" font-size="21" font-weight="900" fill="#0f172a">' + (road === "hw" ? "② 선형 차량 배치도" : "표준 차단 배치도") + '</text>');
     }
     P('<text x="' + (RX1 + 12) + '" y="40" text-anchor="end" font-size="14" font-weight="900" fill="#0f172a">' + esc(R.label + " · " + tName) + '</text>');
     var EQ = equipInfo();
@@ -5046,28 +5046,39 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       }
       pName(300, 118, "○○마을"); pName(140, 286, "△△리"); pName(772, 322, "□□마을"); pName(940, 300, "◎◎육교"); pName(600, 292, "○○천"); pName(1046, 156, "△△방면");
       /* K지점 마커 + 콜아웃 */
+      function tw(txt) {
+        var w = 0;
+        for (var i2 = 0; i2 < txt.length; i2++) {
+          var c = txt.charAt(i2);
+          w += /[가-힣]/.test(c) ? 10.6 : (/[A-Z0-9:]/.test(c) ? 6.8 : 5.4);
+        }
+        return w;
+      }
       function chip(cx, cy, txt) {
-        var w = txt.length * 7.6 + 18;
+        var w = tw(txt) + 18;
         o.push('<rect x="' + fx(cx) + '" y="' + fx(cy) + '" width="' + fx(w) + '" height="21" rx="3.5" fill="#fde047" stroke="#a16207" stroke-width="1.2"/>');
         o.push('<text x="' + fx(cx + 9) + '" y="' + fx(cy + 14.6) + '" font-size="10.2" font-weight="900" fill="#3f2d10" letter-spacing="-.2">' + esc(txt) + '</text>');
+        return w;
       }
-      function leader(px, py, cx, cy) {
-        o.push('<line x1="' + fx(px) + '" y1="' + fx(py) + '" x2="' + fx(cx) + '" y2="' + fx(cy) + '" stroke="#e11d48" stroke-width="1.3"/>');
+      function callout(px, py, cx, cy, txt) {
+        var w = tw(txt) + 18;
+        o.push('<line x1="' + fx(px) + '" y1="' + fx(py) + '" x2="' + fx(cx + w) + '" y2="' + fx(cy + 10.5) + '" stroke="#e11d48" stroke-width="1.3"/>');
         o.push('<circle cx="' + fx(px) + '" cy="' + fx(py) + '" r="3.4" fill="#e11d48" stroke="#ffffff" stroke-width="1"/>');
         o.push('<rect x="' + fx(px - 7) + '" y="' + fx(py - 7) + '" width="14" height="14" rx="2" fill="#fff7d6" stroke="#a16207" stroke-width="1.2"/>');
         o.push('<path d="M' + fx(px - 3.4) + ' ' + fx(py + 4) + ' h6.8 M' + fx(px) + ' ' + fx(py - 4) + ' v8" stroke="#a16207" stroke-width="1.6"/>');
+        chip(cx, cy, txt);
       }
       var m1 = bez(0.06), m2 = bez(0.27), m3 = bez(0.4), m4 = bez(0.55);
-      leader(m1[0], m1[1], m1[0] + 44, m1[1] + 46); chip(m1[0] + 52, m1[1] + 38, "1.5km VMS ■■.■k");
-      leader(m2[0], m2[1], m2[0] + 60, m2[1] + 62); chip(m2[0] + 68, m2[1] + 54, "2차로 PLCS ■■.■k");
-      leader(m3[0], m3[1], m3[0] + 66, m3[1] + 78); chip(m3[0] + 74, m3[1] + 70, "2차로 테이퍼 ■■.■k");
-      leader(m4[0], m4[1], m4[0] + 60, m4[1] + 92); chip(m4[0] + 68, m4[1] + 84, "작업보호차량 TMA3");
+      callout(m1[0], m1[1], m1[0] - 250, m1[1] - 14, "1.5km VMS ■■.■k");
+      callout(m2[0], m2[1], m2[0] - 246, m2[1] + 26, "2차로 PLCS ■■.■k");
+      callout(m3[0], m3[1], m3[0] - 236, m3[1] + 46, "2차로 테이퍼 ■■.■k");
+      callout(m4[0], m4[1], m4[0] - 226, m4[1] + 62, "작업보호차량 TMA3");
       var wg = bez(0.7);
       o.push('<rect x="' + fx(wg[0] - 150) + '" y="' + fx(wg[1] - 52) + '" width="146" height="34" rx="4" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>');
       o.push('<text x="' + fx(wg[0] - 144) + '" y="' + fx(wg[1] - 36) + '" font-size="10.2" font-weight="900" fill="#ffffff">○○육교 △△방면</text>');
       o.push('<text x="' + fx(wg[0] - 144) + '" y="' + fx(wg[1] - 24) + '" font-size="10.2" font-weight="900" fill="#ffffff">2차로 작업</text>');
-      var wg2 = bez(0.94);
-      chip(wg2[0] - 30, wg2[1] - 40, "작업종점 ■■.■k");
+      var wg2 = bez(0.95);
+      callout(wg2[0], wg2[1], wg2[0] + 26, wg2[1] - 40, "작업종점 ■■.■k");
       o.push('</g>');
       /* 투입현황 박스 */
       o.push('<rect x="' + (W - 372) + '" y="62" width="348" height="112" rx="6" fill="#ffffff" fill-opacity=".94" stroke="#64748b" stroke-width="1.2"/>');
