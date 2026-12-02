@@ -1816,6 +1816,56 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   .kb-top-in{gap:8px}
 }
 </style>
+<style>
+/* =========================================================================
+   🎁 무료 제작·발송 안내 배너 (공무팀 서류 도우미 · 경찰서 제출용 차단 배치도 상단)
+   · PC 전용 창(pcv-docs / pcv-dbp)과 모바일 세로 스크롤 양쪽에서 그대로 보입니다.
+   · 반응형: 561px 이상은 버튼 3개 한 줄, 560px 이하는 세로 1열(잘림 없음).
+   ========================================================================= */
+.cta-free{
+  position:relative;display:grid;gap:11px;margin:0 0 20px;padding:16px 18px 16px 21px;
+  border:1px solid rgba(255,210,30,.32);border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(120% 170% at 0% 0%,rgba(255,210,30,.15),transparent 58%),
+    linear-gradient(135deg,rgba(21,35,55,.97),rgba(10,19,32,.97));
+  box-shadow:0 18px 40px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.cta-free::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--yellow),var(--orange))}
+.cta-free-q{margin:0;font-size:clamp(15.5px,1.35vw,18.5px);font-weight:900;letter-spacing:-.045em;line-height:1.38;color:#fff;word-break:keep-all}
+.cta-free-q b{color:#ffe066;font-weight:900}
+.cta-free-sub{margin:0;font-size:12.8px;line-height:1.68;color:#a9b8ca;word-break:keep-all}
+.cta-free-sub b{color:#eaf1fb;font-weight:800}
+.cta-free-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:1px}
+.cta-free-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:0 15px;border-radius:11px;border:1px solid transparent;
+  font-size:13px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;
+  transition:transform .16s,background .18s,border-color .18s,filter .18s;
+}
+.cta-free-btn:hover{transform:translateY(-1px)}
+.cta-free-btn .em{font-size:1.1em;line-height:1;font-style:normal}
+.cta-free-call{background:linear-gradient(180deg,#2ed07a,#10a052);color:#04230f;box-shadow:0 12px 24px -15px rgba(45,208,122,.9)}
+.cta-free-call:hover{background:linear-gradient(180deg,#4eea96,#14b85f)}
+.cta-free-kakao{background:var(--kakao);color:var(--kakao-ink);box-shadow:0 12px 24px -17px rgba(254,229,0,.95)}
+.cta-free-kakao:hover{filter:brightness(1.06)}
+.cta-free-form{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.26);color:#fff}
+.cta-free-form:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5)}
+/* 서류 도우미 머리글 바로 아래에 붙여 간격을 정리 (PC) */
+@media (min-width:960px){
+  #docs-helper .section-head + .cta-free{margin-top:-28px}
+}
+/* 모바일 390px : 버튼을 세로 1열로 (텍스트 잘림 없음) */
+@media (max-width:560px){
+  .cta-free{margin-bottom:16px;padding:14px 13px 14px 17px;gap:9px;border-radius:14px}
+  .cta-free-q{font-size:15.5px;line-height:1.36}
+  .cta-free-sub{font-size:12px;line-height:1.6}
+  .cta-free-btns{display:grid;grid-template-columns:1fr;gap:7px}
+  .cta-free-btn{min-height:44px;padding:0 12px;font-size:13px;width:100%}
+}
+/* PC 전용 창 : 서류 도우미 창에서는 배치도 배너를, 배치도 창에서는 서류 배너를 숨겨 중복 방지 */
+body.pcv-active.pcv-docs #docs-helper .cta-free-dbp{display:none!important}
+body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2390,6 +2440,17 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
         <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. 화면에 만들어진 문구는 그대로 참고하시고, 서식에 넣을 <strong>복사본·한글(HWP) 파일</strong>이 필요하시면 상담 접수 또는 카카오톡 채널로 요청해 주세요.</p>
       </div>
 
+      <!-- 🎁 무료 제작·발송 안내 배너 (서류 선택 영역 위) -->
+      <div class="cta-free cta-free-docs" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
+        <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
+        <p class="cta-free-sub">공사명·현장 위치만 알려주시거나 연락처를 남겨주시면, 확인 후 <b>무료로 제작해 바로 발송</b>해 드립니다.</p>
+        <div class="cta-free-btns">
+          <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
+          <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
+          <button type="button" class="cta-free-btn cta-free-form" data-cta-form aria-label="연락처 남기기 — 무료 상담 신청 폼으로 이동"><span class="em" aria-hidden="true">📝</span>연락처 남기기</button>
+        </div>
+      </div>
+
       <div class="dh-wrap">
         <div class="dh-card">
           <div class="field">
@@ -2454,6 +2515,16 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
         <span class="eyebrow">경찰서 제출용 표준 차단 배치도</span>
         <h2>도로 구분 · 작업 형태만 고르면 배치도가 바로 그려집니다</h2>
         <p>국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 표준 차단 배치도입니다. 서류 도우미 · 견적 계산기의 입력값이 그대로 반영되고, A4 인쇄 · PNG 저장 · 경찰서 도로공사신고서(별지 제22호)까지 한 번에 뽑을 수 있습니다.</p>
+      </div>
+      <!-- 🎁 무료 제작·발송 안내 배너 (배치도 컨트롤 영역 위) -->
+      <div class="cta-free cta-free-dbp" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
+        <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
+        <p class="cta-free-sub">공사명·현장 위치만 알려주시거나 연락처를 남겨주시면, 확인 후 <b>무료로 제작해 바로 발송</b>해 드립니다.</p>
+        <div class="cta-free-btns">
+          <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
+          <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
+          <button type="button" class="cta-free-btn cta-free-form" data-cta-form aria-label="연락처 남기기 — 무료 상담 신청 폼으로 이동"><span class="em" aria-hidden="true">📝</span>연락처 남기기</button>
+        </div>
       </div>
       <div class="dbp" id="dbp">
         <button type="button" class="dbp-toggle" id="dbpToggle" aria-expanded="false" aria-controls="dbpBody">
@@ -5678,6 +5749,41 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   }
 
   render(pc() ? viewOfHash(location.hash) : "home");
+})();
+</script>
+
+<script>
+/* ================= 무료 제작·발송 배너 : '📝 연락처 남기기' → 메인 10초 무료 상담 폼 =================
+   · PC(960px~) : 전용 창에서도 홈 상담 폼으로 창 전환 후 폼 위치로 부드럽게 이동
+   · 모바일     : 상담 폼(#simpleForm)으로 스크롤 (레이아웃·동작 변경 없음) */
+(function () {
+  "use strict";
+  function pcWide() {
+    return !!(window.matchMedia && window.matchMedia("(min-width: 960px)").matches);
+  }
+  function focusAddr() {
+    var inp = document.getElementById("siteAddr");
+    if (!inp) { return; }
+    try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+  }
+  function revealForm() {
+    if (pcWide() && typeof window.pcvRevealForm === "function" && window.pcvRevealForm()) {
+      window.setTimeout(focusAddr, 180);
+      return;
+    }
+    var form = document.getElementById("simpleForm");
+    if (!form) { return; }
+    try { form.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    catch (e) { try { form.scrollIntoView(); } catch (e2) {} }
+    if (pcWide()) { window.setTimeout(focusAddr, 420); }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var b = (t && t.closest) ? t.closest("[data-cta-form]") : null;
+    if (!b) { return; }
+    e.preventDefault();
+    revealForm();
+  });
 })();
 </script>
 
