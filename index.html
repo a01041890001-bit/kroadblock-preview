@@ -4535,7 +4535,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         for (var wx = -40 + off; wx < W + 80; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
             '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="12" font-weight="900" ' +
-            'fill="#0f172a" fill-opacity=".17" stroke="#ffffff" stroke-opacity=".55" stroke-width=".55" letter-spacing=".3">' +
+            'fill="#0f172a" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".48" stroke-width=".5" letter-spacing=".3">' +
             wmText() + '</text></g>');
         }
         row += 1;
@@ -4619,9 +4619,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<text x="' + (RX1 + 12) + '" y="40" text-anchor="end" font-size="14" font-weight="900" fill="#0f172a">' + esc(R.label + " · " + tName) + '</text>');
     var EQ = equipInfo();
     P('<text x="28" y="68" font-size="12.5" font-weight="800" fill="#0f172a">현장 : ' + esc(siteName()) + '</text>');
-    P(veil(62, 56, Math.min(470, Math.max(120, siteName().length * 12.4 + 8)), 15));
+      P(veil(62, 56, Math.min(470, Math.max(140, siteName().length * 12.6 + 10)), 15));
     P('<text x="28" y="88" font-size="11.5" font-weight="700" fill="#475569">공사일자 : ' + esc(dateLabel()) + '</text>');
-    P(veil(74, 76, Math.min(210, Math.max(92, dateLabel().length * 8.4 + 8)), 14));
+      P(veil(74, 76, Math.min(250, Math.max(104, dateLabel().length * 9.6 + 10)), 14));
     if (road === "hw") {
       P('<text x="28" y="107" font-size="10.5" font-weight="800" fill="#7c2d12">K지점(이정) : ' +
         esc(kmMask() || "미입력 · 상담 시 확정") + '</text>');
@@ -4847,11 +4847,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
     if (lcsUp) {
       P(vehIcon(lcsX, SHB - 6, advW, advH, "PLCS", "LCS"));
-      P(cap(lcsX + advW / 2, "PLCS · 전방 1.5km 갓길"));
+      P(cap(lcsX + advW / 2, "PLCS · 1.5km"));
     }
     if (tmaAdv) {
       P(vehIcon(tmaAdvX, SHB - 6, advW, advH, "TMA", "TMA"));
-      P(cap(tmaAdvX + advW / 2, "TMA · 전방 1.0km 갓길"));
+      P(cap(tmaAdvX + advW / 2, "TMA · 1.0km"));
     }
     signs.forEach(function (sg) {
       var feet = SHB - 6;
