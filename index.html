@@ -1937,6 +1937,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   .dhcheck-sheet th,.dhcheck-sheet td{font-size:9.4px;padding:4px}
   .dhcheck-list li{font-size:12.2px}
 }
+@media (max-width:430px){
+  .dhcheck{padding:14px 12px 13px}
+  .dhcheck-sheet{padding:6px 6px 28px}
+  .dhcheck-sheet th,.dhcheck-sheet td{font-size:7.8px;padding:2px 1px}
+  .dhcheck-sheet td .dhc-it{gap:2px}
+  .dhcheck-sheet td .dhc-it svg{width:13px;height:13px}
+  .dhcheck-sheet .dhc-meta{font-size:8px;gap:5px}
+  .dhcheck-lead{font-size:11.5px}
+  .dhcheck-h h3{font-size:14px}
+}
 
 /* =========================================================================
    🗺️ 배치도 : 도공 매뉴얼 기준 순서 · K지점 · 시안 보호 안내
@@ -4990,7 +5000,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       o += '<path d="M' + fx(x0 + 2.4) + ' ' + fx(top + 34) + ' L' + fx(x1 - 2.4) + ' ' + fx(top + 17) + '"/>';
       o += '</g>';
       o += '<line x1="' + fx(x0 + 1.5) + '" y1="' + fx(top + 35.2) + '" x2="' + fx(x1 - 1.5) + '" y2="' + fx(top + 35.2) + '" stroke="#1f2937" stroke-width=".9"/>';
-      o += '<text x="' + fx(x) + '" y="' + fx(top + 41.6) + '" text-anchor="middle" font-size="6.8" font-weight="900" fill="#111827" letter-spacing="1.2">해 제</text>';
+      o += '<text x="' + fx(x) + '" y="' + fx(top + 40.4) + '" text-anchor="middle" font-size="6.2" font-weight="900" fill="#111827" letter-spacing="1.1">해 제</text>';
       return o;
     }
     /* 점멸화살표 표지판 900×450mm — 검정 판 + 주황 점멸 화살표 (20m 간격) */
