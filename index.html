@@ -1914,11 +1914,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 .dhcheck-list li{position:relative;padding-left:16px;font-size:11.8px;font-weight:700;line-height:1.65;color:#c7d5e4;letter-spacing:-.02em;word-break:keep-all}
 .dhcheck-list li::before{content:"✓";position:absolute;left:0;top:0;color:#2fd97a;font-weight:900}
 .dhcheck-list li b{color:#fff;font-weight:900}
-.dhcheck-cta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.dhcheck-info{display:grid;gap:12px;align-content:start}
+.dhcheck-cta{display:flex;flex-wrap:wrap;gap:7px;margin:0}
 .dhcheck-cta a{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:10px;border:1px solid rgba(61,220,132,.42);background:rgba(61,220,132,.12);color:#bff5d3;font-size:11.5px;font-weight:900;letter-spacing:-.02em;text-decoration:none}
 .dhcheck-cta a.is-kakao{border-color:rgba(255,210,30,.5);background:rgba(255,210,30,.14);color:#ffe066}
 .dhcheck-sample{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#f1f5f9}
-.dhcheck-sheet{padding:9px 9px 30px;background:#ffffff;filter:blur(2.3px) saturate(.92)}
+.dhcheck-sheet{padding:9px 9px 30px;background:#ffffff;filter:blur(1.8px) saturate(.92)}
 .dhcheck-sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#111}
 .dhcheck-sheet caption{caption-side:top;padding:2px 0 7px;font-size:12.5px;font-weight:900;letter-spacing:-.02em}
 .dhcheck-sheet th,.dhcheck-sheet td{border:1px solid #b9c3cf;padding:3px 3px;font-size:8.8px;line-height:1.3;text-align:center;letter-spacing:-.05em;vertical-align:middle}
@@ -2631,12 +2632,18 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         </div>
         <p class="dhcheck-lead">현장마다 공무팀이 요구하는 <b>「교통안전시설 Check List」</b> — 제한속도 · 공사명과 함께 <b>위치별(500m / 350m / 250m / 200m / 100m / 50m · 변화구간 175m 이상 · 작업구간)</b> 안전시설과 규격, <b>Y / N 점검결과</b>까지 한 장에 정리하는 서식입니다. 저희 배치도에 들어가는 공사중 표지 · 차선감소 표지 · 로봇신호수 · 점멸화살표 · 라바콘 그림을 그대로 넣어 현장에 맞게 작성해 드립니다.</p>
         <div class="dhcheck-cols">
+          <div class="dhcheck-info">
           <ul class="dhcheck-list">
             <li><b>제출처</b> — 익산지방국토관리청 · 국토관리청 도로공사 담당부서</li>
             <li><b>들어가는 항목</b> — 제한속도, 공사명, 위치(주요구간 · 변화구간 · 작업구간), 안전시설명, 규격, 점검결과(Y/N)</li>
             <li><b>규격 예시</b> — 500m 안내표지 L=1200mm · 차선감소 표지 1200×2400mm · 40km/h 안내표지 D=900mm · 점멸화살표 900×450mm(20m 간격) · 라바콘 400×750mm</li>
             <li><b>받는 방법</b> — 연락처만 남기면 <b>수정 가능한 원본(엑셀 · 한글) + 현장 맞춤 작성본</b>을 무료로 보내드립니다.</li>
           </ul>
+          <div class="dhcheck-cta">
+            <a href="tel:010-4189-0001">📞 010-4189-0001 로 양식 요청</a>
+            <a class="is-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡으로 체크리스트 양식 받기</a>
+          </div>
+          </div>
           <div class="dhcheck-sample">
             <div class="dhcheck-sheet no-copy" role="img" aria-label="교통안전시설 체크리스트 양식 샘플 — 개인정보 보호를 위해 블러 및 워터마크 처리">
               <p class="dhc-meta"><span>제한속도 : <b>60km</b> 구간</span><span>공사명 : 익산청 CCTV(13호선등 4개구간)제조 · 구매(설치포함)</span></p>
@@ -2663,10 +2670,6 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <span class="dhcheck-wm" aria-hidden="true"></span>
             <span class="dhcheck-lock">🔒 샘플 화면 · 원본 양식 무료 발송</span>
           </div>
-        </div>
-        <div class="dhcheck-cta">
-          <a href="tel:010-4189-0001">📞 010-4189-0001 로 양식 요청</a>
-          <a class="is-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡으로 체크리스트 양식 받기</a>
         </div>
         <p class="dh-protect-note"><span aria-hidden="true">🔒</span><span>웹 화면의 체크리스트는 발주처 서식 보호를 위해 <b>블러 · 워터마크</b> 처리된 샘플입니다. 현장 주소 · 공사명을 알려 주시면 <b>익산청 서식 그대로, 수정 가능한 원본(엑셀 · 한글)</b>과 배치도에 맞춘 작성본을 무료로 드립니다.</span></p>
       </div>
@@ -4921,18 +4924,18 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       var s = signPost(x, feetY, top + bh - 5);
       if (merge) {
         s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#e8590c" stroke="#8f3708" stroke-width="1.1"/>';
-        s += '<g transform="translate(' + fx(x) + ',' + fx(top + 7) + ')">';
-        s += '<rect x="-9.4" y="0" width="5.4" height="26" fill="#111827"/>';
-        s += '<path d="M4.6 26 L4.6 13 Q4.6 7.4 -1.2 5.4" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>';
-        s += '<path d="M-1.3 .4 L-6.9 6.3 L1.5 8.1 Z" fill="#111827"/>';
+        s += '<g transform="translate(' + fx(x) + ',' + fx(top + 8) + ')">';
+        s += '<rect x="-9.6" y="0" width="4.4" height="26" fill="#111827"/>';
+        s += '<path d="M5.2 25.6 V14.2 Q5.2 9.6 -.6 8.2" fill="none" stroke="#111827" stroke-width="2.3" stroke-linecap="round"/>';
+        s += '<path d="M-.6 3.4 L-3.7 9.6 L2.5 9.6 Z" fill="#111827"/>';
         s += '</g>';
-        s += '<rect x="' + fx(x0 + 3.2) + '" y="' + fx(top + 42.6) + '" width="' + fx(bw - 6.4) + '" height="8.4" rx="1" fill="#111827" stroke="#ffffff" stroke-width=".7"/>';
-        s += '<text x="' + fx(x) + '" y="' + fx(top + 49) + '" text-anchor="middle" font-size="6.3" font-weight="900" fill="#ffffff" letter-spacing="-.45">' + esc(label) + '앞</text>';
+        s += '<rect x="' + fx(x0 + 2.2) + '" y="' + fx(top + 42.6) + '" width="' + fx(bw - 4.4) + '" height="8.4" rx="1" fill="#111827" stroke="#ffffff" stroke-width=".7"/>';
+        s += '<text x="' + fx(x) + '" y="' + fx(top + 48.8) + '" text-anchor="middle" font-size="5.4" font-weight="900" fill="#ffffff" letter-spacing="-.5">' + esc(label) + '앞</text>';
       } else {
         s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>';
         s += '<text x="' + fx(x) + '" y="' + fx(top + 11) + '" text-anchor="middle" font-size="7.4" font-weight="900" fill="#111827" letter-spacing="-.7">공사중</text>';
         s += workerTri(x, top + 41, 0.95);
-        s += '<text x="' + fx(x) + '" y="' + fx(top + 50.6) + '" text-anchor="middle" font-size="7.1" font-weight="900" fill="#111827" letter-spacing="-.8">' + esc(label) + '앞</text>';
+        s += '<text x="' + fx(x) + '" y="' + fx(top + 50.6) + '" text-anchor="middle" font-size="6.7" font-weight="900" fill="#111827" letter-spacing="-.9">' + esc(label) + '앞</text>';
       }
       return s;
     }
@@ -4941,9 +4944,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       if (String(num) === "60") {
         var bw = 28, bh = 40, top = feetY - 15 - bh, x0 = x - bw / 2, x1 = x + bw / 2;
         var o = '<g stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" fill="none">';
-        o += '<path d="M' + fx(x0 + 2.5) + ' ' + fx(top + 3) + ' L' + fx(x - 13) + ' ' + fx(feetY) + '"/>';
-        o += '<path d="M' + fx(x1 - 2.5) + ' ' + fx(top + 3) + ' L' + fx(x + 13) + ' ' + fx(feetY) + '"/>';
-        o += '<path d="M' + fx(x - 8.4) + ' ' + fx(feetY - 12) + ' H' + fx(x + 8.4) + '" stroke-width="1.5"/>';
+        o += '<path d="M' + fx(x - 9) + ' ' + fx(top + 4) + ' L' + fx(x - 17) + ' ' + fx(feetY) + '"/>';
+        o += '<path d="M' + fx(x + 9) + ' ' + fx(top + 4) + ' L' + fx(x + 17) + ' ' + fx(feetY) + '"/>';
+        o += '<path d="M' + fx(x - 14) + ' ' + fx(feetY - 13) + ' H' + fx(x + 14) + '" stroke-width="1.5"/>';
         o += '</g>';
         o += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#ffffff" stroke="#64748b" stroke-width="1"/>';
         o += '<text x="' + fx(x) + '" y="' + fx(top + 9.8) + '" text-anchor="middle" font-size="6.8" font-weight="900" fill="#111827" letter-spacing="-.6">공사중</text>';
@@ -4971,8 +4974,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       o += '<path d="M' + fx(x + 4.4) + ' ' + fx(by + 2.4) + ' L' + fx(x + 10) + ' ' + fx(by - 4) + '" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/>';
       o += '<path d="M' + fx(x - 4.4) + ' ' + fx(by + 4.4) + ' L' + fx(x - 9) + ' ' + fx(by + 8) + '" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/>';
       o += '<path d="M' + fx(x + 10.2) + ' ' + fx(by - 5.2) + ' l7.6 2.6 l-7.2 3.7 z" fill="#dc2626"/>';
-      o += '<rect x="' + fx(x - 3.2) + '" y="' + fx(by - 4.6) + '" width="6.4" height="5" rx="1.6" fill="#334155"/>';
-      o += '<circle cx="' + fx(x + 4.4) + '" cy="' + fx(by - 6.4) + '" r="2.1" fill="#f97316" stroke="#b45309" stroke-width=".7"/>';
+      o += '<rect x="' + fx(x - 3.4) + '" y="' + fx(by - 5.4) + '" width="6.8" height="5.4" rx="1.8" fill="#334155"/>';
+      o += '<circle cx="' + fx(x - 0.2) + '" cy="' + fx(by - 7.6) + '" r="1.9" fill="#f97316" stroke="#b45309" stroke-width=".7"/>';
       return o;
     }
     /* 해제판 : 흰 시트 920×1840 — 공사중 표지에 사선 취소선 + 「해 제」 */
@@ -4981,10 +4984,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       var o = signPost(x, feetY, top + bh - 5);
       o += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>';
       o += workerTri(x, top + 32, 0.72);
-      o += '<g stroke="#1f2937" stroke-width="1">';
-      o += '<path d="M' + fx(x0 + 2) + ' ' + fx(top + 30.6) + ' L' + fx(x1 - 2) + ' ' + fx(top + 9.4) + '"/>';
-      o += '<path d="M' + fx(x0 + 4.2) + ' ' + fx(top + 31.4) + ' L' + fx(x1 - 3.2) + ' ' + fx(top + 12.6) + '"/>';
-      o += '<path d="M' + fx(x0 + 6.4) + ' ' + fx(top + 32.2) + ' L' + fx(x1 - 4.4) + ' ' + fx(top + 15.8) + '"/>';
+      o += '<g stroke="#1f2937" stroke-width=".75">';
+      o += '<path d="M' + fx(x0 + 2.4) + ' ' + fx(top + 26) + ' L' + fx(x1 - 2.4) + ' ' + fx(top + 9) + '"/>';
+      o += '<path d="M' + fx(x0 + 2.4) + ' ' + fx(top + 30) + ' L' + fx(x1 - 2.4) + ' ' + fx(top + 13) + '"/>';
+      o += '<path d="M' + fx(x0 + 2.4) + ' ' + fx(top + 34) + ' L' + fx(x1 - 2.4) + ' ' + fx(top + 17) + '"/>';
       o += '</g>';
       o += '<line x1="' + fx(x0 + 1.5) + '" y1="' + fx(top + 35.2) + '" x2="' + fx(x1 - 1.5) + '" y2="' + fx(top + 35.2) + '" stroke="#1f2937" stroke-width=".9"/>';
       o += '<text x="' + fx(x) + '" y="' + fx(top + 41.6) + '" text-anchor="middle" font-size="6.8" font-weight="900" fill="#111827" letter-spacing="1.2">해 제</text>';
