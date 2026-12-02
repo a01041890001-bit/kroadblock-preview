@@ -19,7 +19,7 @@
   f.width = w;
   f.height = h;
   f.setAttribute("scrolling", "no");
-  f.src = "/index.html?shot=1" + (hash ? "#" + hash : "");
+  f.src = "/index.html?shot=1&t=" + Date.now() + (hash ? "#" + hash : "");
   f.onload = function () {
     if (!y) { return; }
     setTimeout(function () {
