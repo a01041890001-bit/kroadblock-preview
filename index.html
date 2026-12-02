@@ -1871,11 +1871,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
    ========================================================================= */
 #hs .qc-free-badge{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding:1px 6px;border-radius:999px;background:linear-gradient(180deg,#ffe14a,var(--yellow-deep));color:#20180a;font-size:9.5px;font-weight:900;letter-spacing:-.02em;vertical-align:1px;white-space:nowrap}
 #hs .qc-item.is-free .qc-item-price{color:#8bf7b8}
+#hs .qc-item.is-free.is-off{opacity:.72}
 #hs .qc-free-note{margin:0 0 11px;padding:7px 9px;border-radius:10px;border:1px dashed rgba(61,220,132,.5);background:rgba(61,220,132,.09);font-size:10.5px;font-weight:800;line-height:1.5;color:#9df3c4;letter-spacing:-.02em;word-break:keep-all}
 #hs .qc-free-note b{color:#d3ffe6;font-weight:900}
 #hs .qc-set{display:grid;gap:6px;margin:0 0 12px}
-#hs .qc-set-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;padding:8px 10px;border-radius:11px;border:1px solid rgba(255,210,30,.5);background:linear-gradient(135deg,rgba(255,210,30,.16),rgba(255,122,24,.08));color:#ffe066;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#hs .qc-set-btn em{display:block;font-style:normal;font-size:10px;font-weight:700;color:#c3b489;letter-spacing:-.02em;margin-top:1px}
+#hs .qc-set-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:46px;padding:8px 10px;border-radius:11px;border:1px solid rgba(255,210,30,.5);background:linear-gradient(135deg,rgba(255,210,30,.16),rgba(255,122,24,.08));color:#ffe066;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hs .qc-set-btn em{display:block;font-style:normal;font-size:10px;font-weight:700;color:#c3b489;letter-spacing:-.02em;margin-top:0}
 #hs .qc-set-btn:active{background:rgba(255,210,30,.24)}
 #hs .qc-set-note{margin:0;font-size:10.5px;font-weight:800;line-height:1.55;color:#9fb0c4;letter-spacing:-.02em;text-align:center;word-break:keep-all}
 #hs .qc-set-note b{color:#ffe066;font-weight:900}
@@ -1916,6 +1917,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 .dbc-km:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16)}
 .cta-free-note{margin:3px 0 0;padding:9px 11px;border-radius:10px;border:1px dashed rgba(255,210,30,.42);background:rgba(0,0,0,.26);font-size:11.2px;font-weight:700;line-height:1.65;color:#dbe6f4;letter-spacing:-.02em;word-break:keep-all}
 .cta-free-note b{color:#ffe066;font-weight:900}
+@media (max-width:640px){
+  .dbp-stage{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .dbp-stage svg{width:760px;max-width:none}
+}
 @media (max-width:560px){
   .cta-free-note{font-size:10.8px;line-height:1.62}
   .dbm-flow li{font-size:10px;padding:3px 7px}
@@ -2589,7 +2594,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <div class="cta-free cta-free-dbp" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
         <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
         <p class="cta-free-sub">공사명·현장 위치만 알려주시거나 연락처를 남겨주시면, 확인 후 <b>무료로 제작해 바로 발송</b>해 드립니다.</p>
-        <p class="cta-free-note">※ 웹 도면은 도용 방지를 위해 <b>워터마크 및 일부 세부 수치 가림 처리</b>가 적용되어 있습니다. 실제 견적 상담·배차 진행 시 워터마크와 가림 없는 <b>고해상도 제출용 원본 배치도·공무서류를 무료로 제작·발송</b>해 드립니다.</p>
+        <p class="cta-free-note">※ 웹 도면은 도용 방지를 위해 <b>워터마크 및 핵심 수치(K지점·이정) 가림 처리</b>가 적용된 시안입니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본(고해상도)</b>과 공무서류를 워터마크·가림 없이 <b>무료로 제작·발송</b>해 드립니다.</p>
         <div class="cta-free-btns">
           <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
           <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
@@ -2617,7 +2622,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <li><b>작업구간</b></li>
               <li><b>작업종점</b></li>
             </ul>
-            <p class="dbm-n">※ 고속도로 K지점(이정)은 아래에 적어 주시면 실제 제출용 도면에 그대로 표기해 드립니다. 웹 그림은 표준 예시이고, 현장 맞춤 원본은 무료로 그려 드립니다.</p>
+            <p class="dbm-n">※ 고속도로는 <b>위성 위치도(K지점) + 선형 배치도</b> 2단 구조로 보여 드립니다. K지점(이정)을 적어 주시면 실제 제출용 도면에 그대로 표기하고, 웹 그림은 표준 예시·수치 가림 상태입니다. 현장 맞춤 원본은 무료로 그려 드립니다.</p>
           </div>
           <div class="dbc" id="dbpControls" aria-label="배치도 실시간 컨트롤">
             <div class="dbc-head">
@@ -2705,7 +2710,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <button type="button" class="btn btn-primary" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
             <button type="button" class="btn btn-ghost" id="dbpPngBtn" style="margin-top:8px">🖼️ 배치도 그림(PNG) 저장</button>
           </div>
-          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면은 도용 방지를 위해 워터마크 및 일부 세부 수치 가림 처리가 적용된 <b>시안</b>입니다. 실제 견적 상담·배차 진행 시 워터마크와 가림 없는 고해상도 제출용 원본 배치도·공무서류를 무료로 제작·발송해 드립니다.</p>
+          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면(상단 위성 위치도 + 하단 선형 배치도)은 도용 방지를 위해 워터마크 및 핵심 수치(K지점·이정) 가림 처리가 적용된 <b>시안</b>입니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본</b>과 공무서류를 무료로 제작·발송해 드립니다.</p>
         </div>
       </div>
     </div>
@@ -4471,6 +4476,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     return el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 44) : "";
   }
   function kmMask() { return kmRaw().replace(/[0-9]/g, "■"); }
+  var MAPH = 430;   /* 고속도로 모드 : 상단 위성 위치도 영역 높이 */
 
   /* ---------------- SVG 생성 (경찰서 제출용 실무 도면 스타일) ---------------- */
   function build(idp) {
@@ -4520,9 +4526,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
          이정(K지점)·현장·공사일자·구간 기준거리 같은 핵심 수치는 모자이크로 가린다.
          (제출용 원본은 상담 시 워터마크·가림 없이 무료로 그려 드린다) */
     function wmText() { return "전국도로차단서비스 · 시안용(무단출력금지) · 010-4189-0001"; }
-    function watermarkLayer() {
+    function watermarkLayer(y0, y1) {
       var out = [], stepX = 318, stepY = 60, ang = -20, row = 0;
-      for (var wy = 92; wy < H - 40; wy += stepY) {
+      if (y0 == null) { y0 = 92; }
+      if (y1 == null) { y1 = H - 40; }
+      for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
         for (var wx = -40 + off; wx < W + 80; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
@@ -4981,17 +4989,111 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<text x="40" y="' + (notesY + 54) + '" font-size="10.5" font-weight="600" fill="#64748b">※ 개념도입니다(축척 아님). 실제 거리 · 차로 수는 현장 여건과 관할 경찰서 · 도로관리청 지침에 따라 조정하세요.</text>');
 
     /* ---------- 시안 보호 워터마크 (도면 전체에 촘촘히) ---------- */
-    P(watermarkLayer());
+    P(watermarkLayer(130, banY - 8));
     P('<rect x="40" y="' + banY + '" width="' + (W - 80) + '" height="34" rx="8" fill="#0f2744"/>');
     P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 시안용(무단출력금지) · 010-4189-0001</text>');
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="표준 차단 배치도">' +
+    /* ---------- 상단 : 위성 위치도 시안 (도공 승인본 2단 구조) ----------
+       상단 = K지점 위성 위치도, 하단 = 선형 차량 배치도. 실제 위성영상이 아닌 시안이며,
+       K지점·이정 수치는 ■ 가림 처리하고 워터마크를 겹쳐 캐프처 도용을 막는다. */
+    function mapPanel() {
+      var o = [], MH = MAPH, seed = 20261202;
+      function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      var MX0 = 20, MY0 = 56, MX1 = W - 20, MY1 = MH - 24;
+      function bez(t) {
+        var p0 = [1098, 394], p1 = [880, 300], p2 = [610, 200], p3 = [232, 96];
+        var u = 1 - t;
+        return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+                u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]];
+      }
+      o.push('<defs><clipPath id="' + idp + 'MapClip"><rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" rx="6"/></clipPath>' +
+        '<linearGradient id="' + idp + 'MapBg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#365230"/><stop offset=".45" stop-color="#486940"/><stop offset="1" stop-color="#647f49"/></linearGradient></defs>');
+      /* 머리글 */
+      o.push('<text x="24" y="34" font-size="13" font-weight="900" fill="#0f172a">① 현장 위성 위치도 · K지점(이정) 표기</text>');
+      o.push('<text x="' + (W - 24) + '" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">※ 실제 원본은 현장 주소 기반 K지점 위성배치도로 무료 제작</text>');
+      /* 지도 배경 */
+      o.push('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="url(#' + idp + 'MapBg)" rx="6"/>');
+      o.push('<g clip-path="url(#' + idp + 'MapClip)">');
+      var pal = ["#3c5a34", "#476641", "#54764a", "#5f8050", "#33502c", "#6d8c58", "#7b9760", "#8b8a66", "#b3a87e", "#96a473"];
+      for (var i = 0; i < 160; i++) {
+        var bw = 24 + rnd() * 98, bh = 16 + rnd() * 58;
+        var bx = MX0 - 40 + rnd() * (MX1 - MX0 + 60), by = MY0 - 30 + rnd() * (MY1 - MY0 + 40);
+        o.push('<rect x="' + fx(bx) + '" y="' + fx(by) + '" width="' + fx(bw) + '" height="' + fx(bh) + '" fill="' + pal[Math.floor(rnd() * pal.length)] + '" opacity="' + (0.3 + rnd() * 0.4).toFixed(2) + '"/>');
+      }
+      /* 하천 · 마을 */
+      o.push('<path d="M' + MX0 + ' ' + fx(MY0 + 150) + ' C ' + fx(MX0 + 240) + ' ' + fx(MY0 + 120) + ', ' + fx(MX0 + 430) + ' ' + fx(MY0 + 205) + ', ' + fx(MX0 + 640) + ' ' + fx(MY0 + 140) + ' S ' + MX1 + ' ' + fx(MY0 + 70) + ', ' + MX1 + ' ' + fx(MY0 + 40) + '" fill="none" stroke="#5b83a6" stroke-width="7" opacity=".5"/>');
+      var vil = [[170, 300], [320, 130], [700, 330], [890, 150], [560, 300], [1010, 240], [420, 250]];
+      vil.forEach(function (v) {
+        for (var k = 0; k < 8; k++) {
+          o.push('<rect x="' + fx(v[0] + (rnd() - 0.5) * 92) + '" y="' + fx(v[1] + (rnd() - 0.5) * 58) + '" width="' + fx(5 + rnd() * 7) + '" height="' + fx(4 + rnd() * 5) + '" fill="#e9edf0" opacity=".85" rx="1"/>');
+        }
+      });
+      /* 고속도로 본선 */
+      var d = "M" + fx(bez(0)[0]) + " " + fx(bez(0)[1]);
+      for (var tt = 0.04; tt <= 1.001; tt += 0.04) { var qq = bez(tt); d += " L" + fx(qq[0]) + " " + fx(qq[1]); }
+      o.push('<path d="' + d + '" fill="none" stroke="#2b3626" stroke-width="30" opacity=".32"/>');
+      o.push('<path d="' + d + '" fill="none" stroke="#ddc793" stroke-width="23"/>');
+      o.push('<path d="' + d + '" fill="none" stroke="#f7f0da" stroke-width="2.6" stroke-dasharray="15 12"/>');
+      /* 나들목(IC) 연결로 */
+      var ic = bez(0.9);
+      o.push('<path d="M' + fx(ic[0]) + ' ' + fx(ic[1]) + ' C ' + fx(ic[0] - 54) + ' ' + fx(ic[1] - 26) + ', ' + fx(ic[0] - 40) + ' ' + fx(ic[1] - 86) + ', ' + fx(ic[0] + 46) + ' ' + fx(ic[1] - 96) + '" fill="none" stroke="#ddc793" stroke-width="14"/>');
+      o.push('<rect x="' + fx(ic[0] - 44) + '" y="' + fx(ic[1] - 104) + '" width="30" height="19" rx="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>');
+      o.push('<text x="' + fx(ic[0] - 29) + '" y="' + fx(ic[1] - 90) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">IC</text>');
+      /* 지명 */
+      function pName(x, y, txt, size) {
+        o.push('<text x="' + fx(x) + '" y="' + fx(y) + '" font-size="' + (size || 10.5) + '" font-weight="900" fill="#ffffff" stroke="#1f3d22" stroke-width="2.6" paint-order="stroke" letter-spacing="-.2">' + esc(txt) + '</text>');
+      }
+      pName(300, 118, "○○마을"); pName(140, 286, "△△리"); pName(772, 322, "□□마을"); pName(940, 300, "◎◎육교"); pName(600, 292, "○○천"); pName(1046, 156, "△△방면");
+      /* K지점 마커 + 콜아웃 */
+      function chip(cx, cy, txt) {
+        var w = txt.length * 7.6 + 18;
+        o.push('<rect x="' + fx(cx) + '" y="' + fx(cy) + '" width="' + fx(w) + '" height="21" rx="3.5" fill="#fde047" stroke="#a16207" stroke-width="1.2"/>');
+        o.push('<text x="' + fx(cx + 9) + '" y="' + fx(cy + 14.6) + '" font-size="10.2" font-weight="900" fill="#3f2d10" letter-spacing="-.2">' + esc(txt) + '</text>');
+      }
+      function leader(px, py, cx, cy) {
+        o.push('<line x1="' + fx(px) + '" y1="' + fx(py) + '" x2="' + fx(cx) + '" y2="' + fx(cy) + '" stroke="#e11d48" stroke-width="1.3"/>');
+        o.push('<circle cx="' + fx(px) + '" cy="' + fx(py) + '" r="3.4" fill="#e11d48" stroke="#ffffff" stroke-width="1"/>');
+        o.push('<rect x="' + fx(px - 7) + '" y="' + fx(py - 7) + '" width="14" height="14" rx="2" fill="#fff7d6" stroke="#a16207" stroke-width="1.2"/>');
+        o.push('<path d="M' + fx(px - 3.4) + ' ' + fx(py + 4) + ' h6.8 M' + fx(px) + ' ' + fx(py - 4) + ' v8" stroke="#a16207" stroke-width="1.6"/>');
+      }
+      var m1 = bez(0.06), m2 = bez(0.27), m3 = bez(0.4), m4 = bez(0.55);
+      leader(m1[0], m1[1], m1[0] + 44, m1[1] + 46); chip(m1[0] + 52, m1[1] + 38, "1.5km VMS ■■.■k");
+      leader(m2[0], m2[1], m2[0] + 60, m2[1] + 62); chip(m2[0] + 68, m2[1] + 54, "2차로 PLCS ■■.■k");
+      leader(m3[0], m3[1], m3[0] + 66, m3[1] + 78); chip(m3[0] + 74, m3[1] + 70, "2차로 테이퍼 ■■.■k");
+      leader(m4[0], m4[1], m4[0] + 60, m4[1] + 92); chip(m4[0] + 68, m4[1] + 84, "작업보호차량 TMA3");
+      var wg = bez(0.7);
+      o.push('<rect x="' + fx(wg[0] - 150) + '" y="' + fx(wg[1] - 52) + '" width="146" height="34" rx="4" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>');
+      o.push('<text x="' + fx(wg[0] - 144) + '" y="' + fx(wg[1] - 36) + '" font-size="10.2" font-weight="900" fill="#ffffff">○○육교 △△방면</text>');
+      o.push('<text x="' + fx(wg[0] - 144) + '" y="' + fx(wg[1] - 24) + '" font-size="10.2" font-weight="900" fill="#ffffff">2차로 작업</text>');
+      var wg2 = bez(0.94);
+      chip(wg2[0] - 30, wg2[1] - 40, "작업종점 ■■.■k");
+      o.push('</g>');
+      /* 투입현황 박스 */
+      o.push('<rect x="' + (W - 372) + '" y="62" width="348" height="112" rx="6" fill="#ffffff" fill-opacity=".94" stroke="#64748b" stroke-width="1.2"/>');
+      o.push('<text x="' + (W - 356) + '" y="84" font-size="12.5" font-weight="900" fill="#0f172a">교통차단 시설물 투입현황</text>');
+      o.push('<text x="' + (W - 356) + '" y="101" font-size="10" font-weight="700" fill="#475569">(○○선 △△방면 2차로 차단)</text>');
+      o.push('<text x="' + (W - 356) + '" y="121" font-size="10.5" font-weight="800" fill="#111827">씨인카 : 3대</text>');
+      o.push('<text x="' + (W - 356) + '" y="139" font-size="10.5" font-weight="800" fill="#111827">TMA3 : 1대</text>');
+      o.push('<text x="' + (W - 356) + '" y="157" font-size="10.5" font-weight="800" fill="#111827">PLCS : 2차로 1대</text>');
+      /* 지도 테두리 · 시인성 완화 · 워터마크 */
+      o.push('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="#ffffff" opacity=".1" rx="6"/>');
+      o.push('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="none" stroke="#94a3b8" stroke-width="1.2" rx="6"/>');
+      o.push(watermarkLayer(70, MH - 20));
+      o.push('<text x="24" y="' + (MH - 7) + '" font-size="9.6" font-weight="700" fill="#475569">※ 위성 위치도는 승인 양식 예시(시안)이며 실제 지형 · 이정과 다릅니다. 현장 주소를 주시면 K지점 위성배치도 원본을 무료로 그려 드립니다.</text>');
+      return o.join("");
+    }
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + (road === "hw" ? MAPH : 0)) + '" width="' + W + '" height="' + (H + (road === "hw" ? MAPH : 0)) + '" role="img" aria-label="표준 차단 배치도' + (road === "hw" ? " · 위성 위치도 시안" : "") + '">' +
       '<defs>' +
       '<pattern id="' + idp + 'Cushion" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="8" height="8" fill="#dc2626"/><rect width="4" height="8" fill="#facc15"/></pattern>' +
       '<linearGradient id="' + idp + 'Veh" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>' +
-      '</defs>' + g.join("") + '</svg>';
+      '</defs>' +
+      (road === "hw" ? '<g id="' + idp + 'MapWrap">' + mapPanel() + '</g>' : '') +
+      '<g transform="translate(0,' + (road === "hw" ? MAPH : 0) + ')">' + g.join("") + '</g>' +
+      '</svg>';
   }
 
   /* ---------------- 화면 · 인쇄 반영 ---------------- */
@@ -5355,7 +5457,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (stateEl) {
       var ch = signChainText();
       var bits = [];
-      if (signCount()) { bits.push("간판 " + signCount() + "개"); }
+      var totalN = S.active().length;
+      if (totalN) { bits.push("간판·구조물 " + totalN + "개"); }
       if (S.isOn("80")) { bits.push("80"); }
       if (S.isOn("60")) { bits.push("60"); }
       if (S.isOn("로봇신호수")) { bits.push("로봇신호수"); }
