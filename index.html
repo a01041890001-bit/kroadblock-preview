@@ -1901,6 +1901,43 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 .dh-protect-note b{color:#ffe066;font-weight:900}
 
 /* =========================================================================
+   📋 교통안전시설 Check List 양식 (익산청·국토관리청 제출용)
+   ========================================================================= */
+.dhcheck{margin:22px 0 0;padding:16px 15px 15px;border-radius:16px;border:1px solid rgba(255,210,30,.28);background:linear-gradient(180deg,rgba(255,210,30,.07),rgba(10,19,32,.55))}
+.dhcheck-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.dhcheck-h h3{margin:0;font-size:15.5px;font-weight:900;color:#ffe066;letter-spacing:-.03em;line-height:1.4}
+.dhcheck-tag{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,210,30,.55);background:rgba(255,210,30,.14);color:#ffe066;font-size:9.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.dhcheck-lead{margin:9px 0 0;font-size:12px;font-weight:700;line-height:1.7;color:#cfdcea;letter-spacing:-.02em;word-break:keep-all}
+.dhcheck-lead b{color:#ffe066;font-weight:900}
+.dhcheck-cols{display:grid;gap:14px;margin:13px 0 0}
+.dhcheck-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.dhcheck-list li{position:relative;padding-left:16px;font-size:11.8px;font-weight:700;line-height:1.65;color:#c7d5e4;letter-spacing:-.02em;word-break:keep-all}
+.dhcheck-list li::before{content:"✓";position:absolute;left:0;top:0;color:#2fd97a;font-weight:900}
+.dhcheck-list li b{color:#fff;font-weight:900}
+.dhcheck-cta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.dhcheck-cta a{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:10px;border:1px solid rgba(61,220,132,.42);background:rgba(61,220,132,.12);color:#bff5d3;font-size:11.5px;font-weight:900;letter-spacing:-.02em;text-decoration:none}
+.dhcheck-cta a.is-kakao{border-color:rgba(255,210,30,.5);background:rgba(255,210,30,.14);color:#ffe066}
+.dhcheck-sample{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:#f1f5f9}
+.dhcheck-sheet{padding:9px 9px 30px;background:#ffffff;filter:blur(2.3px) saturate(.92)}
+.dhcheck-sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#111}
+.dhcheck-sheet caption{caption-side:top;padding:2px 0 7px;font-size:12.5px;font-weight:900;letter-spacing:-.02em}
+.dhcheck-sheet th,.dhcheck-sheet td{border:1px solid #b9c3cf;padding:3px 3px;font-size:8.8px;line-height:1.3;text-align:center;letter-spacing:-.05em;vertical-align:middle}
+.dhcheck-sheet th{background:#e7ecf2;font-weight:900}
+.dhcheck-sheet td .dhc-it{display:flex;align-items:center;gap:3px;text-align:left;line-height:1.25}
+.dhcheck-sheet td .dhc-it svg{width:17px;height:17px;flex:0 0 auto}
+.dhcheck-sheet .dhc-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px;font-size:8.8px;font-weight:800;color:#334155;letter-spacing:-.03em}
+.dhcheck-sheet .dhc-meta b{color:#b91c1c}
+.dhcheck-sheet .yn{white-space:nowrap;font-weight:800;font-size:8.2px}
+.dhcheck-wm{position:absolute;inset:0;pointer-events:none;opacity:.55;background-repeat:repeat;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27104%27%3E%3Cg%20transform%3D%27rotate%28-18%20150%2052%29%27%3E%3Ctext%20x%3D%27150%27%20y%3D%2752%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2711%27%20font-weight%3D%27900%27%20fill%3D%27%23111827%27%20fill-opacity%3D%27.42%27%3E%EC%A0%84%EA%B5%AD%EB%8F%84%EB%A1%9C%EC%B0%A8%EB%8B%A8%EC%84%9C%EB%B9%84%EC%8A%A4%20%C2%B7%20%EC%83%98%ED%94%8C%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.dhcheck-lock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(8,15,24,.9);border:1px solid rgba(255,210,30,.55);color:#ffe066;font-size:10px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+@media (min-width:760px){
+  .dhcheck{padding:20px 20px 18px}
+  .dhcheck-cols{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+  .dhcheck-sheet th,.dhcheck-sheet td{font-size:9.4px;padding:4px}
+  .dhcheck-list li{font-size:12.2px}
+}
+
+/* =========================================================================
    🗺️ 배치도 : 도공 매뉴얼 기준 순서 · K지점 · 시안 보호 안내
    ========================================================================= */
 .dbp-manual{margin:0;padding:12px 13px 11px;border-radius:13px;border:1px solid rgba(255,210,30,.3);background:linear-gradient(135deg,rgba(255,210,30,.08),rgba(10,19,32,.55))}
@@ -2380,6 +2417,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>TMA 카드 · 차량등록증 사본</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산재 · 고용보험 가입 확인 서류</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>작업 전 · 중 · 후 사진대지 PDF</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>교통안전시설 Check List (익산청 · 국토관리청 제출용)</li>
           </ul>
           <a class="btn btn-ghost docs-doc-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf">📄 일등도로안전 지명원(회사소개서) 보기 / 다운로드 (PDF)</a>
           <p class="small-note">필요한 서류 항목은 발주처·현장 기준에 맞춰 조정해 드립니다. 발주처 서식이 있으면 그대로 작성해 드립니다.</p>
@@ -2583,6 +2621,54 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           </div>
           <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
+      </div>
+
+      <!-- 📋 교통안전시설 Check List 양식 (익산국토관리청·국토관리청 제출용) -->
+      <div class="dhcheck" id="dhCheckList">
+        <div class="dhcheck-h">
+          <h3>📋 교통안전시설 Check List (체크리스트) 양식</h3>
+          <span class="dhcheck-tag">익산국토관리청 · 국토관리청 제출용</span>
+        </div>
+        <p class="dhcheck-lead">현장마다 공무팀이 요구하는 <b>「교통안전시설 Check List」</b> — 제한속도 · 공사명과 함께 <b>위치별(500m / 350m / 250m / 200m / 100m / 50m · 변화구간 175m 이상 · 작업구간)</b> 안전시설과 규격, <b>Y / N 점검결과</b>까지 한 장에 정리하는 서식입니다. 저희 배치도에 들어가는 공사중 표지 · 차선감소 표지 · 로봇신호수 · 점멸화살표 · 라바콘 그림을 그대로 넣어 현장에 맞게 작성해 드립니다.</p>
+        <div class="dhcheck-cols">
+          <ul class="dhcheck-list">
+            <li><b>제출처</b> — 익산지방국토관리청 · 국토관리청 도로공사 담당부서</li>
+            <li><b>들어가는 항목</b> — 제한속도, 공사명, 위치(주요구간 · 변화구간 · 작업구간), 안전시설명, 규격, 점검결과(Y/N)</li>
+            <li><b>규격 예시</b> — 500m 안내표지 L=1200mm · 차선감소 표지 1200×2400mm · 40km/h 안내표지 D=900mm · 점멸화살표 900×450mm(20m 간격) · 라바콘 400×750mm</li>
+            <li><b>받는 방법</b> — 연락처만 남기면 <b>수정 가능한 원본(엑셀 · 한글) + 현장 맞춤 작성본</b>을 무료로 보내드립니다.</li>
+          </ul>
+          <div class="dhcheck-sample">
+            <div class="dhcheck-sheet no-copy" role="img" aria-label="교통안전시설 체크리스트 양식 샘플 — 개인정보 보호를 위해 블러 및 워터마크 처리">
+              <p class="dhc-meta"><span>제한속도 : <b>60km</b> 구간</span><span>공사명 : 익산청 CCTV(13호선등 4개구간)제조 · 구매(설치포함)</span></p>
+              <table>
+                <caption>교통안전시설 Check List</caption>
+                <colgroup><col style="width:11%"><col style="width:12%"><col style="width:45%"><col style="width:21%"><col style="width:15%"></colgroup>
+                <thead><tr><th>구분</th><th>위치</th><th>안전시설</th><th>규격</th><th>점검결과</th></tr></thead>
+                <tbody>
+                  <tr><td rowspan="6">주의<br>구간</td><td>500m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22.5 21H1.5Z" fill="#ffe100" stroke="#d81f26" stroke-width="2.2"/><circle cx="11.4" cy="12.4" r="1.5" fill="#111"/><path d="M10 14.6l1.4 2.2M8 19.6l2.2-2.6M13.4 16.4l1.4 3.2" stroke="#111" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>500m 안내표지</span></span></td><td>L = 1200mm</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>350m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="1.5" width="11" height="21" rx=".8" fill="#e8590c"/><rect x="7.6" y="3" width="2.4" height="13" fill="#111"/><path d="M15.2 16.6V10q0-2.6-2.9-3.4" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="8.4" y="17.6" width="7.2" height="3" fill="#111" stroke="#fff" stroke-width=".5"/></svg><span>350m앞 안내표지</span></span></td><td>1200×2400mm<br><b style="color:#b91c1c">※ 차단 차선에 맞게 설치</b></td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>250m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="12" y="15.4" text-anchor="middle" font-size="8.4" font-weight="900" fill="#111" font-family="sans-serif">40</text></svg><span>40km/h 안내표지</span></span></td><td>D = 900mm</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>200m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="1.5" width="11" height="21" rx=".8" fill="#e8590c"/><rect x="7.6" y="3" width="2.4" height="13" fill="#111"/><path d="M15.2 16.6V10q0-2.6-2.9-3.4" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="8.4" y="17.6" width="7.2" height="3" fill="#111" stroke="#fff" stroke-width=".5"/></svg><span>200m앞 안내표지</span></span></td><td>1200×2400mm<br><b style="color:#b91c1c">※ 차단 차선에 맞게 설치</b></td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>100m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="12" y="15.4" text-anchor="middle" font-size="8.4" font-weight="900" fill="#111" font-family="sans-serif">40</text></svg><span>40km/h 안내표지</span></span></td><td>D = 900mm</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>50m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="1.5" width="11" height="21" rx=".8" fill="#e8590c"/><rect x="7.6" y="3" width="2.4" height="13" fill="#111"/><path d="M15.2 16.6V10q0-2.6-2.9-3.4" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="8.4" y="17.6" width="7.2" height="3" fill="#111" stroke="#fff" stroke-width=".5"/></svg><span>50m앞 안내표지</span></span></td><td>1200×2400mm<br><b style="color:#b91c1c">※ 차단 차선에 맞게 설치</b></td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td rowspan="3">변화<br>구간</td><td>175m<br>이상</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="20" width="10" height="2" rx=".6" fill="#1f2937"/><rect x="9.6" y="10.6" width="4.8" height="9" rx="1" fill="#fde047" stroke="#a16207" stroke-width=".5"/><rect x="9.6" y="13" width="4.8" height="1" fill="#fff"/><rect x="9.6" y="15.2" width="4.8" height="1" fill="#fff"/><rect x="10.4" y="7.6" width="3.2" height="2.8" rx=".8" fill="#334155"/><path d="M14.4 11.6 17.6 8" stroke="#f59e0b" stroke-width="1.3"/><path d="M17.4 6.4l4 1.4-3.8 2z" fill="#dc2626"/></svg><span>로봇신호수</span></span></td><td>H = 0.5m</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>175m<br>이상</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx=".8" fill="#111"/><path d="M8 12l5-3.4v2H19v2.8h-6v2z" fill="#f97316"/></svg><span>점멸화살표 표지판(4개)</span></span></td><td>900×450mm<br>(20m 간격)</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>175m<br>이상</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 15.6 19H8.4Z" fill="#f4511e"/><path d="M10.4 8.4h3.2l.5 2.4h-4.2z" fill="#fff"/><path d="M9.6 13h4.8l.4 2H9.2z" fill="#fff"/><rect x="6.6" y="19" width="10.8" height="2.2" rx=".6" fill="#1f2937"/></svg><span>라바콘 간격(11개)</span></span></td><td>400×750mm<br>(10m 간격)</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td rowspan="3">작업<br>구간</td><td>—</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="1" fill="#ea580c"/><rect x="3" y="8" width="4" height="9" fill="#fde047"/><circle cx="7" cy="18" r="1.6" fill="#111"/><circle cx="17" cy="18" r="1.6" fill="#111"/></svg><span>작업보호동차(싸인카)</span></span></td><td>싸인카</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>—</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 15.6 19H8.4Z" fill="#f4511e"/><path d="M10.4 8.4h3.2l.5 2.4h-4.2z" fill="#fff"/><path d="M9.6 13h4.8l.4 2H9.2z" fill="#fff"/><rect x="6.6" y="19" width="10.8" height="2.2" rx=".6" fill="#1f2937"/></svg><span>라바콘 간격</span></span></td><td>400×750mm<br>(20m 간격)</td><td class="yn">Y ☐ N ☐</td></tr>
+                  <tr><td>—</td><td><span class="dhc-it"><span>도로안전통제원 통제 여부</span></span></td><td>실작업구간 배치</td><td class="yn">Y ☐ N ☐</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="dhcheck-wm" aria-hidden="true"></span>
+            <span class="dhcheck-lock">🔒 샘플 화면 · 원본 양식 무료 발송</span>
+          </div>
+        </div>
+        <div class="dhcheck-cta">
+          <a href="tel:010-4189-0001">📞 010-4189-0001 로 양식 요청</a>
+          <a class="is-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡으로 체크리스트 양식 받기</a>
+        </div>
+        <p class="dh-protect-note"><span aria-hidden="true">🔒</span><span>웹 화면의 체크리스트는 발주처 서식 보호를 위해 <b>블러 · 워터마크</b> 처리된 샘플입니다. 현장 주소 · 공사명을 알려 주시면 <b>익산청 서식 그대로, 수정 가능한 원본(엑셀 · 한글)</b>과 배치도에 맞춘 작성본을 무료로 드립니다.</span></p>
       </div>
 
       <div class="pcv-head">
@@ -4738,11 +4824,21 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       ' Z" fill="#0f172a" opacity=".085"/>');
 
     /* ---------- 라바콘 : 진입 테이퍼 → 경계 도류 → 해제 테이퍼 ---------- */
+    /* 실제 라바콘 400×750mm 비례 : 주황 몸체 + 흰 반사띠 2줄 + 검정 받침 */
     function cone(x, y, s) {
       s = s || 1;
-      return '<path d="M' + fx(x - 4.6 * s) + ' ' + fx(y) + ' L' + fx(x - 1.7 * s) + ' ' + fx(y - 12 * s) +
-        ' H' + fx(x + 1.7 * s) + ' L' + fx(x + 4.6 * s) + ' ' + fx(y) + ' Z" fill="#ef4444" stroke="' + DKR + '" stroke-width=".9"/>' +
-        '<rect x="' + fx(x - 6.2 * s) + '" y="' + fx(y - 1.4 * s) + '" width="' + fx(12.4 * s) + '" height="' + fx(3.2 * s) + '" rx="1" fill="' + DKR + '"/>';
+      var w = 3.9 * s, h = 15 * s, yb = y - 1.6 * s, apex = y - h;
+      function hw(yy) { return w * (yy - apex) / (yb - apex); }
+      var o = '<path d="M' + fx(x - w) + ' ' + fx(yb) + ' L' + fx(x - 1.5 * s) + ' ' + fx(apex) +
+        ' H' + fx(x + 1.5 * s) + ' L' + fx(x + w) + ' ' + fx(yb) + ' Z" fill="#f4511e" stroke="#a63a17" stroke-width=".75" stroke-linejoin="round"/>';
+      var bands = [[y - 10.6 * s, y - 7.8 * s], [y - 6.6 * s, y - 3.8 * s]];
+      for (var bi = 0; bi < bands.length; bi++) {
+        var t1 = bands[bi][0], b1 = bands[bi][1];
+        o += '<path d="M' + fx(x - hw(t1)) + ' ' + fx(t1) + ' H' + fx(x + hw(t1)) +
+          ' L' + fx(x + hw(b1)) + ' ' + fx(b1) + ' H' + fx(x - hw(b1)) + ' Z" fill="#ffffff" opacity=".96"/>';
+      }
+      o += '<rect x="' + fx(x - 5.4 * s) + '" y="' + fx(y - 2.2 * s) + '" width="' + fx(10.8 * s) + '" height="' + fx(2.4 * s) + '" rx="' + fx(0.7 * s) + '" fill="#1f2937"/>';
+      return o;
     }
     var taperN = 7;
     for (i = 0; i < taperN; i++) {
@@ -4800,49 +4896,108 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     function signPost(x, feetY, top) {
       return '<line x1="' + fx(x) + '" y1="' + fx(top) + '" x2="' + fx(x) + '" y2="' + fx(feetY) + '" stroke="#475569" stroke-width="2"/>';
     }
-    /* 거리 안내 간판 : 실제 공사장 표지판처럼 위 칸은 주황 「공사중」 띠, 아래 칸은 거리.
-       700m·400m 는 위 칸에 차선 합류(차선 축소) 방향 표시 — up=true 이면 위(중앙분리대)쪽 합류. */
+    /* 실제 「공사중」 표지 픽토그램 : 빨간 테두리 · 노란 바탕 · 굴착 인부 실루엣 */
+    function workerTri(cx, baseY, k) {
+      k = k || 1;
+      var o = '<g transform="translate(' + fx(cx) + ',' + fx(baseY) + ') scale(' + k + ')">';
+      o += '<path d="M0 -17.2 L10.6 0 H-10.6 Z" fill="#ffe100" stroke="#d81f26" stroke-width="2.5" stroke-linejoin="round"/>';
+      o += '<path d="M-8.2 -.4 q2.4 -3.2 4.8 0 z" fill="#111827"/>';
+      o += '<path d="M2.4 -.4 q1.7 -2.3 3.4 0 z" fill="#111827"/>';
+      o += '<g stroke="#111827" fill="none" stroke-linecap="round" stroke-linejoin="round">';
+      o += '<path d="M-1.1 -9.4 L1.1 -5.2" stroke-width="2.6"/>';
+      o += '<path d="M1.1 -5.2 L-2.8 -.6" stroke-width="1.7"/>';
+      o += '<path d="M1.3 -5.2 L3.2 -.6" stroke-width="1.7"/>';
+      o += '<path d="M-.4 -8.6 L3.2 -6.2" stroke-width="1.5"/>';
+      o += '<path d="M1.0 -9.8 L5.4 -1.8" stroke-width="1.2"/>';
+      o += '</g>';
+      o += '<circle cx="-.6" cy="-10.8" r="1.7" fill="#111827"/>';
+      o += '<path d="M3.6 -2.4 L6.4 -.7 L4.2 -1.2 Z" fill="#111827"/>';
+      return o + '</g>';
+    }
+    /* 전방 안내 표지 : 실제 제작 시안 그대로 — 흰 시트 920×1840(공사중) · 주황 시트 1200×2400(차선감소).
+       700m·400m 는 차선 감소(합류) 표지 — 흑색 픽토그램 + 흰 테두리 거리칸. */
     function distBoard(x, feetY, label, merge, up) {
-      var bw = 36, bh = 32, hh = 14, top = feetY - 6 - bh;
-      var x0 = x - bw / 2, x1 = x + bw / 2, yb = top + bh;
-      var s = signPost(x, feetY, yb);
-      s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>';
-      s += '<path d="M' + fx(x0 + 0.7) + ' ' + fx(top + hh) + ' V' + fx(top + 3.7) +
-        ' a3 3 0 0 1 3 -3 H' + fx(x1 - 3.7) + ' a3 3 0 0 1 3 3 V' + fx(top + hh) + ' Z" fill="#ea580c"/>';
+      var bw = 27, bh = 54, top = feetY - 4 - bh, x0 = x - bw / 2;
+      var s = signPost(x, feetY, top + bh - 5);
       if (merge) {
-        var dir = up ? -1 : 1, hc = top + hh / 2;
-        var e1 = hc + dir * 4.6, e2 = hc - dir * 4.6, ay = hc + dir * 1.8;
-        s += '<g stroke="#ffffff" fill="none" stroke-linecap="round" stroke-linejoin="round">';
-        s += '<path d="M' + fx(x - 13) + ' ' + fx(e1) + ' H' + fx(x + 13) + '" stroke-width="1.2"/>';
-        s += '<path d="M' + fx(x - 13) + ' ' + fx(e2) + ' H' + fx(x - 4) + ' L' + fx(x + 3) + ' ' + fx(ay) + '" stroke-width="1.2"/>';
-        s += '<path d="M' + fx(x - 10.5) + ' ' + fx(ay) + ' H' + fx(x + 7) + '" stroke-width="2.4"/>';
+        s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#e8590c" stroke="#8f3708" stroke-width="1.1"/>';
+        s += '<g transform="translate(' + fx(x) + ',' + fx(top + 7) + ')">';
+        s += '<rect x="-9.4" y="0" width="5.4" height="26" fill="#111827"/>';
+        s += '<path d="M4.6 26 L4.6 13 Q4.6 7.4 -1.2 5.4" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>';
+        s += '<path d="M-1.3 .4 L-6.9 6.3 L1.5 8.1 Z" fill="#111827"/>';
         s += '</g>';
-        s += '<path d="M' + fx(x + 12.2) + ' ' + fx(ay) + ' l-5.2 -2.6 v5.2 z" fill="#ffffff"/>';
+        s += '<rect x="' + fx(x0 + 3.2) + '" y="' + fx(top + 42.6) + '" width="' + fx(bw - 6.4) + '" height="8.4" rx="1" fill="#111827" stroke="#ffffff" stroke-width=".7"/>';
+        s += '<text x="' + fx(x) + '" y="' + fx(top + 49) + '" text-anchor="middle" font-size="6.3" font-weight="900" fill="#ffffff" letter-spacing="-.45">' + esc(label) + '앞</text>';
       } else {
-        s += '<text x="' + fx(x) + '" y="' + fx(top + 10.5) + '" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffffff" letter-spacing="-.4">공사중</text>';
+        s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>';
+        s += '<text x="' + fx(x) + '" y="' + fx(top + 11) + '" text-anchor="middle" font-size="7.4" font-weight="900" fill="#111827" letter-spacing="-.7">공사중</text>';
+        s += workerTri(x, top + 41, 0.95);
+        s += '<text x="' + fx(x) + '" y="' + fx(top + 50.6) + '" text-anchor="middle" font-size="7.1" font-weight="900" fill="#111827" letter-spacing="-.8">' + esc(label) + '앞</text>';
       }
-      s += '<text x="' + fx(x) + '" y="' + fx(top + hh + 12.3) + '" text-anchor="middle" font-size="9" font-weight="900" fill="#111827" letter-spacing="-.3">' + esc(label) + '</text>';
       return s;
     }
+    /* 제한속도 : 60은 A형 거치대 입간판(공사중 · 60 원형 LED · 속도제한), 그 외는 원형 규제표지 D=900mm */
     function speedBoard(x, feetY, num) {
+      if (String(num) === "60") {
+        var bw = 28, bh = 40, top = feetY - 15 - bh, x0 = x - bw / 2, x1 = x + bw / 2;
+        var o = '<g stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" fill="none">';
+        o += '<path d="M' + fx(x0 + 2.5) + ' ' + fx(top + 3) + ' L' + fx(x - 13) + ' ' + fx(feetY) + '"/>';
+        o += '<path d="M' + fx(x1 - 2.5) + ' ' + fx(top + 3) + ' L' + fx(x + 13) + ' ' + fx(feetY) + '"/>';
+        o += '<path d="M' + fx(x - 8.4) + ' ' + fx(feetY - 12) + ' H' + fx(x + 8.4) + '" stroke-width="1.5"/>';
+        o += '</g>';
+        o += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#ffffff" stroke="#64748b" stroke-width="1"/>';
+        o += '<text x="' + fx(x) + '" y="' + fx(top + 9.8) + '" text-anchor="middle" font-size="6.8" font-weight="900" fill="#111827" letter-spacing="-.6">공사중</text>';
+        o += '<circle cx="' + fx(x) + '" cy="' + fx(top + 21) + '" r="7.6" fill="#ffffff" stroke="#dc2626" stroke-width="3.1"/>';
+        o += '<circle cx="' + fx(x) + '" cy="' + fx(top + 21) + '" r="6.3" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="1 1.5"/>';
+        o += '<text x="' + fx(x) + '" y="' + fx(top + 24) + '" text-anchor="middle" font-size="8.4" font-weight="900" fill="#111827">60</text>';
+        o += '<text x="' + fx(x) + '" y="' + fx(top + 36.4) + '" text-anchor="middle" font-size="6.2" font-weight="900" fill="#111827" letter-spacing="-.55">속도제한</text>';
+        return o;
+      }
       var r = 11.5, cy = feetY - 6 - r;
       return signPost(x, feetY, cy + r * 0.6) +
-        '<circle cx="' + fx(x) + '" cy="' + fx(cy) + '" r="' + r + '" fill="#ffffff" stroke="#dc2626" stroke-width="3.4"/>' +
+        '<circle cx="' + fx(x) + '" cy="' + fx(cy) + '" r="' + r + '" fill="#ffffff" stroke="#dc2626" stroke-width="3.6"/>' +
+        '<circle cx="' + fx(x) + '" cy="' + fx(cy) + '" r="' + fx(r - 4.6) + '" fill="none" stroke="#dc2626" stroke-width=".9"/>' +
         '<text x="' + fx(x) + '" y="' + fx(cy + 4) + '" text-anchor="middle" font-size="9.6" font-weight="900" fill="#111827">' + esc(num || "80") + '</text>';
     }
+    /* 로봇신호수 (H=0.5m 거치형 · 마네킹형) : 받침대 + 형광 조끼 + 두부 LED + 적색 수신호기 */
     function robotSign(x, feetY) {
-      var s = "", by = feetY - 30;
-      s += '<rect x="' + fx(x - 9) + '" y="' + fx(feetY - 6) + '" width="18" height="6" rx="2" fill="#334155"/>';
-      s += '<circle cx="' + fx(x - 5) + '" cy="' + fx(feetY) + '" r="2.6" fill="#111827"/>';
-      s += '<circle cx="' + fx(x + 5) + '" cy="' + fx(feetY) + '" r="2.6" fill="#111827"/>';
-      s += '<rect x="' + fx(x - 8) + '" y="' + fx(by) + '" width="16" height="21" rx="3" fill="#facc15" stroke="#a16207" stroke-width="1.4"/>';
-      for (var k = 0; k < 3; k++) {
-        s += '<rect x="' + fx(x - 8) + '" y="' + fx(by + 4 + k * 5.4) + '" width="16" height="2.2" fill="#111827"/>';
-      }
-      s += '<circle cx="' + fx(x) + '" cy="' + fx(by - 3.6) + '" r="3.4" fill="#f97316" stroke="#b45309" stroke-width="1"/>';
-      s += '<line x1="' + fx(x + 8) + '" y1="' + fx(by + 7) + '" x2="' + fx(x + 15) + '" y2="' + fx(by - 5) + '" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>';
-      s += '<path d="M' + fx(x + 15) + ' ' + fx(by - 5) + ' l8 3 l-8 4 z" fill="#dc2626"/>';
-      return s;
+      var o = '', by = feetY - 26;
+      o += '<rect x="' + fx(x - 7.5) + '" y="' + fx(feetY - 3.4) + '" width="15" height="3.4" rx="1.2" fill="#1f2937"/>';
+      o += '<path d="M' + fx(x - 4) + ' ' + fx(feetY - 3.4) + ' L' + fx(x - 2.4) + ' ' + fx(by + 10) +
+        ' M' + fx(x + 4) + ' ' + fx(feetY - 3.4) + ' L' + fx(x + 2.4) + ' ' + fx(by + 10) + '" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>';
+      o += '<rect x="' + fx(x - 4.6) + '" y="' + fx(by) + '" width="9.2" height="11.6" rx="2" fill="#fde047" stroke="#a16207" stroke-width=".9"/>';
+      o += '<rect x="' + fx(x - 4.6) + '" y="' + fx(by + 3.4) + '" width="9.2" height="1.5" fill="#ffffff"/>';
+      o += '<rect x="' + fx(x - 4.6) + '" y="' + fx(by + 6.6) + '" width="9.2" height="1.5" fill="#ffffff"/>';
+      o += '<path d="M' + fx(x + 4.4) + ' ' + fx(by + 2.4) + ' L' + fx(x + 10) + ' ' + fx(by - 4) + '" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/>';
+      o += '<path d="M' + fx(x - 4.4) + ' ' + fx(by + 4.4) + ' L' + fx(x - 9) + ' ' + fx(by + 8) + '" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/>';
+      o += '<path d="M' + fx(x + 10.2) + ' ' + fx(by - 5.2) + ' l7.6 2.6 l-7.2 3.7 z" fill="#dc2626"/>';
+      o += '<rect x="' + fx(x - 3.2) + '" y="' + fx(by - 4.6) + '" width="6.4" height="5" rx="1.6" fill="#334155"/>';
+      o += '<circle cx="' + fx(x + 4.4) + '" cy="' + fx(by - 6.4) + '" r="2.1" fill="#f97316" stroke="#b45309" stroke-width=".7"/>';
+      return o;
+    }
+    /* 해제판 : 흰 시트 920×1840 — 공사중 표지에 사선 취소선 + 「해 제」 */
+    function haejeBoard(x, feetY) {
+      var bw = 22, bh = 44, top = feetY - 4 - bh, x0 = x - bw / 2, x1 = x + bw / 2;
+      var o = signPost(x, feetY, top + bh - 5);
+      o += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>';
+      o += workerTri(x, top + 32, 0.72);
+      o += '<g stroke="#1f2937" stroke-width="1">';
+      o += '<path d="M' + fx(x0 + 2) + ' ' + fx(top + 30.6) + ' L' + fx(x1 - 2) + ' ' + fx(top + 9.4) + '"/>';
+      o += '<path d="M' + fx(x0 + 4.2) + ' ' + fx(top + 31.4) + ' L' + fx(x1 - 3.2) + ' ' + fx(top + 12.6) + '"/>';
+      o += '<path d="M' + fx(x0 + 6.4) + ' ' + fx(top + 32.2) + ' L' + fx(x1 - 4.4) + ' ' + fx(top + 15.8) + '"/>';
+      o += '</g>';
+      o += '<line x1="' + fx(x0 + 1.5) + '" y1="' + fx(top + 35.2) + '" x2="' + fx(x1 - 1.5) + '" y2="' + fx(top + 35.2) + '" stroke="#1f2937" stroke-width=".9"/>';
+      o += '<text x="' + fx(x) + '" y="' + fx(top + 41.6) + '" text-anchor="middle" font-size="6.8" font-weight="900" fill="#111827" letter-spacing="1.2">해 제</text>';
+      return o;
+    }
+    /* 점멸화살표 표지판 900×450mm — 검정 판 + 주황 점멸 화살표 (20m 간격) */
+    function arrowBoard(x, yMid) {
+      var w = 17, h = 8.6, top = yMid - h / 2;
+      var o = '<line x1="' + fx(x) + '" y1="' + fx(top + h) + '" x2="' + fx(x) + '" y2="' + fx(top + h + 3) + '" stroke="#64748b" stroke-width="1.3"/>';
+      o += '<rect x="' + fx(x - w / 2) + '" y="' + fx(top) + '" width="' + w + '" height="' + h + '" rx="1" fill="#111827" stroke="#374151" stroke-width=".7"/>';
+      o += '<path d="M' + fx(x - 6.6) + ' ' + fx(top + h / 2) + ' L' + fx(x - 1.4) + ' ' + fx(top + .9) + ' L' + fx(x - 1.4) + ' ' + fx(top + h / 2 - 1.3) +
+        ' H' + fx(x + 5.6) + ' V' + fx(top + h / 2 + 1.3) + ' H' + fx(x - 1.4) + ' V' + fx(top + h - .9) + ' Z" fill="#f97316"/>';
+      return o;
     }
 
     if (lcsUp) {
@@ -4883,6 +5038,20 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (!isSh && !isFull) {
       /* 차로 번호 라벨을 실공사구간 위에도 표시 */
       P('<text x="' + fx(boxX0 + boxW / 2) + '" y="' + fx(boxY + boxH2 / 2 + 20) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#cbd5e1">' + esc(lo === hi ? lo + "차로" : lo + "·" + hi + "차로") + '</text>');
+    }
+
+    /* ---------- 변화구간 점멸화살표 표지판 4개 (900×450mm · 20m 간격) ---------- */
+    if (!isSh && !isFull && taperRun > 110) {
+      var abT = [0.25, 0.42, 0.58, 0.75];
+      for (i = 0; i < abT.length; i++) {
+        P(arrowBoard(taperX0 + abT[i] * taperRun, yA + abT[i] * (yB - yA)));
+      }
+    }
+
+    /* ---------- 작업종점 해제판 (흰 시트 920×1840 · 사선 취소선) ---------- */
+    if (boxX1 + 28 + 11 <= RX1 - 44) {
+      P(haejeBoard(boxX1 + 28, SHB - 6));
+      P('<' + 'text x="' + fx(boxX1 + 28) + '" y="' + fx(CAP_Y) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">작업종점 · 해제</text>');
     }
 
     /* ---------- 진입 유도표지 3개 · 신호수 (갓길) ---------- */
@@ -6089,6 +6258,62 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     e.preventDefault();
     revealForm();
   });
+})();
+</script>
+
+<script>
+/* ================= 방문자 · 배치도 · 서류 도우미 클릭 카운터 (매일 밤 10시 보고용) =================
+   · countapi(무인증 · 무료)로 오늘/누적 숫자를 집계합니다. 화면에는 아무 것도 그리지 않고,
+     네트워크가 막혀도 사이트 동작에 영향이 없도록 try/catch + silent 로 동작합니다.
+   · 누적 키 : kroadblock_visit_total / kroadblock_click_dbp / kroadblock_click_docs
+   · 오늘 키 : kroadblock_visit_d_YYYYMMDD / kroadblock_click_dbp_d_YYYYMMDD / kroadblock_click_docs_d_YYYYMMDD
+   · 조회 방법 : downloads/kroadblock-counter.sh  (curl https://countapi.mileshilliard.com/api/v1/get/{key}) */
+(function () {
+  "use strict";
+  var API = "https://countapi.mileshilliard.com/api/v1/hit/";
+  var TOTAL = { visit: "kroadblock_visit_total", dbp: "kroadblock_click_dbp", docs: "kroadblock_click_docs" };
+  var DAILY = { visit: "kroadblock_visit_d_", dbp: "kroadblock_click_dbp_d_", docs: "kroadblock_click_docs_d_" };
+  var last = {};
+  function dayKey() {
+    var d = new Date();
+    return "" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+  }
+  function ping(key) {
+    try {
+      var url = API + encodeURIComponent(key) + "?t=" + (new Date()).getTime();
+      if (window.fetch) {
+        window.fetch(url, { mode: "cors", cache: "no-store", keepalive: true })["catch"](function () {});
+      } else {
+        var im = new Image();
+        im.src = url;
+      }
+    } catch (e) {}
+  }
+  function hit(kind) {
+    try {
+      if (!TOTAL[kind]) { return; }
+      var now = (new Date()).getTime();
+      if (last[kind] && now - last[kind] < 700) { return; }
+      last[kind] = now;
+      ping(TOTAL[kind]);
+      ping(DAILY[kind] + dayKey());
+    } catch (e) {}
+  }
+  function on(sel, kind) {
+    try {
+      var els = document.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++) {
+        els[i].addEventListener("click", function () { hit(kind); }, { passive: true });
+      }
+    } catch (e) {}
+  }
+  function start() {
+    hit("visit");
+    on('a[href="#dbp"]', "dbp");
+    on("#dbpToggle, #dbpPrintBtn, #dbpPngBtn, #pfrPrintBtn", "dbp");
+    on('a[href="#docs-helper"], #docsHelperLink, #dhA4Open, #dhCalcOpen, #dhCheckList a, .cta-free-docs [data-cta-form]', "docs");
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
 })();
 </script>
 
