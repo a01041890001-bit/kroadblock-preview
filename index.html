@@ -1865,6 +1865,61 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 /* PC 전용 창 : 서류 도우미 창에서는 배치도 배너를, 배치도 창에서는 서류 배너를 숨겨 중복 방지 */
 body.pcv-active.pcv-docs #docs-helper .cta-free-dbp{display:none!important}
 body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
+
+/* =========================================================================
+   🌙 견적 계산기 : 야간 벌룬 무료 지원 + 기본 1세트 안내
+   ========================================================================= */
+#hs .qc-free-badge{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding:1px 6px;border-radius:999px;background:linear-gradient(180deg,#ffe14a,var(--yellow-deep));color:#20180a;font-size:9.5px;font-weight:900;letter-spacing:-.02em;vertical-align:1px;white-space:nowrap}
+#hs .qc-item.is-free .qc-item-price{color:#8bf7b8}
+#hs .qc-free-note{margin:0 0 11px;padding:7px 9px;border-radius:10px;border:1px dashed rgba(61,220,132,.5);background:rgba(61,220,132,.09);font-size:10.5px;font-weight:800;line-height:1.5;color:#9df3c4;letter-spacing:-.02em;word-break:keep-all}
+#hs .qc-free-note b{color:#d3ffe6;font-weight:900}
+#hs .qc-set{display:grid;gap:6px;margin:0 0 12px}
+#hs .qc-set-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;padding:8px 10px;border-radius:11px;border:1px solid rgba(255,210,30,.5);background:linear-gradient(135deg,rgba(255,210,30,.16),rgba(255,122,24,.08));color:#ffe066;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hs .qc-set-btn em{display:block;font-style:normal;font-size:10px;font-weight:700;color:#c3b489;letter-spacing:-.02em;margin-top:1px}
+#hs .qc-set-btn:active{background:rgba(255,210,30,.24)}
+#hs .qc-set-note{margin:0;font-size:10.5px;font-weight:800;line-height:1.55;color:#9fb0c4;letter-spacing:-.02em;text-align:center;word-break:keep-all}
+#hs .qc-set-note b{color:#ffe066;font-weight:900}
+#hs .qc-set-note em{font-style:normal;color:#7d8ca1;font-weight:700}
+.price-table td.num.free{color:#7bf0ad;font-weight:900}
+.price-table td.num.free em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;font-weight:700;color:#93a5ba}
+@media (max-width:560px){
+  .price-table td.num.free{font-size:11.5px}
+  .price-table td.num.free em{font-size:9.5px}
+}
+
+/* =========================================================================
+   🔒 공무팀 서류 도우미 : 샘플 보호 (블러 + 대각선 워터마크)
+   ========================================================================= */
+.dh-protect{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.dh-protect #dhText{border:0;border-radius:0;filter:blur(3.1px) saturate(.85);background:#060d16}
+.dh-protect .dh-wm{position:absolute;inset:0;pointer-events:none;background-repeat:repeat;opacity:.5;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27430%27%20height%3D%27140%27%3E%3Cg%20transform%3D%27rotate%28-20%20215%2070%29%27%20opacity%3D%270.9%27%3E%3Ctext%20x%3D%27215%27%20y%3D%2770%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2712.5%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20letter-spacing%3D%271%27%3E%EC%A0%84%EA%B5%AD%EB%8F%84%EB%A1%9C%EC%B0%A8%EB%8B%A8%EC%84%9C%EB%B9%84%EC%8A%A4%20%C2%B7%20%EC%83%98%ED%94%8C%2F%EB%8F%84%EC%9A%A9%EB%B0%A9%EC%A7%80%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.dh-protect .dh-lock{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(8,15,24,.9);border:1px solid rgba(255,210,30,.55);color:#ffe066;font-size:10.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+.dh-quote-line .dh-a4-sum{filter:blur(3px);-webkit-user-select:none;user-select:none}
+.dh-sample-tag{display:inline-flex;align-items:center;gap:4px;margin-left:5px;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,210,30,.5);background:rgba(255,210,30,.12);color:#ffe066;font-size:9.5px;font-weight:900;letter-spacing:-.02em;vertical-align:1px}
+.dh-protect-note{display:flex;gap:6px;margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px dashed rgba(255,210,30,.42);background:rgba(255,210,30,.07);font-size:10.8px;font-weight:700;line-height:1.6;color:#dbe6f4;letter-spacing:-.02em;word-break:keep-all}
+.dh-protect-note b{color:#ffe066;font-weight:900}
+
+/* =========================================================================
+   🗺️ 배치도 : 도공 매뉴얼 기준 순서 · K지점 · 시안 보호 안내
+   ========================================================================= */
+.dbp-manual{margin:0;padding:12px 13px 11px;border-radius:13px;border:1px solid rgba(255,210,30,.3);background:linear-gradient(135deg,rgba(255,210,30,.08),rgba(10,19,32,.55))}
+.dbm-t{margin:0 0 7px;font-size:12px;font-weight:900;color:#ffe066;letter-spacing:-.03em;line-height:1.4;word-break:keep-all}
+.dbm-t span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#a9b8ca;letter-spacing:-.02em}
+.dbm-flow{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.dbm-flow li{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:10.5px;font-weight:800;color:#dbe6f4;letter-spacing:-.02em;white-space:nowrap}
+.dbm-flow li b{font-weight:900;color:#fff}
+.dbm-flow li.is-key{border-color:rgba(255,210,30,.7);background:rgba(255,210,30,.16);color:#ffe066}
+.dbm-flow li.is-key b{color:#ffe066}
+.dbm-n{margin:7px 0 0;font-size:10.5px;font-weight:700;line-height:1.55;color:#9fb0c4;letter-spacing:-.02em;word-break:keep-all}
+.dbc-km{width:100%;height:38px;padding:0 11px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:#080f1a;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.dbc-km::placeholder{color:#5f6e83;font-size:11.5px;font-weight:700}
+.dbc-km:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16)}
+.cta-free-note{margin:3px 0 0;padding:9px 11px;border-radius:10px;border:1px dashed rgba(255,210,30,.42);background:rgba(0,0,0,.26);font-size:11.2px;font-weight:700;line-height:1.65;color:#dbe6f4;letter-spacing:-.02em;word-break:keep-all}
+.cta-free-note b{color:#ffe066;font-weight:900}
+@media (max-width:560px){
+  .cta-free-note{font-size:10.8px;line-height:1.62}
+  .dbm-flow li{font-size:10px;padding:3px 7px}
+}
 </style>
 </head>
 <body>
@@ -2050,8 +2105,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <section class="qcalc" aria-label="직접 견적 계산기">
         <div class="pcv-head">
           <span class="eyebrow">견적 계산기</span>
-          <h2>장비 · 일수만 고르면 예상 금액이 바로 나옵니다</h2>
-          <p>시간대(주간/야간) · 작업 일수 · TMA · PLCS · 신호수 수량만 눌러 주세요. 부가세 포함 예상 금액이 실시간으로 계산되고, 그대로 상담 메모에 넣어 바로 접수할 수 있습니다.</p>
+          <h2>3초면 대략 예산이 나옵니다</h2>
+          <p>고속도로 <b>기본 1세트(TMA3 1대 · PLCS 1대 · 신호수 2명)</b> 기준 예상가를 바로 확인하세요. 연장 구간·차선 수에 따라 달라지니, 숫자만 보고 전화 주시면 저희가 현장에 맞춰 확정해 드립니다.</p>
         </div>
         <button type="button" class="qcalc-toggle" id="qcalcToggle" aria-expanded="false" aria-controls="qcalcBody">
           <span id="qcalcToggleLabel">📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾</span>
@@ -2062,6 +2117,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           <div class="qc-seg" role="group" aria-label="시간대 선택">
             <button type="button" data-mode="day" aria-pressed="true">주간</button>
             <button type="button" data-mode="night" aria-pressed="false">야간</button>
+          </div>
+
+          <p class="qc-free-note">🌙 야간 배차 시 <b>야간 벌룬 조명 기본 1~2기 무료 지원</b> (현장 협의)</p>
+
+          <div class="qc-set">
+            <button type="button" class="qc-set-btn" id="qcSetBtn">⚡ 기본 1세트로 3초 확인<em>고속도로 TMA3 1대 · PLCS 1대 · 신호수 2명</em></button>
+            <p class="qc-set-note" id="qcSetNote"></p>
           </div>
 
           <div class="qc-dayrow">
@@ -2108,10 +2170,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
                 <button type="button" class="qc-btn" data-step="1" aria-label="PLCS 수량 늘리기">+</button>
               </div>
             </div>
-            <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="900000" data-night="1000000">
+            <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="1000000" data-night="1100000">
               <div class="qc-item-main">
                 <span class="qc-item-name">TMA3 <span>고속도로 대형</span></span>
-                <span class="qc-item-price" data-price>1일 90만 원</span>
+                <span class="qc-item-price" data-price>1일 100만 원</span>
               </div>
               <div class="qc-step">
                 <button type="button" class="qc-btn" data-step="-1" aria-label="TMA3 수량 줄이기">−</button>
@@ -2130,10 +2192,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
                 <button type="button" class="qc-btn" data-step="1" aria-label="신호수 수량 늘리기">+</button>
               </div>
             </div>
-            <div class="qc-item is-off" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="100000" data-night-only="1">
+            <div class="qc-item is-off is-free" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="0" data-night-only="1" data-free="1">
               <div class="qc-item-main">
-                <span class="qc-item-name">야간 벌룬 <span>조명</span></span>
-                <span class="qc-item-price" data-price>야간 전용 · 1개 10만 원</span>
+                <span class="qc-item-name">야간 벌룬 <span>조명</span><span class="qc-free-badge">무료 지원</span></span>
+                <span class="qc-item-price" data-price>야간 배차 시 기본 1~2기 무료 지원</span>
               </div>
               <div class="qc-step">
                 <button type="button" class="qc-btn" data-step="-1" aria-label="야간 벌룬 수량 줄이기" disabled>−</button>
@@ -2170,7 +2232,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
           <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
           <a class="qc-inq" href="tel:01041890001">📞 010-4189-0001 바로 문의</a>
-          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
+          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
         </div>
       </section>
 
@@ -2350,7 +2412,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <div class="section-head">
         <span class="eyebrow">2026년 11월 기준 참고 단가</span>
         <h2>장비 · 인력 단가표</h2>
-        <p>TMA1~3 · PLCS · 신호수 모두 <strong>1대 · 1일 기준(VAT 별도)</strong>입니다. 야간은 단가가 다르고, 안전펜스 · 표지판은 별도 협의입니다.</p>
+        <p>TMA1~3 · PLCS · 신호수 모두 <strong>1대 · 1일 기준(VAT 별도)</strong>입니다. 야간은 단가가 다르고, <strong>야간 배차 시 야간 벌룬 조명은 기본 1~2기 무료 지원</strong>(협의)입니다. 안전펜스 · 표지판은 별도 협의입니다.</p>
       </div>
 
       <div class="price-wrap">
@@ -2367,9 +2429,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <tr><th scope="row">TMA1</th><td>소형</td><td class="num">500,000원</td><td class="num">600,000원</td></tr>
             <tr><th scope="row">TMA2</th><td>중형</td><td class="num">700,000원</td><td class="num">800,000원</td></tr>
             <tr><th scope="row">PLCS</th><td>유도차</td><td class="num">800,000원</td><td class="num">900,000원</td></tr>
-            <tr><th scope="row">TMA3</th><td>고속도로 대형</td><td class="num">900,000원</td><td class="num">1,000,000원</td></tr>
+            <tr><th scope="row">TMA3</th><td>고속도로 대형</td><td class="num">1,000,000원</td><td class="num">1,100,000원</td></tr>
             <tr><th scope="row">신호수</th><td>1인</td><td class="num">200,000원</td><td class="num">200,000원</td></tr>
-            <tr><th scope="row">야간 벌룬</th><td>조명 1개</td><td class="num dash">—</td><td class="num">100,000원</td></tr>
+            <tr><th scope="row">야간 벌룬</th><td>조명 1개</td><td class="num dash">—</td><td class="num free">무료 지원<em>야간 배차 시 기본 1~2기 무상</em></td></tr>
             <tr><th scope="row">안전펜스 · 표지판</th><td>현장 협의</td><td class="num nego" colspan="2">별도 협의</td></tr>
           </tbody>
         </table>
@@ -2437,13 +2499,14 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
         <h2>📑 경찰서 도로공사 신고 · 교통소통대책<br>문구 1초 생성기</h2>
-        <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. 화면에 만들어진 문구는 그대로 참고하시고, 서식에 넣을 <strong>복사본·한글(HWP) 파일</strong>이 필요하시면 상담 접수 또는 카카오톡 채널로 요청해 주세요.</p>
+        <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 현장명·날짜·금액만 고쳐 바로 제출할 수 있는 <strong>수정 가능한 원본 양식(엑셀·한글·PDF)</strong>과 배치도를 무료로 보내드립니다.</p>
       </div>
 
       <!-- 🎁 무료 제작·발송 안내 배너 (서류 선택 영역 위) -->
       <div class="cta-free cta-free-docs" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
         <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
-        <p class="cta-free-sub">공사명·현장 위치만 알려주시거나 연락처를 남겨주시면, 확인 후 <b>무료로 제작해 바로 발송</b>해 드립니다.</p>
+        <p class="cta-free-sub">가입·로그인 없이 연락처만 남기면 <b>현장 맞춤 수정 가능 양식(엑셀·문서)과 배치도를 무료로 바로</b> 보내드립니다. 공사명·현장 위치만 알려주셔도 됩니다.</p>
+        <p class="cta-free-note">※ 웹 화면의 서류 샘플은 무단 도용·모방 방지를 위해 핵심 항목이 <b>모자이크 및 워터마크</b> 처리되어 있습니다. 실제 견적 상담·배차 진행 시 모자이크·워터마크 없는 <b>수정 가능 원본(엑셀/PDF)</b>을 무료로 제작·발송해 드립니다.</p>
         <div class="cta-free-btns">
           <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
           <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
@@ -2496,16 +2559,22 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
         <div class="dh-out">
           <div class="dh-out-head">
-            <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구</strong>
+            <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구<span class="dh-sample-tag">🔒 샘플</span></strong>
             <span class="copy-state" id="dhState">선택에 따라 실시간 반영</span>
           </div>
-          <pre id="dhText" class="no-copy" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구" oncopy="return false" oncut="return false" oncontextmenu="return false" ondragstart="return false"></pre>
+          <div class="dh-protect">
+            <pre id="dhText" class="no-copy" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구 (샘플 · 핵심 항목 가림 처리)" oncopy="return false" oncut="return false" oncontextmenu="return false" ondragstart="return false"></pre>
+            <span class="dh-wm" aria-hidden="true"></span>
+            <span class="dh-lock" aria-hidden="true">🔒 샘플 화면 · 원본 양식 무료 발송</span>
+          </div>
+          <p class="dh-protect-note"><span aria-hidden="true">🔒</span><span>웹 화면의 서류 샘플은 무단 도용·모방 방지를 위해 <b>핵심 항목이 모자이크 및 워터마크</b> 처리되어 있습니다. 실제 견적 상담·배차 진행 시 모자이크·워터마크 없는 <b>수정 가능 원본(엑셀/PDF)</b>을 무료로 제작·발송해 드립니다.</span></p>
           <div class="dh-actions">
             <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
             <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
           </div>
           <div class="dh-quote-line">
             <span class="dh-a4-sum" id="dhA4Sum">장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.</span>
+            <span class="dh-sample-tag">🔒 금액 가림 · A4 견적서는 무료 발급</span>
           </div>
           <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
@@ -2520,6 +2589,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <div class="cta-free cta-free-dbp" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
         <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
         <p class="cta-free-sub">공사명·현장 위치만 알려주시거나 연락처를 남겨주시면, 확인 후 <b>무료로 제작해 바로 발송</b>해 드립니다.</p>
+        <p class="cta-free-note">※ 웹 도면은 도용 방지를 위해 <b>워터마크 및 일부 세부 수치 가림 처리</b>가 적용되어 있습니다. 실제 견적 상담·배차 진행 시 워터마크와 가림 없는 <b>고해상도 제출용 원본 배치도·공무서류를 무료로 제작·발송</b>해 드립니다.</p>
         <div class="cta-free-btns">
           <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
           <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
@@ -2531,7 +2601,24 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           <span id="dbpToggleLabel">🗺️ 경찰서 제출용 표준 차단 배치도 그림 보기 ▾</span>
         </button>
         <div class="dbp-body" id="dbpBody" hidden>
-          <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>, 상담 폼·서류 도우미의 <b>현장 · 공사일자</b>, 견적 계산기의 <b>장비 대수</b>가 그림에 그대로 반영됩니다. 국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 <b>표준 차단 배치도</b>를 바로 그려 드립니다. 차선 수 · 테이퍼 간격 · 표지 거리는 도로 구분에 따라 자동으로 바뀝니다.</p>
+          <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>, 상담 폼·서류 도우미의 <b>현장 · 공사일자</b>, 견적 계산기의 <b>장비 대수</b>가 그림에 그대로 반영됩니다. 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · <b>한국도로공사 승인 배치도 기준</b>으로 그려 드립니다. 고속도로는 <b>커브 · 터널 진입 전 직선구간에서 시거를 확보</b>해 테이퍼를 잡고, 그 전방에 간판 · PLCS · 신호수를 순서대로 세웁니다.</p>
+          <div class="dbp-manual" role="note" aria-label="한국도로공사 승인 배치도 기준 순서">
+            <p class="dbm-t">🏗️ 한국도로공사 승인 배치도 기준 순서<span>직선구간 확보 → 커브 · 터널 진입 전 선행 배치 → 테이퍼(핵심 구간) → 작업보호 TMA → 작업구간 → 작업종점</span></p>
+            <ul class="dbm-flow">
+              <li><b>1.5km VMS</b></li>
+              <li><b>80km/h</b> 제한</li>
+              <li><b>1km</b> 공사중</li>
+              <li><b>PLCS</b> 유도차</li>
+              <li><b>60km/h</b> 제한</li>
+              <li><b>로봇신호수</b></li>
+              <li><b>400m</b> 차선축소</li>
+              <li class="is-key"><b>테이퍼</b> 라바콘</li>
+              <li><b>작업보호 TMA</b></li>
+              <li><b>작업구간</b></li>
+              <li><b>작업종점</b></li>
+            </ul>
+            <p class="dbm-n">※ 고속도로 K지점(이정)은 아래에 적어 주시면 실제 제출용 도면에 그대로 표기해 드립니다. 웹 그림은 표준 예시이고, 현장 맞춤 원본은 무료로 그려 드립니다.</p>
+          </div>
           <div class="dbc" id="dbpControls" aria-label="배치도 실시간 컨트롤">
             <div class="dbc-head">
               <strong>🎛️ 실시간 배치도 컨트롤</strong>
@@ -2544,6 +2631,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
                 <button type="button" class="dbc-chip" data-road="nat" aria-pressed="false">국도·지방도</button>
                 <button type="button" class="dbc-chip" data-road="urban" aria-pressed="false">도심·시내</button>
               </div>
+            </div>
+            <div class="dbc-row">
+              <span class="dbc-lbl">고속도로 이정(K지점) <em class="dbc-em">(선택 · 실제 제출용 도면에는 그대로 표기 · 웹 그림은 가림)</em></span>
+              <input type="text" class="dbc-km" id="dbpKm" placeholder="예) 호남선 하행 84.7k ~ 88.9k (분향육교 천안방면)" maxlength="44" autocomplete="off" enterkeyhint="done">
             </div>
             <div class="dbc-row">
               <span class="dbc-lbl">차단 형태 <em class="dbc-em">(1~4차로 중복 선택 · 도로 위쪽이 1차로)</em></span>
@@ -2575,7 +2666,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
                 <button type="button" class="dbc-chip dbc-chip-sm" data-preset="3" aria-pressed="false">간판 3개<br>500·300·100m</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-preset="4" aria-pressed="false">간판 4개<br>700·400·200·100m</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-preset="5" aria-pressed="false">간판 5개<br>1km·700·400·200·100m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-preset="hw" aria-pressed="false">고속도로 5종<br>80·1km·700·로봇·400m</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-preset="hw" aria-pressed="false">고속도로 5종<br>80·1km·60·로봇·400m</button>
               </div>
               <div class="dbc-chips" id="dbcSignChips" role="group" aria-label="거리별 간판 개별 켜고 끄기">
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="1km" aria-pressed="false">1km</button>
@@ -2586,6 +2677,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="200m" aria-pressed="false">200m</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="100m" aria-pressed="false">100m</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="80" aria-pressed="false">80 (제한속도)</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="60" aria-pressed="false">60 (제한속도)</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="로봇신호수" aria-pressed="false">로봇신호수</button>
               </div>
               <p class="dbc-signstate" id="dbcSignState"></p>
@@ -2613,7 +2705,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <button type="button" class="btn btn-primary" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
             <button type="button" class="btn btn-ghost" id="dbpPngBtn" style="margin-top:8px">🖼️ 배치도 그림(PNG) 저장</button>
           </div>
-          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.</p>
+          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면은 도용 방지를 위해 워터마크 및 일부 세부 수치 가림 처리가 적용된 <b>시안</b>입니다. 실제 견적 상담·배차 진행 시 워터마크와 가림 없는 고해상도 제출용 원본 배치도·공무서류를 무료로 제작·발송해 드립니다.</p>
         </div>
       </div>
     </div>
@@ -3026,6 +3118,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   var supplyLbl = document.getElementById("qcSupplyLbl");
   var vatLbl = document.getElementById("qcVatLbl");
   var totalLbl = document.getElementById("qcTotalLbl");
+  var setBtn = document.getElementById("qcSetBtn");
+  var setNote = document.getElementById("qcSetNote");
 
   function comma(n) {
     var s = String(Math.round(Number(n) || 0));
@@ -3075,6 +3169,41 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     hintEl.className = ok ? "qc-hint ok" : "qc-hint";
   }
 
+  /* ⚡ 고속도로 기본 1세트(TMA3 1대·PLCS 1대·신호수 2명) — 3초 예상가 */
+  var SET_KEYS = { "TMA3": 1, "PLCS": 1, "신호수": 2 };
+  function itemByName(name) {
+    for (var k = 0; k < items.length; k++) {
+      if (items[k].getAttribute("data-name") === name) { return items[k]; }
+    }
+    return null;
+  }
+  function setPrice(modeKey) {
+    var sum = 0;
+    for (var name in SET_KEYS) {
+      if (!SET_KEYS.hasOwnProperty(name)) { continue; }
+      var it = itemByName(name);
+      if (!it) { continue; }
+      sum += intAttr(it, modeKey === "night" ? "data-night" : "data-day", 0) * SET_KEYS[name];
+    }
+    return sum;
+  }
+  function syncSetNote() {
+    if (!setNote) { return; }
+    var day = setPrice("day"), night = setPrice("night");
+    setNote.innerHTML = "<b>기본 1세트 기준 예상가</b> — 주간 1일 약 " + comma(day / 10000) + "만 원" +
+      (night ? " · 야간 1일 약 " + comma(night / 10000) + "만 원" : "") +
+      " <em>(VAT 별도 · 연장 구간·차선 수에 따라 변동)</em>";
+  }
+  function applySet() {
+    items.forEach(function (it) {
+      var name = it.getAttribute("data-name") || "";
+      setQty(it, SET_KEYS.hasOwnProperty(name) ? SET_KEYS[name] : 0);
+    });
+    hint("기본 1세트(TMA3·PLCS·신호수 2명)로 채웠습니다 · 연장 구간·차선 수는 상담에서 조정", true);
+    render();
+  }
+  if (setBtn) { setBtn.addEventListener("click", applySet); }
+
   function render() {
     var days = getDays();
     var supply = 0;
@@ -3086,10 +3215,15 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       if (off) { it.classList.add("is-off"); } else { it.classList.remove("is-off"); }
 
       var unit = intAttr(it, mode === "night" ? "data-night" : "data-day", 0);
+      var isFree = it.getAttribute("data-free") === "1";
       var priceEl = it.querySelector("[data-price]");
       if (priceEl) {
-        if (off) {
-          priceEl.textContent = "야간 전용 · 1개 10만 원";
+        if (isFree) {
+          priceEl.textContent = off
+            ? "야간 배차 시 기본 1~2기 무료 지원"
+            : "무료 지원 · 기본 1~2기" + (q > 0 ? " (요청 " + q + "개)" : "");
+        } else if (off) {
+          priceEl.textContent = "야간 전용";
         } else if (q > 0 && days > 1) {
           priceEl.textContent = "1일 " + comma(unit / 10000) + "만 · " + days + "일 " + comma(unit * q * days / 10000) + "만";
         } else {
@@ -3124,6 +3258,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (vatEl) { vatEl.textContent = won(vat); }
     if (totalEl) { totalEl.textContent = won(total); }
     syncSanbi();
+    syncSetNote();
   }
 
   function quoteText() {
@@ -4084,6 +4219,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     "80": { m: 9999, label: "80", kind: "speed" },   /* 정렬용 : 항상 맨 앞 */
     "1km": { m: 1000, label: "1km", kind: "dist" },
     "700m": { m: 700, label: "700m", kind: "dist", merge: true },   /* 차선 합류 방향 표시 */
+    "60": { m: 640, label: "60", kind: "speed" },   /* 1km 공사중 뒤 · 로봇신호수 앞 (도공 순서) */
     "500m": { m: 500, label: "500m", kind: "dist" },
     "400m": { m: 400, label: "400m", kind: "dist", merge: true },   /* 차선 합류 방향 표시 */
     "300m": { m: 300, label: "300m", kind: "dist" },
@@ -4092,7 +4228,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     "로봇신호수": { m: 550, label: "로봇신호수", kind: "robot" }
   };
   var SIGN_PRESET = {
-    hw: ["80", "1km", "700m", "로봇신호수", "400m"],
+    hw: ["80", "1km", "60", "로봇신호수", "400m"],
     nat: ["700m", "400m", "200m", "100m"],
     urban: ["500m", "300m", "100m"]
   };
@@ -4329,6 +4465,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     return { auto: false, text: picked.join(" · "), truck: truck, sig: sig, balloon: balloon };
   }
 
+  /* ---------------- 고속도로 이정(K지점) — 웹 화면은 가림, 제출용 원본에 그대로 표기 ---------------- */
+  function kmRaw() {
+    var el = document.getElementById("dbpKm");
+    return el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 44) : "";
+  }
+  function kmMask() { return kmRaw().replace(/[0-9]/g, "■"); }
+
   /* ---------------- SVG 생성 (경찰서 제출용 실무 도면 스타일) ---------------- */
   function build(idp) {
     var road = curRoad(), type = curType();
@@ -4371,6 +4514,39 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var INK = "#1f2937", RED = "#e11d48", DKR = "#991b1b";
     var g = [];
     function P(s) { g.push(s); }
+
+    /* ---------- 시안 보호 : 촘촘한 대각선 워터마크 + 모자이크 가림 ----------
+       · 사이트에서 캐프처·출력해 공짜로 쓰지 못하도록 도면 전체에 워터마크를 깔고,
+         이정(K지점)·현장·공사일자·구간 기준거리 같은 핵심 수치는 모자이크로 가린다.
+         (제출용 원본은 상담 시 워터마크·가림 없이 무료로 그려 드린다) */
+    function wmText() { return "전국도로차단서비스 · 시안용(무단출력금지) · 010-4189-0001"; }
+    function watermarkLayer() {
+      var out = [], stepX = 318, stepY = 60, ang = -20, row = 0;
+      for (var wy = 92; wy < H - 40; wy += stepY) {
+        var off = (row % 2) ? stepX / 2 : 0;
+        for (var wx = -40 + off; wx < W + 80; wx += stepX) {
+          out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="12" font-weight="900" ' +
+            'fill="#0f172a" fill-opacity=".17" stroke="#ffffff" stroke-opacity=".55" stroke-width=".55" letter-spacing=".3">' +
+            wmText() + '</text></g>');
+        }
+        row += 1;
+      }
+      return out.join("");
+    }
+    function veil(x, y, w, h) {
+      var s = '<rect x="' + fx(x) + '" y="' + fx(y) + '" width="' + fx(w) + '" height="' + fx(h) + '" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width=".8"/>';
+      var bs = 6, seed = (Math.round(x * 7 + y * 13 + w * 3) % 997) || 137;
+      for (var yy = y + 1; yy < y + h - 1; yy += bs) {
+        for (var xx = x + 1; xx < x + w - 1; xx += bs) {
+          seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+          var tone = 168 + (seed % 62);
+          s += '<rect x="' + fx(xx) + '" y="' + fx(yy) + '" width="' + fx(Math.min(bs - 1, x + w - xx - 1)) +
+            '" height="' + fx(Math.min(bs - 1, y + h - yy - 1)) + '" fill="rgb(' + tone + ',' + tone + ',' + (tone + 6) + ')"/>';
+        }
+      }
+      return s;
+    }
 
     if (isFull) { closed = []; lo = 1; hi = lanes; }
     var bandTop = closed.length ? (TOP + (lo - 1) * laneH) : (isSh ? BOT : TOP);
@@ -4435,13 +4611,19 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<text x="' + (RX1 + 12) + '" y="40" text-anchor="end" font-size="14" font-weight="900" fill="#0f172a">' + esc(R.label + " · " + tName) + '</text>');
     var EQ = equipInfo();
     P('<text x="28" y="68" font-size="12.5" font-weight="800" fill="#0f172a">현장 : ' + esc(siteName()) + '</text>');
+    P(veil(62, 56, Math.min(470, Math.max(120, siteName().length * 12.4 + 8)), 15));
     P('<text x="28" y="88" font-size="11.5" font-weight="700" fill="#475569">공사일자 : ' + esc(dateLabel()) + '</text>');
+    P(veil(74, 76, Math.min(210, Math.max(92, dateLabel().length * 8.4 + 8)), 14));
+    if (road === "hw") {
+      P('<text x="28" y="107" font-size="10.5" font-weight="800" fill="#7c2d12">K지점(이정) : ' +
+        esc(kmMask() || "미입력 · 상담 시 확정") + '</text>');
+    }
     P('<text x="' + (RX1 + 12) + '" y="68" text-anchor="end" font-size="11.5" font-weight="900" fill="#9a3412">장비 구성 : ' + esc(EQ.text) + '</text>');
     P('<text x="' + (RX1 + 12) + '" y="88" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」</text>');
     if (laneDt) {
       P('<text x="' + (RX1 + 12) + '" y="107" text-anchor="end" font-size="11.5" font-weight="900" fill="#b91c1c">' + esc(laneDt) + '</text>');
     }
-    P('<line x1="28" y1="' + (laneDt ? 116 : 108) + '" x2="' + (RX1 + 12) + '" y2="' + (laneDt ? 116 : 108) + '" stroke="#e2e8f0" stroke-width="1.2"/>');
+    P('<line x1="28" y1="' + (laneDt || road === "hw" ? 118 : 108) + '" x2="' + (RX1 + 12) + '" y2="' + (laneDt || road === "hw" ? 118 : 108) + '" stroke="#e2e8f0" stroke-width="1.2"/>');
 
     /* ---------- 주의구간 표지 + 전방 거리 ---------- */
     P('<path d="M68 122 l24 44 h-48 z" fill="#fff5f5" stroke="#dc2626" stroke-width="3.6" stroke-linejoin="round"/>');
@@ -4453,7 +4635,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<line x1="' + dimX0 + '" y1="' + dimY + '" x2="' + dimX1 + '" y2="' + dimY + '" stroke="' + INK + '" stroke-width="1.5"/>');
     P('<path d="M' + dimX0 + ' ' + dimY + ' l10 -4.6 v9.2 z" fill="' + INK + '"/>');
     P('<path d="M' + dimX1 + ' ' + dimY + ' l-10 -4.6 v9.2 z" fill="' + INK + '"/>');
-    var advTxt = "전방 " + R.adv, advCx = (dimX0 + dimX1) / 2;
+    var advTxt = "전방 " + (road === "hw" ? R.adv.replace(/[0-9]/g, "■") : R.adv), advCx = (dimX0 + dimX1) / 2;
     P('<text x="' + fx(advCx) + '" y="' + (dimY - 6) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b91c1c">' + esc(advTxt) + '</text>');
 
     /* ---------- 반대방향 · 중앙 경계 ---------- */
@@ -4634,11 +4816,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       s += '<text x="' + fx(x) + '" y="' + fx(top + hh + 12.3) + '" text-anchor="middle" font-size="9" font-weight="900" fill="#111827" letter-spacing="-.3">' + esc(label) + '</text>';
       return s;
     }
-    function speedBoard(x, feetY) {
+    function speedBoard(x, feetY, num) {
       var r = 11.5, cy = feetY - 6 - r;
       return signPost(x, feetY, cy + r * 0.6) +
         '<circle cx="' + fx(x) + '" cy="' + fx(cy) + '" r="' + r + '" fill="#ffffff" stroke="#dc2626" stroke-width="3.4"/>' +
-        '<text x="' + fx(x) + '" y="' + fx(cy + 4) + '" text-anchor="middle" font-size="9.6" font-weight="900" fill="#111827">80</text>';
+        '<text x="' + fx(x) + '" y="' + fx(cy + 4) + '" text-anchor="middle" font-size="9.6" font-weight="900" fill="#111827">' + esc(num || "80") + '</text>';
     }
     function robotSign(x, feetY) {
       var s = "", by = feetY - 30;
@@ -4666,8 +4848,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     signs.forEach(function (sg) {
       var feet = SHB - 6;
       if (sg.kind === "speed") {
-        P(speedBoard(sg.x, feet));
-        P(cap(sg.x, "속도 80"));
+        P(speedBoard(sg.x, feet, sg.label));
+        P(cap(sg.x, "속도 " + sg.label));
       } else if (sg.kind === "robot") {
         P(robotSign(sg.x, feet));
         P(cap(sg.x, "로봇신호수"));
@@ -4786,7 +4968,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     });
     if (tmaAdv && !s1k) { chain.splice(lcsUp ? 1 : 0, 0, "TMA 1대 · 전방 1.0km 갓길"); }
     var signChain = chain.join(" → ");
-    P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + R.adv + '</text>');
+    P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + (road === "hw" ? R.adv.replace(/[0-9]/g, "■") : R.adv) + '</text>');
     P('<text x="40" y="' + (notesY + 18) + '" font-size="11.5" font-weight="800" fill="#b91c1c">전방 안내 : ' +
       esc(signChain || "간판 없음") + ' → 라바콘 테이퍼 → 작업보호차량 → 실공사구간</text>');
     var noteBox = isFull ? "전면통제구간" : (isSh ? "갓길 작업구간" : "실공사구간");
@@ -4798,11 +4980,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       (hwAdv ? " · 갓길 선행 : PLCS(1.5km)·TMA(1.0km)" + (lcsUp ? "" : " — PLCS 미선택") : "") + '</text>');
     P('<text x="40" y="' + (notesY + 54) + '" font-size="10.5" font-weight="600" fill="#64748b">※ 개념도입니다(축척 아님). 실제 거리 · 차로 수는 현장 여건과 관할 경찰서 · 도로관리청 지침에 따라 조정하세요.</text>');
 
-    /* ---------- 워터마크 ---------- */
-    var wcy = TOP + lanes * laneH / 2;
-    P('<g opacity="0.12" transform="rotate(-13 ' + fx(CX) + ' ' + fx(wcy) + ')"><text x="' + fx(CX) + '" y="' + fx(wcy + 9) + '" text-anchor="middle" font-size="27" font-weight="900" fill="#0b2340" letter-spacing=".6">전국 도로차단 서비스 · 010-4189-0001</text></g>');
+    /* ---------- 시안 보호 워터마크 (도면 전체에 촘촘히) ---------- */
+    P(watermarkLayer());
     P('<rect x="40" y="' + banY + '" width="' + (W - 80) + '" height="34" rx="8" fill="#0f2744"/>');
-    P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 010-4189-0001</text>');
+    P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 시안용(무단출력금지) · 010-4189-0001</text>');
 
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="표준 차단 배치도">' +
       '<defs>' +
@@ -4836,6 +5017,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (curRoad() === "hw") {
       L.push("<p>전방 갓길 선행차량 : <b>PLCS 1대(테이퍼 1.5km 전방) · TMA 1대(테이퍼 1.0km 전방)</b> 갓길 정차 — 본선 차로가 아니라 갓길에 세우고, 라바콘 테이퍼 안쪽 작업보호 TMA와는 별도" +
         (eqQty("PLCS") > 0 ? "" : " (PLCS 미선택 시 도면 미표기)") + "</p>");
+    }
+    if (curRoad() === "hw") {
+      L.push("<p>고속도로 이정(K지점) : <b>" + (kmRaw() ? "입력값 반영 — 웹 시안은 ■ 가림, 제출용 원본에 그대로 표기" : "미입력 (상담 시 확정)") + "</b></p>");
     }
     L.push("<p>주의구간 표지 거리 : <b>" + R.adv + "</b> (" + R.advNote + ")</p>");
     L.push("<p>라바콘 도류화 테이퍼 간격 : <b>" + R.cone + "m</b> 이내 · 제한속도 " + R.speed + " 기준</p>");
@@ -4961,7 +5145,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll("#dhRoadGroup .dh-chip, #dhTypeGroup .dh-chip"), function (b) {
     b.addEventListener("click", function () { window.setTimeout(render, 0); });
   });
-  ["dhTypeText", "dhPlace", "dhTime", "siteAddr", "sDate", "sMemo"].forEach(function (id) {
+  ["dhTypeText", "dhPlace", "dhTime", "siteAddr", "sDate", "sMemo", "dbpKm"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.addEventListener("input", function () { render(); }); el.addEventListener("change", function () { render(); }); }
   });
@@ -5173,6 +5357,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       var bits = [];
       if (signCount()) { bits.push("간판 " + signCount() + "개"); }
       if (S.isOn("80")) { bits.push("80"); }
+      if (S.isOn("60")) { bits.push("60"); }
       if (S.isOn("로봇신호수")) { bits.push("로봇신호수"); }
       stateEl.textContent = (ch ? bits.join(" + ") + " · " + ch : "간판 없음 — 테이퍼부터 바로 시작") +
         (signCount() ? " ／ 신고서 공사안내판 " + signCount() + "개 자동" : "");

@@ -125,6 +125,10 @@ h1 .hl{color:var(--yellow)}
 .ref-note[hidden]{display:none!important}
 
 /* ---------- 접히는 직접 견적 계산기 ---------- */
+.qc-free-badge{display:inline-flex;align-items:center;margin-left:5px;padding:1px 6px;border-radius:999px;background:linear-gradient(180deg,#ffe14a,var(--yellow-deep));color:#20180a;font-size:9.5px;font-style:normal;font-weight:900;letter-spacing:-.02em;vertical-align:1px;white-space:nowrap}
+.qc-free-note{margin:0 0 11px;padding:7px 9px;border-radius:10px;border:1px dashed rgba(61,220,132,.5);background:rgba(61,220,132,.09);font-size:10.5px;font-weight:800;line-height:1.5;color:#9df3c4;letter-spacing:-.02em;word-break:keep-all}
+.qc-free-note b{color:#d3ffe6;font-weight:900}
+.qc-item.is-free .qc-item-price{color:#8bf7b8}
 .qcalc{margin:14px 0 0}
 .qcalc-toggle{
   display:flex;align-items:center;justify-content:center;width:100%;
@@ -480,6 +484,8 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
             <button type="button" data-mode="night" aria-pressed="false">야간</button>
           </div>
 
+          <p class="qc-free-note">🌙 야간 배차 시 <b>야간 벌룬 조명 기본 1~2기 무료 지원</b> (현장 협의)</p>
+
           <div class="qc-dayrow">
             <span class="t">작업 일수</span>
             <div class="qc-step">
@@ -524,10 +530,10 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
                 <button type="button" class="qc-btn" data-step="1" aria-label="PLCS 수량 늘리기">+</button>
               </div>
             </div>
-            <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="900000" data-night="1000000">
+            <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="1000000" data-night="1100000">
               <div class="qc-item-main">
                 <span class="qc-item-name">TMA3 <span>고속도로 대형</span></span>
-                <span class="qc-item-price" data-price>1일 90만 원</span>
+                <span class="qc-item-price" data-price>1일 100만 원</span>
               </div>
               <div class="qc-step">
                 <button type="button" class="qc-btn" data-step="-1" aria-label="TMA3 수량 줄이기">−</button>
@@ -546,10 +552,10 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
                 <button type="button" class="qc-btn" data-step="1" aria-label="신호수 수량 늘리기">+</button>
               </div>
             </div>
-            <div class="qc-item is-off" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="100000" data-night-only="1">
+            <div class="qc-item is-off is-free" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="0" data-night-only="1" data-free="1">
               <div class="qc-item-main">
-                <span class="qc-item-name">야간 벌룬 <span>조명</span></span>
-                <span class="qc-item-price" data-price>야간 전용 · 1개 10만 원</span>
+                <span class="qc-item-name">야간 벌룬 <span>조명</span><em class="qc-free-badge">무료 지원</em></span>
+                <span class="qc-item-price" data-price>야간 배차 시 기본 1~2기 무료 지원</span>
               </div>
               <div class="qc-step">
                 <button type="button" class="qc-btn" data-step="-1" aria-label="야간 벌룬 수량 줄이기" disabled>−</button>
@@ -586,7 +592,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
           <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
           <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
           <a class="qc-inq" href="tel:01041890001">📞 010-4189-0001 바로 문의</a>
-          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 안전펜스·표지판은 별도 협의이며 현장 여건에 따라 대수가 달라집니다.</p>
+          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
         </div>
       </section>
 
@@ -970,10 +976,15 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       if (off) { it.classList.add("is-off"); } else { it.classList.remove("is-off"); }
 
       var unit = intAttr(it, mode === "night" ? "data-night" : "data-day", 0);
+      var isFree = it.getAttribute("data-free") === "1";
       var priceEl = it.querySelector("[data-price]");
       if (priceEl) {
-        if (off) {
-          priceEl.textContent = "야간 전용 · 1개 10만 원";
+        if (isFree) {
+          priceEl.textContent = off
+            ? "야간 배차 시 기본 1~2기 무료 지원"
+            : "무료 지원 · 기본 1~2기" + (q > 0 ? " (요청 " + q + "개)" : "");
+        } else if (off) {
+          priceEl.textContent = "야간 전용";
         } else if (q > 0 && days > 1) {
           priceEl.textContent = "1일 " + comma(unit / 10000) + "만 · " + days + "일 " + comma(unit * q * days / 10000) + "만";
         } else {
