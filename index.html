@@ -4038,7 +4038,6 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 (function () {
   "use strict";
   var pre = document.getElementById("dhText");
-  if (!pre) { return; }
   var placeInput = document.getElementById("dhPlace");
   var timeInput = document.getElementById("dhTime");
   var stateLabel = document.getElementById("dhState");
@@ -4238,7 +4237,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   }
 
   function render() {
-    pre.textContent = buildText();
+    if (pre) { pre.textContent = buildText(); }
     if (stateLabel) {
       var labelName = typeName();
       if (labelName.length > 22) { labelName = labelName.slice(0, 21) + "…"; }
@@ -4277,15 +4276,17 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   });
 
   /* 문구 박스 무단 드래그 · 복사 · 우클릭 방지 (체리픽 방지) */
-  ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
-    pre.addEventListener(ev, function (e) {
-      if (e) { e.preventDefault(); }
-      if (ev === "copy" || ev === "cut") {
-        toast("문구 복사는 지원하지 않습니다. 복사본·한글(HWP) 파일이 필요하시면 상담 접수 · 카카오톡 채널로 요청해 주세요.");
-      }
-      return false;
+  if (pre) {
+    ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
+      pre.addEventListener(ev, function (e) {
+        if (e) { e.preventDefault(); }
+        if (ev === "copy" || ev === "cut") {
+          toast("문구 복사는 지원하지 않습니다. 복사본·한글(HWP) 파일이 필요하시면 상담 접수 · 카카오톡 채널로 요청해 주세요.");
+        }
+        return false;
+      });
     });
-  });
+  }
 
   syncCustomBox();
   render();
