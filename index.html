@@ -6219,12 +6219,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (isFull) { tName = (lm === "full") ? laneTxt : T.name; laneDt = lm === "full" ? laneDt : ""; }
     if (isBridge && tName.indexOf("교량") < 0) { tName += " · 교량 작업"; }
 
-    /* ---- 전방 안내 간판·구조물 : 고속도로는 갓길 선행 PLCS(1.5km)·TMA(1.0km) + 5종 ---- */
+    /* ---- 전방 안내 간판·구조물 : 고속도로는 갓길 선행 PLCS(1.5km)·VMS(TMA1, 1.0km) + 5종 ---- */
     var signs = activeSigns();
     var hwAdv = (road === "hw");                       /* 고속도로 전용 : 갓길 선행차량 */
-    var lcsUp = (hwAdv && eqQty("PLCS") > 0);          /* PLCS 차량 → 테이퍼 1.5km 전방 갓길 */
-    /* 장비를 하나도 고르지 않았으면 갓길 선행 TMA도 그리지 않는다 */
-    var tmaAdv = hwAdv && (!HIDE_VEH_WHEN_NO_EQ || (eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3")) > 0);
+    var lcsUp = (hwAdv && eqQty("PLCS") > 0);          /* PLCS(LCS) 차량 → 테이퍼 1.5km 전방 갓길 */
+    /* 고속도로 진입 시 TMA1 중 1대가 전방 1.0km 갓길 VMS 차량으로 배치된다 (국도는 의무 배치 아님) */
+    var tmaAdv = hwAdv && (eqQty("TMA1") > 0);
 
     var lanes = L ? L.total() : ((T.close === 2) ? Math.max(3, R.lanes) : R.lanes);
     if (isFull) { lanes = L ? L.total() : R.lanes; }
@@ -6410,6 +6410,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (lcsUp) {
       for (var pi = 0; pi < vehAll.length; pi++) {
         if (vehAll[pi].label === "PLCS") { vehAll.splice(pi, 1); break; }
+      }
+    }
+    if (tmaAdv) {
+      for (var vi = 0; vi < vehAll.length; vi++) {
+        if (vehAll[vi].label === "TMA1") { vehAll.splice(vi, 1); break; }
       }
     }
     var nAll = vehAll.length, drawN = Math.min(nAll, 5), over = nAll - drawN;
@@ -6662,8 +6667,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       P(cap(lcsX + advW / 2, "PLCS · 1.5km"));
     }
     if (tmaAdv) {
-      P(vehIcon(tmaAdvX, SHB - 6, advW, advH, "TMA", "TMA"));
-      P(cap(tmaAdvX + advW / 2, "TMA · 1.0km"));
+      P(vehIcon(tmaAdvX, SHB - 6, advW, advH, "TMA", "VMS"));
+      P(cap(tmaAdvX + advW / 2, "VMS(TMA1) · 1.0km"));
     }
     signs.forEach(function (sg) {
       var feet = SHB - 6;
@@ -6842,9 +6847,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (lcsUp) { chain.push("PLCS 1대 · 전방 1.5km 갓길"); }
     signs.forEach(function (sg) {
       chain.push(sg.kind === "robot" ? "로봇신호수" : sg.label);
-      if (tmaAdv && !tmaInline && sg.kind === "dist" && sg.label === "1km") { chain.push("TMA 1대 · 전방 1.0km 갓길"); }
+      if (tmaAdv && !tmaInline && sg.kind === "dist" && sg.label === "1km") { chain.push("VMS(TMA1) 1대 · 전방 1.0km 갓길"); }
     });
-    if (tmaAdv && !s1k) { chain.splice(lcsUp ? 1 : 0, 0, "TMA 1대 · 전방 1.0km 갓길"); }
+    if (tmaAdv && !s1k) { chain.splice(lcsUp ? 1 : 0, 0, "VMS(TMA1) 1대 · 전방 1.0km 갓길"); }
     var signChain = chain.join(" → ");
     P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + (road === "hw" ? R.adv.replace(/[0-9]/g, "■") : R.adv) + '</text>');
     P('<text x="40" y="' + (notesY + 18) + '" font-size="11.5" font-weight="800" fill="#b91c1c">전방 안내 : ' +
@@ -6855,7 +6860,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       : (drawN === 1 ? "TMA 사인카는 통제 차로 최후방(완화구간) 배치" : "본선 통제 차로에는 작업보호차량 없이 라바콘 도류만 배치");
     var laneNote = (L && lm === "lane" && closed.length) ? ((lo === hi ? lo + "차로" : lo + "·" + hi + "차로") + " 통제 (전체 " + lanes + "차로 중 " + closed.length + "차로) · ") : (isFull ? "전면통제 · " : (isSh ? "갓길 작업 · " : ""));
     P('<text x="40" y="' + (notesY + 36) + '" font-size="11" font-weight="700" fill="#475569">' + esc(laneNote) + '제한속도 ' + R.speed + ' 기준 · ' + esc(vehNote) +
-      (hwAdv ? " · 갓길 선행 : PLCS(1.5km)·TMA(1.0km)" + (lcsUp ? "" : " — PLCS 미선택") : "") + '</text>');
+      (hwAdv ? " · 갓길 선행 : LCS(PLCS 1.5km)·VMS(TMA1 1.0km)" + (lcsUp ? "" : " — LCS 미선택") : "") + '</text>');
     P('<text x="40" y="' + (notesY + 54) + '" font-size="10.5" font-weight="600" fill="#64748b">※ 개념도입니다(축척 아님). 실제 거리 · 차로 수는 현장 여건과 관할 경찰서 · 도로관리청 지침에 따라 조정하세요.</text>');
 
     /* ---------- 시안 보호 워터마크 (도면 전체에 촘촘히) ---------- */
@@ -6926,7 +6931,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     L.push("<p>전방 안내 간판·구조물 : <b>" + (sg.length ? esc(sg.map(function (s) { return s.kind === "robot" ? "로봇신호수" : s.label; }).join(" → ")) : "없음") + "</b>" +
       (sg.length ? " (" + sg.length + "개 · 경찰서 신고서 공사안내판 " + distSignCount() + "개 자동 반영)" : "") + "</p>");
     if (curRoad() === "hw" && !(HIDE_VEH_WHEN_NO_EQ && noEquip())) {
-      L.push("<p>전방 갓길 선행차량 : <b>PLCS 1대(테이퍼 1.5km 전방) · TMA 1대(테이퍼 1.0km 전방)</b> 갓길 정차 — 본선 차로가 아니라 갓길에 세우고, 라바콘 테이퍼 안쪽 작업보호 TMA와는 별도" +
+      L.push("<p>전방 갓길 선행차량(고속도로) : <b>LCS(PLCS) 1대(1.5km 전방) · VMS(TMA1 중 1대, 1.0km 전방)</b> 갓길 정차 — 국도는 의무 배치 아님" +
         (eqQty("PLCS") > 0 ? "" : " (PLCS 미선택 시 도면 미표기)") + "</p>");
     }
     if (curRoad() === "hw") {
