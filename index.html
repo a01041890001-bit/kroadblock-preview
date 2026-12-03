@@ -1412,6 +1412,88 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 .pdn-b li{margin:2px 0}
 .pdn-b p{margin:5px 0}
 .pdn-b .pdn-cap{color:#8fa0b6;font-size:11.5px}
+/* ---------- 🧾 정산 비목(3분류) 판정 · 2장 발행 ---------- */
+.bimok-3{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.bimok-3 li{font-size:13px;font-weight:700;line-height:1.55;color:#b9c6d6;letter-spacing:-.02em;word-break:keep-all}
+.bimok-3 li b{color:#fff;font-weight:900}
+.docs-two{display:grid;gap:10px;margin:16px 0 0}
+@media (min-width:560px){.docs-two{grid-template-columns:1fr 1fr}}
+.docs-grp{padding:13px 13px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(10,19,32,.55)}
+.docs-grp h4{margin:0 0 8px;font-size:12px;font-weight:900;color:#2fd97a;letter-spacing:-.02em}
+.docs-grp.is-owner h4{color:#9fb0c4}
+.docs-grp ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.docs-grp li{position:relative;padding-left:14px;font-size:11.8px;font-weight:700;line-height:1.55;color:#c3cfdf;letter-spacing:-.02em;word-break:keep-all}
+.docs-grp li::before{content:"·";position:absolute;left:2px;top:-1px;color:#8fa0b6;font-weight:900}
+.docs-grp.is-owner li{color:#9fb0c4}
+.doc-card.is-warn{border-color:rgba(255,140,90,.34)}
+.doc-card.is-warn h3{color:#ffd0c2}
+.docs-bimok-note{margin:10px 0 0;padding:9px 11px;border-radius:11px;border:1px solid rgba(255,210,30,.26);background:rgba(255,210,30,.06);font-size:11px;font-weight:700;line-height:1.55;color:#cfdaea;letter-spacing:-.02em;word-break:keep-all}
+.docs-bimok-note b{color:#ffe066;font-weight:900}
+
+/* 비목 판정 (서류 도우미 2단계 안) */
+.bimok{margin:12px 0 0;padding:12px 12px 11px;border-radius:13px;border:1px dashed rgba(96,165,250,.45);background:rgba(96,165,250,.06)}
+.bimok-cap{margin:0 0 8px;font-size:12px;font-weight:900;color:#bfdbfe;letter-spacing:-.02em;line-height:1.45}
+.bimok-cap em{font-style:normal;font-size:10px;font-weight:700;color:#8fa0b6;letter-spacing:-.02em}
+.bimok .dh-chips{margin-top:0}
+.bimok .dh-chip{font-size:11.5px;padding:8px 10px}
+.bimok-out{margin:10px 0 0;display:grid;gap:7px;font-size:11.5px;font-weight:700;color:#cfdaea;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+.bimok-out .bo-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px;font-weight:900;color:#fff}
+.bimok-out .bo-tag{font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:999px;border:1px solid rgba(96,165,250,.55);background:rgba(96,165,250,.16);color:#bfdbfe;white-space:nowrap}
+.bo-ok{color:#7bf0ad;font-weight:900}
+.bo-no{color:#ffb199;font-weight:900}
+.bimok-out .bo-list{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.bimok-out .bo-list li{font-size:11px;font-weight:700;line-height:1.5;color:#b9c6d6}
+.bimok-out .bo-warn{padding:8px 10px;border-radius:9px;background:rgba(255,120,80,.13);border:1px solid rgba(255,120,80,.4);color:#ffd3c6;font-size:11px;font-weight:800;line-height:1.55}
+.bimok-out .bo-tip{font-size:10.5px;font-weight:700;color:#9fb0c4;line-height:1.5}
+
+/* 비목 판정표 (A4 1장 · 접어 둠) */
+.bmk{margin:20px 0 0;padding:15px 14px 14px;border-radius:16px;border:1px solid rgba(96,165,250,.3);background:linear-gradient(180deg,rgba(96,165,250,.08),rgba(10,19,32,.55))}
+.bmk-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bmk-h h3{margin:0;font-size:15px;font-weight:900;color:#bfdbfe;letter-spacing:-.03em;line-height:1.4}
+.bmk-tag{padding:2px 8px;border-radius:999px;border:1px solid rgba(96,165,250,.55);background:rgba(96,165,250,.14);color:#bfdbfe;font-size:9.5px;font-weight:900;white-space:nowrap}
+.bmk-lead{margin:9px 0 0;font-size:11.8px;font-weight:700;line-height:1.65;color:#cfdcea;letter-spacing:-.02em;word-break:keep-all}
+.bmk-lead b{color:#ffe066}
+.bmk>details{margin:11px 0 0;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(0,0,0,.22);overflow:hidden}
+.bmk>details>summary{list-style:none;cursor:pointer;padding:11px 12px;font-size:12px;font-weight:900;color:#e6eefa;letter-spacing:-.02em;-webkit-tap-highlight-color:transparent}
+.bmk>details>summary::-webkit-details-marker{display:none}
+.bmk>details>summary::after{content:"▾";float:right;color:#8fa0b6}
+.bmk>details[open]>summary{border-bottom:1px solid rgba(255,255,255,.08)}
+.bmk>details[open]>summary::after{content:"▴"}
+.bmk-table{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.4;color:#d7e2f0;table-layout:fixed}
+.bmk-table th,.bmk-table td{border:1px solid rgba(255,255,255,.14);padding:5px 6px;text-align:left;vertical-align:middle;word-break:keep-all}
+.bmk-table thead th{background:rgba(255,255,255,.07);font-weight:900;color:#fff;font-size:10px}
+.bmk-table td.y{color:#7bf0ad;font-weight:900;text-align:center}
+.bmk-table td.n{color:#ffb199;font-weight:900;text-align:center}
+.bmk-table td.m{color:#ffe066;font-weight:900;text-align:center}
+.bmk-foot{margin:10px 0 0;font-size:10.5px;font-weight:700;line-height:1.6;color:#9fb0c4;letter-spacing:-.02em;word-break:keep-all}
+.bmk-foot b{color:#fff}
+.bmk-2j{margin:10px 0 0;padding:10px 11px;border-radius:11px;border:1px solid rgba(255,210,30,.3);background:rgba(255,210,30,.07);font-size:11px;font-weight:800;line-height:1.6;color:#e8eef7;letter-spacing:-.02em;word-break:keep-all}
+.bmk-2j b{color:#ffe066}
+
+/* 💰 VAT 구분 입력 (계상액 VAT 별도 / 지급 총액 VAT 포함) */
+#hs .qc-sanbi-pair{display:grid;gap:8px}
+#hs .qc-sanbi-f{display:grid;gap:4px;padding:8px 9px 9px;border-radius:10px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.09)}
+#hs .qc-sanbi-f.is-on{border-color:rgba(255,210,30,.55);background:rgba(255,210,30,.08)}
+#hs .qc-sanbi-lb{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:900;color:#e6eefa;letter-spacing:-.02em}
+#hs .qc-sanbi-lb em{font-style:normal;font-size:9.5px;font-weight:800;color:#ffd96a;white-space:nowrap}
+#hs .qc-sanbi-f .qc-sanbi-row input{height:34px;font-size:14px}
+#hs .qc-sanbi-sub{font-size:9.5px;font-weight:700;line-height:1.45;color:#8b9ab0;letter-spacing:-.02em}
+#hs .qc-sanbi-f .qc-sanbi-quick{margin:2px 0 0}
+#hs .qc-sanbi-f .qc-sanbi-quick button{height:24px;font-size:10px;padding:0 8px}
+#hs .qc-mode-tag.warn{background:rgba(255,120,80,.14);border-color:rgba(255,120,80,.45);color:#ffd3c6}
+
+/* ---------- 🙋 서류 대신 제작 안내 (한 줄 배너) ---------- */
+.dh-hand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.02))}
+.dh-hand-t{flex:1 1 240px;font-size:12px;font-weight:700;line-height:1.55;color:#c3cfdf;letter-spacing:-.02em;word-break:keep-all}
+.dh-hand-t b{color:#ffe066;font-weight:900}
+.dh-hand-b{display:flex;gap:6px;flex:0 0 auto}
+.dh-hand-b a{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.1);color:#bff5d3;font-size:11px;font-weight:900;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.dh-hand-b a+a{border-color:rgba(255,210,30,.45);background:rgba(255,210,30,.12);color:#ffe066}
+
+/* STEP 3 계산기 열기 버튼 — 기본 회색 버튼으로 보이던 문제 정리 */
+.dhc-btns .btn-calc{background:linear-gradient(135deg,rgba(255,210,30,.18),rgba(255,122,24,.12));border:1px solid rgba(255,210,30,.6);color:#ffe066;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.dhc-btns .btn-calc:hover{background:rgba(255,210,30,.24);border-color:rgba(255,210,30,.85);color:#fff}
+
 @media (max-width:479px){#hs .hero{padding-top:40px}}
 </style>
 <style>
@@ -2316,20 +2398,40 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           </div>
 
           <div class="qc-sanbi">
-            <label class="qc-sanbi-lbl" for="qcSanbi">💰 예산(총액) 기준 역산 <span class="opt2">(부가세 포함 · 선택)</span></label>
-            <div class="qc-sanbi-row">
-              <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5000000 (원)" aria-label="예산 총액, 부가세 포함 원 단위">
-              <span class="u">원</span>
-              <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕ 지우기</button>
+            <p class="qc-sanbi-lbl">💰 정산 금액 입력 <span class="opt2">(둘 중 하나만 · 선택)</span></p>
+            <div class="qc-sanbi-pair">
+              <div class="qc-sanbi-f" id="qcNetBox">
+                <label class="qc-sanbi-lb" for="qcNet"><span>산안비·안전관리비 계상액</span><em>VAT 별도</em></label>
+                <div class="qc-sanbi-row">
+                  <input id="qcNet" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 10000000" aria-label="계상액, 부가세 별도 원 단위">
+                  <span class="u">원</span>
+                  <button type="button" class="qc-sanbi-clear" id="qcNetClear" hidden>✕</button>
+                </div>
+                <span class="qc-sanbi-sub">공급가액 = 입력값 · 세금계산서는 ×1.1(VAT 포함)로 발행</span>
+                <div class="qc-sanbi-quick" data-quick="net" role="group" aria-label="계상액 빠른 입력">
+                  <button type="button" data-amt="3000000">300만</button>
+                  <button type="button" data-amt="5000000">500만</button>
+                  <button type="button" data-amt="10000000">1,000만</button>
+                  <button type="button" data-amt="20000000">2,000만</button>
+                </div>
+              </div>
+              <div class="qc-sanbi-f" id="qcGrossBox">
+                <label class="qc-sanbi-lb" for="qcSanbi"><span>지급 총액(예산)</span><em>VAT 포함</em></label>
+                <div class="qc-sanbi-row">
+                  <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5500000" aria-label="지급 총액, 부가세 포함 원 단위">
+                  <span class="u">원</span>
+                  <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕</button>
+                </div>
+                <span class="qc-sanbi-sub">공급가액 = 총액 ÷ 1.1 · 부가세 = 총액 − 공급가액</span>
+                <div class="qc-sanbi-quick" id="qcSanbiQuick" data-quick="gross" role="group" aria-label="지급 총액 빠른 입력">
+                  <button type="button" data-amt="1000000">100만</button>
+                  <button type="button" data-amt="3000000">300만</button>
+                  <button type="button" data-amt="5000000">500만</button>
+                  <button type="button" data-amt="11000000">1,100만</button>
+                </div>
+              </div>
             </div>
-            <div class="qc-sanbi-quick" id="qcSanbiQuick" role="group" aria-label="예산 총액 빠른 입력">
-              <button type="button" data-amt="500000">50만</button>
-              <button type="button" data-amt="1000000">100만</button>
-              <button type="button" data-amt="3000000">300만</button>
-              <button type="button" data-amt="5000000">500만</button>
-              <button type="button" data-amt="10000000">1,000만</button>
-            </div>
-            <p class="qc-sanbi-note">입력한 예산은 <b>부가세 포함(VAT 포함) 총액</b> 기준입니다 · 공급가액 = <b>총액 ÷ 1.1</b>, 부가세 = 총액 − 공급가액. 비우면 장비·인력 수량 계산으로 돌아갑니다.</p>
+            <p class="qc-sanbi-note">계상액은 <b>부가세 별도</b> 금액입니다. 계상액 1,000만 원이면 세금계산서는 <b>1,100만 원(VAT 포함)</b>으로 발행해야 전액 정산됩니다. 비우면 장비·인력 수량으로 계산합니다.</p>
           </div>
 
           <div class="qc-out" id="qcOut" aria-live="polite">
@@ -2476,41 +2578,64 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     <div class="wrap">
       <div class="docs-grid">
         <div class="docs-copy">
-          <span class="eyebrow">원청 공무팀 전용</span>
-          <h2>정산 · 증빙 서류<br>원스톱 패키지</h2>
-          <p class="docs-lead">현장을 마치고 나면 공무팀에서 필요한 서류가 한꺼번에 몰립니다. 전국 도로차단 서비스는 <strong>현장 종료 후 정산 단계까지 한 번에</strong> 챙겨 드립니다.</p>
-          <ul class="check-list docs-list">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>세금계산서 발행 · 거래명세서</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산업안전보건관리비 정산 서류</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>TMA 카드 · 차량등록증 사본</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>산재 · 고용보험 가입 확인 서류</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>작업 전 · 중 · 후 사진대지 PDF</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>교통안전시설 Check List (익산청 · 국토관리청 제출용)</li>
+          <span class="eyebrow">원청 공무팀 전용 · 정산 비목 판정</span>
+          <h2>공무팀 정산 서류<br>비목부터 맞춰 드립니다</h2>
+          <p class="docs-lead">도로차단 비용은 정산 비목이 세 갈래입니다. <strong>잘못 넣으면 준공 정산에서 전액 감액</strong>됩니다. 현장만 알려주시면 어느 비목인지 판정해 드리고, 그 비목에 맞는 서류만 골라 만들어 드립니다.</p>
+          <ul class="bimok-3">
+            <li><b>① 공사장 밖 통행안전</b> → 건설기술진흥법 안전관리비 (시행규칙 §60①4)</li>
+            <li><b>② 현장 안 근로자 보호</b> → 산업안전보건관리비 (고시 §7①)</li>
+            <li><b>③ 공사 물량</b> → 공사비 · 교통안전시설공(직접공사비)</li>
           </ul>
+          <div class="docs-two">
+            <div class="docs-grp">
+              <h4>✅ 저희가 만들어 드리는 것</h4>
+              <ul>
+                <li>비목 판정표 1장 (착공 협의용)</li>
+                <li>정산내역서(을지) · 세금계산서 · 거래명세서</li>
+                <li>작업확인서 · 배치일지 (노선·이정·차량번호·인원)</li>
+                <li>사진대지 PDF (촬영일시·이정 각인, 전·중·후)</li>
+                <li>장비 제원·차량등록증·보험 (TMA 등급·성적서)</li>
+                <li>신호수 이수증 · 교통안전시설 Check List · 배치도·신고서</li>
+              </ul>
+            </div>
+            <div class="docs-grp is-owner">
+              <h4>🏢 원청(도급인)이 하시는 것</h4>
+              <ul>
+                <li>산안비 사용내역서 <b>별지 제1호서식</b> 작성·현장 비치</li>
+                <li>6개월마다 1회 이상 발주자·감리자 확인</li>
+                <li>준공 정산 (4천만 원 이상은 매월 사용명세서 · 준공 후 1년 보존)</li>
+              </ul>
+            </div>
+          </div>
+          <p class="docs-bimok-note">저희는 <b>별지1호에 그대로 붙일 수 있는 을지(항목별 사용내역)</b>와 증빙 세트를 만들어 드립니다. 작성·비치는 원청 도급인 몫이라, 서류를 대신 제출하는 것처럼 말하지 않습니다.</p>
           <a class="btn btn-ghost docs-doc-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener" download="일등도로안전_지명원.pdf">📄 일등도로안전 지명원(회사소개서) 보기 / 다운로드 (PDF)</a>
           <p class="small-note">필요한 서류 항목은 발주처·현장 기준에 맞춰 조정해 드립니다. 발주처 서식이 있으면 그대로 작성해 드립니다.</p>
           <p class="small-note docs-biz">계약·세금계산서: <b>일등도로안전</b> · 사업자등록번호 612-26-15475 · 대표 방철원 · 법인 전환 준비 중</p>
         </div>
         <div class="docs-cards">
           <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
-            <div><h3>세금계산서 · 정산</h3><p>세금계산서 발행과 정산 내역 정리까지 한 창구에서 처리합니다.</p></div>
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <div><h3>비목 판정표 (3분류)</h3><p>TMA·라바콘·신호수를 어느 비목에 넣어야 감리단 삭감을 피하는지 1장으로. 착공 협의 때 감독관·감리와 합의하는 용도입니다.</p></div>
           </article>
           <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <div><h3>정산내역서(을지) · 세금계산서</h3><p>품목·수량·단가가 드러나는 내역서와 세금계산서·거래명세서. ‘일식 1줄’로 발행하지 않습니다.</p></div>
+          </article>
+          <article class="doc-card is-warn">
             <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <div><h3>산업안전보건관리비</h3><p>산안비 정산에 필요한 증빙과 사용내역 서류를 지원합니다.</p></div>
+            <div><h3>산업안전보건관리비 <span style="font-weight:700;color:#9fb0c4">(현장 안 근로자 보호)</span></h3><p>장비유도원·보호구·TBM·안전난간처럼 현장에서 일하는 근로자를 지키는 비용만. 라바콘·PE드럼·공사안내판·공사장 밖 신호수는 산안비 사용 불가(고용노동부 회시)입니다.</p></div>
           </article>
           <article class="doc-card">
             <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span>
-            <div><h3>TMA 카드 · 차량등록증</h3><p>TMA 장비 제원과 차량등록증 사본을 함께 제출합니다.</p></div>
-          </article>
-          <article class="doc-card">
-            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg></span>
-            <div><h3>산재 · 고용보험</h3><p>현장 투입 인력의 산재·고용보험 가입 확인 서류를 준비합니다.</p></div>
+            <div><h3>장비 제원 · 차량 서류 (TMA/PLCS)</h3><p>TMA 등급(충돌 60/80/100km/h)·성적서·차량등록증. TMA·PLCS는 건진법 통행안전관리대책 또는 공사비로 정산합니다 — 산안비가 아닙니다.</p></div>
           </article>
           <article class="doc-card">
             <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span>
-            <div><h3>작업 전 · 중 · 후 사진대지</h3><p>현장 사진을 정리한 사진대지 PDF로 제출합니다.</p></div>
+            <div><h3>작업 전 · 중 · 후 사진대지</h3><p>촬영일시·이정을 사진에 각인하고 전/중/후 3컷. 신호수는 안전모·반사조끼·신호봉과 공사간판이 함께 보여야 인정됩니다.</p></div>
+          </article>
+          <article class="doc-card">
+            <span class="doc-ico"><svg class="ico" aria-hidden="true"><use href="#i-sign"/></svg></span>
+            <div><h3>교통안전시설 Check List</h3><p>익산국토관리청 서식 구조 그대로 — 위치별 안전시설·규격·점검결과(Y/N)까지 한 장에.</p></div>
           </article>
         </div>
       </div>
@@ -2609,8 +2734,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
-        <h2>📑 경찰서 도로공사 신고 · 교통소통대책<br>문구 1초 생성기</h2>
-        <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 현장명·날짜·금액만 고쳐 바로 제출할 수 있는 <strong>수정 가능한 원본 양식(엑셀·한글·PDF)</strong>과 배치도를 무료로 보내드립니다.</p>
+        <h2>📑 비목 판정 · 신고 문구 · 배치도<br>한 화면에서</h2>
+        <p>도로 구분과 작업 형태만 고르면 <strong>정산 비목(건진법 안전관리비 / 산안비 / 공사비)</strong>을 먼저 판정하고, <strong>경찰서 도로공사 신고서(별지 제22호)</strong>·교통안전시설 설치계획 문구·<strong>품목별 견적서</strong>·배치도까지 이어서 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 수정 가능한 원본 양식(엑셀·한글·PDF)을 무료로 보내드립니다.</p>
+      </div>
+
+      <div class="dh-hand" role="note" aria-label="서류 대신 제작 안내">
+        <span class="dh-hand-t">🙋 직접 작성이 어려우신가요? <b>공사명 · 현장 위치 · 현장 사진</b>만 보내주시면 <b>비목별 정산 서류와 배치도까지 저희가 만들어 보내드립니다.</b></span>
+        <span class="dh-hand-b">
+          <a href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화">📞 전화</a>
+          <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡</a>
+        </span>
       </div>
 
       <nav class="step-rail" aria-label="공무팀 서류 만들기 단계">
@@ -2667,6 +2800,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <input type="text" id="dhTypeText" placeholder="예) 교량 신축이음 보수 및 2차로 부분통제" autocomplete="off" maxlength="80" enterkeyhint="done">
             </div>
           </div>
+
+          <div class="bimok" id="bimokBox">
+            <p class="bimok-cap">🧾 정산 비목 <em>— 공무팀이 어디로 정산하는지 먼저 맞춥니다</em></p>
+            <div class="dh-chips" id="bimokChips" role="group" aria-label="정산 비목 선택">
+              <button type="button" class="dh-chip is-on" data-bimok="safety" aria-pressed="true">건진법 안전관리비</button>
+              <button type="button" class="dh-chip" data-bimok="sanan" aria-pressed="false">산업안전보건관리비</button>
+              <button type="button" class="dh-chip" data-bimok="direct" aria-pressed="false">직접공사비(공사비)</button>
+            </div>
+            <div class="bimok-out" id="bimokOut" aria-live="polite"></div>
+          </div>
             </div>
           </details>
                     <span class="dh-basis">✔ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조</span>
@@ -2675,6 +2818,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <summary><span class="cn">3</span>장비 · 수량 · 견적<span class="cs" id="csCalc">장비 미선택</span><span class="cv" aria-hidden="true"></span></summary>
             <div class="chap-body" style="background:rgba(255,210,30,.05)">
             <p class="dhc-lede">TMA · PLCS · 신호수 대수와 작업 일수만 눌러 주세요. 고른 장비가 <b>서류·배치도·금액</b>에 그대로 반영됩니다.</p>
+            <div class="bimok-out" id="bimokBadge" style="margin:0"></div>
             <div class="dhc-sum">
               <span class="dhc-sum-items" id="dhCalcItems">장비 미선택 — 계산기를 열어 수량을 골라 주세요</span>
               <span class="dhc-sum-total">예상 합계(VAT 포함) <b id="dhCalcTotal">0원</b></span>
@@ -2770,6 +2914,41 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <p class="dh-protect-note"><span aria-hidden="true">🔒</span><span>웹 화면의 체크리스트는 발주처 서식 보호를 위해 <b>블러 · 워터마크</b> 처리된 샘플입니다. 현장 주소 · 공사명을 알려 주시면 <b>익산청 서식 그대로, 수정 가능한 원본(엑셀 · 한글)</b>과 배치도에 맞춘 작성본을 무료로 드립니다.</span></p>
       </div>
 
+      <!-- 🧾 비목 판정표 (A4 1장 · 접어 둠) -->
+      <div class="bmk" id="bimokSheet">
+        <div class="bmk-h">
+          <h3>🧾 비목 판정표 — 도로차단비는 어디로 넣나</h3>
+          <span class="bmk-tag">A4 1장 · 착공 협의용</span>
+        </div>
+        <p class="bmk-lead">감리단이 <b>가장 먼저 보는 것</b>은 금액이 아니라 비목입니다. 이 표 한 장을 착공 협의 때 감독관·감리와 맞춰 두면 기성 분쟁이 줄어듭니다. 아래를 펼치면 품목별 판정과 근거가 나옵니다.</p>
+        <details>
+          <summary>품목별 판정표 펼치기 (14개 품목 · 근거 포함)</summary>
+          <table class="bmk-table">
+            <colgroup><col style="width:27%"><col style="width:22%"><col style="width:33%"><col style="width:18%"></colgroup>
+            <thead><tr><th>품목</th><th>정산 비목</th><th>근거</th><th>산안비</th></tr></thead>
+            <tbody>
+              <tr><td>TMA · 작업보호차량</td><td>건진법 안전관리비 §60①4 / 공사비(설계내역서 TMA 사용료)</td><td>교통관리지침 5.2 · 감사원</td><td class="n">불가</td></tr>
+              <tr><td>PLCS · 점멸화살표 · 전광판</td><td>건진법 안전관리비 / 공사비</td><td>안전관리 업무수행지침 별표7 4호</td><td class="n">불가</td></tr>
+              <tr><td>라바콘 · PE드럼 · 점멸등</td><td>건진법 안전관리비</td><td>별표7 4호 · 고용부 회시</td><td class="n">불가</td></tr>
+              <tr><td>공사안내표지판 · 주의/규제표지</td><td>건진법 안전관리비</td><td>별표7 4호</td><td class="n">불가</td></tr>
+              <tr><td>안전펜스 · PE펜스(도로 경계)</td><td>건진법 안전관리비</td><td>별표7 4호</td><td class="n">불가</td></tr>
+              <tr><td>신호수(공사장 밖 교통정리)</td><td>건진법 안전관리비 §60①4</td><td>시행규칙 §60①4 · 고용부 회시</td><td class="n">불가</td></tr>
+              <tr><td>사인카(작업차량 경고등)</td><td>공사비 / 건진법 안전관리비</td><td>교통관리지침 5.2.6</td><td class="n">불가</td></tr>
+              <tr><td>야간 조명(벌룬·투광)</td><td>공사비(야간작업)</td><td>안전시설 아님</td><td class="n">불가</td></tr>
+              <tr><td>장비유도원·신호자(현장 안)</td><td>산업안전보건관리비 §7①1다목</td><td>고시 · 회시(전담 시)</td><td class="y">가능</td></tr>
+              <tr><td>보호구(안전모·조끼·안전화)</td><td>산업안전보건관리비 §7①3호</td><td>고시</td><td class="y">가능</td></tr>
+              <tr><td>TBM · 안전보건교육</td><td>산업안전보건관리비 §7①5호</td><td>고시</td><td class="y">가능</td></tr>
+              <tr><td>안전난간·추락방호망(현장 안)</td><td>산업안전보건관리비 §7①2호</td><td>고시</td><td class="y">가능</td></tr>
+              <tr><td>Check List · 배치도 · 신고서</td><td>공사비(용역)</td><td>도로교통법 §69</td><td class="n">불가</td></tr>
+              <tr><td>도로점용허가 · 원상회복</td><td>공사비</td><td>도로법</td><td class="n">불가</td></tr>
+            </tbody>
+          </table>
+          <p class="bmk-foot">판정 순서 — ① 원가계산서에 어느 비목으로 계상됐나 → ② 지키는 대상이 <b>근로자</b>인가 <b>통행 차량</b>인가 → ③ 실적(일지·사진·인원)으로 남는가. 셋 중 하나라도 어긋나면 산안비가 아니라 건진법 안전관리비 또는 공사비로 보냅니다.</p>
+        </details>
+        <div class="bmk-2j">📑 <b>비목별 2장 분리 발행</b> — ① 건진법 §60①4 통행안전관리대책(TMA·PLCS·라바콘·표지판·외부 신호수) ② 산업안전보건관리비(현장 안 보호구·장비유도원·TBM). 한 장에 섞으면 감리단 정산에서 반려됩니다.<br>🚧 <b>2026년 소규모 점용공사도 작업보호차량 완충시설(TMA) 부착</b> — 지침 유예(2025.12.31)가 끝나 적용으로 읽힙니다. 발주청별 재유예 여부만 확인하세요.</div>
+        <p class="bmk-foot">※ 근거: 고용노동부 고시 제2025-11호 · 건설기술진흥법 시행규칙 §60①4 · 「건설공사 안전관리 업무수행지침」 별표7 4호 · 「도로 공사장 교통관리지침(2024.6)」. TMA의 산안비 명시 회시는 없어 건진법·공사비로 봅니다(관할 노동지청 확인 권장).</p>
+      </div>
+
       <div class="pcv-head">
         <span class="eyebrow">경찰서 제출용 표준 차단 배치도</span>
         <h2>도로 구분 · 작업 형태만 고르면 배치도가 바로 그려집니다</h2>
@@ -2802,7 +2981,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <li><b>작업구간</b></li>
               <li><b>작업종점</b></li>
             </ul>
-            <p class="dbm-n">※ 고속도로는 <b>위성 위치도(K지점) + 선형 배치도</b> 2단 구조로 보여 드립니다. K지점(이정)을 적어 주시면 실제 제출용 도면에 그대로 표기하고, 웹 그림은 표준 예시·수치 가림 상태입니다. 현장 맞춤 원본은 무료로 그려 드립니다.</p>
+            <p class="dbm-n">※ <b>고속도로 · 국도 일반 · 왕복 2차로 교행</b> 배치도는 <b>위성 위치도(K지점) + 선형 배치도</b> 2단 구조로 보여 드립니다. 위성 위치도에 진입 예고(500·300·100m)·테이퍼·TMA 작업구간·대기선·해제 지점을 포인트로 찍고, K지점(이정)을 적어 주시면 실제 제출용 도면에 그대로 표기합니다. 웹 그림은 표준 예시·수치 가림 상태이며 현장 맞춤 원본은 무료로 그려 드립니다.</p>
           </div>
           <div class="dbc" id="dbpControls" aria-label="배치도 실시간 컨트롤">
             <div class="dbc-head">
@@ -3322,7 +3501,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   var LBL_OPEN = "▴ 닫기";
   var MAX_QTY = 20;
   var mode = "day";
-  var state = { supply: 0, vat: 0, total: 0 };
+  var state = { supply: 0, vat: 0, total: 0, net: 0, gross: 0 };
 
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode]"));
   var items = Array.prototype.slice.call(document.querySelectorAll(".qc-item"));
@@ -3336,6 +3515,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   var sanbiEl = document.getElementById("qcSanbi");
   var sanbiClear = document.getElementById("qcSanbiClear");
   var sanbiQuick = document.getElementById("qcSanbiQuick");
+  var netEl = document.getElementById("qcNet");
+  var netClear = document.getElementById("qcNetClear");
+  var netQuick = document.querySelector('.qc-sanbi-quick[data-quick="net"]');
+  var netBox = document.getElementById("qcNetBox");
+  var grossBox = document.getElementById("qcGrossBox");
   var modeTag = document.getElementById("qcModeTag");
   var outBox = document.getElementById("qcOut");
   var supplyLbl = document.getElementById("qcSupplyLbl");
@@ -3350,23 +3534,38 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   }
   function won(n) { return comma(n) + "원"; }
 
-  /* 💰 현장 산안비(안전관리비) 총액 직접 입력 */
+  /* 💰 정산 금액 입력 — ① 계상액(VAT 별도) ② 지급 총액(VAT 포함)
+     예전에는 '예산(총액)(VAT 포함)' 한 칸뿐이라, 공무팀이 원가계산서의 계상액(VAT 별도)을
+     그대로 넣으면 공급가액을 ÷1.1 로 역산해 9.09%를 조용히 잃었습니다. 두 칸으로 분리했습니다. */
   function digitsOf(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, "").slice(0, 12); }
   function sanbiTotal() { return parseInt(digitsOf(sanbiEl ? sanbiEl.value : ""), 10) || 0; }
+  function netTotal() { return parseInt(digitsOf(netEl ? netEl.value : ""), 10) || 0; }
   function setSanbi(n) {
     if (!sanbiEl) { return; }
     var v = parseInt(n, 10) || 0;
     sanbiEl.value = v > 0 ? comma(v) : "";
+    if (v > 0 && netEl) { netEl.value = ""; }
+    render();
+  }
+  function setNet(n) {
+    if (!netEl) { return; }
+    var v = parseInt(n, 10) || 0;
+    netEl.value = v > 0 ? comma(v) : "";
+    if (v > 0 && sanbiEl) { sanbiEl.value = ""; }
     render();
   }
   function syncSanbi() {
-    var on = sanbiTotal() > 0;
-    if (sanbiClear) { sanbiClear.hidden = !on; }
+    var net = netTotal(), gross = sanbiTotal();
+    var on = net > 0 || gross > 0;
+    if (sanbiClear) { sanbiClear.hidden = !(gross > 0); }
+    if (netClear) { netClear.hidden = !(net > 0); }
+    if (netBox) { netBox.classList.toggle("is-on", net > 0); }
+    if (grossBox) { grossBox.classList.toggle("is-on", gross > 0); }
     if (modeTag) { modeTag.classList.toggle("is-on", on); }
     if (outBox) { outBox.classList.toggle("is-sanbi", on); }
-    if (supplyLbl) { supplyLbl.innerHTML = on ? '공급가액 <em>(총액 ÷ 1.1)</em>' : '공급가액 <em>(VAT 별도)</em>'; }
-    if (vatLbl) { vatLbl.innerHTML = on ? '부가세 <em>(10% 역산)</em>' : '부가세 <em>(10%)</em>'; }
-    if (totalLbl) { totalLbl.innerHTML = on ? '예산 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'; }
+    if (supplyLbl) { supplyLbl.innerHTML = net > 0 ? '공급가액 <em>(계상액 그대로 · VAT 별도)</em>' : (gross > 0 ? '공급가액 <em>(총액 ÷ 1.1)</em>' : '공급가액 <em>(VAT 별도)</em>'); }
+    if (vatLbl) { vatLbl.innerHTML = on ? '부가세 <em>(10%)</em>' : '부가세 <em>(10%)</em>'; }
+    if (totalLbl) { totalLbl.innerHTML = net > 0 ? '지급 총액 <em>(VAT 포함)</em>' : (gross > 0 ? '예산 총액 <em>(VAT 포함)</em>' : '합계 <em>(VAT 포함)</em>'); }
   }
   function intAttr(el, name, def) {
     var v = parseInt(el.getAttribute(name), 10);
@@ -3459,11 +3658,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       if (!off) { supply += unit * q * days; }
     });
 
-    /* 산안비 총액을 입력했으면 그 금액(부가세 포함) 기준으로 공급가액·부가세를 역산 */
+    /* 정산 금액(계상액 VAT 별도 / 지급 총액 VAT 포함)이 있으면 그 기준으로 계산 */
     var sb = sanbiTotal();
+    var net = netTotal();
     var vat;
     var total;
-    if (sb > 0) {
+    if (net > 0) {
+      supply = net;
+      vat = Math.round(net * 0.1);
+      total = supply + vat;
+    } else if (sb > 0) {
       total = sb;
       supply = Math.round(sb / 1.1);
       vat = total - supply;
@@ -3476,6 +3680,14 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     state.vat = vat;
     state.total = total;
     state.sanbi = sb;
+    state.net = net;
+    state.gross = sb;
+
+    if (modeTag) {
+      modeTag.textContent = net > 0
+        ? "💰 계상액 " + won(net) + "(VAT 별도) 기준 → 공급가액 " + won(supply) + " + 부가세 " + won(vat) + " = " + won(total) + "(VAT 포함)"
+        : "🔎 예산 총액 " + won(sb) + "(VAT 포함) 기준 → 공급가액 " + won(supply) + " + 부가세 " + won(vat);
+    }
 
     if (supplyEl) { supplyEl.textContent = won(supply); }
     if (vatEl) { vatEl.textContent = won(vat); }
@@ -3487,8 +3699,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   function quoteText() {
     var days = getDays();
     var sb = sanbiTotal();
+    var net = netTotal();
+    if (net > 0) {
+      return "계상액 " + won(net) + "(VAT 별도) 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + " = " + won(state.total) + "(VAT 포함)";
+    }
     if (sb > 0) {
-      return "예산(총액) " + won(sb) + " 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat) + "(VAT 포함)";
+      return "예산 총액 " + won(sb) + "(VAT 포함) 기준 · 공급가액 " + won(state.supply) + " + 부가세 " + won(state.vat);
     }
     var parts = [];
     items.forEach(function (it) {
@@ -3576,51 +3792,58 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     });
   }
 
-  /* 💰 산안비 총액 입력 · 빠른 입력 · 지우기 */
-  if (sanbiEl) {
-    sanbiEl.addEventListener("input", function () {
-      var pos = sanbiEl.selectionStart;
-      var before = String(sanbiEl.value).slice(0, pos == null ? 0 : pos).replace(/[^0-9]/g, "").length;
-      var d = digitsOf(sanbiEl.value);
-      var out = d ? comma(d) : "";
-      sanbiEl.value = out;
-      if (sanbiEl.setSelectionRange) {
-        var idx = 0;
-        var seen = 0;
-        if (before > 0) {
-          for (var i = 0; i < out.length; i++) {
-            var ch = out.charAt(i);
-            if (ch >= "0" && ch <= "9") {
-              seen++;
-              if (seen === before) { idx = i + 1; break; }
-            }
+  /* 💰 정산 금액 입력 · 빠른 입력 · 지우기 (계상액 ↔ 지급 총액은 하나만) */
+  function formatMoney(el) {
+    var pos = el.selectionStart;
+    var before = String(el.value).slice(0, pos == null ? 0 : pos).replace(/[^0-9]/g, "").length;
+    var d = digitsOf(el.value);
+    var out = d ? comma(d) : "";
+    el.value = out;
+    if (el.setSelectionRange) {
+      var idx = 0, seen = 0;
+      if (before > 0) {
+        for (var i = 0; i < out.length; i++) {
+          var ch = out.charAt(i);
+          if (ch >= "0" && ch <= "9") {
+            seen++;
+            if (seen === before) { idx = i + 1; break; }
           }
-          if (seen < before) { idx = out.length; }
         }
-        try { sanbiEl.setSelectionRange(idx, idx); } catch (e) {}
+        if (seen < before) { idx = out.length; }
       }
+      try { el.setSelectionRange(idx, idx); } catch (e) {}
+    }
+  }
+  function bindMoney(el, other, clearBtn, setFn) {
+    if (!el) { return; }
+    el.addEventListener("input", function () {
+      formatMoney(el);
+      if (other && parseInt(digitsOf(el.value), 10) > 0) { other.value = ""; }
       hint("");
       render();
     });
-    sanbiEl.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); sanbiEl.blur(); }
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); el.blur(); }
     });
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        setFn(0);
+        hint("금액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
+      });
+    }
   }
-  if (sanbiClear) {
-    sanbiClear.addEventListener("click", function () {
-      setSanbi(0);
-      hint("예산 총액을 비웠습니다. 장비·인력 수량 계산으로 돌아갑니다.", true);
-    });
-  }
-  if (sanbiQuick) {
-    Array.prototype.forEach.call(sanbiQuick.querySelectorAll("[data-amt]"), function (b) {
+  bindMoney(netEl, sanbiEl, netClear, setNet);
+  bindMoney(sanbiEl, netEl, sanbiClear, setSanbi);
+  [[netQuick, setNet, "계상액"], [sanbiQuick, setSanbi, "지급 총액"]].forEach(function (pair) {
+    var box = pair[0], fn = pair[1], nm = pair[2];
+    if (!box) { return; }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-amt]"), function (b) {
       b.addEventListener("click", function () {
-        setSanbi(parseInt(b.getAttribute("data-amt"), 10) || 0);
-        hint("예산(총액) " + won(sanbiTotal()) + " 기준으로 역산했습니다.", true);
-        if (sanbiEl) { try { sanbiEl.focus({ preventScroll: true }); } catch (e) {} }
+        fn(parseInt(b.getAttribute("data-amt"), 10) || 0);
+        hint(nm + " " + won(netTotal() || sanbiTotal()) + " 기준으로 계산했습니다.", true);
       });
     });
-  }
+  });
 
   render();
 })();
@@ -3967,6 +4190,92 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 })();
 </script>
 <script>
+/* ===================== 🧾 정산 비목 3분류 판정 (건진법 안전관리비 / 산안비 / 공사비) =====================
+   도로차단·TMA·라바콘·공사장 밖 신호수는 산안비가 아니라 건진법 §60①4 통행안전관리대책(안전관리비)
+   또는 공사비로 갑니다. 산안비는 '현장 안 근로자 보호' 항목만. 고른 비목에 맞춰 견적서·안내가 바뀝니다. */
+(function () {
+  "use strict";
+  var DATA = {
+    safety: {
+      label: "건진법 안전관리비",
+      tag: "시행규칙 §60①4 통행안전관리대책",
+      head: "공사장 밖 도로의 통행안전 — 이 현장은 여기로 넣습니다",
+      ok: ["TMA · 작업보호차량", "PLCS · 점멸유도", "라바콘 · 표지판 · PE드럼", "사인카(작업차량 경고등)", "공사장 밖 통제 신호수"],
+      no: [],
+      warn: "",
+      tip: "정산은 금액보다 실적입니다 — 작업확인서·배치일지·사진·인원으로 확인받습니다(시행규칙 §60④). 원가계산서에 안전관리비로 계상돼 있어야 인정됩니다.",
+      quote: "건설기술진흥법 시행규칙 §60①4 (공사장 주변 통행안전관리대책)"
+    },
+    sanan: {
+      label: "산업안전보건관리비",
+      tag: "고시 제2025-11호 §7①",
+      head: "현장 안 근로자 보호 항목만 — 도로 통행용 장비는 넣으면 감액됩니다",
+      ok: ["장비유도원·신호자(현장 안·전담)", "보호구(안전모·조끼·안전화)", "TBM · 안전보건교육", "안전난간 · 추락방호망"],
+      no: ["TMA · PLCS · 사인카", "라바콘 · PE드럼 · 공사안내표지판", "공사장 밖 신호수(교통정리)"],
+      warn: "이 현장 장비는 산안비가 아닙니다. 통행안전관리대책으로 2장 분리 발행하세요 — 라바콘·PE드럼·신호수는 감사에서 실제 환수된 항목입니다.",
+      tip: "계상액은 VAT 별도입니다(세금계산서는 110% 발행). 별지1호 사용내역서는 원청 작성·비치, 6개월마다 1회 확인.",
+      quote: "고용노동부 고시 제2025-11호 §7① (현장 안 근로자 보호)"
+    },
+    direct: {
+      label: "직접공사비(공사비)",
+      tag: "교통안전시설공 · 설계내역서",
+      head: "공사 물량으로 기성에 넣는 방식 — 수량×단가가 맞아야 합니다",
+      ok: ["TMA 사용료(설계내역서 반영)", "PLCS · 사인카", "라바콘 · 표지판 · 안전펜스", "신호수(도급)"],
+      no: [],
+      warn: "",
+      tip: "설계내역서·단가산출서와 수량·단가가 일치해야 합니다. 같은 비용을 안전관리비와 중복 계상하면 기성에서 공제됩니다.",
+      quote: "교통안전시설공 · 설계내역서 반영"
+    }
+  };
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#bimokChips .dh-chip"));
+  var out = document.getElementById("bimokOut");
+  var badge = document.getElementById("bimokBadge");
+  var key = "safety";
+  function qty(n) {
+    var el = document.querySelector('.qc-item[data-name="' + n + '"] [data-qty]');
+    return el ? (parseInt(String(el.textContent).replace(/[^0-9]/g, ""), 10) || 0) : 0;
+  }
+  function paint(k, quiet) {
+    key = DATA[k] ? k : "safety";
+    var d = DATA[key];
+    chips.forEach(function (b) {
+      var on = b.getAttribute("data-bimok") === key;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var roadN = qty("TMA1") + qty("TMA2") + qty("TMA3") + qty("PLCS") + qty("신호수");
+    var extra = (key === "sanan" && roadN > 0)
+      ? '<div class="bo-warn">⚠ 계산기에 담긴 TMA·PLCS·신호수 ' + roadN + '건은 산안비로 정산되지 않습니다. 통행안전관리대책(건진법)으로 2장 분리 발행하세요.</div>'
+      : (d.warn ? '<div class="bo-warn">⚠ ' + d.warn + '</div>' : "");
+    var html = '<div class="bo-head">' + d.label + ' <span class="bo-tag">' + d.tag + '</span></div>' +
+      '<div>' + d.head + '</div>' +
+      '<ul class="bo-list">' +
+        d.ok.map(function (t) { return '<li><span class="bo-ok">✓</span> ' + t + '</li>'; }).join("") +
+        d.no.map(function (t) { return '<li><span class="bo-no">✕</span> ' + t + ' — 산안비 불가</li>'; }).join("") +
+      '</ul>' + extra +
+      '<div class="bo-tip">' + d.tip + '</div>';
+    if (out) { out.innerHTML = html; }
+    if (badge) {
+      badge.innerHTML = '<div class="bo-head">정산 비목 : ' + d.label + ' <span class="bo-tag">' + d.tag + '</span></div>' + extra;
+    }
+  }
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      paint(b.getAttribute("data-bimok"));
+      document.dispatchEvent(new CustomEvent("bimok:change", { detail: { key: key } }));
+    });
+  });
+  window.__BIMOK = {
+    key: function () { return key; },
+    data: function () { return DATA[key]; },
+    label: function () { return DATA[key].label; },
+    quote: function () { return DATA[key].quote; },
+    paint: paint
+  };
+  paint("safety", true);
+})();
+</script>
+<script>
 /* ===================== 결재용 예상 견적서 (A4 인쇄 / PDF 저장) =====================
    위 초간단 접수 폼(현장 주소 · 희망 날짜)과 접히는 직접 견적 계산기(.qc-item),
    공무팀 서류 도우미의 도로 구분 · 작업 형태를 그대로 받아 A4 견적서를 만듭니다.
@@ -4011,11 +4320,21 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var night = b && b.getAttribute("data-mode") === "night";
     return { key: night ? "night" : "day", label: night ? "야간" : "주간" };
   }
-  /* 💰 계산기에 입력된 현장 산안비(안전관리비) 총액 (부가세 포함) */
-  function sanbiTotal() {
-    var el = $("qcSanbi");
-    var d = el ? String(el.value || "").replace(/[^0-9]/g, "") : "";
-    return parseInt(d, 10) || 0;
+  /* 💰 정산 금액 — ① 계상액(VAT 별도) ② 지급 총액(VAT 포함)을 구분해 읽는다.
+     (예전 '총액 ÷ 1.1' 역산은 계상액을 넣으면 9.09%를 잃는 버그였음) */
+  function digitsOf(v) { return String(v || "").replace(/[^0-9]/g, ""); }
+  function budget() {
+    var net = parseInt(digitsOf(val("qcNet")), 10) || 0;
+    var gross = parseInt(digitsOf(val("qcSanbi")), 10) || 0;
+    if (net > 0) {
+      var vat = Math.round(net * 0.1);
+      return { mode: "net", net: net, supply: net, vat: vat, total: net + vat };
+    }
+    if (gross > 0) {
+      var sp = Math.round(gross / 1.1);
+      return { mode: "gross", net: sp, supply: sp, vat: gross - sp, total: gross };
+    }
+    return { mode: null, net: 0, supply: 0, vat: 0, total: 0 };
   }
   function calcDays() {
     var d = parseInt(val("qcDays"), 10);
@@ -4076,11 +4395,14 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   }
 
   function summaryText() {
-    var sb = sanbiTotal();
-    if (sb > 0) {
-      var sbSupply = Math.round(sb / 1.1);
-      return "예산(총액) " + money(sb) + "원 기준 → 공급가액 " + money(sbSupply) +
-             "원 + 부가세 " + money(sb - sbSupply) + "원 (VAT 포함)";
+    var b = budget();
+    if (b.mode === "net") {
+      return "계상액 " + money(b.net) + "원(VAT 별도) → 공급가액 " + money(b.supply) +
+             "원 + 부가세 " + money(b.vat) + "원 = " + money(b.total) + "원(VAT 포함)";
+    }
+    if (b.mode === "gross") {
+      return "지급 총액 " + money(b.total) + "원(VAT 포함) → 공급가액 " + money(b.supply) +
+             "원 + 부가세 " + money(b.vat) + "원";
     }
     var c = calcRows();
     if (!c.rows.length) {
@@ -4099,48 +4421,91 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (el) { el.textContent = summaryText(); }
   }
 
-  function buildSheet() {
+  /* 품목 표기 — '일식 1줄' 대신 수량·단가 산출 근거가 드러나는 품목명 */
+  var ITEM_NAME = { "TMA1": "TMA1 작업보호차량", "TMA2": "TMA2 작업보호차량", "TMA3": "TMA3 작업보호차량", "PLCS": "PLCS 유도차", "신호수": "신호수(도로안전통제원)", "야간 벌룬": "야간 벌룬 조명" };
+  var ITEM_SPEC = { "TMA1": "충돌 60km/h급", "TMA2": "충돌 80km/h급", "TMA3": "충돌 100km/h급", "PLCS": "점멸유도", "신호수": "안전모·조끼·신호봉", "야간 벌룬": "작업조명" };
+  function stdRows(mode) {
+    var out = [];
+    [["TMA3", "대", 1], ["PLCS", "대", 1], ["신호수", "명", 2]].forEach(function (p) {
+      var it = document.querySelector('.qc-item[data-name="' + p[0] + '"]');
+      var unit = it ? (parseInt(it.getAttribute(mode.key === "night" ? "data-night" : "data-day"), 10) || 0) : 0;
+      out.push({ name: p[0], unitLabel: p[1], qty: p[2], unitPrice: unit, spec: mode.label + " · 표준 구성" });
+    });
+    return out;
+  }
+  var ITEM_ORDER = { "TMA1": 1, "TMA2": 2, "TMA3": 3, "PLCS": 4, "신호수": 5, "야간 벌룬": 6 };
+  function itemRows() {
     var c = calcRows();
+    var rows = c.rows.length ? c.rows : stdRows(c.mode);
+    rows.sort(function (a, b) { return (ITEM_ORDER[a.name] || 9) - (ITEM_ORDER[b.name] || 9); });
+    return { rows: rows, days: c.days, mode: c.mode };
+  }
+  function includedRows() {
+    var S = window.__DBP_SIGNS;
+    var signN = S ? Math.max(3, S.count()) : 3;
+    var road = (function () {
+      var el = document.querySelector("#dhRoadGroup .dh-chip.is-on");
+      return el ? el.getAttribute("data-road") : "nat";
+    })();
+    var coneN = road === "hw" ? 50 : (road === "urban" ? 25 : 35);
+    return [
+      { name: "안전표지판 (공사중·차선감소·제한속도)", spec: "1200×2400 · D900", spec2: "표준 배치", qty: signN },
+      { name: "라바콘 도류화·경계", spec: "400×750", spec2: "테이퍼 " + (road === "hw" ? "20" : "15") + "m 이내", qty: coneN }
+    ];
+  }
+
+  function buildSheet() {
+    var c = itemRows();
     var days = c.days;
-    var sb = sanbiTotal();
-    var supply = 0;
+    var b = budget();
+    var rows = c.rows;
+    var inc = includedRows();
+    var listSum = 0;
     var body = "";
     var negoNames = [];
 
-    if (sb > 0) {
-      /* 산안비 총액 기준: 품목 1줄로 “현장 안전관리비 예산 기준” 일식 견적 */
-      supply = Math.round(sb / 1.1);
-      body = "<tr>" +
-        '<td class="name" colspan="2">도로안전통제 및 교통안전시설물 운영 일식 <span class="qs-sm">(예산(총액) 기준 역산)</span></td>' +
-        "<td>1</td><td>" + days + "</td>" +
-        '<td class="num">' + money(supply) + "</td>" +
-        '<td class="num">' + money(supply) + "</td>" +
+    rows.forEach(function (r) {
+      var amount = r.unitPrice * r.qty * days;
+      listSum += amount;
+      if (!r.unitPrice) { negoNames.push((ITEM_NAME[r.name] || r.name) + " " + r.qty + r.unitLabel); }
+      body += "<tr>" +
+        '<td class="name">' + esc(ITEM_NAME[r.name] || r.name) + "</td>" +
+        "<td>" + esc((ITEM_SPEC[r.name] ? ITEM_SPEC[r.name] + " · " : "") + (r.spec || "")) + "</td>" +
+        "<td>" + r.qty + "</td>" +
+        "<td>" + days + "</td>" +
+        '<td class="num">' + (r.unitPrice ? money(r.unitPrice) : "별도 협의") + "</td>" +
+        '<td class="num">' + (r.unitPrice ? money(amount) : "별도 협의") + "</td>" +
         "</tr>";
-    } else {
-      c.rows.forEach(function (r) {
-        var amount = r.unitPrice * r.qty * days;
-        supply += amount;
-        if (!r.unitPrice) { negoNames.push(r.name + " " + r.qty + r.unitLabel); }
-        body += "<tr>" +
-          '<td class="name">' + esc(r.name) + " " + r.qty + esc(r.unitLabel) + "</td>" +
-          "<td>" + esc(r.spec) + "</td>" +
-          "<td>" + r.qty + "</td>" +
-          "<td>" + days + "</td>" +
-          '<td class="num">' + (r.unitPrice ? money(r.unitPrice) : "별도 협의") + "</td>" +
-          '<td class="num">' + (r.unitPrice ? money(amount) : "별도 협의") + "</td>" +
-          "</tr>";
-      });
-      if (!c.rows.length) {
-        body = '<tr><td class="name" colspan="6" style="text-align:center;color:#777;font-weight:700">' +
-          "아직 선택한 장비가 없습니다. 위 「직접 견적 계산기」에서 장비와 수량을 고르면 이 표에 자동으로 들어갑니다.</td></tr>";
-      }
-    }
+    });
+    /* 수량 근거만 남기는 포함 품목(라바콘·표지판) — 단가표상 '별도 협의'라 금액은 포함 처리 */
+    inc.forEach(function (r) {
+      body += "<tr>" +
+        '<td class="name">' + esc(r.name) + ' <span class="qs-sm">' + esc(r.spec) + "</span></td>" +
+        "<td>" + esc(r.spec2 || "표준 배치") + "</td>" +
+        "<td>" + r.qty + "</td><td>—</td>" +
+        '<td class="num">포함</td><td class="num">포함</td></tr>';
+    });
 
-    var vat, grand;
-    if (sb > 0) {
-      vat = sb - supply;
-      grand = sb;
+    var supply, vat, grand, adjust = 0, surplus = 0;
+    if (b.mode) {
+      supply = b.supply;
+      vat = b.vat;
+      grand = b.total;
+      adjust = supply - listSum;
+      /* 예산이 내역보다 20% 넘게 크면 억지로 금액을 부풀리지 않는다.
+         (남은 금액은 미사용으로 두고, 연장·추가 구간은 협의 후 반영) */
+      if (adjust > listSum * 0.2) {
+        surplus = adjust;
+        adjust = 0;
+        supply = listSum;
+        vat = Math.round(supply * 0.1);
+        grand = supply + vat;
+      } else if (adjust !== 0) {
+        body += '<tr class="is-nego"><td class="name">' + (adjust > 0 ? "추가 투입 · 연장 구간 (협의)" : "정산 금액 맞춤 감액 조정 (협의)") + '</td><td>—</td><td>1</td><td>—</td>' +
+          '<td class="num">—</td><td class="num">' + (adjust > 0 ? "+" : "") + money(adjust) + "</td></tr>";
+      }
     } else {
+      supply = listSum;
       vat = Math.round(supply * 0.1);
       grand = supply + vat;
     }
@@ -4151,6 +4516,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var road = chipLabel("#dhRoadGroup", "미정");
     var typeName = typeLabel() || "미정";
     var timeText = val("dhTime") || c.mode.label + " 작업(협의)";
+    var BM = window.__BIMOK;
+    var bimokLabel = BM ? BM.label() : "미선택";
+    var bimokQuote = BM ? BM.quote() : "";
 
     var h = [];
     h.push('<div class="qs-head">');
@@ -4173,11 +4541,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     h.push("<tr><th>작업일정</th><td>" + esc(schedLabel()) + "</td><th>작업일수</th><td>" + days + "일</td></tr>");
     h.push("<tr><th>작업시간</th><td>" + esc(timeText) + "</td><th>도로구분</th><td>" + esc(road) + "</td></tr>");
     h.push('<tr><th>작업형태</th><td colspan="3">' + esc(typeName) + "</td></tr>");
+    h.push('<tr><th>정산 비목</th><td colspan="3"><b>' + esc(bimokLabel) + "</b> — " + esc(bimokQuote) + "</td></tr>");
     h.push("</table>");
 
-    h.push('<p class="qs-sec">■ 품목별 산출내역 ' + (sb > 0
-      ? '<span>(예산(총액) ' + money(sb) + "원 기준 · VAT 포함)</span>"
-      : '<span>(1일 기준 단가 × 수량 × 작업일수 ' + days + "일)</span>") + "</p>");
+    h.push('<p class="qs-sec">■ 품목별 산출내역 ' + ((b.mode && !surplus)
+      ? "<span>(1일 단가 × 수량 × 작업일수 " + days + "일 · " + (b.mode === "net" ? "계상액 " + money(b.net) + "원(VAT 별도)" : "지급 총액 " + money(b.total) + "원(VAT 포함)") + " 기준)</span>"
+      : "<span>(1일 단가 × 수량 × 작업일수 " + days + "일)</span>") + "</p>");
     h.push('<table class="qs-items">');
     h.push('<colgroup><col style="width:31%"><col style="width:13%"><col style="width:9%"><col style="width:9%"><col style="width:19%"><col style="width:19%"></colgroup>');
     h.push("<thead><tr><th>품목</th><th>규격</th><th>수량</th><th>일수</th><th>단가(원)</th><th>금액(원)</th></tr></thead>");
@@ -4193,8 +4562,22 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
     h.push('<div class="qs-notes">');
     h.push("  <p>※ 부가세 10% 별도 산정 후 합산한 금액입니다. (공급가액 + 부가가치세 = 총 합계금액)</p>");
-    if (sb > 0) {
-      h.push("  <p>※ 예산(총액) " + money(sb) + "원(VAT 포함)을 기준으로 공급가액(총액 ÷ 1.1)과 부가세를 역산한 금액입니다.</p>");
+    if (surplus > 0) {
+      h.push('  <p><b>※ 이 견적의 공급가액은 ' + money(supply) + "원(VAT 별도)입니다. 계상액 중 사용분만 청구하며, 세금계산서는 사용분의 110%(" + money(grand) + "원, VAT 포함)로 발행합니다.</b></p>");
+    } else if (b.mode === "net") {
+      h.push('  <p><b>※ 계상액 ' + money(b.net) + "원은 부가세 별도 금액입니다. 세금계산서는 " + money(b.net) + " + 부가세 " + money(b.vat) + " = " + money(b.total) + "원(VAT 포함)으로 발행해야 전액 정산됩니다.</b></p>");
+    } else if (b.mode === "gross") {
+      h.push("  <p>※ 지급 총액 " + money(b.total) + "원(VAT 포함)에서 공급가액(총액 ÷ 1.1)과 부가세를 역산했습니다.</p>");
+    }
+    h.push("  <p>※ 정산 비목: <b>" + esc(bimokLabel) + "</b> — " + esc(bimokQuote) + ". 비목이 다른 품목은 견적서를 <b>2장으로 분리 발행</b>합니다 — 한 장에 섞으면 감리단 정산에서 반려됩니다.</p>");
+    if (adjust !== 0) {
+      h.push("  <p>※ 마지막 행은 정산 금액에 맞추기 위한 조정입니다. 세부 내역은 현장 확인 후 확정합니다.</p>");
+    }
+    if (surplus > 0) {
+      h.push("  <p>※ 입력한 " + (b.mode === "net" ? "계상액 " + money(b.net) + "원(VAT 별도)" : "지급 총액 " + money(b.total) + "원(VAT 포함)") + " 중 " + money(surplus) + "원은 이 내역에 반영하지 않았습니다(미사용). 추가 구간·연장 투입은 협의 후 반영합니다.</p>");
+    }
+    if (BM && BM.key() === "sanan") {
+      h.push('  <p style="color:#b91c1c;font-weight:800">※ 라바콘·PE드럼·공사안내표지판·공사장 밖 신호수·TMA는 산안비 사용 불가(고용노동부 회시)입니다. 이 품목은 통행안전관리대책(건진법 §60①4) 견적으로 분리하세요.</p>');
     }
     if (negoNames.length) {
       h.push("  <p>※ 별도 협의 항목(금액 미포함): " + esc(negoNames.join(", ")) + "</p>");
@@ -4202,9 +4585,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     h.push('  <p class="key">· 본 견적번호로 카카오톡 채널 접수 시 주 · 야간 및 당일 긴급 대체 차량 우선 배차를 지원합니다.</p>');
     h.push("  <p>· 본 문서는 자동 산출된 예상 견적서이며, 최종 계약 금액 및 배차는 현장 여건 · 구간 길이 · 야간 연장 여부에 따라 상담 후 확정됩니다(세금계산서 아님).</p>");
     h.push("  <p>· 견적 유효기간: 견적일로부터 14일.</p>");
-    h.push("  <p>· 포함 사항: 신청 장비 · 인력 투입, 현장 안전관리, 작업 전 · 중 · 후 사진대지 제공.</p>");
+    h.push("  <p>· 포함 사항: 신청 장비 · 인력 투입, 라바콘·표지판 도류화, 현장 안전관리, 작업 전 · 중 · 후 사진대지 제공.</p>");
     h.push("  <p>· 제외 및 별도 협의: 안전펜스 · 특수표지판 설치, 지정 시간 초과 대기 및 우천 · 돌발 연장 작업.</p>");
-    h.push("  <p>※ 산업안전보건관리비 · 공사비 정산 인정 여부는 발주처 및 감리단 · 관할 노동지청 기준을 최종 확인하시기 바랍니다.</p>");
+    h.push("  <p>※ 최종 정산 인정 여부는 발주처 및 감리단 · 관할 노동지청 기준으로 확인하시기 바랍니다.</p>");
     h.push("</div>");
 
     h.push('<div class="qs-foot">');
@@ -4232,7 +4615,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     if (scrollBox) { scrollBox.scrollTop = 0; }
-    if (!calcRows().rows.length && sanbiTotal() <= 0) {
+    if (!calcRows().rows.length && !budget().mode) {
       toast("장비를 아직 고르지 않아 기본 견적서로 열었습니다. 「🧮 직접 견적 계산기 열기」에서 수량을 고르면 금액이 자동으로 채워집니다.");
     }
     var desktop = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
@@ -4726,6 +5109,220 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       '</g>';
   }
 
+  /* ===================== 🛰️ 상단 위성 위치도 (고속도로 · 국도 일반 · 교행 공통) =====================
+     도공 승인본 2단 구조의 상단부. 실제 위성영상이 아니라 승인 양식 예시(시안)이며,
+     K지점·이정 수치는 ■ 가림하고 워터마크를 겹쳐 캡처 도용을 막는다.
+     주요 포인트(진입 예고 · 테이퍼 · TMA/작업구간 · 대기선 · 해제)를 지도 위 마커로 찍는다. */
+  var MAPH2 = 430;
+  function mapPanelById(idp, opt) {
+    var W = 1200, MH = opt.h || MAPH2;
+    var seed = 20261202;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    var MX0 = 20, MY0 = 56, MX1 = W - 20, MY1 = MH - 24;
+    var o = [];
+    function P(s2) { o.push(s2); }
+    var RT = opt.route;
+    function bez(t) {
+      var u = 1 - t;
+      return [u * u * u * RT[0][0] + 3 * u * u * t * RT[1][0] + 3 * u * t * t * RT[2][0] + t * t * t * RT[3][0],
+              u * u * u * RT[0][1] + 3 * u * u * t * RT[1][1] + 3 * u * t * t * RT[2][1] + t * t * t * RT[3][1]];
+    }
+    function tw(txt) {
+      var w = 0;
+      for (var i2 = 0; i2 < txt.length; i2++) {
+        var c = txt.charAt(i2);
+        w += /[가-힣]/.test(c) ? 10.6 : (/[A-Z0-9:]/.test(c) ? 6.8 : 5.4);
+      }
+      return w;
+    }
+    function chip(cx, cy, txt, tone) {
+      var w = tw(txt) + 18;
+      var bg = tone === "b" ? "#dbeafe" : "#fde047";
+      var st = tone === "b" ? "#1d4ed8" : "#a16207";
+      var fc = tone === "b" ? "#0f2a63" : "#3f2d10";
+      P('<rect x="' + fx(cx) + '" y="' + fx(cy) + '" width="' + fx(w) + '" height="21" rx="3.5" fill="' + bg + '" stroke="' + st + '" stroke-width="1.2"/>');
+      P('<text x="' + fx(cx + 9) + '" y="' + fx(cy + 14.6) + '" font-size="10.2" font-weight="900" fill="' + fc + '" letter-spacing="-.2">' + esc(txt) + '</text>');
+      return w;
+    }
+    function callout(px, py, cx, cy, txt, tone) {
+      var w = tw(txt) + 18;
+      var line = tone === "b" ? "#1d4ed8" : "#e11d48";
+      P('<line x1="' + fx(px) + '" y1="' + fx(py) + '" x2="' + fx(cx + w) + '" y2="' + fx(cy + 10.5) + '" stroke="' + line + '" stroke-width="1.3"/>');
+      P('<circle cx="' + fx(px) + '" cy="' + fx(py) + '" r="3.4" fill="' + line + '" stroke="#ffffff" stroke-width="1"/>');
+      P('<rect x="' + fx(px - 7) + '" y="' + fx(py - 7) + '" width="14" height="14" rx="2" fill="#fff7d6" stroke="' + (tone === "b" ? "#1d4ed8" : "#a16207") + '" stroke-width="1.2"/>');
+      P('<path d="M' + fx(px - 3.4) + ' ' + fx(py + 4) + ' h6.8 M' + fx(px) + ' ' + fx(py - 4) + ' v8" stroke="' + (tone === "b" ? "#1d4ed8" : "#a16207") + '" stroke-width="1.6"/>');
+      chip(cx, cy, txt, tone);
+    }
+    function wm(y0, y1) {
+      var out = [], stepX = 318, stepY = 60, ang = -20, row = 0;
+      for (var wy = y0; wy < y1; wy += stepY) {
+        var off = (row % 2) ? stepX / 2 : 0;
+        for (var wx = -40 + off; wx < W + 80; wx += stepX) {
+          out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="12" font-weight="900" ' +
+            'fill="#0f172a" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".48" stroke-width=".5" letter-spacing=".3">' +
+            '전국도로차단서비스 · 시안용(무단출력금지) · 010-4189-0001</text></g>');
+        }
+        row += 1;
+      }
+      return out.join("");
+    }
+
+    P('<defs><clipPath id="' + idp + 'MapClip"><rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" rx="6"/></clipPath>' +
+      '<linearGradient id="' + idp + 'MapBg" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#365230"/><stop offset=".45" stop-color="#486940"/><stop offset="1" stop-color="#647f49"/></linearGradient></defs>');
+    /* 머리글 */
+    P('<text x="24" y="34" font-size="13" font-weight="900" fill="#0f172a">' + esc(opt.title || "① 현장 위성 위치도 · K지점(이정) 표기") + '</text>');
+    P('<text x="' + (W - 24) + '" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">※ 실제 원본은 현장 주소 기반 K지점 위성배치도로 무료 제작</text>');
+    /* 지도 배경 */
+    P('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="url(#' + idp + 'MapBg)" rx="6"/>');
+    P('<g clip-path="url(#' + idp + 'MapClip)">');
+    var pal = ["#3c5a34", "#476641", "#54764a", "#5f8050", "#33502c", "#6d8c58", "#7b9760", "#8b8a66", "#b3a87e", "#96a473"];
+    for (var i = 0; i < 160; i++) {
+      var bw = 24 + rnd() * 98, bh = 16 + rnd() * 58;
+      var bx = MX0 - 40 + rnd() * (MX1 - MX0 + 60), by = MY0 - 30 + rnd() * (MY1 - MY0 + 40);
+      P('<rect x="' + fx(bx) + '" y="' + fx(by) + '" width="' + fx(bw) + '" height="' + fx(bh) + '" fill="' + pal[Math.floor(rnd() * pal.length)] + '" opacity="' + (0.3 + rnd() * 0.4).toFixed(2) + '"/>');
+    }
+    /* 하천 · 마을 */
+    P('<path d="M' + MX0 + ' ' + fx(MY0 + 150) + ' C ' + fx(MX0 + 240) + ' ' + fx(MY0 + 120) + ', ' + fx(MX0 + 430) + ' ' + fx(MY0 + 205) + ', ' + fx(MX0 + 640) + ' ' + fx(MY0 + 140) + ' S ' + MX1 + ' ' + fx(MY0 + 70) + ', ' + MX1 + ' ' + fx(MY0 + 40) + '" fill="none" stroke="#5b83a6" stroke-width="7" opacity=".5"/>');
+    var vil = [[170, 300], [320, 130], [700, 330], [890, 150], [560, 300], [1010, 240], [420, 250]];
+    vil.forEach(function (v) {
+      for (var k = 0; k < 8; k++) {
+        P('<rect x="' + fx(v[0] + (rnd() - 0.5) * 92) + '" y="' + fx(v[1] + (rnd() - 0.5) * 58) + '" width="' + fx(5 + rnd() * 7) + '" height="' + fx(4 + rnd() * 5) + '" fill="#e9edf0" opacity=".85" rx="1"/>');
+      }
+    });
+    /* 본선 */
+    var d = "M" + fx(bez(0)[0]) + " " + fx(bez(0)[1]);
+    for (var tt = 0.04; tt <= 1.001; tt += 0.04) { var qq = bez(tt); d += " L" + fx(qq[0]) + " " + fx(qq[1]); }
+    P('<path d="' + d + '" fill="none" stroke="#2b3626" stroke-width="' + (opt.w1 || 30) + '" opacity=".32"/>');
+    P('<path d="' + d + '" fill="none" stroke="#ddc793" stroke-width="' + (opt.w2 || 23) + '"/>');
+    P('<path d="' + d + '" fill="none" stroke="#f7f0da" stroke-width="2.6" stroke-dasharray="15 12"/>');
+    /* 나들목(IC) — 고속도로만 */
+    if (opt.ic) {
+      var ic = bez(0.9);
+      P('<path d="M' + fx(ic[0]) + ' ' + fx(ic[1]) + ' C ' + fx(ic[0] - 54) + ' ' + fx(ic[1] - 26) + ', ' + fx(ic[0] - 40) + ' ' + fx(ic[1] - 86) + ', ' + fx(ic[0] + 46) + ' ' + fx(ic[1] - 96) + '" fill="none" stroke="#ddc793" stroke-width="14"/>');
+      P('<rect x="' + fx(ic[0] - 44) + '" y="' + fx(ic[1] - 104) + '" width="30" height="19" rx="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>');
+      P('<text x="' + fx(ic[0] - 29) + '" y="' + fx(ic[1] - 90) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">IC</text>');
+    }
+    /* 지명 */
+    (opt.places || []).forEach(function (pl) {
+      P('<text x="' + fx(pl[1]) + '" y="' + fx(pl[2]) + '" font-size="' + (pl[3] || 10.5) + '" font-weight="900" fill="#ffffff" stroke="#1f3d22" stroke-width="2.6" paint-order="stroke" letter-spacing="-.2">' + esc(pl[0]) + '</text>');
+    });
+    /* 포인트 마커 (진입 예고 · 테이퍼 · TMA/작업구간 · 대기선 · 해제)
+       칩을 먼저 배치하고, 선·핀 → 칩 순서로 그려 핀이 글자를 가리지 않게 한다. */
+    var mk = [];
+    (opt.markers || []).forEach(function (m) {
+      var pt = bez(m.t), w = tw(m.text) + 18;
+      var cx = pt[0] + m.dx, cy = pt[1] + m.dy;
+      if (cx < MX0 + 6) { cx = MX0 + 6; }
+      if (cx + w > MX1 - 6) { cx = MX1 - 6 - w; }
+      if (cy < MY0 + 4) { cy = MY0 + 4; }
+      if (cy > MY1 - 26) { cy = MY1 - 26; }
+      mk.push({ px: pt[0], py: pt[1], cx: cx, cy: cy, w: w, m: m });
+    });
+    mk.forEach(function (k) {
+      var line = k.m.tone === "b" ? "#1d4ed8" : "#e11d48";
+      P('<line x1="' + fx(k.px) + '" y1="' + fx(k.py) + '" x2="' + fx(k.cx + k.w) + '" y2="' + fx(k.cy + 10.5) + '" stroke="' + line + '" stroke-width="1.3"/>');
+      P('<circle cx="' + fx(k.px) + '" cy="' + fx(k.py) + '" r="3.4" fill="' + line + '" stroke="#ffffff" stroke-width="1"/>');
+      P('<rect x="' + fx(k.px - 7) + '" y="' + fx(k.py - 7) + '" width="14" height="14" rx="2" fill="#fff7d6" stroke="' + (k.m.tone === "b" ? "#1d4ed8" : "#a16207") + '" stroke-width="1.2"/>');
+      P('<path d="M' + fx(k.px - 3.4) + ' ' + fx(k.py + 4) + ' h6.8 M' + fx(k.px) + ' ' + fx(k.py - 4) + ' v8" stroke="' + (k.m.tone === "b" ? "#1d4ed8" : "#a16207") + '" stroke-width="1.6"/>');
+    });
+    mk.forEach(function (k) { chip(k.cx, k.cy, k.m.text, k.m.tone); });
+    /* 구간 안내판 (고속도로 육교 표지) */
+    if (opt.placard) {
+      var wg = bez(opt.placard.t);
+      P('<rect x="' + fx(wg[0] + opt.placard.dx) + '" y="' + fx(wg[1] + opt.placard.dy) + '" width="146" height="34" rx="4" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>');
+      P('<text x="' + fx(wg[0] + opt.placard.dx + 6) + '" y="' + fx(wg[1] + opt.placard.dy + 16) + '" font-size="10.2" font-weight="900" fill="#ffffff">' + esc(opt.placard.l1) + '</text>');
+      P('<text x="' + fx(wg[0] + opt.placard.dx + 6) + '" y="' + fx(wg[1] + opt.placard.dy + 28) + '" font-size="10.2" font-weight="900" fill="#ffffff">' + esc(opt.placard.l2) + '</text>');
+    }
+    P('</g>');
+    /* 투입현황 박스 */
+    var box = opt.box || { sub: "", lines: [] };
+    var boxH = 62 + box.lines.length * 18;
+    P('<rect x="' + (W - 372) + '" y="62" width="348" height="' + boxH + '" rx="6" fill="#ffffff" fill-opacity=".94" stroke="#64748b" stroke-width="1.2"/>');
+    P('<text x="' + (W - 356) + '" y="84" font-size="12.5" font-weight="900" fill="#0f172a">교통차단 시설물 투입현황</text>');
+    P('<text x="' + (W - 356) + '" y="101" font-size="10" font-weight="700" fill="#475569">' + esc(box.sub || "") + '</text>');
+    box.lines.forEach(function (ln, ix) {
+      P('<text x="' + (W - 356) + '" y="' + (121 + ix * 18) + '" font-size="10.5" font-weight="800" fill="#111827">' + esc(ln) + '</text>');
+    });
+    /* 테두리 · 시인성 완화 · 워터마크 */
+    P('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="#ffffff" opacity=".1" rx="6"/>');
+    P('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="none" stroke="#94a3b8" stroke-width="1.2" rx="6"/>');
+    P(wm(70, MH - 20));
+    P('<text x="24" y="' + (MH - 7) + '" font-size="9.6" font-weight="700" fill="#475569">' + esc(opt.foot || "※ 위성 위치도는 승인 양식 예시(시안)이며 실제 지형 · 이정과 다릅니다. 현장 주소를 주시면 K지점 위성배치도 원본을 무료로 그려 드립니다.") + '</text>');
+    return o.join("");
+  }
+
+  /* 도로·교행별 위성 위치도 설정 */
+  function mapCfg(kind) {
+    var S = window.__DBP_SIGNS;
+    var signN = S ? S.count() : 0;
+    var tmaN = eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3");
+    var plcsN = eqQty("PLCS");
+    var sigN = eqQty("신호수");
+    var m1 = kmRaw() ? kmRaw().replace(/[0-9]/g, "■") : "■■.■k";
+    if (kind === "hw") {
+      return {
+        h: MAPH2, ic: true, w1: 30, w2: 23,
+        title: "① 현장 위성 위치도 · K지점(이정) 표기",
+        route: [[1098, 394], [880, 300], [610, 200], [232, 96]],
+        places: [["○○마을", 300, 118], ["△△리", 140, 286], ["□□마을", 772, 322], ["◎◎육교", 940, 300], ["○○천", 600, 292], ["△△방면", 1046, 156]],
+        markers: [
+          { t: 0.06, dx: -250, dy: -14, text: "1.5km VMS " + m1 },
+          { t: 0.27, dx: -246, dy: 26, text: "2차로 PLCS " + m1 },
+          { t: 0.40, dx: -236, dy: 46, text: "2차로 테이퍼 " + m1 },
+          { t: 0.55, dx: -226, dy: 62, text: "작업보호차량 TMA3" },
+          { t: 0.95, dx: 26, dy: -40, text: "작업종점 " + m1 }
+        ],
+        placard: { t: 0.70, dx: -150, dy: -52, l1: "○○육교 △△방면", l2: "2차로 작업" },
+        box: {
+          sub: "(○○선 △△방면 2차로 차단)",
+          lines: ["TMA3 : " + (tmaN || 1) + "대", "PLCS : " + (plcsN ? "2차로 " + plcsN + "대" : "미투입"), "신호수 : " + (sigN || 2) + "명"]
+        }
+      };
+    }
+    if (kind === "cross") {
+      return {
+        h: MAPH2, w1: 22, w2: 17,
+        title: "① 교행 구간 위성 위치도 · A/B방향 예고",
+        route: [[1086, 356], [880, 336], [500, 248], [168, 182]],
+        places: [["○○마을", 320, 118], ["△△리", 160, 300], ["□□마을", 780, 340], ["◎◎삼거리", 950, 300], ["○○천", 620, 300], ["△△방면", 1050, 170]],
+        markers: [
+          { t: 0.05, dx: -152, dy: -32, text: "A방향 예고 500·300·100m" },
+          { t: 0.28, dx: -198, dy: 34, text: "A 대기선 · 통제 신호수" },
+          { t: 0.50, dx: -118, dy: -46, text: "교행 구간 · 양방향 교대" },
+          { t: 0.68, dx: -152, dy: 40, text: "B 대기선 · 통제 신호수", tone: "b" },
+          { t: 0.90, dx: -172, dy: -30, text: "B방향 예고 500·300·100m", tone: "b" }
+        ],
+        box: {
+          sub: "(국도 ○○호선 · 왕복 2차로 A/B 교대 통행)",
+          lines: ["통제 신호수 : 2명", "TMA : " + (tmaN || 1) + "대", "굴절교량점검차 : 1대", "안내표지 : A·B 각 3개소"]
+        },
+        foot: "※ 교행 구간 위성 위치도는 승인 양식 예시(시안)입니다. A·B방향 예고와 대기선 위치는 현장 주소·시거 기준으로 원본에 표기합니다."
+      };
+    }
+    return {
+      h: MAPH2, w1: 26, w2: 20,
+      title: "① 현장 위성 위치도 · 국도 이정(K지점)",
+      route: [[1086, 352], [900, 330], [520, 236], [176, 148]],
+      places: [["○○마을", 300, 120], ["△△리", 150, 292], ["□□마을", 762, 330], ["◎◎교차로", 930, 300], ["○○천", 600, 292], ["△△방면", 1046, 160]],
+      markers: [
+        { t: 0.05, dx: -232, dy: -16, text: "500m 예고 " + m1 },
+        { t: 0.19, dx: -220, dy: 28, text: "300m 예고 " + m1 },
+        { t: 0.31, dx: -208, dy: -26, text: "100m 예고 " + m1 },
+        { t: 0.44, dx: -196, dy: 34, text: "라바콘 테이퍼" },
+        { t: 0.58, dx: -184, dy: -34, text: "TMA 작업보호 " + (tmaN || 1) + "대" },
+        { t: 0.72, dx: -172, dy: 30, text: "작업구간 (실공사구간)" },
+        { t: 0.93, dx: -150, dy: -26, text: "해제 지점 " + m1 }
+      ],
+      box: {
+        sub: "(국도 ○○호선 △△방면 1차로 차단)",
+        lines: ["TMA : " + (tmaN || 1) + "대", "신호수 : " + (sigN || 2) + "명", "라바콘 : 35개", "안내표지 : " + (signN || 3) + "개"]
+      },
+      foot: "※ 위성 위치도는 승인 양식 예시(시안)이며 실제 지형 · 이정과 다릅니다. 현장 주소를 주시면 국도 K지점 위성배치도 원본을 무료로 그려 드립니다."
+    };
+  }
+
   function crossDiagram(pfx) {
     var W = 1200, RX0 = 40, RX1 = 1160, CX = W / 2;
     var TOP = 254, LH = 96, BOT = TOP + LH * 2;        /* 254 · 350 · 446 */
@@ -5001,13 +5598,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<rect x="40" y="' + banY + '" width="' + (W - 80) + '" height="34" rx="8" fill="#0f2744"/>');
     P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 시안용(무단출력금지) · 010-4189-0001</text>');
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 표준 차단 배치도">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + MAPH2) + '" width="' + W + '" height="' + (H + MAPH2) + '" role="img" aria-label="왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 표준 차단 배치도 · 위성 위치도 시안">' +
       '<defs>' +
       '<pattern id="' + pfx + 'Hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="9" height="9" fill="#fff1f2"/><line x1="0" y1="0" x2="0" y2="9" stroke="#fecdd3" stroke-width="4.6"/></pattern>' +
       '<linearGradient id="' + pfx + 'Veh" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>' +
-      '</defs>' + g.join("") + '</svg>';
+      '</defs>' +
+      '<g id="' + pfx + 'MapWrap">' + mapPanelById(pfx, mapCfg("cross")) + '</g>' +
+      '<g transform="translate(0,' + MAPH2 + ')">' + g.join("") + '</g>' +
+      '</svg>';
   }
 
   /* ---------------- SVG 생성 (경찰서 제출용 실무 도면 스타일) ---------------- */
@@ -5612,114 +6212,18 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     /* ---------- 상단 : 위성 위치도 시안 (도공 승인본 2단 구조) ----------
        상단 = K지점 위성 위치도, 하단 = 선형 차량 배치도. 실제 위성영상이 아닌 시안이며,
        K지점·이정 수치는 ■ 가림 처리하고 워터마크를 겹쳐 캐프처 도용을 막는다. */
-    function mapPanel() {
-      var o = [], MH = MAPH, seed = 20261202;
-      function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-      var MX0 = 20, MY0 = 56, MX1 = W - 20, MY1 = MH - 24;
-      function bez(t) {
-        var p0 = [1098, 394], p1 = [880, 300], p2 = [610, 200], p3 = [232, 96];
-        var u = 1 - t;
-        return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
-                u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]];
-      }
-      o.push('<defs><clipPath id="' + idp + 'MapClip"><rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" rx="6"/></clipPath>' +
-        '<linearGradient id="' + idp + 'MapBg" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0" stop-color="#365230"/><stop offset=".45" stop-color="#486940"/><stop offset="1" stop-color="#647f49"/></linearGradient></defs>');
-      /* 머리글 */
-      o.push('<text x="24" y="34" font-size="13" font-weight="900" fill="#0f172a">① 현장 위성 위치도 · K지점(이정) 표기</text>');
-      o.push('<text x="' + (W - 24) + '" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">※ 실제 원본은 현장 주소 기반 K지점 위성배치도로 무료 제작</text>');
-      /* 지도 배경 */
-      o.push('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="url(#' + idp + 'MapBg)" rx="6"/>');
-      o.push('<g clip-path="url(#' + idp + 'MapClip)">');
-      var pal = ["#3c5a34", "#476641", "#54764a", "#5f8050", "#33502c", "#6d8c58", "#7b9760", "#8b8a66", "#b3a87e", "#96a473"];
-      for (var i = 0; i < 160; i++) {
-        var bw = 24 + rnd() * 98, bh = 16 + rnd() * 58;
-        var bx = MX0 - 40 + rnd() * (MX1 - MX0 + 60), by = MY0 - 30 + rnd() * (MY1 - MY0 + 40);
-        o.push('<rect x="' + fx(bx) + '" y="' + fx(by) + '" width="' + fx(bw) + '" height="' + fx(bh) + '" fill="' + pal[Math.floor(rnd() * pal.length)] + '" opacity="' + (0.3 + rnd() * 0.4).toFixed(2) + '"/>');
-      }
-      /* 하천 · 마을 */
-      o.push('<path d="M' + MX0 + ' ' + fx(MY0 + 150) + ' C ' + fx(MX0 + 240) + ' ' + fx(MY0 + 120) + ', ' + fx(MX0 + 430) + ' ' + fx(MY0 + 205) + ', ' + fx(MX0 + 640) + ' ' + fx(MY0 + 140) + ' S ' + MX1 + ' ' + fx(MY0 + 70) + ', ' + MX1 + ' ' + fx(MY0 + 40) + '" fill="none" stroke="#5b83a6" stroke-width="7" opacity=".5"/>');
-      var vil = [[170, 300], [320, 130], [700, 330], [890, 150], [560, 300], [1010, 240], [420, 250]];
-      vil.forEach(function (v) {
-        for (var k = 0; k < 8; k++) {
-          o.push('<rect x="' + fx(v[0] + (rnd() - 0.5) * 92) + '" y="' + fx(v[1] + (rnd() - 0.5) * 58) + '" width="' + fx(5 + rnd() * 7) + '" height="' + fx(4 + rnd() * 5) + '" fill="#e9edf0" opacity=".85" rx="1"/>');
-        }
-      });
-      /* 고속도로 본선 */
-      var d = "M" + fx(bez(0)[0]) + " " + fx(bez(0)[1]);
-      for (var tt = 0.04; tt <= 1.001; tt += 0.04) { var qq = bez(tt); d += " L" + fx(qq[0]) + " " + fx(qq[1]); }
-      o.push('<path d="' + d + '" fill="none" stroke="#2b3626" stroke-width="30" opacity=".32"/>');
-      o.push('<path d="' + d + '" fill="none" stroke="#ddc793" stroke-width="23"/>');
-      o.push('<path d="' + d + '" fill="none" stroke="#f7f0da" stroke-width="2.6" stroke-dasharray="15 12"/>');
-      /* 나들목(IC) 연결로 */
-      var ic = bez(0.9);
-      o.push('<path d="M' + fx(ic[0]) + ' ' + fx(ic[1]) + ' C ' + fx(ic[0] - 54) + ' ' + fx(ic[1] - 26) + ', ' + fx(ic[0] - 40) + ' ' + fx(ic[1] - 86) + ', ' + fx(ic[0] + 46) + ' ' + fx(ic[1] - 96) + '" fill="none" stroke="#ddc793" stroke-width="14"/>');
-      o.push('<rect x="' + fx(ic[0] - 44) + '" y="' + fx(ic[1] - 104) + '" width="30" height="19" rx="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>');
-      o.push('<text x="' + fx(ic[0] - 29) + '" y="' + fx(ic[1] - 90) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">IC</text>');
-      /* 지명 */
-      function pName(x, y, txt, size) {
-        o.push('<text x="' + fx(x) + '" y="' + fx(y) + '" font-size="' + (size || 10.5) + '" font-weight="900" fill="#ffffff" stroke="#1f3d22" stroke-width="2.6" paint-order="stroke" letter-spacing="-.2">' + esc(txt) + '</text>');
-      }
-      pName(300, 118, "○○마을"); pName(140, 286, "△△리"); pName(772, 322, "□□마을"); pName(940, 300, "◎◎육교"); pName(600, 292, "○○천"); pName(1046, 156, "△△방면");
-      /* K지점 마커 + 콜아웃 */
-      function tw(txt) {
-        var w = 0;
-        for (var i2 = 0; i2 < txt.length; i2++) {
-          var c = txt.charAt(i2);
-          w += /[가-힣]/.test(c) ? 10.6 : (/[A-Z0-9:]/.test(c) ? 6.8 : 5.4);
-        }
-        return w;
-      }
-      function chip(cx, cy, txt) {
-        var w = tw(txt) + 18;
-        o.push('<rect x="' + fx(cx) + '" y="' + fx(cy) + '" width="' + fx(w) + '" height="21" rx="3.5" fill="#fde047" stroke="#a16207" stroke-width="1.2"/>');
-        o.push('<text x="' + fx(cx + 9) + '" y="' + fx(cy + 14.6) + '" font-size="10.2" font-weight="900" fill="#3f2d10" letter-spacing="-.2">' + esc(txt) + '</text>');
-        return w;
-      }
-      function callout(px, py, cx, cy, txt) {
-        var w = tw(txt) + 18;
-        o.push('<line x1="' + fx(px) + '" y1="' + fx(py) + '" x2="' + fx(cx + w) + '" y2="' + fx(cy + 10.5) + '" stroke="#e11d48" stroke-width="1.3"/>');
-        o.push('<circle cx="' + fx(px) + '" cy="' + fx(py) + '" r="3.4" fill="#e11d48" stroke="#ffffff" stroke-width="1"/>');
-        o.push('<rect x="' + fx(px - 7) + '" y="' + fx(py - 7) + '" width="14" height="14" rx="2" fill="#fff7d6" stroke="#a16207" stroke-width="1.2"/>');
-        o.push('<path d="M' + fx(px - 3.4) + ' ' + fx(py + 4) + ' h6.8 M' + fx(px) + ' ' + fx(py - 4) + ' v8" stroke="#a16207" stroke-width="1.6"/>');
-        chip(cx, cy, txt);
-      }
-      var m1 = bez(0.06), m2 = bez(0.27), m3 = bez(0.4), m4 = bez(0.55);
-      callout(m1[0], m1[1], m1[0] - 250, m1[1] - 14, "1.5km VMS ■■.■k");
-      callout(m2[0], m2[1], m2[0] - 246, m2[1] + 26, "2차로 PLCS ■■.■k");
-      callout(m3[0], m3[1], m3[0] - 236, m3[1] + 46, "2차로 테이퍼 ■■.■k");
-      callout(m4[0], m4[1], m4[0] - 226, m4[1] + 62, "작업보호차량 TMA3");
-      var wg = bez(0.7);
-      o.push('<rect x="' + fx(wg[0] - 150) + '" y="' + fx(wg[1] - 52) + '" width="146" height="34" rx="4" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>');
-      o.push('<text x="' + fx(wg[0] - 144) + '" y="' + fx(wg[1] - 36) + '" font-size="10.2" font-weight="900" fill="#ffffff">○○육교 △△방면</text>');
-      o.push('<text x="' + fx(wg[0] - 144) + '" y="' + fx(wg[1] - 24) + '" font-size="10.2" font-weight="900" fill="#ffffff">2차로 작업</text>');
-      var wg2 = bez(0.95);
-      callout(wg2[0], wg2[1], wg2[0] + 26, wg2[1] - 40, "작업종점 ■■.■k");
-      o.push('</g>');
-      /* 투입현황 박스 */
-      o.push('<rect x="' + (W - 372) + '" y="62" width="348" height="112" rx="6" fill="#ffffff" fill-opacity=".94" stroke="#64748b" stroke-width="1.2"/>');
-      o.push('<text x="' + (W - 356) + '" y="84" font-size="12.5" font-weight="900" fill="#0f172a">교통차단 시설물 투입현황</text>');
-      o.push('<text x="' + (W - 356) + '" y="101" font-size="10" font-weight="700" fill="#475569">(○○선 △△방면 2차로 차단)</text>');
-      o.push('<text x="' + (W - 356) + '" y="121" font-size="10.5" font-weight="800" fill="#111827">씨인카 : 3대</text>');
-      o.push('<text x="' + (W - 356) + '" y="139" font-size="10.5" font-weight="800" fill="#111827">TMA3 : 1대</text>');
-      o.push('<text x="' + (W - 356) + '" y="157" font-size="10.5" font-weight="800" fill="#111827">PLCS : 2차로 1대</text>');
-      /* 지도 테두리 · 시인성 완화 · 워터마크 */
-      o.push('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="#ffffff" opacity=".1" rx="6"/>');
-      o.push('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="none" stroke="#94a3b8" stroke-width="1.2" rx="6"/>');
-      o.push(watermarkLayer(70, MH - 20));
-      o.push('<text x="24" y="' + (MH - 7) + '" font-size="9.6" font-weight="700" fill="#475569">※ 위성 위치도는 승인 양식 예시(시안)이며 실제 지형 · 이정과 다릅니다. 현장 주소를 주시면 K지점 위성배치도 원본을 무료로 그려 드립니다.</text>');
-      return o.join("");
-    }
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + (road === "hw" ? MAPH : 0)) + '" width="' + W + '" height="' + (H + (road === "hw" ? MAPH : 0)) + '" role="img" aria-label="표준 차단 배치도' + (road === "hw" ? " · 위성 위치도 시안" : "") + '">' +
+
+    var withMap = (road === "hw" || road === "nat");
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + (withMap ? MAPH2 : 0)) + '" width="' + W + '" height="' + (H + (withMap ? MAPH2 : 0)) + '" role="img" aria-label="표준 차단 배치도' + (withMap ? " · 위성 위치도 시안" : "") + '">' +
       '<defs>' +
       '<pattern id="' + idp + 'Cushion" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="8" height="8" fill="#dc2626"/><rect width="4" height="8" fill="#facc15"/></pattern>' +
       '<linearGradient id="' + idp + 'Veh" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient>' +
       '</defs>' +
-      (road === "hw" ? '<g id="' + idp + 'MapWrap">' + mapPanel() + '</g>' : '') +
-      '<g transform="translate(0,' + (road === "hw" ? MAPH : 0) + ')">' + g.join("") + '</g>' +
+      (withMap ? '<g id="' + idp + 'MapWrap">' + mapPanelById(idp, mapCfg(road)) + '</g>' : '') +
+      '<g transform="translate(0,' + (withMap ? MAPH2 : 0) + ')">' + g.join("") + '</g>' +
       '</svg>';
   }
 
