@@ -1197,7 +1197,7 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 .hc-more a:hover{text-decoration:underline}
 .hc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:959px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hc-card{display:flex;flex-direction:column;border-radius:11px;overflow:hidden;background:rgba(15,23,42,.86);border:1px solid rgba(148,163,184,.18);cursor:pointer;text-align:left;padding:0;transition:transform .16s,border-color .16s}
+.hc-card{display:flex;flex-direction:column;border-radius:11px;overflow:hidden;background:rgba(15,23,42,.86);border:1px solid rgba(148,163,184,.18);cursor:pointer;text-align:left;padding:0;transition:transform .16s,border-color .16s;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 .hc-card:hover{transform:translateY(-2px);border-color:#ffcf3a}
 .hc-card img{width:100%;height:92px;object-fit:cover;display:block}
 .hc-meta{padding:8px 9px}
@@ -1368,7 +1368,7 @@ body.qsheet-open{overflow:hidden}
 #docs-helper .dhcheck-lead,#docs-helper .pfr-lead,#docs-helper .dhc-lede,
 #docs-helper .dhcheck-cols .dhcheck-info{display:none!important}
 @media(max-width:900px){#docs-helper .dh-wrap{gap:10px}}
-@media print{.qsheet,.qsheet-open #hs .qcalc.is-sheet{display:none!important}}
+@media print{.qsheet-open #hs .qcalc.is-sheet{display:none!important}}
 /* 비목 판정표 — 저장(인쇄/PDF)할 때는 흰 종이에 표만 */
 @media print{
   body.bmk-print-mode>*{display:none!important}
@@ -2090,6 +2090,9 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
     box-shadow:0 20px 34px -32px rgba(0,0,0,.95);
   }
   .pcv-bar-in{display:flex;align-items:center;gap:16px;max-width:var(--maxw);margin:0 auto;padding:9px 32px}
+  /* PC 배치도 : 배치도 창(모달)이 열려도 '← 메인으로 돌아가기' 바가 가려지지 않게 위로 올린다 */
+  body.pcv-active.pcv-dbp.modal-open .pcv-bar{position:fixed;top:0;left:0;right:0;z-index:352}
+  body.pcv-active.pcv-dbp.modal-open #dbpModal{padding-top:60px}
   .pcv-back{
     display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:10px;
     border:1px solid rgba(255,210,30,.36);background:rgba(255,210,30,.09);color:#ffe27a;
@@ -2506,7 +2509,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       </div>
       </div>
 
-      <section class="qcalc" aria-label="직접 견적 계산기">
+      <section class="qcalc" id="qcalc" aria-label="직접 견적 계산기">
         <div class="pcv-head">
           <span class="eyebrow">견적 계산기</span>
           <h2>3초면 대략 예산이 나옵니다</h2>
@@ -4058,7 +4061,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (modeTag) {
       modeTag.textContent = net > 0
         ? "💰 계상액 " + won(net) + "(VAT 별도) 기준 → 공급가액 " + won(supply) + " + 부가세 " + won(vat) + " = " + won(total) + "(VAT 포함)"
-        : "🔎 예산 총액 " + won(sb) + "(VAT 포함) 기준 → 공급가액 " + won(supply) + " + 부가세 " + won(vat);
+        : (sb > 0
+          ? "🔎 예산 총액 " + won(sb) + "(VAT 포함) 기준 → 공급가액 " + won(supply) + " + 부가세 " + won(vat)
+          : "🧮 장비 · 인력 수량 × 단가로 계산했습니다 (VAT 포함) · 예산을 넣으면 그 금액에 맞춰 역산합니다");
     }
 
     if (supplyEl) { supplyEl.textContent = won(supply); }
@@ -8152,6 +8157,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (titleEl) { titleEl.textContent = VIEWS[cur].title; }
     document.title = cur === "home" ? baseTitle : (VIEWS[cur].title + " | 전국 도로차단 서비스");
     if (pc()) { expand(cur); }
+    /* 배치도 창을 벗어나면(다른 메뉴·뒤로가기) 떠 있던 배치도 모달을 함께 닫는다 */
+    if (cur !== "dbp" && window.__DBP_CLOSE) { window.__DBP_CLOSE(); }
   }
 
   function toTop() {
@@ -8174,6 +8181,15 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
   /* 다른 스크립트(배치도 · 서류 도우미 버튼)에서 호출 : PC면 전용 창 전환 후 true */
   window.pcvGo = function (view) { return go(view); };
+
+  /* PC 배치도 창 : 배치도는 풀스크린 팝업이 곧 전용 창이라, 팝업이 닫히면(X · 닫기 · ESC · 바깥 클릭)
+     빈 전용 창에 남지 않고 메인으로 돌아간다. */
+  var dbpModalEl = document.getElementById("dbpModal");
+  if (dbpModalEl && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (dbpModalEl.hidden && pc() && cur === "dbp") { go("home"); }
+    }).observe(dbpModalEl, { attributes: true, attributeFilter: ["hidden"] });
+  }
 
   /* 계산기 '상담 메모에 넣기' → PC에서는 메인 배차 신청 폼으로 데려다 줍니다 */
   window.pcvRevealForm = function () {
@@ -8269,6 +8285,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var b = (t && t.closest) ? t.closest("[data-cta-form]") : null;
     if (!b) { return; }
     e.preventDefault();
+    /* 서류 도우미 창(모바일 전체화면)이 열려 있으면 먼저 닫고 상담 폼으로 이동 */
+    if (window.__DOCS_CLOSE) { window.__DOCS_CLOSE(); }
     revealForm();
   });
 })();
@@ -8826,12 +8844,32 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var cat = c.querySelector(".case-cat");
     var tit = c.querySelector("h3");
     if (!img || !tit) { continue; }
-    html += '<button type="button" class="hc-card" data-view="cases" aria-label="' + tit.textContent.replace(/"/g, "") + ' 보기">' +
+    html += '<a class="hc-card" href="#cases" data-view="cases" aria-label="' + tit.textContent.replace(/"/g, "") + ' 보기">' +
       '<img src="' + img.getAttribute("src") + '" alt="' + (img.getAttribute("alt") || "").replace(/"/g, "") + '" loading="lazy">' +
       '<div class="hc-meta"><em>' + (cat ? cat.textContent : "시공 사례") + '</em><b>' + tit.textContent + '</b></div>' +
-      '</button>';
+      '</a>';
   }
   grid.innerHTML = html;
+})();
+</script>
+
+<script>
+/* ===================== #docs-helper 해시로 들어오면 서류 도우미 창을 바로 연다 =====================
+   free.html(카톡 공유용 랜딩)이 https://chadan.co.kr/#docs-helper 로 보내는데, 해시만으로는
+   창이 열리지 않고 섹션으로 이동만 했음. 로드 후 한 번만 모달을 열어 준다. */
+(function () {
+  if (location.hash !== "#docs-helper") { return; }
+  function tryOpen() {
+    if (typeof window.__DOCS_OPEN !== "function") { return false; }
+    window.__DOCS_OPEN();
+    return true;
+  }
+  if (tryOpen()) { return; }
+  var n = 0;
+  var t = setInterval(function () {
+    if (tryOpen() || ++n > 30) { clearInterval(t); }
+  }, 100);
+  window.addEventListener("load", function () { if (tryOpen()) { clearInterval(t); } });
 })();
 </script>
 </body>

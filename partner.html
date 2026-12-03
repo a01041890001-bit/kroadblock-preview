@@ -428,6 +428,20 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 (function () {
   "use strict";
   var BASE = "https://chadan.co.kr/";
+  /* 서버(Apps Script)가 옛 Netlify 주소로 내려보내도 화면·복사·시트 기록 모두 chadan.co.kr 로 맞춘다.
+     · kroadblock.netlify.app 링크로 들어온 고객은 추천 코드가 기록되지 않아 5% 귀속이 안 됐음 */
+  function canonicalRef(raw, code) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) { return BASE + "?ref=" + encodeURIComponent(code || ""); }
+    try {
+      var u = new URL(s, BASE);
+      if (/(^|\.)netlify\.app$/i.test(u.hostname)) {
+        var q = u.search || ("?ref=" + encodeURIComponent(code || ""));
+        return BASE + q + (u.hash || "");
+      }
+    } catch (e) {}
+    return s;
+  }
   function $(id) { return document.getElementById(id); }
   function val(id) { var el = $(id); return el ? String(el.value || "").replace(/\s+/g, " ").trim() : ""; }
 
@@ -548,7 +562,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
           return;
         }
 
-        var url = res.referralUrl || (BASE + "?ref=" + encodeURIComponent(res.code || name));
+        var url = canonicalRef(res.referralUrl, res.code || name);
         if (spLink) { spLink.value = url; }
         if (spResult) { spResult.hidden = false; }
 
