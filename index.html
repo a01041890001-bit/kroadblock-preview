@@ -1197,6 +1197,42 @@ body{word-break:keep-all}
 .dbc-chip-sm{min-height:34px;padding:6px 4px;font-size:11px;line-height:1.32;word-break:keep-all}
 .dbc-chip-cross{display:inline-flex;align-items:center;justify-content:center;gap:6px;letter-spacing:-.045em}
 .dbc-chip-cross .crossico{flex:0 0 auto;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+/* ===== 원스톱 STEP 흐름 (서류 도우미 · 배치도) ===== */
+.step-rail{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:3px 1px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.step-rail::-webkit-scrollbar{display:none}
+.step-rail a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfdaea;font-size:12px;font-weight:900;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.step-rail a:active{background:rgba(255,210,30,.16);border-color:rgba(255,210,30,.5)}
+.step-rail a b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#ffe066;color:#191307;font-size:11px;font-weight:900}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:2px 0 2px;scroll-margin-top:96px}
+.step-head .n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:7px;background:linear-gradient(135deg,#ffe066,#f0b200);color:#191307;font-size:11px;font-weight:900;letter-spacing:-.02em}
+.step-head .t{font-size:13.5px;font-weight:900;color:#eaf0f9;letter-spacing:-.03em}
+.step-head .s{font-size:11px;font-weight:700;color:#8fa0b6;letter-spacing:-.02em;word-break:keep-all}
+/* 간단 CTA (큰 노란 박스 대체) */
+.cta-lite{margin:16px 0 0;padding:13px 15px;border-radius:13px;border:1px solid rgba(255,210,30,.34);background:linear-gradient(135deg,rgba(255,210,30,.08),rgba(10,19,32,.55));display:grid;gap:10px}
+.cta-lite p{margin:0;font-size:12.5px;font-weight:800;color:#dfe7f2;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+.cta-lite p b{color:#ffe066;font-weight:900}
+.cta-lite-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cta-lite-btns a,.cta-lite-btns button{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#eaf0f9;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.03em;text-decoration:none;cursor:pointer}
+.cta-lite-btns a:first-child{background:linear-gradient(180deg,#22c46a,#12a052);border-color:#12a052;color:#fff}
+.cta-lite-btns a:nth-child(2){background:linear-gradient(180deg,#fee500,#f5d000);border-color:#f5d000;color:#191307}
+/* STEP 3 견적 요약 카드 */
+.dh-step-card{display:grid;gap:9px;margin-top:4px;padding:13px;border-radius:13px;border:1px solid rgba(255,210,30,.28);background:rgba(255,210,30,.05)}
+.dhc-lede{margin:0;font-size:11.5px;font-weight:700;color:#a9b8ca;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+.dhc-lede b{color:#ffe066;font-weight:900}
+.dhc-sum{display:grid;gap:6px;padding:11px 12px;border-radius:10px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.08)}
+.dhc-sum-items{font-size:11.5px;font-weight:800;color:#cfdaea;letter-spacing:-.02em;line-height:1.5;word-break:keep-all}
+.dhc-sum-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#9fb0c4}
+.dhc-sum-total b{font-size:17px;font-weight:900;color:#ffe066;letter-spacing:-.03em}
+.dhc-btns{display:grid;gap:6px}
+.dhc-btns .btn{width:100%;padding:12px 10px;font-size:13px;border-radius:11px}
+.dhc-hint{font-size:10.5px;font-weight:700;color:#76869b;letter-spacing:-.02em;text-align:center}
+/* 계산기 — 화면 전체 시트로 열기 (페이지 이동 없음) */
+#hs .qcalc.is-sheet{position:fixed;inset:0;z-index:130;margin:0;padding:14px 14px 96px;overflow-y:auto;background:radial-gradient(120% 60% at 50% -12%,rgba(255,180,0,.16),transparent 62%),#070c14;-webkit-overflow-scrolling:touch}
+#hs .qcalc.is-sheet .pcv-head{display:none}
+#hs .qcalc.is-sheet .qcalc-body{display:block!important;max-width:520px;margin:0 auto}
+#hs .qcalc.is-sheet .qcalc-toggle{max-width:520px;margin:0 auto 10px;display:flex;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+body.qsheet-open{overflow:hidden}
+@media print{.qsheet,.qsheet-open #hs .qcalc.is-sheet{display:none!important}}
 #dbcSignChips{grid-template-columns:repeat(3,minmax(0,1fr))}
 #dbcLaneChips{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dbc-lane-state{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
@@ -2558,20 +2594,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <p>도로 구분과 작업 형태만 고르면 <strong>경찰서 도로공사 신고서(도로교통법 시행규칙 별지 제22호)</strong>와 도로점용 교통소통대책 첨부용 <strong>공사구간 교통안전시설 설치계획</strong> 표준 문구가 바로 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 현장명·날짜·금액만 고쳐 바로 제출할 수 있는 <strong>수정 가능한 원본 양식(엑셀·한글·PDF)</strong>과 배치도를 무료로 보내드립니다.</p>
       </div>
 
-      <!-- 🎁 무료 제작·발송 안내 배너 (서류 선택 영역 위) -->
-      <div class="cta-free cta-free-docs" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
-        <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
-        <p class="cta-free-sub">가입·로그인 없이 연락처만 남기면 <b>현장 맞춤 수정 가능 양식(엑셀·문서)과 배치도를 무료로 바로</b> 보내드립니다. 공사명·현장 위치만 알려주셔도 됩니다.</p>
-        <p class="cta-free-note">※ 웹 화면의 서류 샘플은 무단 도용·모방 방지를 위해 핵심 항목이 <b>모자이크 및 워터마크</b> 처리되어 있습니다. 실제 견적 상담·배차 진행 시 모자이크·워터마크 없는 <b>수정 가능 원본(엑셀/PDF)</b>을 무료로 제작·발송해 드립니다.</p>
-        <div class="cta-free-btns">
-          <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
-          <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
-          <button type="button" class="cta-free-btn cta-free-form" data-cta-form aria-label="연락처 남기기 — 무료 상담 신청 폼으로 이동"><span class="em" aria-hidden="true">📝</span>연락처 남기기</button>
-        </div>
-      </div>
+      <nav class="step-rail" aria-label="공무팀 서류 만들기 단계">
+        <a href="#dhStep1"><b>1</b>도로·작업 형태</a>
+        <a href="#dhStep2"><b>2</b>현장·일자</a>
+        <a href="#dhStep3"><b>3</b>장비·견적</a>
+        <a href="#dhOutPanel"><b>4</b>서류·A4 출력</a>
+      </nav>
 
       <div class="dh-wrap">
         <div class="dh-card">
+          <div class="step-head" id="dhStep1"><span class="n">STEP 1</span><span class="t">도로 구분 · 작업 형태</span><span class="s">누르기만 하면 신고 문구가 바로 바뀝니다</span></div>
           <div class="field">
             <span class="label">1. 도로 구분</span>
             <div class="dh-chips" id="dhRoadGroup" role="group" aria-label="도로 구분 선택">
@@ -2599,6 +2631,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             </div>
           </div>
 
+          <div class="step-head" id="dhStep2"><span class="n">STEP 2</span><span class="t">현장 정보</span><span class="s">현장·일자·시간이 서류와 배치도에 그대로 들어갑니다</span></div>
           <div class="dh-two">
             <div class="field">
               <label for="dhPlace">3. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
@@ -2611,9 +2644,23 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           </div>
 
           <span class="dh-basis">✔ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조</span>
+
+          <div class="dh-step-card" id="dhStep3">
+            <div class="step-head"><span class="n">STEP 3</span><span class="t">장비 · 수량 · 예상 견적</span></div>
+            <p class="dhc-lede">TMA · PLCS · 신호수 대수와 작업 일수만 눌러 주세요. 고른 장비가 <b>서류·배치도·금액</b>에 그대로 반영됩니다.</p>
+            <div class="dhc-sum">
+              <span class="dhc-sum-items" id="dhCalcItems">장비 미선택 — 계산기를 열어 수량을 골라 주세요</span>
+              <span class="dhc-sum-total">예상 합계(VAT 포함) <b id="dhCalcTotal">0원</b></span>
+            </div>
+            <div class="dhc-btns">
+              <button type="button" class="btn btn-calc" data-calc-open><span aria-hidden="true">🧮</span> 계산기 열기 · 장비·수량 조정</button>
+              <span class="dhc-hint">닫으면 서류 화면으로 그대로 돌아옵니다</span>
+            </div>
+          </div>
         </div>
 
-        <div class="dh-out">
+        <div class="dh-out" id="dhOutPanel">
+          <div class="step-head" style="margin:0 0 8px"><span class="n">STEP 4</span><span class="t">서류 확인 · A4 출력</span><span class="s">문구 복사 · 견적서 PDF</span></div>
           <div class="dh-out-head">
             <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구<span class="dh-sample-tag">🔒 샘플</span></strong>
             <span class="copy-state" id="dhState">선택에 따라 실시간 반영</span>
@@ -2633,6 +2680,15 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <span class="dh-sample-tag">🔒 금액 가림 · A4 견적서는 무료 발급</span>
           </div>
           <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="cta-lite" role="note">
+        <p>서류 작성이 어려우시면 <b>문자·전화</b> 주세요. 공사명·현장만 알려주시면 <b>수정 가능한 원본(엑셀·한글)</b>으로 만들어 드립니다.</p>
+        <div class="cta-lite-btns">
+          <a href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화">📞 전화</a>
+          <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡</a>
+          <button type="button" data-cta-form>📝 연락처</button>
         </div>
       </div>
 
@@ -2691,23 +2747,17 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <h2>도로 구분 · 작업 형태만 고르면 배치도가 바로 그려집니다</h2>
         <p>국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 표준 차단 배치도입니다. 서류 도우미 · 견적 계산기의 입력값이 그대로 반영되고, A4 인쇄 · PNG 저장 · 경찰서 도로공사신고서(별지 제22호)까지 한 번에 뽑을 수 있습니다.</p>
       </div>
-      <!-- 🎁 무료 제작·발송 안내 배너 (배치도 컨트롤 영역 위) -->
-      <div class="cta-free cta-free-dbp" role="note" aria-label="공무서류·경찰서 배치도 무료 제작·발송 안내">
-        <p class="cta-free-q">현장 맞춤 <b>공무서류·경찰서 배치도</b>가 필요하신가요?</p>
-        <p class="cta-free-sub">공사명·현장 위치만 알려주시거나 연락처를 남겨주시면, 확인 후 <b>무료로 제작해 바로 발송</b>해 드립니다.</p>
-        <p class="cta-free-note">※ 웹 도면은 도용 방지를 위해 <b>워터마크 및 핵심 수치(K지점·이정) 가림 처리</b>가 적용된 시안입니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본(고해상도)</b>과 공무서류를 워터마크·가림 없이 <b>무료로 제작·발송</b>해 드립니다.</p>
-        <div class="cta-free-btns">
-          <a class="cta-free-btn cta-free-call" href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화"><span class="em" aria-hidden="true">📞</span>010-4189-0001 바로 전화</a>
-          <a class="cta-free-btn cta-free-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 무료 요청 (새 창)"><span class="em" aria-hidden="true">💬</span>카톡 무료 요청</a>
-          <button type="button" class="cta-free-btn cta-free-form" data-cta-form aria-label="연락처 남기기 — 무료 상담 신청 폼으로 이동"><span class="em" aria-hidden="true">📝</span>연락처 남기기</button>
-        </div>
-      </div>
       <div class="dbp" id="dbp">
         <button type="button" class="dbp-toggle" id="dbpToggle" aria-expanded="false" aria-controls="dbpBody">
           <span id="dbpToggleLabel">🗺️ 경찰서 제출용 표준 차단 배치도 그림 보기 ▾</span>
         </button>
         <div class="dbp-body" id="dbpBody" hidden>
           <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>, 상담 폼·서류 도우미의 <b>현장 · 공사일자</b>, 견적 계산기의 <b>장비 대수</b>가 그림에 그대로 반영됩니다. 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · <b>한국도로공사 승인 배치도 기준</b>으로 그려 드립니다. 고속도로는 <b>커브 · 터널 진입 전 직선구간에서 시거를 확보</b>해 테이퍼를 잡고, 그 전방에 간판 · PLCS · 신호수를 순서대로 세웁니다.</p>
+          <nav class="step-rail" aria-label="경찰서 배치도 만들기 단계">
+            <a href="#dbcStep1"><b>1</b>도로·차단 유형</a>
+            <a href="#dbcStep2"><b>2</b>현장·표지·장비</a>
+            <a href="#dbcStep3"><b>3</b>배치도 확인</a>
+          </nav>
           <div class="dbp-manual" role="note" aria-label="한국도로공사 승인 배치도 기준 순서">
             <p class="dbm-t">🏗️ 한국도로공사 승인 배치도 기준 순서<span>직선구간 확보 → 커브 · 터널 진입 전 선행 배치 → 테이퍼(핵심 구간) → 작업보호 TMA → 작업구간 → 작업종점</span></p>
             <ul class="dbm-flow">
@@ -2730,6 +2780,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <strong>🎛️ 실시간 배치도 컨트롤</strong>
               <span id="dbcState">눌러만 주세요 — 그림 · 견적 계산기 · 서류가 바로 바뀝니다</span>
             </div>
+            <div class="step-head" id="dbcStep1"><span class="n">STEP 1</span><span class="t">도로 구분 · 차단 유형</span><span class="s">왕복 2차로 교행 포함</span></div>
             <div class="dbc-row">
               <span class="dbc-lbl">배치 유형 <em class="dbc-em">(왕복 2차로에서 1개 차로를 막고 남은 차로로 양방향 교대 통행)</em></span>
               <div class="dbc-chips" id="dbcLayout" role="group" aria-label="배치 유형 선택">
@@ -2770,6 +2821,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               </div>
               <p class="dbc-lane-state" id="dbcLaneState"></p>
             </div>
+            <div class="step-head" id="dbcStep2"><span class="n">STEP 2</span><span class="t">현장 · 표지판 · 장비</span><span class="s">간판·신호수·TMA 대수</span></div>
             <div class="dbc-row">
               <span class="dbc-lbl">투입 차량·인원 <em style="font-style:normal;font-weight:700;color:#9fb0c4;font-size:9.5px">(견적 계산기 수량과 연동)</em></span>
               <div class="dbc-steps" id="dbcSteps">
@@ -2803,6 +2855,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <p class="dbc-signstate" id="dbcSignState"></p>
             </div>
           </div>
+          <div class="step-head" id="dbcStep3"><span class="n">STEP 3</span><span class="t">배치도 확인 · 서식 뽑기</span><span class="s">A4 인쇄 · PNG · 경찰서 신고서</span></div>
           <div class="dbp-stage" id="dbpStage" role="img" aria-label="도로 구분과 작업 형태에 맞춘 표준 차단 배치도"></div>
           <div class="dbp-meta" id="dbpMeta"></div>
           <p class="dbp-legend" id="dbpLegend"></p>
@@ -2824,6 +2877,14 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           <div class="dbp-actions">
             <button type="button" class="btn btn-primary" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
             <button type="button" class="btn btn-ghost" id="dbpPngBtn" style="margin-top:8px">🖼️ 배치도 그림(PNG) 저장</button>
+          </div>
+          <div class="cta-lite" role="note">
+            <p>배치도가 어렵거나 현장 맞춤이 필요하시면 <b>문자·전화</b> 주세요. 현장 주소만 주시면 <b>K지점 위성배치도 원본</b>을 무료로 그려 드립니다.</p>
+            <div class="cta-lite-btns">
+              <a href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화">📞 전화</a>
+              <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡</a>
+              <button type="button" data-cta-form>📝 연락처</button>
+            </div>
           </div>
           <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면(상단 위성 위치도 + 하단 선형 배치도)은 도용 방지를 위해 워터마크 및 핵심 수치(K지점·이정) 가림 처리가 적용된 <b>시안</b>입니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본</b>과 공무서류를 무료로 제작·발송해 드립니다.</p>
         </div>
@@ -6744,5 +6805,84 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 })();
 </script>
 
+
+<script>
+/* ===================== 🧮 계산기 — 화면 시트(원스톱) + STEP 3 견적 요약 =====================
+   서류 도우미 흐름 안에서 계산기를 열면 화면 전체 시트로 뜬다(페이지 이동·스크롤 없음).
+   닫으면 보던 서류 화면으로 그대로 돌아오고, 고른 장비·합계가 STEP 3 카드에 남는다. */
+(function () {
+  "use strict";
+  var calc = document.querySelector(".qcalc");
+  var toggle = document.getElementById("qcalcToggle");
+  var bodyEl = document.getElementById("qcalcBody");
+  var label = document.getElementById("qcalcToggleLabel");
+  if (!calc || !toggle || !bodyEl) { return; }
+  var hsEl = document.getElementById("hs");
+  var CLOSED_LBL = "📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾";
+  var OPEN_LBL = "✕ 계산기 닫기";
+
+  function itemsText() {
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".qc-item"), function (it) {
+      var n = it.querySelector("[data-qty]");
+      var v = n ? String(n.textContent).replace(/[^0-9]/g, "") : "0";
+      if (v && v !== "0") { out.push(it.getAttribute("data-name") + " " + v + (it.getAttribute("data-unit-label") || "")); }
+    });
+    return out.join(" · ");
+  }
+  function syncSum() {
+    var itemsEl = document.getElementById("dhCalcItems");
+    var totalEl = document.getElementById("dhCalcTotal");
+    if (itemsEl) {
+      var t = itemsText();
+      itemsEl.textContent = t || "장비 미선택 — 계산기를 열어 수량을 골라 주세요";
+    }
+    if (totalEl) {
+      var src = document.getElementById("qcTotal");
+      totalEl.textContent = src ? String(src.textContent || "0원") : "0원";
+    }
+  }
+  function unsheet() {
+    calc.classList.remove("is-sheet");
+    document.body.classList.remove("qsheet-open");
+    if (hsEl) { hsEl.style.removeProperty("display"); }
+    if (label) { label.textContent = CLOSED_LBL; }
+  }
+  function open() {
+    if (bodyEl.hidden) { toggle.click(); }
+    calc.classList.add("is-sheet");
+    document.body.classList.add("qsheet-open");
+    if (hsEl) { hsEl.style.setProperty("display", "block", "important"); }
+    if (label) { label.textContent = OPEN_LBL; }
+    try { window.scrollTo(0, 0); } catch (e) {}
+    syncSum();
+  }
+  function close() {
+    unsheet();
+    if (!bodyEl.hidden) { toggle.click(); }
+    syncSum();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    if (t.closest("#dhCalcOpen") || t.closest("[data-calc-open]")) {
+      e.preventDefault(); e.stopPropagation();
+      open();
+      return;
+    }
+    if (t.closest("[data-calc-close]")) { e.preventDefault(); close(); }
+  }, true);
+  toggle.addEventListener("click", function () {
+    if (calc.classList.contains("is-sheet") && bodyEl.hidden) { unsheet(); syncSum(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && calc.classList.contains("is-sheet")) { close(); }
+  });
+  bodyEl.addEventListener("click", function () { window.setTimeout(syncSum, 40); });
+  bodyEl.addEventListener("input", function () { window.setTimeout(syncSum, 40); });
+  window.setTimeout(syncSum, 400);
+  syncSum();
+})();
+</script>
 </body>
 </html>
