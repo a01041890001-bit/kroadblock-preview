@@ -1348,6 +1348,7 @@ body.qsheet-open{overflow:hidden}
 }
 #dbcSignChips{grid-template-columns:repeat(3,minmax(0,1fr))}
 #dbcRoad{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dbcRoadLanes{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 #dbcLaneChips{grid-template-columns:repeat(3,minmax(0,1fr))}
 #dbcModeChips{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:5px}
 /* 접힌 설정(세부·그 밖의 작업 형태) — 기본 화면은 버튼만 남긴다 */
@@ -1720,9 +1721,9 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
       radial-gradient(620px 340px at 22% 4%,rgba(255,196,40,.10),transparent 70%),
       radial-gradient(560px 320px at 88% 12%,rgba(44,96,180,.16),transparent 72%);
   }
-  #hs .hg-grid{display:grid;grid-template-columns:minmax(0,1fr) 452px;gap:56px;align-items:start}
+  #hs .hg-grid{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:48px;align-items:stretch}
   #hs .hg-copy{padding-top:4px;min-width:0}
-  #hs .hg-side{min-width:0}
+  #hs .hg-side{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
 
   #hs .hs-id{margin:0 0 20px;gap:0}
   #hs .id-main{gap:12px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#c8d6e7}
@@ -1822,10 +1823,14 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 
   /* 배차 신청 카드 */
   #hs .card{
-    margin:14px 0 0;padding:20px 20px 18px;border-radius:18px;
+    flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;
+    margin:16px 0 0;padding:26px 26px 24px;border-radius:18px;
     background:linear-gradient(168deg,#152840 0%,#0d1a2b 58%,#0b1524 100%);
     border:1px solid rgba(255,255,255,.105);
     box-shadow:0 42px 80px -38px rgba(0,0,0,.98),inset 0 1px 0 rgba(255,255,255,.055);
+  }
+  #hs .card input[type="text"],#hs .card input[type="tel"],#hs .card input[type="date"]{padding:14px 15px;font-size:15px}
+  #hs .card .submit{height:60px;font-size:17px;margin-top:16px}
   }
   #hs .field{margin-bottom:12px}
   #hs .field label{font-size:12.5px;margin-bottom:7px;color:#b8c6d8}
@@ -1963,7 +1968,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 }
 @media (min-width:1280px){
   #hs .hg-grid{grid-template-columns:minmax(0,1fr) 476px;gap:64px}
-  #hs .hero-frame{height:224px}
+  #hs .hero-frame{height:272px}
 }
 
 /* =========================================================================
@@ -3257,6 +3262,16 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <div class="dbc-chips" id="dbcRoad" role="group" aria-label="배치도 도로 유형">
                 <button type="button" class="dbc-chip is-on" data-road="hw" aria-pressed="true">고속도로</button>
                 <button type="button" class="dbc-chip" data-road="nat" aria-pressed="false">국도·지방도</button>
+              </div>
+            </div>
+            <div class="dbc-row" style="margin-top:8px">
+              <span class="dbc-lbl">편도 차선 수 <em class="dbc-em">(선택한 차선 수에 맞춰 도면과 2단계 차로가 바뀝니다)</em></span>
+              <div class="dbc-chips" id="dbcRoadLanes" role="group" aria-label="편도 차선 수">
+                <button type="button" class="dbc-chip dbc-chip-sm" data-roadlanes="1" aria-pressed="false">1차선</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-roadlanes="2" aria-pressed="false">2차선</button>
+                <button type="button" class="dbc-chip dbc-chip-sm is-on" data-roadlanes="3" aria-pressed="true">3차선</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-roadlanes="4" aria-pressed="false">4차선</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-roadlanes="5" aria-pressed="false">5차선</button>
               </div>
             </div>
               </div>
@@ -5176,7 +5191,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
      · lane=false 이고 shoulder=true → 갓길만 작업하는 도면
      · full=true → 전체 차로 전면통제(다른 선택보다 우선)
      · bridge=true → 어느 도면이든 교량 방호벽·교량 작업구간이 함께 그려진다 */
-  var laneState = { lo: 1, hi: 1, lane: true, shoulder: false, full: false, bridge: false };
+  var laneState = { lo: 1, hi: 1, lane: true, shoulder: false, full: false, bridge: false, roadLanes: null };
   var laneTouched = true;   /* 처음 1차로 켜진 상태에서 2차로 누르면 바로 1·2차로로 연결 */
   var lanePicked = false;   /* 차로 칩을 직접 골랐는가 — 갓길만 누를 때는 차로 선택을 비운다 */
   function laneBase(road) { return (ROADP[road] || ROADP.hw).lanes; }
@@ -5186,9 +5201,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     return a;
   }
   function laneTotalNow() {
-    var n = laneBase(curRoad());
+    var r = curRoad();
+    var minL = (r === "hw") ? 2 : 1;
+    var n = laneState.roadLanes ? laneState.roadLanes : laneBase(r);
+    if (n < minL) { n = minL; }
     if (laneState.lane) { n = Math.max(n, laneState.hi); }
-    return Math.min(6, Math.max(2, n));
+    return Math.min(6, Math.max(minL, n));
   }
   /* 도면·문구가 쓰는 대표 상태 : 전면통제 > (갓길만) > 차로 통제 */
   function laneModeNow() {
@@ -5224,6 +5242,14 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     active: laneActive,
     count: function () { return laneState.lane ? (laneState.hi - laneState.lo + 1) : 0; },
     total: laneTotalNow,
+    roadLanes: function () { return laneTotalNow(); },
+    setRoadLanes: function (n) {
+      var minL = (curRoad() === "hw") ? 2 : 1;
+      n = Math.max(minL, Math.min(5, parseInt(n, 10) || minL));
+      laneState.roadLanes = n;
+      if (laneState.hi > n) { laneState.hi = n; }
+      if (laneState.lo > n) { laneState.lo = n; }
+    },
     title: laneTitleNow,
     detail: laneDetailNow,
     /* 차로 칩 (1~6차로 중복 선택) : 누르면 그 차로까지 구간을 늘리고, 이미 들어 있으면 그 차로를 뺀다 */
@@ -6167,7 +6193,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var tmaAdv = hwAdv && (!HIDE_VEH_WHEN_NO_EQ || (eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3")) > 0);
 
     var lanes = L ? L.total() : ((T.close === 2) ? Math.max(3, R.lanes) : R.lanes);
-    if (isFull) { lanes = Math.max(R.lanes, L ? L.total() : R.lanes); }
+    if (isFull) { lanes = L ? L.total() : R.lanes; }
     var laneH = lanes >= 5 ? 44 : (lanes >= 4 ? 54 : (lanes === 3 ? 64 : 76));
     var W = 1200, RX0 = 40, RX1 = 1160, RW = RX1 - RX0, CX = W / 2;
     var TOP = 220;
@@ -7379,9 +7405,19 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   function syncLaneChips() {
     var L = laneApi();
     if (!L) { return; }
+    var r = curRoad();
+    var total = L.total();
+    $$("#dbcRoadLanes .dbc-chip").forEach(function (b) {
+      var rl = parseInt(b.getAttribute("data-roadlanes"), 10) || 0;
+      b.style.display = (r === "hw" && rl === 1) ? "none" : "";
+      var on = (rl === total);
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     var isCross = !!(window.__DBP_CROSS && window.__DBP_CROSS.on());
     $$("#dbcLaneChips .dbc-chip").forEach(function (b) {
       var k = parseInt(b.getAttribute("data-lane"), 10) || 0;
+      b.style.display = (k <= total) ? "" : "none";
       var on = !isCross && L.on(k);
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -7496,6 +7532,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       if (sBtn) {
         S.toggle(sBtn.getAttribute("data-sign"));
         S.toCustom();
+        syncBar(); dbpRender(); syncPolice();
+        return;
+      }
+      var rlBtn = (S2 && ev.target.closest) ? ev.target.closest("[data-roadlanes]") : null;
+      if (rlBtn) {
+        S2.setRoadLanes(parseInt(rlBtn.getAttribute("data-roadlanes"), 10) || 2);
+        setDhTypeFromLanes();
         syncBar(); dbpRender(); syncPolice();
         return;
       }
@@ -8400,7 +8443,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var laneT = LN ? (LN.title() + (LN.detail() ? " " + LN.detail() : "")) : "";
     if (road) {
       cs("csRoad", String(road).trim() + (laneT ? " · " + laneT : ""));
-      cs("csDbp1", String(road).trim());
+      cs("csDbp1", String(road).trim() + (LN ? " · 편도 " + LN.total() + "차선" : ""));
       cs("dhSelNow", String(road).trim() + " · " + (laneT || (type ? String(type).trim() : "")));
     }
     var it = items(), tot = document.getElementById("qcTotal");
