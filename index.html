@@ -3040,7 +3040,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
       <div class="pcv-head">
         <span class="eyebrow">경찰서 제출용 표준 차단 배치도</span>
-        <h2>도로 구분 · 작업 형태만 고르면 배치도가 바로 그려집니다</h2>
+        <h2>도로 유형 · 차단 형태만 고르면 배치도가 바로 그려집니다</h2>
         <p>국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준 표준 차단 배치도입니다. 서류 도우미 · 견적 계산기의 입력값이 그대로 반영되고, A4 인쇄 · PNG 저장 · 경찰서 도로공사신고서(별지 제22호)까지 한 번에 뽑을 수 있습니다.</p>
       </div>
       <div class="dbp" id="dbp">
@@ -3417,7 +3417,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var t = e.target;
     if (!t || !t.closest) { return; }
     var a = t.closest('a[href="#docs-helper"]');
-    if (a) { e.preventDefault(); open(); }
+    if (a) { e.preventDefault(); open(); return; }
+    /* 모바일 메뉴의 배치도 링크도 페이지를 내리지 않고 창으로 */
+    var d = t.closest('a[href="#dbp"]');
+    if (d && !isPC()) { e.preventDefault(); if (window.__DBP_OPEN) { window.__DBP_OPEN(); } }
   }, true);
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && document.body.classList.contains("docs-modal-open")) { close(); }
