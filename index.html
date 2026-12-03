@@ -2760,12 +2760,32 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <div class="chap-body">
           <div class="dh-two">
             <div class="field">
-              <label for="dhPlace">3. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
+              <label for="dhClient">1. 수신처 (회사명) <span class="opt">(발주처 · 선택)</span></label>
+              <input type="text" id="dhClient" placeholder="예) ○○건설(주)" autocomplete="organization" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="dhWork">2. 공사명 <span class="opt">(선택)</span></label>
+              <input type="text" id="dhWork" placeholder="예) 국도 21호선 포장 보수" autocomplete="off" maxlength="60">
+            </div>
+          </div>
+          <div class="dh-two">
+            <div class="field">
+              <label for="dhManager">3. 담당자 <span class="opt">(성명 · 직책)</span></label>
+              <input type="text" id="dhManager" placeholder="예) 홍길동 현장소장" autocomplete="name" maxlength="30" enterkeyhint="next">
+            </div>
+            <div class="field">
+              <label for="dhManagerTel">4. 담당자 연락처 <span class="opt">(선택)</span></label>
+              <input type="tel" id="dhManagerTel" placeholder="예) 010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="20">
+            </div>
+          </div>
+          <div class="dh-two">
+            <div class="field">
+              <label for="dhPlace">5. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
               <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
             </div>
             <div class="field">
-              <label for="dhTime">4. 작업 시간 <span class="opt">(선택)</span></label>
-              <input type="text" id="dhTime" placeholder="예) 09:00 ~ 17:00" autocomplete="off">
+              <label for="dhTime">6. 작업 일정 · 시간 <span class="opt">(선택)</span></label>
+              <input type="text" id="dhTime" placeholder="예) 2026.12.05 · 09:00 ~ 17:00" autocomplete="off">
             </div>
           </div>
             </div>
@@ -3265,19 +3285,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     <div class="qdoc-bar">
       <div class="qdoc-bar-top">
         <strong id="quoteDocTitle">📄 결재용 예상 견적서 (A4 인쇄 · PDF)</strong>
-        <span>수신처 · 공사명 · 담당자를 입력하면 바로 반영됩니다</span>
+        <span>1단계 「현장 정보」에 적은 수신처 · 공사명 · 담당자가 그대로 들어갑니다</span>
       </div>
-      <div class="qdoc-fields">
-        <label>수신처 (회사명)
-          <input type="text" id="qdClient" placeholder="예) ○○건설(주)" autocomplete="organization" maxlength="40">
-        </label>
-        <label>현장 / 공사명
-          <input type="text" id="qdSite" placeholder="예) 국도 21호선 포장 보수" autocomplete="off" maxlength="60">
-        </label>
-        <label class="qf-wide">담당자명
-          <input type="text" id="qdManager" placeholder="예) 홍길동 과장" autocomplete="name" maxlength="24">
-        </label>
-      </div>
+      <p style="margin:0;font-size:11.5px;font-weight:700;line-height:1.5;color:#cbd5e1">✏️ 고칠 곳이 있으면 이 창을 닫고 <a href="#chapSite" id="qdocGoSite" style="color:#fbbf24;text-decoration:underline">1단계 현장 정보</a>에서 고치세요 — 견적서 · 배치도 · 신고 문구에 함께 반영됩니다.</p>
       <div class="qdoc-btns">
         <button type="button" class="btn btn-primary" id="qdPrint">🖨️ 인쇄 / PDF 저장</button>
         <button type="button" class="btn btn-ghost" id="qdClose">✕ 닫기</button>
@@ -4097,7 +4107,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     L.push("");
     L.push("1. 공사 개요");
     L.push("  ○ 공사구간 : " + place);
-    L.push("  ○ 작업시간 : " + time);
+    L.push("  ○ 작업 일정 · 시간 : " + time);
+    var mgr = val(document.getElementById("dhManager"));
+    var mgrTel = val(document.getElementById("dhManagerTel"));
+    if (mgr) { L.push("  ○ 담당자 : " + mgr + (mgrTel ? " (" + mgrTel + ")" : "")); }
     L.push("  ○ 도로 구분 : " + r.name);
     L.push("  ○ 작업 형태 : " + (isCustom ? (customText() || "직접 입력 (작업 내용 미기재 · 현장 여건에 맞게 작성)") : t.name) + laneSuffix());
     L.push("  ○ 적용 기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」");
@@ -4376,6 +4389,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   }
   function schedLabel() {
     var iso = val("sDate");
+    if (!iso) {
+      var dm = String(val("dhTime")).match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/);
+      if (dm) { iso = dm[1] + "-" + pad2(Number(dm[2])) + "-" + pad2(Number(dm[3])); }
+    }
     if (!iso) { return "미정 (협의)"; }
     var p = iso.split("-");
     if (p.length !== 3) { return iso; }
@@ -4510,9 +4527,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       grand = supply + vat;
     }
 
-    var client = (inClient ? inClient.value.trim() : "") || "발주처";
-    var site = (inSite ? inSite.value.trim() : "") || val("siteAddr") || val("dhPlace") || "현장명 미정";
-    var manager = (inManager ? inManager.value.trim() : "") || "미정";
+    var client = val("dhClient") || "발주처";
+    var site = val("dhWork") || val("dhPlace") || val("siteAddr") || "현장명 미정";
+    var manager = val("dhManager") || "미정";
     var road = chipLabel("#dhRoadGroup", "미정");
     var typeName = typeLabel() || "미정";
     var timeText = val("dhTime") || c.mode.label + " 작업(협의)";
@@ -4633,6 +4650,17 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
   if (openBtn) { openBtn.addEventListener("click", openModal); }
   if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
+  var goSite = document.getElementById("qdocGoSite");
+  if (goSite) {
+    goSite.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeModal();
+      var ch = document.getElementById("chapSite");
+      if (!ch) { return; }
+      if (!ch.open) { var sm = ch.querySelector("summary"); if (sm) { sm.click(); } }
+      try { ch.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { ch.scrollIntoView(); }
+    });
+  }
   if (printBtn) {
     printBtn.addEventListener("click", function () {
       if (!quoteNo) { quoteNo = newQuoteNo(); render(); }
@@ -4660,7 +4688,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       setTimeout(syncAll, 0);
     }
   }, true);
-  ["qcDays", "qcSanbi", "dhTime", "dhPlace", "dhTypeText", "sDate", "siteAddr"].forEach(function (id) {
+  ["qcDays", "qcSanbi", "dhTime", "dhPlace", "dhTypeText", "sDate", "siteAddr", "dhClient", "dhWork", "dhManager", "dhManagerTel"].forEach(function (id) {
     var el = $(id);
     if (!el) { return; }
     el.addEventListener("input", syncAll);
@@ -5024,6 +5052,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var d = dateK(inVal("sDate"));
     if (d) { return d; }
     var t = inVal("dhTime");
+    var dm = String(t).match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/);
+    if (dm) {
+      var d2 = dateK(dm[1] + "-" + pad2(Number(dm[2])) + "-" + pad2(Number(dm[3])));
+      if (d2) { return d2; }
+    }
     return t ? "미정 · 작업시간 " + t : "미정 (협의)";
   }
   function eqQty(name) {
@@ -6487,7 +6520,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll("#dhRoadGroup .dh-chip, #dhTypeGroup .dh-chip"), function (b) {
     b.addEventListener("click", function () { window.setTimeout(render, 0); });
   });
-  ["dhTypeText", "dhPlace", "dhTime", "siteAddr", "sDate", "sMemo", "dbpKm"].forEach(function (id) {
+  ["dhTypeText", "dhPlace", "dhTime", "siteAddr", "sDate", "sMemo", "dbpKm", "dhManager", "dhManagerTel"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.addEventListener("input", function () { render(); }); el.addEventListener("change", function () { render(); }); }
   });
@@ -6835,7 +6868,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   }
   var dhTypeText = document.getElementById("dhTypeText");
   if (dhTypeText) { dhTypeText.addEventListener("input", function () { window.setTimeout(function () { syncBar(); syncPolice(); }, 0); }); }
-  ["dhPlace", "dhTime", "siteAddr", "sDate"].forEach(function (id) {
+  ["dhPlace", "dhTime", "siteAddr", "sDate", "dhManager", "dhManagerTel"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) {
       el.addEventListener("input", function () { window.setTimeout(syncPolice, 0); });
@@ -6865,6 +6898,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var r = curRoad(), t = curType();
     var R = ROAD_BASE[r] || ROAD_BASE.hw;
     var place = inVal("dhPlace") || inVal("siteAddr");
+    var mgr = inVal("dhManager") || "방철원";
+    var mgrTel = inVal("dhManagerTel") || "010-4189-0001";
     var nDays = dayCount();
     var start = inVal("sDate");
     var end = "";
@@ -6876,6 +6911,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var t1 = "09:00", t2 = "17:00";
     var m = String(inVal("dhTime")).match(/(\d{1,2})\s*[:시]?\s*(\d{2})?\s*[~\-–∼]\s*(\d{1,2})\s*[:시]?\s*(\d{2})?/);
     if (m) { t1 = pad2(m[1]) + ":" + (m[2] || "00"); t2 = pad2(m[3]) + ":" + (m[4] || "00"); }
+    if (!start) {
+      var dm = String(inVal("dhTime")).match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/);
+      if (dm) { start = dm[1] + "-" + pad2(Number(dm[2])) + "-" + pad2(Number(dm[3])); }
+    }
     var crossOn = !!(window.__DBP_CROSS && window.__DBP_CROSS.on());
     var LN = laneApi();
     var lanesAll, lanesClose;
@@ -6915,13 +6954,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       reporterAddr: "전북 익산시 선화1로 76",
       reporterPhone: "010-4189-0001",
       orderer: "", ordererMgr: "", ordererTel: "",
-      builder: "일등도로안전", builderMgr: "방철원", builderTel: "010-4189-0001",
-      chief: "방철원", chiefTel: "010-4189-0001",
+      builder: "일등도로안전", builderMgr: mgr, builderTel: mgrTel,
+      chief: mgr, chiefTel: mgrTel,
       gubun: "pre",
-      workName: crossOn
+      workName: inVal("dhWork") || (crossOn
         ? ((ROAD_LABEL[r] || "국도·지방도") + " 왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 도로차단·교통안전시설 설치공사" + (place ? " (" + place.slice(0, 30) + ")" : ""))
         : ((ROAD_LABEL[r] || "") + " " + laneTitle() + (laneDetail() ? " " + laneDetail() : "") +
-          " 도로차단·교통안전시설 설치공사" + (place ? " (" + place.slice(0, 30) + ")" : "")),
+          " 도로차단·교통안전시설 설치공사" + (place ? " (" + place.slice(0, 30) + ")" : ""))),
       purpose: "도로 포장·시설 보수 공사에 따른 차로 통제와 교통안전시설 설치로 공사구간 통행 안전 확보",
       startDate: start,
       endDate: end,
@@ -7544,7 +7583,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   function cs(id, val) { var e = document.getElementById(id); if (e && val) { e.textContent = val; } }
   function sync() {
     var place = txt("dhPlace") || txt("siteAddr");
-    cs("csSite", place ? place.slice(0, 26) : "주소 · 공사명 · 일시");
+    var mgrN = txt("dhManager");
+    cs("csSite", (place ? place.slice(0, 22) : "주소 · 공사명 · 일시") + (mgrN ? " · " + mgrN.slice(0, 8) : ""));
     var road = (document.querySelector("#dhRoadGroup .dh-chip.is-on") || {}).textContent;
     var type = (document.querySelector("#dhTypeGroup .dh-chip.is-on") || {}).textContent;
     if (road) { cs("csRoad", String(road).trim() + (type ? " · " + String(type).trim() : "")); cs("csDbp1", String(road).trim() + (type ? " · " + String(type).trim() : "")); }
