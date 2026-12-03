@@ -1119,6 +1119,13 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 #hs .done .again{display:inline-block;margin:12px 0 0;font-size:12px;font-weight:700;color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.4);padding-bottom:1px}
 #hs .done .kakao-d{margin:11px 0 0;font-size:12px;font-weight:700;color:var(--dim)}
 #hs .done .kakao-d a{color:#ffe555;border-bottom:1px solid rgba(255,229,85,.4)}
+.kakao-direct{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:13px 15px;border-radius:14px;background:linear-gradient(180deg,#fee500,#f2d600);color:#3c1e1e;text-decoration:none;box-shadow:0 10px 24px rgba(254,229,0,.2)}
+.kakao-direct svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.kakao-direct .kd-tx{display:flex;flex-direction:column;line-height:1.25}
+.kakao-direct .kd-tx b{font-size:14.5px;font-weight:900;letter-spacing:-.03em}
+.kakao-direct .kd-tx small{font-size:11px;font-weight:800;opacity:.7;margin-top:2px}
+.kakao-direct .kd-go{margin-left:auto;font-size:12.5px;font-weight:900;opacity:.8;white-space:nowrap}
+.kakao-direct:active{opacity:.85}
 @media (max-width:359px){
 #hs .field-row{grid-template-columns:48fr 52fr;gap:6px}
 #hs .field-row input[type="date"]{font-size:13.5px;padding:0 6px 0 9px}
@@ -2333,7 +2340,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <a href="#qcalc" data-view="quote">견적 계산기</a>
       <a href="#kakao" data-view="kakao">카카오톡</a>
     </nav>
-    <a class="kb-kakao pc-only" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담">
+    <a class="kb-kakao pc-only" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><span>카톡 상담</span>
     </a>
     <div class="kb-search" id="kbSearchBox" role="search">
@@ -2377,7 +2384,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 
       <div class="hero-cta pc-only">
         <a class="hbtn hbtn-call" href="tel:01041890001"><svg aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001 전화 상담</a>
-        <a class="hbtn-kakao-sm" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카톡 상담</a>
+        <a class="hbtn-kakao-sm" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카톡 상담</a>
       </div>
       <p class="hero-note pc-only">이름·사업자번호는 받지 않습니다. <b>현장 주소와 연락처만</b> 남기시면 저희가 필요한 TMA·신호수를 산정해 바로 전화드립니다.</p>
       <ol class="hero-steps pc-only" aria-label="상담 진행 순서">
@@ -2409,6 +2416,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <input type="hidden" name="form-name" value="dispatch-simple">
         <p hidden><label>봇 방지: <input name="bot-field"></label></p>
         <input type="hidden" name="ref" id="refField" value="">
+
+        <a class="kakao-direct" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg>
+          <span class="kd-tx"><b>카카오톡으로 바로 상담</b><small>채널 1:1 채팅 · 사진·현장 위치 그대로 보내기</small></span>
+          <span class="kd-go" aria-hidden="true">열기 →</span>
+        </a>
 
         <div class="field">
           <label for="siteAddr">현장 주소 <span class="req" aria-hidden="true">*</span><span class="opt">(또는 도로명)</span></label>
@@ -2477,7 +2490,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           </dl>
         </div>
         <a class="submit" id="doneCall" href="tel:01041890001"><svg class="dph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>010-4189-0001 바로 전화</a>
-        <p class="kakao-d"><a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a></p>
+        <p class="kakao-d"><a href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">카카오톡 1:1 채팅으로 문의하기</a></p>
         <a class="again" href="#hs" data-view="home" id="againLink">다시 작성하기</a>
       </div>
 
@@ -2486,7 +2499,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       <div class="quick">
         <a class="tel-q" href="tel:01041890001">전화 바로 걸기 (010-4189-0001)</a>
         <span class="bar" aria-hidden="true"></span>
-        <a class="kakao-q" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+        <a class="kakao-q" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">카카오톡으로 바로 상담</a>
       </div>
 
       </div>
@@ -2935,7 +2948,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <span class="dh-hand-t">🙋 직접 작성이 어려우신가요? <b>공사명 · 현장 위치 · 현장 사진</b>만 보내주시면 <b>비목별 정산 서류와 배치도까지 저희가 만들어 보내드립니다.</b></span>
         <span class="dh-hand-b">
           <a href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화">📞 전화</a>
-          <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡</a>
+          <a href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
         </span>
       </div>
 
@@ -3070,7 +3083,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <p>서류 작성이 어려우시면 <b>문자·전화</b> 주세요. 공사명·현장만 알려주시면 <b>수정 가능한 원본(엑셀·한글)</b>으로 만들어 드립니다.</p>
         <div class="cta-lite-btns">
           <a href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화">📞 전화</a>
-          <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡</a>
+          <a href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
           <button type="button" data-cta-form>📝 연락처</button>
         </div>
       </div>
@@ -3121,7 +3134,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <h2>QR 한 번이면 카톡으로 바로 접수</h2>
         <p>급한 현장은 전화가 가장 빠릅니다. 사진 · 현장 위치를 보내며 상담하고 싶으시면 <strong>카카오톡 채널</strong>로 문의해 주세요. 24시간 접수됩니다.</p>
         <div class="qr-actions">
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 채널 열기</a>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>카카오톡 1:1 채팅 시작</a>
         </div>
       </div>
       <div class="qr-side">
