@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 프로토타입: 검색 노출 차단(승인 후 메인 연결 시 해제) -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070c14">
+<title>배차 관제 프로토타입 | 직영 10대 풀배차 · 외주 매칭 · 전국 도로차단 서비스</title>
+<meta name="description" content="직영 10대 풀배차 현황판과 전국 9개 권역 외주 배차 콜 보드, 30초 외주 협력사 등록 프로토타입.">
+<meta property="og:title" content="배차 관제 프로토타입 | 직영 10대 · 외주 매칭">
+<meta property="og:description" content="직영 10대가 차면 외주 협력사 콜 보드로 자동 전환. 30초 등록 후 콜 수락.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chadan.co.kr/dispatch.html">
+<meta property="og:site_name" content="전국 도로차단 서비스">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ================= 토큰 · 기본 ================= */
+:root{
+  --bg:#070c14; --bg-soft:#0a1220;
+  --panel:#0e1929; --panel-2:#122135; --panel-3:#0b1626;
+  --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.17);
+  --txt:#e9eef7; --muted:#9aa9bd; --dim:#7b8ba1;
+  --yellow:#ffd21e; --yellow-deep:#ffb400; --orange:#ff7a18;
+  --green:#3ddc84; --blue:#6aa8ff; --violet:#a78bfa; --red:#ff8a6a;
+  --r:18px; --r-sm:12px;
+  --shadow:0 22px 52px rgba(0,0,0,.46);
+  --maxw:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.55;letter-spacing:-.015em;
+  background-image:
+    radial-gradient(760px 480px at 50% -120px,rgba(255,180,0,.15),transparent 62%),
+    radial-gradient(600px 420px at 100% 40px,rgba(255,122,24,.08),transparent 60%),
+    radial-gradient(700px 520px at 0% 300px,rgba(40,90,170,.13),transparent 60%);
+  background-repeat:no-repeat;overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;line-height:1.28;letter-spacing:-.035em;font-weight:900}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:8px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.nums{font-variant-numeric:tabular-nums}
+
+/* ================= 헤더 ================= */
+.hazard{height:5px;background:repeating-linear-gradient(135deg,var(--yellow) 0 9px,#121a26 9px 18px);opacity:.9}
+.top{position:sticky;top:0;z-index:50;background:rgba(7,12,20,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:32px;height:32px;border-radius:9px;display:block;flex:0 0 auto;box-shadow:0 4px 14px rgba(255,150,0,.25);object-fit:cover}
+.brand-t{display:flex;flex-direction:column;font-size:13.5px;font-weight:900;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;overflow:hidden}
+.brand-t em{font-style:normal;font-size:10px;font-weight:800;color:var(--yellow);letter-spacing:.04em}
+.top-r{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.seg button{appearance:none;border:0;background:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:-.03em;white-space:nowrap;transition:background .16s,color .16s}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,210,30,.95),rgba(255,180,0,.95));color:#14100a;box-shadow:0 4px 12px rgba(255,170,0,.25)}
+.tel{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:10px;background:linear-gradient(180deg,#22c46a,#12a052);color:#fff;font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 16px rgba(18,160,82,.28)}
+.tel:active{transform:translateY(1px)}
+
+/* ================= 히어로 ================= */
+.hero{padding-top:30px;padding-bottom:6px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:end}
+.hero-side{display:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,210,30,.09);border:1px solid rgba(255,210,30,.3);color:#ffe27a;font-size:11.5px;font-weight:800;letter-spacing:.01em}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(61,220,132,.16);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(61,220,132,.22)}50%{box-shadow:0 0 0 7px rgba(61,220,132,.05)}}
+.hero h1{margin:14px 0 0;font-size:30px;letter-spacing:-.05em;word-break:keep-all}
+.hero h1 .hl{color:var(--yellow)}
+.hero h1 .hl2{color:#8affc0}
+.hero .lead{margin:10px 0 0;font-size:14px;color:#b7c5d8;font-weight:600;line-height:1.6;word-break:keep-all}
+.hero .lead b{color:#fff;font-weight:900}
+.hs-card{padding:14px 15px;border-radius:16px;border:1px solid var(--line-strong);background:linear-gradient(168deg,#122135,#0b1626 72%,#0a1424);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.hs-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px}
+.hs-h b{font-size:12.5px;font-weight:900;letter-spacing:-.035em;color:#e3ecf8}
+.hs-h span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:900;color:#8affc0;letter-spacing:.04em}
+.hs-h span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(61,220,132,.16)}
+.hs-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.hs-row:last-of-type{border-bottom:0}
+.hs-row span{font-size:11.5px;font-weight:700;color:#9aa9bd;letter-spacing:-.02em}
+.hs-row b{font-size:15px;font-weight:900;letter-spacing:-.045em;color:#fff;font-variant-numeric:tabular-nums}
+.hs-row b.y{color:#ffe066}
+.hs-row b.g{color:#8affc0}
+.hs-flow{margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,210,30,.22);background:rgba(255,210,30,.06);font-size:10.5px;font-weight:700;color:#d8c790;letter-spacing:-.02em;line-height:1.5}
+.hs-flow b{color:#ffe066;font-weight:900}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.steps li{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;font-weight:700;color:#c6d3e4;letter-spacing:-.03em}
+.steps li b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;background:rgba(255,210,30,.15);color:var(--yellow);font-size:10.5px;font-weight:900}
+
+/* ================= 섹션 공통 ================= */
+.sec{padding-top:26px;padding-bottom:2px;scroll-margin-top:72px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-t{display:flex;align-items:center;gap:9px;min-width:0}
+.sec-no{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:rgba(255,210,30,.13);border:1px solid rgba(255,210,30,.28);color:#ffe27a;font-size:11px;font-weight:900;letter-spacing:0}
+.sec-t h2{font-size:18.5px;letter-spacing:-.045em}
+.sec-t .sub{margin-left:2px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:-.02em;background:rgba(106,168,255,.14);color:#a9ccff;border:1px solid rgba(106,168,255,.3);white-space:nowrap}
+.sec-note{margin:0 0 10px;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:-.02em;word-break:keep-all}
+
+/* ================= 01 직영 현황판 ================= */
+.fleet{display:grid;grid-template-columns:1fr;gap:12px}
+.fleet-main{padding:16px;border-radius:var(--r);border:1px solid var(--line-strong);background:linear-gradient(168deg,#14243a,#0c1727 62%,#0a1424);box-shadow:var(--shadow)}
+.fleet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gauge{display:flex;align-items:baseline;gap:6px;line-height:1}
+.gauge b{font-size:56px;font-weight:900;letter-spacing:-.06em;color:var(--yellow);text-shadow:0 6px 26px rgba(255,180,0,.28)}
+.gauge span{font-size:22px;font-weight:900;color:#64748b;letter-spacing:-.04em}
+.gauge-cap{margin-top:6px;font-size:12px;font-weight:800;color:#c3d0e2;letter-spacing:-.03em}
+.gauge-cap em{font-style:normal;color:#8affc0}
+.mode{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11px;font-weight:900;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+.mode .sw{position:relative;width:30px;height:17px;border-radius:999px;background:#2a3648;transition:background .25s}
+.mode .sw::after{content:"";position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:#8fa1b6;transition:transform .25s,background .25s}
+.mode.on{border-color:rgba(61,220,132,.55);background:rgba(61,220,132,.12);color:#b9ffd6}
+.mode.on .sw{background:rgba(61,220,132,.85)}
+.mode.on .sw::after{transform:translateX(13px);background:#04240f}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:14px}
+.bar i{height:9px;border-radius:3px;background:rgba(255,255,255,.09);transition:background .2s}
+.bar i.on{background:linear-gradient(90deg,var(--yellow),var(--yellow-deep));box-shadow:0 0 12px rgba(255,190,0,.35)}
+.bar i.on.full{background:linear-gradient(90deg,#3ddc84,#12a052);box-shadow:0 0 12px rgba(61,220,132,.4)}
+.fleet-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.fleet-kpi>div{padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);text-align:center}
+.fleet-kpi span{display:block;font-size:10.5px;font-weight:800;color:var(--dim);letter-spacing:-.03em}
+.fleet-kpi b{display:block;margin-top:2px;font-size:19px;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.fleet-kpi .k-run b{color:#ffe066}
+.fleet-kpi .k-idle b{color:#c9d5e6}
+.fleet-kpi .k-left b{color:#8affc0}
+.fleet-act{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;padding:11px 15px;font-size:13.5px;font-weight:900;letter-spacing:-.03em;transition:transform .14s,background .18s,border-color .18s,box-shadow .18s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(180deg,#ffe14a,var(--yellow) 40%,var(--yellow-deep));color:#14100a;box-shadow:0 10px 24px rgba(255,170,0,.26)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(255,170,0,.36)}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line-strong);color:var(--txt)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-green{background:linear-gradient(180deg,#2fd97a,#12a052);color:#03230f;box-shadow:0 10px 22px rgba(18,160,82,.3)}
+.btn-soft-green{background:rgba(61,220,132,.12);border-color:rgba(61,220,132,.42);color:#b9ffd6}
+.btn-block{width:100%}
+.btn-sm{padding:8px 12px;font-size:12.5px;border-radius:10px}
+.btn[disabled]{opacity:.42;pointer-events:none;filter:grayscale(.3);box-shadow:none}
+.btn .pm{font-size:16px;font-weight:900;line-height:1}
+
+.cars{margin-top:14px}
+.cars-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.cars-cap b{font-size:12px;font-weight:900;color:#c9d5e6;letter-spacing:-.03em}
+.cars-cap span{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:-.02em}
+.cars-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.car{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 7px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#7f8ea3;transition:background .18s,border-color .18s,color .18s,transform .12s}
+.car:active{transform:scale(.97)}
+.car b{font-size:13px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.car span{font-size:8.5px;font-weight:800;letter-spacing:.01em;opacity:.85}
+.car[aria-pressed="true"]{border-color:rgba(255,210,30,.55);background:linear-gradient(180deg,rgba(255,210,30,.22),rgba(255,180,0,.1));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,210,30,.12),0 8px 18px rgba(255,170,0,.12)}
+.car[aria-pressed="true"] span{color:#ffe9a3;opacity:1}
+.car[aria-pressed="true"]::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(61,220,132,.16)}
+
+/* 전환 모드 배너 */
+.switch-on{margin-top:12px;padding:13px 14px;border-radius:14px;border:1px solid rgba(61,220,132,.55);background:linear-gradient(135deg,rgba(61,220,132,.16),rgba(10,20,32,.6));display:flex;align-items:center;gap:12px;flex-wrap:wrap;animation:onIn .5s ease}
+@keyframes onIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.switch-on .ico-on{width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;background:rgba(61,220,132,.2);border:1px solid rgba(61,220,132,.5);font-size:17px}
+.switch-on .tx{min-width:0;flex:1 1 180px}
+.switch-on .tx b{display:block;font-size:13.5px;font-weight:900;color:#b9ffd6;letter-spacing:-.035em}
+.switch-on .tx span{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#a7bcc7;letter-spacing:-.02em;word-break:keep-all}
+.switch-on .go{flex:0 0 auto}
+.pulse-ring{animation:ring 1.4s ease 2}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(61,220,132,.35)}100%{box-shadow:0 0 0 14px rgba(61,220,132,0)}}
+
+/* ================= 02 콜 보드 ================= */
+.board-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.count{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(255,210,30,.12);border:1px solid rgba(255,210,30,.3);color:#ffe27a;font-size:11.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.count i{font-style:normal;color:#fff}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#b6c4d7;font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;transition:background .16s,border-color .16s,color .16s}
+.chip .n{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.1);color:#cfe0f5;font-size:10px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:rgba(255,210,30,.6);background:rgba(255,210,30,.16);color:#fff3b8}
+.channel{display:flex;align-items:center;gap:7px;margin:0 0 10px;padding:9px 11px;border-radius:11px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.025);font-size:11px;font-weight:700;color:#93a3b8;letter-spacing:-.02em;line-height:1.5;word-break:keep-all}
+.channel b{color:#ffe066;font-weight:900}
+.calls{display:grid;grid-template-columns:1fr;gap:10px}
+.call{position:relative;display:flex;flex-direction:column;padding:13px 13px 12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(170deg,#101d30,#0b1626 70%,#0a1424);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:border-color .18s,transform .18s,box-shadow .18s}
+.call:hover{border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
+.call.st-open{border-left:3px solid rgba(255,210,30,.75)}
+.call.st-requested{border-left:3px solid rgba(106,168,255,.8)}
+.call.st-matched{border-left:3px solid rgba(61,220,132,.75)}
+.call.flash{animation:flash 1.2s ease 2}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(255,210,30,0)}40%{box-shadow:0 0 0 4px rgba(255,210,30,.28)}}
+.call-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rb{font-size:11.5px;font-weight:900;color:#9ec4ff;letter-spacing:0;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tag{padding:2px 7px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:-.02em}
+.tag.day{background:rgba(255,255,255,.1);color:#d7e3f4}
+.tag.night{background:rgba(106,168,255,.18);color:#b6d4ff}
+.tag.urgent{background:rgba(255,122,24,.18);color:#ffc79b}
+.st{margin-left:auto;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.call .st-open{background:rgba(255,210,30,.16);color:#ffe066}
+.call .st-requested{background:rgba(106,168,255,.18);color:#bfd8ff}
+.call .st-matched{background:rgba(61,220,132,.18);color:#8affc0}
+.call-place{margin:9px 0 0;font-size:15px;font-weight:900;letter-spacing:-.04em;color:#fff;word-break:keep-all}
+.call-place small{display:inline-block;margin-left:4px;font-size:11px;font-weight:700;color:#8496ab;letter-spacing:-.02em}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin:10px 0 0}
+.meta>div{min-width:0}
+.meta dt{font-size:10px;font-weight:800;color:#7e8fa5;letter-spacing:-.02em}
+.meta dd{margin:1px 0 0;font-size:12.5px;font-weight:800;color:#e3ecf8;letter-spacing:-.03em;word-break:keep-all}
+.meta dd.pay{color:#8affc0;font-variant-numeric:tabular-nums}
+.meta dd.veq{font-size:12px;line-height:1.45;color:#eef4fc}
+.call-det{margin:9px 0 0;padding:8px 10px;border-radius:9px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.28);font-size:11.5px;font-weight:700;color:#c2f5d8;letter-spacing:-.02em;line-height:1.5;word-break:keep-all}
+.call-det b{color:#fff;font-weight:900}
+.lock{margin:9px 0 0;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#7e8fa5;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
+.lock svg{width:12px;height:12px;flex:0 0 auto;stroke:#8fa1b6;fill:none;stroke-width:2}
+.call-f{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.call-f .by{font-size:10.5px;font-weight:800;color:#93a3b8;letter-spacing:-.02em;min-width:0;flex:1 1 120px}
+.call-f .by b{color:#cfe0f5}
+.call-f .btns{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
+.empty{padding:26px 14px;text-align:center;border-radius:16px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.025);font-size:12.5px;font-weight:700;color:#a9b8ca;letter-spacing:-.02em;line-height:1.6}
+.empty b{display:block;font-size:14px;color:#fff;margin-bottom:4px}
+
+/* ================= 03 파트너 등록 ================= */
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+.card{padding:15px;border-radius:var(--r);border:1px solid var(--line-strong);background:linear-gradient(168deg,#101f33,#0b1626 70%,#0a1424);box-shadow:0 16px 38px rgba(0,0,0,.34)}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.step-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:linear-gradient(145deg,var(--yellow),var(--orange));color:#14100a;font-size:11px;font-weight:900;flex:0 0 auto}
+.card-h b{font-size:14px;font-weight:900;letter-spacing:-.04em}
+.card-h .time{font-size:10.5px;font-weight:800;color:#8affc0;letter-spacing:-.02em}
+.card-h .state{font-size:10.5px;font-weight:900;color:#ffe066;letter-spacing:-.02em;background:rgba(255,210,30,.12);border-radius:999px;padding:3px 8px;margin-left:auto;border:1px solid rgba(255,210,30,.28)}
+.card-h .state.done{color:#b9ffd6;background:rgba(61,220,132,.12);border-color:rgba(61,220,132,.4)}
+.field{margin:0 0 10px}
+.field label{display:flex;align-items:center;gap:4px;margin:0 0 5px 2px;font-size:12px;font-weight:800;color:#c9d5e6;letter-spacing:-.03em}
+.field label .req{color:var(--yellow)}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:11px;background:#0a1424;border:1px solid rgba(255,255,255,.18);color:var(--txt);font-size:15px;font-weight:600;font-family:inherit;letter-spacing:-.02em;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa9bd' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+.field input::placeholder{color:#71829a;font-weight:500;font-size:13.5px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,30,.16)}
+.field .hint{margin:5px 0 0 2px;font-size:10.5px;font-weight:600;color:#7e8fa5;letter-spacing:-.02em;line-height:1.5}
+.eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.eq{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:12px;font-weight:800;color:#b6c4d7;letter-spacing:-.03em;transition:background .16s,border-color .16s,color .16s}
+.eq input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.eq:has(input:checked){border-color:rgba(255,210,30,.58);background:rgba(255,210,30,.15);color:#fff3b8}
+.eq:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:2px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row .btn{flex:1 1 130px}
+.p-sum{margin-top:2px;padding:12px;border-radius:13px;border:1px solid rgba(61,220,132,.5);background:rgba(61,220,132,.09)}
+.p-sum .ok{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:#8affc0;letter-spacing:-.02em}
+.p-sum dl{display:grid;grid-template-columns:56px 1fr;gap:3px 8px;margin:8px 0 0;font-size:12px}
+.p-sum dt{font-weight:800;color:#8ea6a0;letter-spacing:-.02em;font-size:11px}
+.p-sum dd{margin:0;font-weight:800;color:#eafff1;letter-spacing:-.03em;word-break:keep-all}
+.p-sum .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.p-sum .tags span{padding:2px 7px;border-radius:6px;background:rgba(61,220,132,.16);color:#c8ffdd;font-size:10px;font-weight:800}
+.p-sum .act{display:flex;gap:6px;margin-top:10px}
+.p-form-off{display:none}
+.card.registered .p-form-off{display:none}
+.form-body .note{margin:9px 0 0;font-size:10.5px;font-weight:600;color:#7e8fa5;letter-spacing:-.02em;line-height:1.55;word-break:keep-all}
+.checks{display:grid;gap:6px}
+.check{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:background .16s,border-color .16s}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;border-radius:6px;border:1.5px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+.check input::after{content:"";width:10px;height:6px;border-left:2.2px solid #04240f;border-bottom:2.2px solid #04240f;transform:rotate(-45deg) translate(0,-1px);opacity:0}
+.check input:checked{background:linear-gradient(180deg,#3ddc84,#12a052);border-color:#3ddc84}
+.check input:checked::after{opacity:1}
+.check:has(input:checked){border-color:rgba(61,220,132,.42);background:rgba(61,220,132,.08)}
+.check .tx{min-width:0}
+.check .tx b{display:block;font-size:12.5px;font-weight:900;color:#e3ecf8;letter-spacing:-.03em}
+.check .tx span{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:#8b9bb0;letter-spacing:-.02em;line-height:1.5;word-break:keep-all}
+.prog{margin:11px 0 0}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;font-weight:800;color:#a9b8ca;letter-spacing:-.02em}
+.prog-top b{color:#8affc0;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.prog-bar{height:7px;margin-top:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3ddc84,#12a052);transition:width .3s}
+
+/* 보완 포인트 3 */
+.notes{display:grid;grid-template-columns:1fr;gap:8px;padding-top:26px;padding-bottom:10px}
+.note-c{padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.note-c b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:#ffe066;letter-spacing:-.035em}
+.note-c p{margin:4px 0 0;font-size:11.5px;font-weight:600;color:#a9b8ca;letter-spacing:-.02em;line-height:1.55;word-break:keep-all}
+
+/* ================= 푸터 ================= */
+footer{margin-top:18px;padding:20px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(4,7,12,0),rgba(4,7,12,.6))}
+.f-brand{display:flex;align-items:center;gap:9px}
+.f-brand img{width:30px;height:30px;border-radius:9px}
+.f-brand b{font-size:13px;font-weight:900;letter-spacing:-.04em}
+.f-brand em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--yellow);letter-spacing:.04em}
+.f-lines{margin-top:10px;display:grid;gap:3px;font-size:11px;font-weight:600;color:#6f7f95;letter-spacing:-.01em;line-height:1.6;word-break:keep-all}
+.f-lines b{color:#9dabc0;font-weight:800}
+.f-lines a{color:#8fa3bb;border-bottom:1px solid rgba(143,163,187,.35)}
+.f-note{margin-top:10px;font-size:10.5px;font-weight:700;color:#8b7a52;letter-spacing:-.01em}
+
+/* ================= 토스트 · 모달 ================= */
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100vw - 28px);padding:11px 16px;border-radius:12px;background:rgba(10,22,36,.97);border:1px solid rgba(255,210,30,.5);box-shadow:0 18px 40px rgba(0,0,0,.6);font-size:12.5px;font-weight:800;color:#fff3c4;letter-spacing:-.03em;text-align:center;transition:opacity .22s,transform .22s;line-height:1.45}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:rgba(61,220,132,.6);color:#d6ffe6;background:rgba(6,24,16,.97)}
+dialog{width:min(520px,calc(100vw - 24px));max-height:min(92vh,840px);margin:auto;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:#0d1826;color:var(--txt);box-shadow:0 30px 90px rgba(0,0,0,.72)}
+dialog::backdrop{background:rgba(3,6,11,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.09);background:#0d1826}
+.dlg-h h3{font-size:15.5px;font-weight:900;letter-spacing:-.04em}
+.dlg-h .x{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#dfe8f5;font-size:14px;line-height:1}
+.dlg-b{padding:14px 16px 18px;overflow:auto;max-height:calc(92vh - 62px)}
+.dlg-b .lead{margin:0 0 12px;font-size:12px;font-weight:600;color:#a9b8ca;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.dlg-b .lead b{color:#ffe066}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two-f .field{margin-bottom:9px}
+.price-chips{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0}
+.price-chips button{padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11px;font-weight:800;color:#c2cfe0;letter-spacing:-.02em}
+.price-chips button:active{background:rgba(255,210,30,.18)}
+.agree{display:flex;align-items:flex-start;gap:9px;padding:11px;border-radius:11px;border:1px solid rgba(255,210,30,.32);background:rgba(255,210,30,.07);margin:4px 0 12px}
+.agree input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;border-radius:6px;border:1.5px solid rgba(255,210,30,.55);background:rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer}
+.agree input::after{content:"";width:10px;height:6px;border-left:2.2px solid #14100a;border-bottom:2.2px solid #14100a;transform:rotate(-45deg) translate(0,-1px);opacity:0}
+.agree input:checked{background:var(--yellow);border-color:var(--yellow)}
+.agree input:checked::after{opacity:1}
+.agree span{font-size:10.5px;font-weight:700;color:#d8c790;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+.agree span b{color:#ffe066}
+.ac-summary{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:11px}
+.ac-summary .p{margin:0 0 2px;font-size:14.5px;font-weight:900;letter-spacing:-.04em;color:#fff}
+.ac-summary .m{font-size:11.5px;font-weight:700;color:#a9b8ca;letter-spacing:-.02em;line-height:1.6}
+.ac-summary .m b{color:#8affc0}
+.err{margin:-4px 0 8px;font-size:11.5px;font-weight:800;color:#ff9d8a;letter-spacing:-.02em}
+.err:empty{display:none}
+
+/* ================= 반응형 ================= */
+@media (max-width:560px){
+  .brand-t{font-size:12px}
+  .brand-t em{display:none}
+  .brand img{width:28px;height:28px;border-radius:8px}
+  .tel{display:none}
+  .seg button{padding:6px 9px;font-size:11.5px}
+}
+@media (max-width:359px){
+  .hero h1{font-size:25px}
+  .brand-t{font-size:12px}
+  .tel{padding:0 8px;font-size:11px}
+  .seg button{padding:6px 8px;font-size:11px}
+  .gauge b{font-size:46px}
+  .cars-grid{grid-template-columns:repeat(4,1fr)}
+  .two-f{grid-template-columns:1fr}
+}
+@media (min-width:640px){
+  .calls{grid-template-columns:1fr 1fr}
+  .notes{grid-template-columns:repeat(3,1fr)}
+  .hero h1{font-size:34px}
+  .meta{gap:8px 14px}
+}
+@media (min-width:900px){
+  .wrap{padding:0 28px}
+  .hero{padding-top:44px;padding-bottom:8px}
+  .hero-grid{grid-template-columns:1.3fr .7fr;gap:32px}
+  .hero-side{display:block}
+  .hero h1{font-size:42px}
+  .hero .lead{font-size:15.5px;max-width:640px}
+  .sec{padding-top:36px;padding-bottom:4px}
+  .sec-t h2{font-size:21px}
+  .fleet{grid-template-columns:1.05fr .95fr;align-items:start;gap:14px}
+  .fleet-main{padding:20px}
+  .gauge b{font-size:64px}
+  .cars-grid{grid-template-columns:repeat(5,1fr);gap:7px}
+  .car{padding:10px 2px 9px}
+  .two{grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .call{padding:15px}
+  .top-in{height:64px;padding:0 28px}
+  .brand-t{font-size:15px}
+  .brand img{width:36px;height:36px;border-radius:11px}
+  .seg button{font-size:12.5px;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+/* 외주 파트너 화면으로 볼 때 */
+body.is-partner #fleet{display:none}
+body.is-partner [data-admin-only]{display:none!important}
+body.is-partner [data-partner-only]{display:block}
+body:not(.is-partner) [data-partner-only]{display:none}
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="https://chadan.co.kr/" aria-label="전국 도로차단 서비스 메인으로">
+      <img src="brand-icon-72.png" alt="" width="36" height="36" decoding="async">
+      <span class="brand-t">전국 도로차단 서비스<em>배차 관제 · PROTOTYPE</em></span>
+    </a>
+    <div class="top-r">
+      <div class="seg" role="group" aria-label="화면 시점 전환">
+        <button type="button" data-view="admin" aria-pressed="true">관리자</button>
+        <button type="button" data-view="partner" aria-pressed="false">외주 파트너</button>
+      </div>
+      <a class="tel" href="tel:01041890001" aria-label="직통전화 010-4189-0001">☎ 직통</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="pill"><span class="dot" aria-hidden="true"></span> PROTOTYPE · 고객 화면에는 아직 노출 안 됨</p>
+        <h1>직영 10대 <span class="hl">풀배차</span>,<br class="pc"> 넘치는 물량은 <span class="hl2">외주</span>로</h1>
+        <p class="lead">국도 기준 직영 <b>10대</b>가 먼저 찹니다. 10대가 차면 <b>자동으로 외주 협력사 콜 보드</b>로 넘어가고, 검증된 외주 팀이 <b>30초 등록 → 콜 수락</b>으로 받아갑니다.</p>
+        <ol class="steps">
+          <li><b>1</b> 직영 배차 (자리 있으면 바로)</li>
+          <li><b>2</b> 10/10 → 외주 전환</li>
+          <li><b>3</b> 승인 후 상세 공개</li>
+        </ol>
+        <p class="lead" data-partner-only style="margin-top:12px;color:#b9ffd6;font-weight:800">지금은 <b>외주 협력사가 보는 화면</b>입니다. 로그인 없이 30초 등록하면 바로 콜을 볼 수 있습니다.</p>
+      </div>
+      <aside class="hero-side" data-admin-only aria-label="배차 현황 요약">
+        <div class="hs-card">
+          <div class="hs-h"><b>지금 배차 현황</b><span>LIVE</span></div>
+          <div class="hs-row"><span>직영 가동</span><b class="y" id="hsRun">7 / 10</b></div>
+          <div class="hs-row"><span>외주 콜 대기</span><b id="hsOpen">6건</b></div>
+          <div class="hs-row"><span>승인 대기</span><b id="hsReq">1건</b></div>
+          <div class="hs-row"><span>매칭 완료</span><b class="g" id="hsMatch">2건</b></div>
+          <p class="hs-flow">직영 잔여 <b id="hsLeft">3대</b> · 다 차면 자동으로 외주 보드로 넘어갑니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== 01 직영 10대 ========== -->
+  <section class="sec wrap" id="fleet" aria-labelledby="fleetTitle">
+    <div class="sec-h">
+      <div class="sec-t">
+        <span class="sec-no">01</span>
+        <h2 id="fleetTitle">직영 10대 풀배차 현황</h2>
+        <span class="sub">관리자 제어</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">데모 초기화</button>
+    </div>
+    <p class="sec-note">차량을 눌러 가동/대기로 바꿔 보세요. <b style="color:#ffe066">10대가 모두 차면</b> 외주 전환 모드가 자동으로 켜집니다.</p>
+
+    <div class="fleet">
+      <div class="fleet-main">
+        <div class="fleet-top">
+          <div>
+            <div class="gauge" aria-live="polite"><b id="gaugeNow">7</b><span>/ 10대</span></div>
+            <p class="gauge-cap">현재 가동 · 잔여 <em id="gaugeLeft">3대</em></p>
+          </div>
+          <div class="mode" id="modeChip" aria-live="polite">
+            <span class="sw" aria-hidden="true"></span>
+            <span id="modeText">외주 전환 대기</span>
+          </div>
+        </div>
+
+        <div class="bar" id="bar" role="img" aria-label="직영 가동 현황 막대"></div>
+
+        <div class="fleet-kpi">
+          <div class="k-run"><span>가동</span><b id="kpiRun">7대</b></div>
+          <div class="k-idle"><span>대기</span><b id="kpiIdle">3대</b></div>
+          <div class="k-left"><span>잔여 가용</span><b id="kpiLeft">3대</b></div>
+        </div>
+
+        <div class="fleet-act">
+          <button type="button" class="btn btn-ghost btn-sm" id="minusBtn" aria-label="가동 대수 한 대 줄이기"><span class="pm">−</span> 1대 줄이기</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="plusBtn" aria-label="가동 대수 한 대 늘리기"><span class="pm">＋</span> 1대 늘리기</button>
+          <button type="button" class="btn btn-primary btn-sm" id="injectBtn">＋ 발주 1건 투입 (데모)</button>
+        </div>
+
+        <div class="switch-on" id="switchBanner" hidden>
+          <span class="ico-on" aria-hidden="true">🚦</span>
+          <span class="tx">
+            <b>외주 협력사 배차 전환 모드 ON</b>
+            <span>직영 10대 풀배차. 지금 들어오는 발주는 전부 외주 콜 보드로 넘어갑니다.</span>
+          </span>
+          <button type="button" class="btn btn-green btn-sm go" id="goBoard">콜 보드 열기 →</button>
+        </div>
+      </div>
+
+      <div class="fleet-main">
+        <div class="cars">
+          <div class="cars-cap">
+            <b>보유 차량 10대</b>
+            <span>눌러서 가동 / 대기 전환</span>
+          </div>
+          <div class="cars-grid" id="cars" role="group" aria-label="보유 차량 가동 상태"></div>
+        </div>
+        <p class="sec-note" style="margin:12px 0 0;font-size:11px">국도 기준 직영 10대 · TMA-1 5대 / TMA-3 3대 / PLCS 1대 / 사인카 1대 (예시). 실제 편성은 오빠가 확정해 주면 그대로 반영합니다.</p>
+        <div style="margin-top:12px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,210,30,.25);background:rgba(255,210,30,.06)">
+          <p style="font-size:11px;font-weight:700;color:#d8c790;letter-spacing:-.02em;line-height:1.55">발주가 들어오면 → 직영 잔여가 있으면 <b style="color:#ffe066">자동 배차</b>, 10/10이면 <b style="color:#8affc0">외주 콜 보드로 자동 이관</b>. 아래 ‘발주 1건 투입’으로 이 흐름을 바로 볼 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 02 외주 콜 보드 ========== -->
+  <section class="sec wrap" id="board" aria-labelledby="boardTitle">
+    <div class="sec-h">
+      <div class="sec-t">
+        <span class="sec-no">02</span>
+        <h2 id="boardTitle">전국 9개 권역 외주 배차 콜</h2>
+        <span class="sub">kp-rss 장점 흡수</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="newBtn" data-admin-only>＋ 새 외주 콜 등록</button>
+    </div>
+
+    <div class="board-bar">
+      <span class="count" id="countChip">콜 대기 <i id="countOpen">6</i>건 · 전체 <i id="countAll">9</i>건</span>
+      <span class="sec-note" style="margin:0;font-size:11px">접수번호·권역·장비·정산가만 공개</span>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="권역 필터"></div>
+
+    <p class="channel" id="channelNote">
+      <span aria-hidden="true">🔒</span>
+      <span>콜 대기 중에는 <b>상세 번지·원청 담당자 번호를 가립니다.</b> 외주 업체가 ‘배차 수락 신청’을 하고 관리자가 승인하면 그때 열립니다.</span>
+    </p>
+
+    <div class="calls" id="calls" aria-live="polite"></div>
+  </section>
+
+  <!-- ========== 03 외주 파트너 ========== -->
+  <section class="sec wrap" id="partner" aria-labelledby="partnerTitle">
+    <div class="sec-h">
+      <div class="sec-t">
+        <span class="sec-no">03</span>
+        <h2 id="partnerTitle">외주 협력사 2단계 등록</h2>
+        <span class="sub">로그인 벽 제거</span>
+      </div>
+    </div>
+    <p class="sec-note">1단계는 <b style="color:#ffe066">30초</b>만. 사업자등록증·통장사본은 콜을 받고 <b style="color:#8affc0">정산할 때</b> 내면 됩니다.</p>
+
+    <div class="two">
+      <!-- 1단계 -->
+      <div class="card" id="pCard">
+        <div class="card-h">
+          <span class="step-no">1</span>
+          <b>30초 간편 등록</b>
+          <span class="time">사업자번호 없이 시작</span>
+          <span class="state" id="pState">미등록</span>
+        </div>
+
+        <form class="form-body" id="pForm" novalidate>
+          <div class="field">
+            <label for="pName">상호명 <span class="req" aria-hidden="true">*</span></label>
+            <input id="pName" name="pName" type="text" placeholder="예: 상도안전" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="pPhone">담당자 연락처 <span class="req" aria-hidden="true">*</span></label>
+            <input id="pPhone" name="pPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="pRegion">주력 권역</label>
+            <select id="pRegion" name="pRegion"></select>
+          </div>
+          <div class="field">
+            <label>보유 장비</label>
+            <div class="eq-grid" id="pEqGrid">
+              <label class="eq"><input type="checkbox" name="pEq" value="TMA-1"><span>TMA-1</span></label>
+              <label class="eq"><input type="checkbox" name="pEq" value="TMA-3"><span>TMA-3</span></label>
+              <label class="eq"><input type="checkbox" name="pEq" value="PLCS"><span>PLCS</span></label>
+              <label class="eq"><input type="checkbox" name="pEq" value="사인카"><span>사인카</span></label>
+            </div>
+          </div>
+          <p class="err" id="pErr" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">30초 등록 완료</button>
+          <p class="note">등록 정보는 이 브라우저에만 저장되는 <b style="color:#c9d5e6">데모 값</b>입니다. 실제 서비스에서는 관리자 승인 후 콜이 열립니다.</p>
+        </form>
+
+        <div class="p-sum" id="pSum" hidden>
+          <span class="ok">✓ 등록 완료 · 콜 수락 가능</span>
+          <dl>
+            <dt>상호</dt><dd id="sumName">-</dd>
+            <dt>연락처</dt><dd id="sumPhone" class="nums">-</dd>
+            <dt>권역</dt><dd id="sumRegion">-</dd>
+          </dl>
+          <div class="tags" id="sumEq"></div>
+          <div class="act">
+            <button type="button" class="btn btn-ghost btn-sm" id="pEdit">정보 수정</button>
+            <button type="button" class="btn btn-soft-green btn-sm" id="pGo">콜 보드에서 수락하기 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2단계 -->
+      <div class="card">
+        <div class="card-h">
+          <span class="step-no">2</span>
+          <b>콜 수락·정산 서류 체크</b>
+          <span class="time">정산 전까지 제출</span>
+          <span class="state" id="dState">0 / 5</span>
+        </div>
+        <div class="checks" id="docChecks">
+          <label class="check"><input type="checkbox" value="biz"><span class="tx"><b>사업자등록증</b><span>상호·대표자·업종 확인 (도로차단·교통안전 업종)</span></span></label>
+          <label class="check"><input type="checkbox" value="bank"><span class="tx"><b>통장사본</b><span>정산 계좌 — 상호와 예금주 일치 필수</span></span></label>
+          <label class="check"><input type="checkbox" value="tma"><span class="tx"><b>TMA카드 (장비 제원·보험)</b><span>차량번호·충격흡수 등급·보험 가입 확인</span></span></label>
+          <label class="check"><input type="checkbox" value="ins"><span class="tx"><b>산재보험 가입증명</b><span>투입 인력 전원 가입 확인</span></span></label>
+          <label class="check"><input type="checkbox" value="photo"><span class="tx"><b>현장 전·중·후 타임마크 사진</b><span>도착·설치·철수 3장 — 정산 조건</span></span></label>
+        </div>
+        <div class="prog">
+          <div class="prog-top"><span>정산 서류 준비</span><b id="dProgText">0 / 5</b></div>
+          <div class="prog-bar"><i id="dProgBar"></i></div>
+        </div>
+        <p class="note" style="margin:10px 0 0;font-size:10.5px;font-weight:600;color:#7e8fa5;letter-spacing:-.02em;line-height:1.55">개인사업자는 3.3% 원천징수 또는 세금계산서로 정리합니다. 타임마크 사진 3장이 없으면 정산이 보류됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 보완 포인트 -->
+  <section class="wrap notes" aria-label="이 프로토타입이 보완한 것">
+    <div class="note-c"><b>🔓 로그인 벽 없음</b><p>사업자번호·기업회원 가입 없이 상호와 연락처만으로 콜을 볼 수 있습니다. (RSS는 기업회원 전용 로그인)</p></div>
+    <div class="note-c"><b>🔒 중개 이탈 방지</b><p>콜 대기 중엔 시·군·읍면까지만. 상세 번지와 원청 번호는 관리자 승인 후에만 공개됩니다.</p></div>
+    <div class="note-c"><b>📸 정산 증빙 고정</b><p>전·중·후 타임마크 사진과 보험·통장 서류를 체크리스트로 묶어, 배차 후 분쟁을 줄입니다.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">
+      <img src="brand-icon-72.png" alt="" width="30" height="30" loading="lazy" decoding="async">
+      <span><b>전국 도로차단 서비스</b><em>24시간 전국 통합배차</em></span>
+    </div>
+    <div class="f-lines">
+      <p><b>일등도로안전</b> · 대표 방철원 · 사업자등록번호 612-26-15475</p>
+      <p>전북 익산시 선화1로 76 · 직통전화 <a href="tel:01041890001">010-4189-0001</a> · <a href="https://chadan.co.kr/">메인 홈페이지</a></p>
+    </div>
+    <p class="f-note">프로토타입 화면입니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며, 실제 접수·정산 시스템과는 연결되어 있지 않습니다.</p>
+    <p class="f-note" style="color:#4d5b6e;margin-top:6px">© <span id="year">2026</span> 전국 도로차단 서비스</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 새 외주 콜 등록 -->
+<dialog id="dlgNew" aria-labelledby="dlgNewTitle">
+  <form method="dialog" class="dlg-h">
+    <h3 id="dlgNewTitle">새 외주 콜 등록</h3>
+    <button class="x" value="cancel" aria-label="닫기">✕</button>
+  </form>
+  <div class="dlg-b">
+    <p class="lead">직영 10대를 넘어선 발주를 외주 콜 보드에 올립니다. <b>상세 번지·원청 번호는 여기 적어도 승인 전까지 가려집니다.</b></p>
+    <form id="newForm" novalidate>
+      <div class="two-f">
+        <div class="field">
+          <label for="nDate">작업 날짜 <span class="req">*</span></label>
+          <input type="date" id="nDate" required>
+        </div>
+        <div class="field">
+          <label for="nTime">시작 시각 <span class="req">*</span></label>
+          <input type="time" id="nTime" value="22:00" required>
+        </div>
+      </div>
+      <p class="hint" id="nWhenPreview" style="margin:-4px 0 11px 2px;color:#8affc0;font-weight:800">콜 보드 표시: –</p>
+      <div class="field">
+        <label for="nNight">구분</label>
+        <select id="nNight">
+          <option value="night">야간 (18:00 ~ 06:00)</option>
+          <option value="day">주간 (06:00 ~ 18:00)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nRegion">권역 <span class="req">*</span></label>
+        <select id="nRegion" required></select>
+      </div>
+      <div class="field">
+        <label for="nPlace">현장 표기 (공개) <span class="req">*</span></label>
+        <input type="text" id="nPlace" placeholder="예: 경기 화성시 팔탄면 일대" required>
+        <p class="hint">시·군·읍면까지만. 이 문구가 콜 보드에 그대로 보입니다.</p>
+      </div>
+      <div class="field">
+        <label for="nDetail">상세 번지 (승인 후 공개)</label>
+        <input type="text" id="nDetail" placeholder="예: 매향리 123-4 (선택)">
+      </div>
+      <div class="field">
+        <label>필요 장비</label>
+        <div class="two-f">
+          <select id="nTma1" aria-label="TMA-1 대수">
+            <option value="0">TMA-1 0대</option><option value="1">TMA-1 1대</option><option value="2">TMA-1 2대</option><option value="3">TMA-1 3대</option>
+          </select>
+          <select id="nTma3" aria-label="TMA-3 대수">
+            <option value="0">TMA-3 0대</option><option value="1">TMA-3 1대</option><option value="2">TMA-3 2대</option>
+          </select>
+          <select id="nPlcs" aria-label="PLCS 대수">
+            <option value="0">PLCS 0대</option><option value="1">PLCS 1대</option><option value="2">PLCS 2대</option>
+          </select>
+          <select id="nSign" aria-label="사인카 대수">
+            <option value="0">사인카 0대</option><option value="1">사인카 1대</option><option value="2">사인카 2대</option>
+          </select>
+        </div>
+        <div class="two-f" style="margin-top:8px">
+          <select id="nFlag" aria-label="신호수 인원">
+            <option value="0">신호수 0명</option><option value="1">신호수 1명</option><option value="2">신호수 2명</option><option value="3">신호수 3명</option><option value="4">신호수 4명</option>
+          </select>
+          <select id="nBalloon" aria-label="야간 벌룬">
+            <option value="0">벌룬 없음</option><option value="1">야간 벌룬 1조</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="nPrice">예상 정산 단가 <span class="req">*</span></label>
+        <input type="number" id="nPrice" inputmode="numeric" step="10000" min="0" placeholder="예: 800000" required>
+        <div class="price-chips" id="priceChips">
+          <button type="button" data-p="500000">50만</button>
+          <button type="button" data-p="600000">60만</button>
+          <button type="button" data-p="800000">80만</button>
+          <button type="button" data-p="1000000">100만</button>
+          <button type="button" data-p="1200000">120만</button>
+          <button type="button" data-p="1400000">140만</button>
+        </div>
+        <p class="hint">외주 팀에 지급할 금액 기준입니다. 원청 견적 금액은 콜 보드에 노출하지 않습니다. <b id="nPriceFmt" style="color:#8affc0"></b></p>
+      </div>
+      <p class="err" id="nErr" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">콜 보드에 올리기</button>
+    </form>
+  </div>
+</dialog>
+
+<!-- 배차 수락 신청 -->
+<dialog id="dlgAccept" aria-labelledby="dlgAcceptTitle">
+  <form method="dialog" class="dlg-h">
+    <h3 id="dlgAcceptTitle">배차 수락 신청</h3>
+    <button class="x" value="cancel" aria-label="닫기">✕</button>
+  </form>
+  <div class="dlg-b" id="acceptBody"></div>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var LS_KEY = 'kroadblock.dispatch.v1';
+  var REGIONS = ['서울·경기','강원','충북','대전·충남','전북','광주·전남','대구·경북','부산·울산·경남'];
+  var VEHICLES = [
+    {no:1,eq:'TMA-1'},{no:2,eq:'TMA-1'},{no:3,eq:'TMA-1'},{no:4,eq:'TMA-3'},{no:5,eq:'TMA-3'},
+    {no:6,eq:'PLCS'},{no:7,eq:'TMA-1'},{no:8,eq:'TMA-1'},{no:9,eq:'사인카'},{no:10,eq:'TMA-3'}
+  ];
+  var DOCS = ['biz','bank','tma','ins','photo'];
+  var WD = ['일','월','화','수','목','금','토'];
+
+  /* ---------- 기본 데이터 ---------- */
+  function seedCalls(){
+    return [
+      {id:'RB-2612-01',region:'서울·경기',place:'경기 화성시 팔탄면 일대',detail:'매향리 123-4',date:'2026-12-04',time:'22:00',night:true,equip:'TMA-1 1대 + 신호수 1명',price:800000,state:'open',applicants:[]},
+      {id:'RB-2612-02',region:'충북',place:'충북 진천군 이월면 일대',detail:'사당리 산 24-1',date:'2026-12-05',time:'08:00',night:false,equip:'TMA-3 1대 + 신호수 2명',price:1400000,state:'open',applicants:[]},
+      {id:'RB-2612-03',region:'전북',place:'전북 익산시 왕궁면 일대',detail:'용화리 88-2',date:'2026-12-05',time:'20:00',night:true,equip:'TMA-1 1대',price:600000,state:'open',applicants:[]},
+      {id:'RB-2612-04',region:'부산·울산·경남',place:'부산 강서구 대저동 일대',detail:'대저2동 1520',date:'2026-12-06',time:'23:00',night:true,equip:'TMA-1 2대 + 신호수 2명',price:1600000,state:'requested',applicants:[{name:'바로안전',phone:'010-0000-1122'}],matchedBy:''},
+      {id:'RB-2612-05',region:'광주·전남',place:'전남 무안군 청계면 일대',detail:'복룡리 41',date:'2026-12-06',time:'09:00',night:false,equip:'PLCS 1대 + 신호수 1명',price:1000000,state:'open',applicants:[]},
+      {id:'RB-2612-06',region:'대구·경북',place:'경북 칠곡군 와관읍 일대',detail:'석적읍 중리 77',date:'2026-12-07',time:'21:00',night:true,equip:'TMA-1 1대 + 신호수 1명',price:800000,state:'matched',applicants:[{name:'케이안전',phone:'010-0000-3344'}],matchedBy:'케이안전'},
+      {id:'RB-2612-07',region:'강원',place:'강원 원주시 흥업면 일대',detail:'매지리 310',date:'2026-12-07',time:'07:00',night:false,equip:'TMA-3 1대',price:900000,state:'open',applicants:[]},
+      {id:'RB-2612-08',region:'대전·충남',place:'충남 아산시 음봉면 일대',detail:'산동리 55-1',date:'2026-12-08',time:'22:00',night:true,equip:'TMA-1 2대',price:1200000,state:'open',applicants:[]},
+      {id:'RB-2612-09',region:'서울·경기',place:'경기 평택시 청북읍 일대',detail:'현곡리 129',date:'2026-12-08',time:'06:00',night:false,equip:'TMA-1 1대 + 신호수 3명',price:1100000,state:'matched',applicants:[{name:'상도안전',phone:'010-0000-5566'}],matchedBy:'상도안전'}
+    ];
+  }
+  function defaultState(){
+    return {
+      fleet: [true,true,true,true,true,true,true,false,false,false],
+      calls: seedCalls(),
+      partner: null,
+      docs: {},
+      view: 'admin',
+      filter: '전체',
+      seq: 9
+    };
+  }
+
+  var state = load();
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(!raw) return defaultState();
+      var s = JSON.parse(raw);
+      var d = defaultState();
+      return {
+        fleet: Array.isArray(s.fleet) && s.fleet.length === 10 ? s.fleet.map(Boolean) : d.fleet,
+        calls: Array.isArray(s.calls) ? s.calls : d.calls,
+        partner: s.partner || null,
+        docs: s.docs || {},
+        view: s.view === 'partner' ? 'partner' : 'admin',
+        filter: typeof s.filter === 'string' ? s.filter : '전체',
+        seq: typeof s.seq === 'number' ? s.seq : d.seq
+      };
+    }catch(e){ return defaultState(); }
+  }
+  function save(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ---------- 유틸 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function fmtWhen(c){
+    var d = new Date(c.date + 'T' + (c.time || '00:00'));
+    if(isNaN(d.getTime())) return c.date + ' ' + c.time;
+    return pad(d.getMonth()+1) + '/' + pad(d.getDate()) + '(' + WD[d.getDay()] + ') ' + c.time;
+  }
+  function fmtPrice(n){
+    n = Number(n) || 0;
+    if(n === 0) return '협의';
+    if(n % 10000 === 0) return (n/10000).toLocaleString('ko-KR') + '만원';
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function running(){ return state.fleet.filter(Boolean).length; }
+
+  var toastTimer = null;
+  function toast(msg, ok){
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (ok ? ' ok' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.className = 'toast' + (ok ? ' ok' : ''); }, 2800);
+  }
+
+  /* ---------- 01 직영 ---------- */
+  function renderFleet(){
+    var run = running(), left = 10 - run;
+    $('gaugeNow').textContent = run;
+    $('gaugeLeft').textContent = left + '대';
+    $('kpiRun').textContent = run + '대';
+    $('kpiIdle').textContent = left + '대';
+    $('kpiLeft').textContent = left + '대';
+
+    var bar = $('bar');
+    if(bar.children.length !== 10){
+      bar.innerHTML = '';
+      for(var i=0;i<10;i++){ bar.appendChild(document.createElement('i')); }
+    }
+    for(var j=0;j<10;j++){
+      bar.children[j].className = (state.fleet[j] ? 'on' : '') + (run === 10 ? ' full' : '');
+    }
+    bar.setAttribute('aria-label', '직영 ' + run + '대 가동 / 10대 중');
+
+    var cars = $('cars');
+    if(cars.children.length !== 10){ cars.innerHTML = ''; }
+    for(var k=0;k<10;k++){
+      var btn = cars.children[k];
+      if(!btn){
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'car';
+        btn.dataset.i = String(k);
+        cars.appendChild(btn);
+      }
+      btn.setAttribute('aria-pressed', state.fleet[k] ? 'true' : 'false');
+      btn.setAttribute('aria-label', VEHICLES[k].no + '호차 ' + VEHICLES[k].eq + ' ' + (state.fleet[k] ? '가동 중' : '대기'));
+      btn.innerHTML = '<b>' + VEHICLES[k].no + '</b><span>' + VEHICLES[k].eq + '</span>';
+    }
+
+    var on = (run === 10);
+    var chip = $('modeChip'), txt = $('modeText');
+    chip.classList.toggle('on', on);
+    txt.textContent = on ? '외주 전환 ON' : '외주 전환 대기';
+    var banner = $('switchBanner');
+    if(on && banner.hidden){
+      banner.hidden = false;
+      banner.classList.add('pulse-ring');
+      setTimeout(function(){ banner.classList.remove('pulse-ring'); }, 3000);
+    }else if(!on){
+      banner.hidden = true;
+    }
+    updateHeroStats();
+  }
+
+  function setRunning(n, silent){
+    n = Math.max(0, Math.min(10, n));
+    var cur = running();
+    if(n === cur) return;
+    if(n > cur){
+      for(var i=0;i<10 && running()<n;i++){ if(!state.fleet[i]) state.fleet[i] = true; }
+    }else{
+      for(var j=9;j>=0 && running()>n;j--){ if(state.fleet[j]) state.fleet[j] = false; }
+    }
+    save(); renderFleet();
+    if(!silent){
+      if(n === 10) toast('10/10 풀배차 — 외주 협력사 배차 전환 모드 ON');
+      else toast('직영 ' + n + '대 가동 · 잔여 ' + (10-n) + '대');
+    }
+  }
+
+  /* 데모 발주 대기열 (직영이 차면 외주 보드로 넘어감) */
+  var queue = [
+    {region:'전북', place:'전북 김제시 백구면 일대', detail:'월봉리 24-3', time:'21:00', night:true, equip:'TMA-1 1대 + 신호수 1명', price:600000},
+    {region:'서울·경기', place:'경기 안성시 일죽면 일대', detail:'송천리 118', time:'23:00', night:true, equip:'TMA-1 1대', price:600000},
+    {region:'충북', place:'충북 음성군 감곡면 일대', detail:'왕장리 9-2', time:'08:00', night:false, equip:'PLCS 1대 + 신호수 2명', price:1100000},
+    {region:'전북', place:'전북 정읍시 옹동면 일대', detail:'칠석리 61', time:'20:00', night:true, equip:'TMA-1 2대 + 신호수 1명', price:1200000}
+  ];
+  var qi = 0;
+
+  function injectOrder(){
+    var run = running();
+    if(run < 10){
+      // 직영 배차
+      for(var i=0;i<10;i++){
+        if(!state.fleet[i]){
+          state.fleet[i] = true;
+          save(); renderFleet();
+          toast('직영 ' + VEHICLES[i].no + '호차 배차 완료 · 잔여 ' + (10-running()) + '대', true);
+          return;
+        }
+      }
+    }
+    // 외주 이관
+    var q = queue[qi % queue.length]; qi++;
+    var d = new Date();
+    d.setDate(d.getDate() + 2 + Math.floor(qi/2));
+    addCall({
+      region:q.region, place:q.place, detail:q.detail,
+      date: d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()),
+      time:q.time, night:q.night, equip:q.equip, price:q.price
+    }, true);
+    $('board').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ---------- 02 콜 보드 ---------- */
+  function callState(c){ return c.state || 'open'; }
+
+  function renderFilters(){
+    var box = $('filters');
+    var list = ['전체'].concat(REGIONS);
+    box.innerHTML = list.map(function(r){
+      var n = state.calls.filter(function(c){ return (r === '전체' || c.region === r) && callState(c) === 'open'; }).length;
+      return '<button type="button" class="chip" data-region="' + esc(r) + '" aria-pressed="' + (state.filter === r ? 'true' : 'false') + '">' + esc(r) + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }).join('');
+  }
+
+  function renderBoard(){
+    var open = state.calls.filter(function(c){ return callState(c) === 'open'; }).length;
+    $('countOpen').textContent = open;
+    $('countAll').textContent = state.calls.length;
+
+    var list = state.calls.filter(function(c){ return state.filter === '전체' || c.region === state.filter; });
+    // 정렬: 대기 → 승인대기 → 매칭완료, 같은 상태면 날짜
+    var order = {open:0, requested:1, matched:2};
+    list = list.slice().sort(function(a,b){
+      var d = order[callState(a)] - order[callState(b)];
+      if(d) return d;
+      return (a.date + a.time).localeCompare(b.date + b.time);
+    });
+
+    var box = $('calls');
+    updateHeroStats();
+    if(!list.length){
+      box.innerHTML = '<div class="empty"><b>이 권역엔 대기 콜이 없습니다</b>필터를 ‘전체’로 바꾸거나 새 콜을 등록해 보세요.</div>';
+      return;
+    }
+    var partnerView = state.view === 'partner';
+    box.innerHTML = list.map(function(c){
+      var st = callState(c);
+      var stLabel = st === 'open' ? '콜 대기' : (st === 'requested' ? '승인 대기' : '매칭완료');
+      var stCls = st === 'open' ? 'st-open' : (st === 'requested' ? 'st-requested' : 'st-matched');
+      var by = c.matchedBy ? (' · <b>' + esc(c.matchedBy) + '</b>') : (st === 'requested' && c.applicants.length ? (' · 신청 <b>' + c.applicants.length + '곳</b>') : '');
+      var detail = '';
+      if(st === 'matched'){
+        detail = '<p class="call-det">현장 상세 <b>' + esc(c.detail || c.place) + '</b> · 원청 담당 <b>' + esc(c.contact || '김○○ 소장 010-○○○○-4471') + '</b></p>';
+      }else{
+        detail = '<p class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>상세 번지·원청 담당자 번호는 승인 후 공개</p>';
+      }
+      var btns = '';
+      if(!partnerView){
+        if(st === 'requested'){
+          btns = '<div class="btns"><button type="button" class="btn btn-green btn-sm" data-act="approve" data-id="' + esc(c.id) + '">승인 · 상세 공개</button><button type="button" class="btn btn-ghost btn-sm" data-act="reject" data-id="' + esc(c.id) + '">반려</button></div>';
+        }else if(st === 'matched'){
+          btns = '<div class="btns"><span class="by" style="color:#8affc0;font-weight:900">배차 확정</span></div>';
+        }else{
+          btns = '';
+        }
+      }else{
+        if(st === 'open'){
+          btns = '<div class="btns"><button type="button" class="btn btn-primary btn-sm" data-act="accept" data-id="' + esc(c.id) + '">배차 수락 신청</button></div>';
+        }else if(st === 'requested'){
+          btns = '<div class="btns"><button type="button" class="btn btn-ghost btn-sm" disabled>승인 대기 중</button></div>';
+        }else{
+          btns = '<div class="btns"><button type="button" class="btn btn-ghost btn-sm" disabled>마감됨</button></div>';
+        }
+      }
+      return '' +
+        '<article class="call st-' + st + '" data-id="' + esc(c.id) + '">' +
+          '<div class="call-h">' +
+            '<span class="rb">#' + esc(c.id) + '</span>' +
+            '<span class="tag ' + (c.night ? 'night' : 'day') + '">' + (c.night ? '야간' : '주간') + '</span>' +
+            '<span class="st ' + stCls + '">' + stLabel + by + '</span>' +
+          '</div>' +
+          '<p class="call-place">' + esc(c.place) + '<small>' + (st === 'matched' ? '' : '· 원청 비공개') + '</small></p>' +
+          '<dl class="meta">' +
+            '<div><dt>일시</dt><dd>' + fmtWhen(c) + '</dd></div>' +
+            '<div><dt>권역</dt><dd>' + esc(c.region) + '</dd></div>' +
+            '<div><dt>필요 장비</dt><dd class="veq">' + esc(c.equip) + '</dd></div>' +
+            '<div><dt>예상 정산</dt><dd class="pay">' + fmtPrice(c.price) + '</dd></div>' +
+          '</dl>' +
+          detail +
+          '<div class="call-f"><span class="by">' + (st === 'open' ? (partnerView ? '콜 접수 · 수락 신청 가능' : '콜 접수') : (st === 'requested' ? '관리자 승인 대기' : '배차 완료')) + '</span>' + btns + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function rerender(){
+    renderFilters();
+    renderBoard();
+  }
+
+  function updateHeroStats(){
+    var run = running();
+    var open = 0, req = 0, matched = 0;
+    state.calls.forEach(function(c){
+      var s = callState(c);
+      if(s === 'open') open++; else if(s === 'requested') req++; else matched++;
+    });
+    var a = $('hsRun'), b = $('hsOpen'), c2 = $('hsReq'), d = $('hsMatch'), e = $('hsLeft');
+    if(a) a.textContent = run + ' / 10';
+    if(b) b.textContent = open + '건';
+    if(c2) c2.textContent = req + '건';
+    if(d) d.textContent = matched + '건';
+    if(e) e.textContent = (10 - run) + '대';
+  }
+
+  function addCall(data, silent){
+    state.seq += 1;
+    var id = 'RB-2612-' + pad(state.seq);
+    if(state.filter !== '전체' && state.filter !== data.region){ state.filter = '전체'; }
+    state.calls.unshift({
+      id: id, region: data.region, place: data.place, detail: data.detail || '',
+      date: data.date, time: data.time, night: !!data.night, equip: data.equip,
+      price: Number(data.price) || 0, state: 'open', applicants: [], matchedBy: ''
+    });
+    save(); rerender();
+    if(!silent) toast('외주 콜 등록 완료 — #' + id, true);
+    setTimeout(function(){
+      var el = document.querySelector('.call[data-id="' + id + '"]');
+      if(el){
+        el.classList.add('flash');
+        el.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }, 60);
+    return id;
+  }
+
+  /* ---------- 03 파트너 ---------- */
+  function renderPartner(){
+    var p = state.partner;
+    var sum = $('pSum'), form = $('pForm'), st = $('pState');
+    if(p){
+      sum.hidden = false;
+      form.style.display = 'none';
+      st.textContent = '등록 완료';
+      st.classList.add('done');
+      $('sumName').textContent = p.name;
+      $('sumPhone').textContent = p.phone;
+      $('sumRegion').textContent = p.region || '-';
+      $('sumEq').innerHTML = (p.equip && p.equip.length ? p.equip : ['장비 미기재']).map(function(e){ return '<span>' + esc(e) + '</span>'; }).join('');
+    }else{
+      sum.hidden = true;
+      form.style.display = '';
+      st.textContent = '미등록';
+      st.classList.remove('done');
+    }
+    // 서류
+    var done = DOCS.filter(function(k){ return state.docs[k]; }).length;
+    $('dProgText').textContent = done + ' / 5';
+    $('dState').textContent = done + ' / 5';
+    $('dState').classList.toggle('done', done === 5);
+    $('dProgBar').style.width = (done*20) + '%';
+    document.querySelectorAll('#docChecks input').forEach(function(inp){
+      inp.checked = !!state.docs[inp.value];
+    });
+  }
+
+  function fillPartnerForm(p){
+    $('pName').value = p ? p.name : '';
+    $('pPhone').value = p ? p.phone : '';
+    $('pRegion').value = p ? (p.region || REGIONS[0]) : REGIONS[0];
+    document.querySelectorAll('#pEqGrid input').forEach(function(inp){
+      inp.checked = !!(p && p.equip && p.equip.indexOf(inp.value) > -1);
+    });
+  }
+
+  /* ---------- 모달 ---------- */
+  function openDialog(d){
+    if(typeof d.showModal === 'function'){ try{ d.showModal(); return; }catch(e){} }
+    d.setAttribute('open','');
+  }
+  function closeDialog(d){
+    if(typeof d.close === 'function'){ try{ d.close(); return; }catch(e){} }
+    d.removeAttribute('open');
+  }
+
+  function openNewModal(){
+    var t = new Date(); t.setDate(t.getDate()+1);
+    $('nDate').value = t.getFullYear() + '-' + pad(t.getMonth()+1) + '-' + pad(t.getDate());
+    $('nTime').value = '22:00';
+    $('nNight').value = 'night';
+    $('nPlace').value = ''; $('nDetail').value = ''; $('nPrice').value = '';
+    $('nErr').textContent = '';
+    updateNewPreview();
+    openDialog($('dlgNew'));
+  }
+
+  function updateNewPreview(){
+    var d = $('nDate').value, t = $('nTime').value || '22:00';
+    var p = $('nWhenPreview');
+    if(p) p.textContent = '콜 보드 표시: ' + (d ? fmtWhen({date:d, time:t}) : '–');
+    var price = Number($('nPrice').value) || 0;
+    var f = $('nPriceFmt');
+    if(f) f.textContent = price ? '= ' + fmtPrice(price) : '';
+  }
+
+  function equipString(){
+    var parts = [];
+    var map = [['nTma1','TMA-1'],['nTma3','TMA-3'],['nPlcs','PLCS'],['nSign','사인카']];
+    map.forEach(function(m){
+      var v = Number($(m[0]).value) || 0;
+      if(v > 0) parts.push(m[1] + ' ' + v + '대');
+    });
+    var flag = Number($('nFlag').value) || 0;
+    if(flag > 0) parts.push('신호수 ' + flag + '명');
+    if(Number($('nBalloon').value) > 0) parts.push('야간 벌룬 1조');
+    return parts.join(' + ');
+  }
+
+  var acceptTarget = null;
+  function openAcceptModal(id){
+    var c = state.calls.filter(function(x){ return x.id === id; })[0];
+    if(!c) return;
+    acceptTarget = id;
+    var body = $('acceptBody');
+    if(!state.partner){
+      body.innerHTML = '' +
+        '<p class="lead">배차를 수락하려면 먼저 <b>30초 등록</b>이 필요합니다. 사업자등록증 없이 상호·연락처·권역만 있으면 됩니다.</p>' +
+        '<div class="ac-summary"><p class="p">' + esc(c.place) + '</p><p class="m">' + fmtWhen(c) + ' · ' + esc(c.equip) + ' · <b>' + fmtPrice(c.price) + '</b></p></div>' +
+        '<div class="btn-row"><button type="button" class="btn btn-primary" id="goReg">30초 등록하러 가기</button><button type="button" class="btn btn-ghost" id="quickReg">예시 파트너로 바로 등록</button></div>';
+      openDialog($('dlgAccept'));
+      $('goReg').onclick = function(){ closeDialog($('dlgAccept')); location.hash = '#partner'; setTimeout(function(){ $('pName').focus(); }, 350); };
+      $('quickReg').onclick = function(){
+        state.partner = {name:'데모 협력사', phone:'010-0000-0000', region:'서울·경기', equip:['TMA-1']};
+        save(); renderPartner(); openAcceptModal(id);
+      };
+      return;
+    }
+    body.innerHTML = '' +
+      '<p class="lead">신청하면 관리자에게 알림이 가고, <b>승인되면 상세 번지·원청 담당자 번호가 열립니다.</b></p>' +
+      '<div class="ac-summary"><p class="p">' + esc(c.place) + '</p><p class="m">' + fmtWhen(c) + ' · ' + esc(c.equip) + ' · <b>' + fmtPrice(c.price) + '</b></p></div>' +
+      '<div class="ac-summary" style="margin-top:0"><p class="m">신청 업체 <b>' + esc(state.partner.name) + '</b> · ' + esc(state.partner.phone) + '</p></div>' +
+      '<label class="agree"><input type="checkbox" id="agreeBox"><span>상세 정보는 <b>승인 후에만</b> 사용하고, 원청과의 직거래·재하도급은 하지 않겠습니다. 현장 전·중·후 타임마크 사진을 제출하고, 미제출 시 정산이 보류되는 데 동의합니다.</span></label>' +
+      '<p class="err" id="acErr" role="alert"></p>' +
+      '<button type="button" class="btn btn-primary btn-block" id="doAccept">배차 수락 신청 보내기</button>';
+    openDialog($('dlgAccept'));
+    $('doAccept').onclick = function(){
+      if(!$('agreeBox').checked){ $('acErr').textContent = '동의 항목에 체크해 주세요.'; return; }
+      var call = state.calls.filter(function(x){ return x.id === acceptTarget; })[0];
+      if(!call || call.state !== 'open'){ closeDialog($('dlgAccept')); rerender(); return; }
+      call.state = 'requested';
+      call.applicants = call.applicants || [];
+      call.applicants.push({name: state.partner.name, phone: state.partner.phone, at: new Date().toISOString()});
+      save(); rerender(); closeDialog($('dlgAccept'));
+      toast('수락 신청 완료 — 관리자 승인을 기다립니다', true);
+    };
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-view]') : null;
+    if(t){
+      var v = t.getAttribute('data-view');
+      state.view = v; save();
+      document.body.classList.toggle('is-partner', v === 'partner');
+      document.querySelectorAll('[data-view]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false'); });
+      rerender();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  });
+
+  $('cars').addEventListener('click', function(e){
+    var b = e.target.closest('.car');
+    if(!b) return;
+    var i = Number(b.dataset.i);
+    state.fleet[i] = !state.fleet[i];
+    save(); renderFleet();
+    var run = running();
+    if(run === 10) toast('10/10 풀배차 — 외주 협력사 배차 전환 모드 ON');
+    else if(run === 0) toast('가동 0대 — 모든 발주가 외주로 넘어갑니다');
+    else toast(VEHICLES[i].no + '호차 ' + (state.fleet[i] ? '가동' : '대기') + ' 전환 · 잔여 ' + (10-run) + '대');
+  });
+
+  $('plusBtn').addEventListener('click', function(){ setRunning(running()+1); });
+  $('minusBtn').addEventListener('click', function(){ setRunning(running()-1); });
+  $('injectBtn').addEventListener('click', injectOrder);
+  $('goBoard').addEventListener('click', function(){ $('board').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+  var resetArmed = false, resetTimer = null;
+  $('resetBtn').addEventListener('click', function(){
+    if(!resetArmed){
+      resetArmed = true;
+      this.textContent = '한 번 더 누르면 초기화';
+      resetTimer = setTimeout(function(){ resetArmed = false; $('resetBtn').textContent = '데모 초기화'; }, 3500);
+      return;
+    }
+    clearTimeout(resetTimer); resetArmed = false;
+    $('resetBtn').textContent = '데모 초기화';
+    state = defaultState(); qi = 0; save();
+    document.body.classList.remove('is-partner');
+    document.querySelectorAll('[data-view]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === 'admin' ? 'true' : 'false'); });
+    fillPartnerForm(null);
+    renderAll();
+    toast('데모 데이터를 처음으로 되돌렸습니다');
+  });
+
+  $('filters').addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if(!b) return;
+    state.filter = b.getAttribute('data-region');
+    save(); rerender();
+  });
+
+  $('calls').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]');
+    if(!b) return;
+    var id = b.getAttribute('data-id');
+    var act = b.getAttribute('data-act');
+    var c = state.calls.filter(function(x){ return x.id === id; })[0];
+    if(!c) return;
+    if(act === 'accept'){ openAcceptModal(id); return; }
+    if(act === 'approve'){
+      if(c.state !== 'requested'){ rerender(); return; }
+      c.state = 'matched';
+      c.matchedBy = (c.applicants && c.applicants[0]) ? c.applicants[0].name : '외주 협력사';
+      c.contact = '김○○ 소장 010-○○○○-4471';
+      save(); rerender();
+      toast('매칭 완료 · ' + c.matchedBy + '에 상세 정보가 공개됩니다', true);
+      return;
+    }
+    if(act === 'reject'){
+      if(c.state !== 'requested'){ rerender(); return; }
+      c.state = 'open'; c.applicants = []; c.matchedBy = '';
+      save(); rerender();
+      toast('수락 신청을 반려했습니다 — 다시 콜 대기로');
+    }
+  });
+
+  $('newBtn').addEventListener('click', openNewModal);
+  $('priceChips').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-p]');
+    if(!b) return;
+    $('nPrice').value = b.getAttribute('data-p');
+    updateNewPreview();
+  });
+  $('nTime').addEventListener('change', function(){
+    var h = parseInt((this.value || '00:00').split(':')[0], 10);
+    $('nNight').value = (h >= 18 || h < 6) ? 'night' : 'day';
+    updateNewPreview();
+  });
+  $('nDate').addEventListener('change', updateNewPreview);
+  $('nPrice').addEventListener('input', updateNewPreview);
+
+  $('newForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = $('nErr'); err.textContent = '';
+    var place = $('nPlace').value.trim();
+    var date = $('nDate').value;
+    var price = Number($('nPrice').value);
+    var equip = equipString();
+    if(!date){ err.textContent = '작업 날짜를 넣어 주세요.'; return; }
+    if(!place){ err.textContent = '현장 표기를 넣어 주세요. (예: 경기 화성시 팔탄면 일대)'; return; }
+    if(!equip){ err.textContent = '필요 장비를 하나 이상 골라 주세요.'; return; }
+    if(!price){ err.textContent = '예상 정산 단가를 넣어 주세요.'; return; }
+    var id = addCall({
+      region: $('nRegion').value, place: place, detail: $('nDetail').value.trim(),
+      date: date, time: $('nTime').value || '00:00', night: $('nNight').value === 'night',
+      equip: equip, price: price
+    });
+    closeDialog($('dlgNew'));
+    toast('외주 콜 등록 완료 — #' + id, true);
+  });
+
+  /* 파트너 등록 */
+  $('pForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('pName').value.trim();
+    var phone = $('pPhone').value.replace(/[^0-9]/g, '');
+    var err = $('pErr'); err.textContent = '';
+    if(name.length < 2){ err.textContent = '상호명을 2글자 이상 넣어 주세요.'; $('pName').focus(); return; }
+    if(phone.length < 9){ err.textContent = '연락처를 정확히 넣어 주세요. (예: 010-1234-5678)'; $('pPhone').focus(); return; }
+    var equip = [];
+    document.querySelectorAll('#pEqGrid input:checked').forEach(function(i){ equip.push(i.value); });
+    state.partner = {name:name, phone:$('pPhone').value.trim(), region:$('pRegion').value, equip:equip};
+    save(); renderPartner();
+    toast('30초 등록 완료 — 이제 콜을 수락할 수 있습니다', true);
+    document.querySelector('.p-sum').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  $('pEdit').addEventListener('click', function(){
+    fillPartnerForm(state.partner);
+    $('pSum').hidden = true;
+    $('pForm').style.display = '';
+    $('pState').textContent = '수정 중';
+    $('pName').focus();
+  });
+  $('pGo').addEventListener('click', function(){ $('board').scrollIntoView({behavior:'smooth', block:'start'}); });
+
+  document.querySelectorAll('#docChecks input').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      state.docs[this.value] = this.checked;
+      save(); renderPartner();
+      var done = DOCS.filter(function(k){ return state.docs[k]; }).length;
+      if(done === 5) toast('정산 서류 5종 준비 완료', true);
+    });
+  });
+
+  /* 탭으로 모달 닫기 */
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.addEventListener('click', function(e){ if(e.target === d){ closeDialog(d); } });
+  });
+
+  /* ---------- 초기화 ---------- */
+  function renderAll(){
+    renderFleet();
+    rerender();
+    renderPartner();
+    document.body.classList.toggle('is-partner', state.view === 'partner');
+    document.querySelectorAll('[data-view]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === state.view ? 'true' : 'false'); });
+  }
+
+  // 권역 셀렉트 채우기
+  var regionOpts = REGIONS.map(function(r){ return '<option value="' + r + '">' + r + '</option>'; }).join('');
+  $('pRegion').innerHTML = regionOpts;
+  $('nRegion').innerHTML = regionOpts;
+  $('year').textContent = new Date().getFullYear();
+
+  fillPartnerForm(state.partner);
+  renderAll();
+})();
+</script>
+</body>
+</html>
