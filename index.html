@@ -1167,7 +1167,18 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 .kb-call{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;background:linear-gradient(180deg,#22c46a,#12a052);color:#fff;font-size:13.5px;font-weight:900;letter-spacing:-.03em;box-shadow:0 6px 16px rgba(18,160,82,.34);white-space:nowrap;font-variant-numeric:tabular-nums}
 .kb-call svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kb-call:active{transform:translateY(1px)}
-@media (max-width:359px){.kb-brand-t{font-size:13px}.kb-call{padding:0 10px;font-size:12.5px}}
+.kb-search{position:relative;flex:0 0 auto;width:156px}
+.kb-search-in{position:relative;display:flex;align-items:center}
+.kb-search-ico{position:absolute;left:11px;width:14px;height:14px;color:#93a5ba;pointer-events:none}
+.kb-search input{width:100%;height:36px;padding:0 12px 0 32px;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.72);color:#f1f5f9;font-size:12px;font-weight:700;outline:none;transition:border-color .16s,background .16s}
+.kb-search input::placeholder{color:#8fa1b8;font-weight:600}
+.kb-search input:focus{border-color:#ffcf3a;background:rgba(15,23,42,.95);box-shadow:0 0 0 3px rgba(255,207,58,.16)}
+.kb-search-drop{position:absolute;top:calc(100% + 8px);right:0;width:270px;padding:6px;border-radius:12px;background:#0f172a;border:1px solid rgba(148,163,184,.26);box-shadow:0 18px 36px rgba(0,0,0,.6);z-index:200;display:none}
+.kb-search-drop.is-open{display:block}
+.kb-search-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#e2e8f0;font-size:12.5px;font-weight:800;text-align:left;cursor:pointer}
+.kb-search-item:hover{background:rgba(255,207,58,.14);color:#ffe27a}
+.kb-search-item span{font-size:11px;font-weight:600;color:#94a3b8}
+@media (max-width:359px){.kb-brand-t{font-size:13px}.kb-search{width:128px}}
 
 /* 확정 단가표 */
 .price-wrap{max-width:880px;margin:0 auto}
@@ -1701,13 +1712,8 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   }
   .kb-nav a:hover{color:#fff;background:rgba(255,255,255,.045)}
   .kb-nav a:hover::after{transform:scaleX(1)}
-  .kb-call{
-    height:44px;padding:0 20px;font-size:14px;border-radius:12px;letter-spacing:-.02em;
-    background:linear-gradient(180deg,#26ca70,#0f8f4a);
-    box-shadow:0 12px 26px -12px rgba(18,170,88,.85),inset 0 1px 0 rgba(255,255,255,.24);
-    font-variant-numeric:tabular-nums;
-  }
-  .kb-call svg{width:15px;height:15px}
+  .kb-search{width:236px}
+  .kb-search input{height:40px;font-size:13px}
 
   /* ---------- 히어로 ---------- */
   #hs .hs-photo{display:none}
@@ -2315,10 +2321,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     <a class="kb-kakao pc-only" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener" aria-label="카카오톡 채널로 상담">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><span>카톡 상담</span>
     </a>
-    <a class="kb-call" href="tel:01041890001" aria-label="직통전화 010-4189-0001 바로 통화">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>
-      010-4189-0001
-    </a>
+    <div class="kb-search" id="kbSearchBox" role="search">
+      <div class="kb-search-in">
+        <svg class="kb-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="kbSearchInput" placeholder="배치도·산안비·단가 검색" aria-label="서비스 내 검색" autocomplete="off">
+      </div>
+      <div class="kb-search-drop" id="kbSearchDrop" role="listbox" aria-label="검색 결과"></div>
+    </div>
   </div>
 </header>
 
@@ -8674,6 +8683,56 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   modal.addEventListener("click", function (e) { if (e.target === modal) { closeModal(); } });
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) { closeModal(); }
+  });
+})();
+
+/* ===================== 상단 검색창 (#kbSearchBox) ===================== */
+(function () {
+  var box = document.getElementById("kbSearchBox");
+  var inp = document.getElementById("kbSearchInput");
+  var drop = document.getElementById("kbSearchDrop");
+  if (!box || !inp || !drop) { return; }
+  var ITEMS = [
+    { label: "🗺️ 표준 차단 배치도", sub: "도로공사·경찰서", kw: "배치도 도면 경찰서 도로공사 차로 테이퍼 라바콘 고속도로 국도", go: function () { if (window.__DBP_OPEN) { window.__DBP_OPEN(); } } },
+    { label: "📑 공무팀 무료 서류 도우미", sub: "산안비·사진대지", kw: "서류 산안비 비목 판정 사진대지 작업확인서 반입확인서 견적서", go: function () { if (window.__DOCS_OPEN) { window.__DOCS_OPEN(); } } },
+    { label: "🧮 직접 견적 계산기", sub: "장비·인력 산출", kw: "견적 계산기 TMA PLCS 싸인카 신호수 로봇신호수 수량", go: function () { var el = document.querySelector('[data-view="quote"]'); if (el) { el.click(); } } },
+    { label: "💰 장비·인력 단가표", sub: "주간·야간 기준", kw: "단가 가격 비용 요금 주간 야간 일당", go: function () { var el = document.querySelector('.kb-nav [data-view="pricing"]'); if (el) { el.click(); } } },
+    { label: "📸 현장 시공 사례", sub: "실제 차단 사진", kw: "시공 사례 사진 현장 고속도로 국도 야간 전면통제", go: function () { var el = document.querySelector('.kb-nav [data-view="cases"]'); if (el) { el.click(); } } },
+    { label: "🤝 통합배차 지명원 PDF", sub: "협력 5개사+자사", kw: "지명원 일등도로안전 바로안전 케이안전 디비 상도 대성 PDF", go: function () { var rg = document.querySelector('[aria-label="전국 통합배차 협력사 지명원"]'); if (rg) { rg.scrollIntoView({ behavior: "smooth", block: "center" }); } } },
+    { label: "🚨 무료 배차 상담 신청", sub: "주소·전화번호만", kw: "배차 상담 신청 접수 문의 카톡 전화", go: function () { var a = document.getElementById("siteAddr"); if (a) { a.scrollIntoView({ behavior: "smooth", block: "center" }); a.focus(); } } }
+  ];
+  function renderDrop(q) {
+    var s = String(q || "").trim().toLowerCase();
+    var hits = s ? ITEMS.filter(function (it) { return (it.label + " " + it.sub + " " + it.kw).toLowerCase().indexOf(s) !== -1; }) : ITEMS;
+    if (!hits.length) {
+      drop.innerHTML = '<div style="padding:10px;font-size:12px;color:#94a3b8;text-align:center">검색 결과가 없습니다</div>';
+    } else {
+      drop.innerHTML = hits.map(function (it, idx) {
+        return '<button type="button" class="kb-search-item" data-sidx="' + ITEMS.indexOf(it) + '">' + it.label + '<span>' + it.sub + '</span></button>';
+      }).join("");
+    }
+    drop.classList.add("is-open");
+  }
+  inp.addEventListener("focus", function () { renderDrop(inp.value); });
+  inp.addEventListener("input", function () { renderDrop(inp.value); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = drop.querySelector(".kb-search-item");
+      if (first) { first.click(); }
+    } else if (e.key === "Escape") {
+      drop.classList.remove("is-open"); inp.blur();
+    }
+  });
+  drop.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-sidx]") : null;
+    if (!btn) { return; }
+    var item = ITEMS[parseInt(btn.getAttribute("data-sidx"), 10)];
+    drop.classList.remove("is-open");
+    if (item && item.go) { item.go(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!box.contains(e.target)) { drop.classList.remove("is-open"); }
   });
 })();
 </script>
