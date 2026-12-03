@@ -755,6 +755,16 @@ body{word-break:keep-all}
 .dh-actions .btn-calc .ico{font-size:1.15em}
 .dh-basis{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border-radius:999px;background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3);color:#8ef0bb;font-size:11px;font-weight:800;letter-spacing:-.01em}
 .dh-note{margin:10px 0 0;font-size:11.5px;color:#8fa0b6;line-height:1.6}
+/* ===== 4단계 : 계산기 확인 결과 요약 · 서류 바로가기 ===== */
+.dh-sum-card{margin:0;padding:14px 16px;border-radius:14px;border:1px solid rgba(61,220,132,.34);background:linear-gradient(135deg,rgba(61,220,132,.11),rgba(10,19,32,.5))}
+.dh-sum-cap{margin:0 0 6px;font-size:11px;font-weight:900;letter-spacing:-.02em;color:#8ef0bb}
+.dh-sum-card .dh-a4-sum{display:block;margin:0;font-size:13px;font-weight:800;line-height:1.6;color:#eaf1fb;letter-spacing:-.02em;word-break:keep-all}
+.dh-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.dh-more-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border-radius:11px;border:1px solid rgba(255,210,30,.34);background:rgba(255,210,30,.07);color:#ffe28a;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.03em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dh-more-btn:hover{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.7);color:#fff6c9}
+@media (max-width:430px){.dh-more{grid-template-columns:1fr}}
+.dh-out.is-flash{animation:dhFlash 1.8s ease-out 1}
+@keyframes dhFlash{0%{box-shadow:0 0 0 4px rgba(61,220,132,.8)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 
 /* ===================== 🤝 전국 통합배차 협력업체 모임 ===================== */
 .club-note{margin:22px auto 0;max-width:760px;text-align:center;font-size:12px;color:#7d8ca1;line-height:1.65}
@@ -1003,6 +1013,29 @@ body{word-break:keep-all}
   color:#7bf0ad;font-size:12.5px;font-weight:900;letter-spacing:-.03em;
 }
 #hs .qc-inq:active{background:rgba(61,220,132,.2)}
+/* ✅ 확인 — 계산 결과를 3단계 요약·4단계 서류·배치도에 반영하고 그 화면으로 이동 */
+#hs .qc-confirm{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;height:52px;margin:10px 0 0;border:0;border-radius:13px;
+  background:linear-gradient(180deg,#4eea96,#12a95c 55%,#0b8a4a);
+  color:#04230f;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.035em;
+  box-shadow:0 12px 26px -14px rgba(30,214,120,.9),inset 0 1px 0 rgba(255,255,255,.32);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#hs .qc-confirm:active{transform:translateY(1px)}
+#hs .qc-confirm:focus-visible{outline:2px solid #b9ffd8;outline-offset:2px}
+/* 확인 아래 보조 버튼(상담 메모)은 한 단계 작게 */
+#hs .qc-memo{height:40px;margin-top:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#dbe5f2;font-size:12px;font-weight:800;box-shadow:none}
+#hs .qc-memo:active{background:rgba(255,255,255,.13)}
+#hs .qc-inq-mini{margin:8px 0 0;text-align:center;font-size:10.5px;font-weight:700;color:#7d8ca1;letter-spacing:-.02em}
+#hs .qc-inq-mini a{color:#7bf0ad;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+/* 계산기 화면 시트(모바일·문서 흐름)에서는 확인 버튼을 화면 아래에 고정 */
+#hs .qcalc.is-sheet #qcConfirm{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:7;
+  width:calc(100% - 28px);max-width:492px;margin:0;
+  box-shadow:0 14px 30px -10px rgba(0,0,0,.75),0 10px 24px -14px rgba(30,214,120,.9)
+}
+#hs .qcalc.is-sheet #qcConfirm:active{transform:translate(-50%,1px)}
 #hs .qc-note{margin:9px 0 0;font-size:10.5px;font-weight:600;line-height:1.55;color:#76869b;letter-spacing:-.02em;word-break:keep-all;text-align:center}
 #hs .field input.memo-flash{animation:memoFlash 1.2s ease-out 1}
 @keyframes memoFlash{0%{box-shadow:0 0 0 3px rgba(255,210,30,.5)}100%{box-shadow:0 0 0 0 rgba(255,210,30,0)}}
@@ -2075,7 +2108,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 .dh-protect #dhText{border:0;border-radius:0;filter:blur(2.5px) saturate(.85);background:#060d16}
 .dh-protect .dh-wm{position:absolute;inset:0;pointer-events:none;background-repeat:repeat;opacity:.6;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27344%27%20height%3D%27118%27%3E%3Cg%20transform%3D%27rotate%28-18%20172%2059%29%27%20opacity%3D%270.9%27%3E%3Ctext%20x%3D%27172%27%20y%3D%2759%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2710%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20letter-spacing%3D%27.4%27%3E%EC%A0%84%EA%B5%AD%EB%8F%84%EB%A1%9C%EC%B0%A8%EB%8B%A8%EC%84%9C%EB%B9%84%EC%8A%A4%20%C2%B7%20%EC%83%98%ED%94%8C%2F%EB%8F%84%EC%9A%A9%EB%B0%A9%EC%A7%80%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .dh-protect .dh-lock{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(8,15,24,.9);border:1px solid rgba(255,210,30,.55);color:#ffe066;font-size:10.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
-.dh-quote-line .dh-a4-sum{filter:blur(3px);-webkit-user-select:none;user-select:none}
+.dh-quote-line .dh-a4-sum{filter:none}
 .dh-sample-tag{display:inline-flex;align-items:center;gap:4px;margin-left:5px;padding:1px 7px;border-radius:999px;border:1px solid rgba(255,210,30,.5);background:rgba(255,210,30,.12);color:#ffe066;font-size:9.5px;font-weight:900;letter-spacing:-.02em;vertical-align:1px}
 .dh-protect-note{display:flex;gap:6px;margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px dashed rgba(255,210,30,.42);background:rgba(255,210,30,.07);font-size:10.8px;font-weight:700;line-height:1.6;color:#dbe6f4;letter-spacing:-.02em;word-break:keep-all}
 .dh-protect-note b{color:#ffe066;font-weight:900}
@@ -2301,7 +2334,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           <span class="dp-badge">100% 무료</span>
           <span class="dp-txt">공무팀 정산 서류 · 경찰서 제출용 <b>차단 배치도</b> 완벽 무료 배포</span>
         </div>
-        <a class="docs-link" id="docsHelperLink" href="#docs-helper" data-view="docs" aria-label="공무팀 무료 서류 도우미 — 견적서 PDF·신고 문구 바로가기"><span>📑 공무팀 무료 서류 도우미 <span class="d-arrow" aria-hidden="true">→</span></span></a>
+        <a class="docs-link" id="docsHelperLink" href="#docs-helper" data-view="docs" aria-label="공무팀 무료 서류 도우미 — 비목 판정·견적서 PDF·배치도 바로가기"><span>📑 공무팀 무료 서류 도우미 <span class="d-arrow" aria-hidden="true">→</span></span></a>
         <a class="docs-link dbp-link" id="dbpJumpLink" href="#dbp" data-view="dbp" aria-label="경찰서 제출용 표준 차단 배치도 — 배치도 그림 바로 보기"><span>🗺️ 경찰서 제출용 표준 차단 배치도 <span class="d-arrow" aria-hidden="true">→</span></span></a>
         <a class="docs-link qc-link pc-only" id="qcJumpLink" href="#qcalc" data-view="quote" aria-label="직접 견적 계산기 — 장비·일수로 예상 견적 바로 계산"><span>🧮 직접 견적 계산기 <span class="d-arrow" aria-hidden="true">→</span></span></a>
         <p class="privacy">이름·사업자번호는 받지 않습니다. <b>주소와 연락처만</b> 남기시면 저희가 필요한 TMA·신호수를 산정해 바로 전화드립니다.</p>
@@ -2482,9 +2515,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
             <div class="qc-line total"><span id="qcTotalLbl">합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
           </div>
 
-          <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 위 상담 메모에 넣기</button>
           <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
-          <a class="qc-inq" href="tel:01041890001">📞 010-4189-0001 바로 문의</a>
+          <button type="button" class="qc-confirm" id="qcConfirm" aria-label="계산 결과를 3단계 요약과 4단계 서류·배치도에 반영하고 서류 화면으로 이동"><span aria-hidden="true">✅</span> 확인 · 서류·배치도에 반영</button>
+          <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 상담 메모에 넣기</button>
+          <p class="qc-inq-mini">전화 상담 <a href="tel:01041890001">010-4189-0001</a></p>
           <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
         </div>
       </section>
@@ -2775,8 +2809,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
-        <h2>📑 비목 판정 · 신고 문구 · 배치도<br>한 화면에서</h2>
-        <p>도로 구분과 작업 형태만 고르면 <strong>정산 비목(건진법 안전관리비 / 산안비 / 공사비)</strong>을 먼저 판정하고, <strong>경찰서 도로공사 신고서(별지 제22호)</strong>·교통안전시설 설치계획 문구·<strong>품목별 견적서</strong>·배치도까지 이어서 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 수정 가능한 원본 양식(엑셀·한글·PDF)을 무료로 보내드립니다.</p>
+        <h2>📑 비목 판정 · 견적서 · 배치도<br>한 화면에서</h2>
+        <p>도로 구분과 작업 형태만 고르면 <strong>정산 비목(건진법 안전관리비 / 산안비 / 공사비)</strong>을 먼저 판정하고, <strong>경찰서 도로공사 신고서(별지 제22호)</strong>·<strong>품목별 견적서</strong>·배치도까지 이어서 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 수정 가능한 원본 양식(엑셀·한글·PDF)을 무료로 보내드립니다.</p>
       </div>
 
       <div class="dh-hand" role="note" aria-label="서류 대신 제작 안내">
@@ -2861,7 +2895,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <button type="button" class="dh-chip dh-chip-write" data-type="custom" aria-pressed="false" aria-controls="dhTypeCustom">✏️ 직접 입력</button>
             </div>
             <div class="dh-type-custom" id="dhTypeCustom">
-              <label for="dhTypeText">작업 내용 직접 입력 <span class="opt">— 입력한 문구가 신고서·교통소통대책 문구에 그대로 들어갑니다</span></label>
+              <label for="dhTypeText">작업 내용 직접 입력 <span class="opt">— 입력한 내용이 견적서의 작업 형태로 그대로 들어갑니다</span></label>
               <input type="text" id="dhTypeText" placeholder="예) 교량 신축이음 보수 및 2차로 부분통제" autocomplete="off" maxlength="80" enterkeyhint="done">
             </div>
           </div>
@@ -2897,26 +2931,20 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         </div>
 
         <div class="dh-out" id="dhOutPanel">
-          <div class="step-head" style="margin:0 0 8px"><span class="n">4</span><span class="t">서류 미리보기 · 저장/출력</span></div>
-          <div class="dh-out-head">
-            <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구<span class="dh-sample-tag">🔒 샘플</span></strong>
-            <span class="copy-state" id="dhState">선택에 따라 실시간 반영</span>
+          <div class="step-head" style="margin:0 0 10px"><span class="n">4</span><span class="t">서류 미리보기 · 저장/출력</span></div>
+          <div class="dh-sum-card">
+            <p class="dh-sum-cap">🧮 계산기에서 고른 장비 · 금액</p>
+            <p class="dh-a4-sum" id="dhA4Sum">장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.</p>
           </div>
-          <div class="dh-protect">
-            <pre id="dhText" class="no-copy" tabindex="0" aria-label="생성된 도로공사 신고 및 교통안전시설 설치계획 문구 (샘플 · 핵심 항목 가림 처리)" oncopy="return false" oncut="return false" oncontextmenu="return false" ondragstart="return false"></pre>
-            <span class="dh-wm" aria-hidden="true"></span>
-            <span class="dh-lock" aria-hidden="true">🔒 샘플 화면 · 원본 양식 무료 발송</span>
-          </div>
-          <p class="dh-protect-note"><span aria-hidden="true">🔒</span><span>웹 화면의 서류 샘플은 무단 도용·모방 방지를 위해 <b>핵심 항목이 모자이크 및 워터마크</b> 처리되어 있습니다. 실제 견적 상담·배차 진행 시 모자이크·워터마크 없는 <b>수정 가능 원본(엑셀/PDF)</b>을 무료로 제작·발송해 드립니다.</span></p>
           <div class="dh-actions">
             <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
             <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
           </div>
-          <div class="dh-quote-line">
-            <span class="dh-a4-sum" id="dhA4Sum">장비 미선택 · 견적 계산기에서 수량을 고르면 금액이 표시됩니다.</span>
-            <span class="dh-sample-tag">🔒 금액 가림 · A4 견적서는 무료 발급</span>
+          <div class="dh-more">
+            <button type="button" class="dh-more-btn" data-goto="dbp">🗺️ 경찰서 제출용 배치도</button>
+            <button type="button" class="dh-more-btn" data-goto="bimokSheet">🧾 비목 판정표</button>
           </div>
-          <p class="dh-note">※ 본 문구는 착공·신고 서류 초안 참고용이며, 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 문구 복사본·한글(HWP) 파일이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
+          <p class="dh-note">※ 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 경찰서 신고서·체크리스트·견적서의 수정 가능한 원본(엑셀·한글·PDF)이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
       </div>
 
@@ -2929,55 +2957,6 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         </div>
       </div>
 
-      <!-- 📋 교통안전시설 Check List 양식 (익산국토관리청·국토관리청 제출용) -->
-      <div class="dhcheck" id="dhCheckList">
-        <div class="dhcheck-h">
-          <h3>📋 교통안전시설 Check List (체크리스트) 양식</h3>
-          <span class="dhcheck-tag">익산국토관리청 · 국토관리청 제출용</span>
-        </div>
-        <p class="dhcheck-lead">현장마다 공무팀이 요구하는 <b>「교통안전시설 Check List」</b> — 제한속도 · 공사명과 함께 <b>위치별(500m / 350m / 250m / 200m / 100m / 50m · 변화구간 175m 이상 · 작업구간)</b> 안전시설과 규격, <b>Y / N 점검결과</b>까지 한 장에 정리하는 서식입니다. 저희 배치도에 들어가는 공사중 표지 · 차선감소 표지 · 로봇신호수 · 점멸화살표 · 라바콘 그림을 그대로 넣어 현장에 맞게 작성해 드립니다.</p>
-        <div class="dhcheck-cols">
-          <div class="dhcheck-info">
-          <ul class="dhcheck-list">
-            <li><b>제출처</b> — 익산지방국토관리청 · 국토관리청 도로공사 담당부서</li>
-            <li><b>들어가는 항목</b> — 제한속도, 공사명, 위치(주요구간 · 변화구간 · 작업구간), 안전시설명, 규격, 점검결과(Y/N)</li>
-            <li><b>규격 예시</b> — 500m 안내표지 L=1200mm · 차선감소 표지 1200×2400mm · 40km/h 안내표지 D=900mm · 점멸화살표 900×450mm(20m 간격) · 라바콘 400×750mm</li>
-            <li><b>받는 방법</b> — 연락처만 남기면 <b>수정 가능한 원본(엑셀 · 한글) + 현장 맞춤 작성본</b>을 무료로 보내드립니다.</li>
-          </ul>
-          <div class="dhcheck-cta">
-            <a href="tel:010-4189-0001">📞 010-4189-0001 로 양식 요청</a>
-            <a class="is-kakao" href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">💬 카톡으로 체크리스트 양식 받기</a>
-          </div>
-          </div>
-          <div class="dhcheck-sample">
-            <div class="dhcheck-sheet no-copy" role="img" aria-label="교통안전시설 체크리스트 양식 샘플 — 개인정보 보호를 위해 블러 및 워터마크 처리">
-              <p class="dhc-meta"><span>제한속도 : <b>60km</b> 구간</span><span>공사명 : 익산청 CCTV(13호선등 4개구간)제조 · 구매(설치포함)</span></p>
-              <table>
-                <caption>교통안전시설 Check List</caption>
-                <colgroup><col style="width:11%"><col style="width:12%"><col style="width:45%"><col style="width:21%"><col style="width:15%"></colgroup>
-                <thead><tr><th>구분</th><th>위치</th><th>안전시설</th><th>규격</th><th>점검결과</th></tr></thead>
-                <tbody>
-                  <tr><td rowspan="6">주의<br>구간</td><td>500m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22.5 21H1.5Z" fill="#ffe100" stroke="#d81f26" stroke-width="2.2"/><circle cx="11.4" cy="12.4" r="1.5" fill="#111"/><path d="M10 14.6l1.4 2.2M8 19.6l2.2-2.6M13.4 16.4l1.4 3.2" stroke="#111" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><span>500m 안내표지</span></span></td><td>L = 1200mm</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>350m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="1.5" width="11" height="21" rx=".8" fill="#e8590c"/><rect x="7.6" y="3" width="2.4" height="13" fill="#111"/><path d="M15.2 16.6V10q0-2.6-2.9-3.4" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="8.4" y="17.6" width="7.2" height="3" fill="#111" stroke="#fff" stroke-width=".5"/></svg><span>350m앞 안내표지</span></span></td><td>1200×2400mm<br><b style="color:#b91c1c">※ 차단 차선에 맞게 설치</b></td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>250m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="12" y="15.4" text-anchor="middle" font-size="8.4" font-weight="900" fill="#111" font-family="sans-serif">40</text></svg><span>40km/h 안내표지</span></span></td><td>D = 900mm</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>200m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="1.5" width="11" height="21" rx=".8" fill="#e8590c"/><rect x="7.6" y="3" width="2.4" height="13" fill="#111"/><path d="M15.2 16.6V10q0-2.6-2.9-3.4" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="8.4" y="17.6" width="7.2" height="3" fill="#111" stroke="#fff" stroke-width=".5"/></svg><span>200m앞 안내표지</span></span></td><td>1200×2400mm<br><b style="color:#b91c1c">※ 차단 차선에 맞게 설치</b></td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>100m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="12" y="15.4" text-anchor="middle" font-size="8.4" font-weight="900" fill="#111" font-family="sans-serif">40</text></svg><span>40km/h 안내표지</span></span></td><td>D = 900mm</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>50m</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="1.5" width="11" height="21" rx=".8" fill="#e8590c"/><rect x="7.6" y="3" width="2.4" height="13" fill="#111"/><path d="M15.2 16.6V10q0-2.6-2.9-3.4" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="8.4" y="17.6" width="7.2" height="3" fill="#111" stroke="#fff" stroke-width=".5"/></svg><span>50m앞 안내표지</span></span></td><td>1200×2400mm<br><b style="color:#b91c1c">※ 차단 차선에 맞게 설치</b></td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td rowspan="3">변화<br>구간</td><td>175m<br>이상</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="20" width="10" height="2" rx=".6" fill="#1f2937"/><rect x="9.6" y="10.6" width="4.8" height="9" rx="1" fill="#fde047" stroke="#a16207" stroke-width=".5"/><rect x="9.6" y="13" width="4.8" height="1" fill="#fff"/><rect x="9.6" y="15.2" width="4.8" height="1" fill="#fff"/><rect x="10.4" y="7.6" width="3.2" height="2.8" rx=".8" fill="#334155"/><path d="M14.4 11.6 17.6 8" stroke="#f59e0b" stroke-width="1.3"/><path d="M17.4 6.4l4 1.4-3.8 2z" fill="#dc2626"/></svg><span>로봇신호수</span></span></td><td>H = 0.5m</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>175m<br>이상</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx=".8" fill="#111"/><path d="M8 12l5-3.4v2H19v2.8h-6v2z" fill="#f97316"/></svg><span>점멸화살표 표지판(4개)</span></span></td><td>900×450mm<br>(20m 간격)</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>175m<br>이상</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 15.6 19H8.4Z" fill="#f4511e"/><path d="M10.4 8.4h3.2l.5 2.4h-4.2z" fill="#fff"/><path d="M9.6 13h4.8l.4 2H9.2z" fill="#fff"/><rect x="6.6" y="19" width="10.8" height="2.2" rx=".6" fill="#1f2937"/></svg><span>라바콘 간격(11개)</span></span></td><td>400×750mm<br>(10m 간격)</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td rowspan="3">작업<br>구간</td><td>—</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="1" fill="#ea580c"/><rect x="3" y="8" width="4" height="9" fill="#fde047"/><circle cx="7" cy="18" r="1.6" fill="#111"/><circle cx="17" cy="18" r="1.6" fill="#111"/></svg><span>작업보호동차(싸인카)</span></span></td><td>싸인카</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>—</td><td><span class="dhc-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 15.6 19H8.4Z" fill="#f4511e"/><path d="M10.4 8.4h3.2l.5 2.4h-4.2z" fill="#fff"/><path d="M9.6 13h4.8l.4 2H9.2z" fill="#fff"/><rect x="6.6" y="19" width="10.8" height="2.2" rx=".6" fill="#1f2937"/></svg><span>라바콘 간격</span></span></td><td>400×750mm<br>(20m 간격)</td><td class="yn">Y ☐ N ☐</td></tr>
-                  <tr><td>—</td><td><span class="dhc-it"><span>도로안전통제원 통제 여부</span></span></td><td>실작업구간 배치</td><td class="yn">Y ☐ N ☐</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <span class="dhcheck-wm" aria-hidden="true"></span>
-            <span class="dhcheck-lock">🔒 샘플 화면 · 원본 양식 무료 발송</span>
-          </div>
-        </div>
-        <p class="dh-protect-note"><span aria-hidden="true">🔒</span><span>웹 화면의 체크리스트는 발주처 서식 보호를 위해 <b>블러 · 워터마크</b> 처리된 샘플입니다. 현장 주소 · 공사명을 알려 주시면 <b>익산청 서식 그대로, 수정 가능한 원본(엑셀 · 한글)</b>과 배치도에 맞춘 작성본을 무료로 드립니다.</span></p>
-      </div>
 
       <!-- 🧾 비목 판정표 (A4 1장 · 접어 둠) -->
       <div class="bmk" id="bimokSheet">
@@ -3387,7 +3366,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <strong id="quoteDocTitle">📄 결재용 예상 견적서 (A4 인쇄 · PDF)</strong>
         <span>1단계 「현장 정보」에 적은 수신처 · 공사명 · 담당자가 그대로 들어갑니다</span>
       </div>
-      <p style="margin:0;font-size:11.5px;font-weight:700;line-height:1.5;color:#cbd5e1">✏️ 고칠 곳이 있으면 이 창을 닫고 <a href="#chapSite" id="qdocGoSite" style="color:#fbbf24;text-decoration:underline">1단계 현장 정보</a>에서 고치세요 — 견적서 · 배치도 · 신고 문구에 함께 반영됩니다.</p>
+      <p style="margin:0;font-size:11.5px;font-weight:700;line-height:1.5;color:#cbd5e1">✏️ 고칠 곳이 있으면 이 창을 닫고 <a href="#chapSite" id="qdocGoSite" style="color:#fbbf24;text-decoration:underline">1단계 현장 정보</a>에서 고치세요 — 견적서 · 배치도에 함께 반영됩니다.</p>
       <div class="qdoc-btns">
         <button type="button" class="btn btn-primary" id="qdPrint">🖨️ 인쇄 / PDF 저장</button>
         <button type="button" class="btn btn-ghost" id="qdClose">✕ 닫기</button>
@@ -4810,6 +4789,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   }
 
   refreshSummary();
+  /* ✅ 계산기 '확인' 버튼에서도 4단계 견적 요약을 바로 다시 계산할 수 있게 공유 */
+  window.__DH_SUMMARY = syncAll;
 })();
 </script>
 
@@ -7782,7 +7763,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     hit("visit");
     on('a[href="#dbp"]', "dbp");
     on("#dbpToggle, #dbpPrintBtn, #dbpPngBtn, #pfrPrintBtn", "dbp");
-    on('a[href="#docs-helper"], #docsHelperLink, #dhA4Open, #dhCalcOpen, #dhCheckList a, .cta-free-docs [data-cta-form]', "docs");
+    on('a[href="#docs-helper"], #docsHelperLink, #dhA4Open, #dhCalcOpen, .cta-free-docs [data-cta-form]', "docs");
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
 })();
@@ -7831,8 +7812,21 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (hsEl) { hsEl.style.removeProperty("display"); }
     if (label) { label.textContent = CLOSED_LBL; }
   }
+  function isPC() { return !!(window.matchMedia && window.matchMedia("(min-width: 960px)").matches); }
   function open() {
     if (bodyEl.hidden) { toggle.click(); }
+    /* PC : 전체화면 시트 대신 전용 창(견적 계산기)으로 — 문서 화면에서는 #hs .qcalc 가 숨겨져 있어
+       시트만 띄우면 화면이 비어 보입니다. */
+    if (isPC() && window.pcvGo) {
+      if (label) { label.textContent = OPEN_LBL; }
+      syncSum();
+      window.pcvGo("quote");
+      window.setTimeout(function () {
+        var t = document.querySelector(".qcalc") || bodyEl;
+        try { t.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { t.scrollIntoView(); }
+      }, 90);
+      return;
+    }
     calc.classList.add("is-sheet");
     document.body.classList.add("qsheet-open");
     if (hsEl) { hsEl.style.setProperty("display", "block", "important"); }
@@ -7858,6 +7852,82 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   toggle.addEventListener("click", function () {
     if (calc.classList.contains("is-sheet") && bodyEl.hidden) { unsheet(); syncSum(); }
   });
+  /* ===================== ✅ 확인 — 계산 결과를 서류·배치도로 넘기고 그 화면으로 =====================
+     사용자 요청: 계산기 밑의 '문의' 대신 '확인'을 누르면, 누른 수량·금액이
+     3단계 요약 · 4단계 서류(견적서 요약) · 배치도 투입현황에 그대로 반영되고 서류 화면으로 이동. */
+  function pickedAny() {
+    var any = false;
+    Array.prototype.forEach.call(document.querySelectorAll(".qc-item"), function (it) {
+      var n = it.querySelector("[data-qty]");
+      if (n && (parseInt(String(n.textContent).replace(/[^0-9]/g, ""), 10) || 0) > 0) { any = true; }
+    });
+    if (any) { return true; }
+    var ids = ["qcNet", "qcSanbi"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el && (parseInt(String(el.value || "").replace(/[^0-9]/g, ""), 10) || 0) > 0) { return true; }
+    }
+    return false;
+  }
+  var toastT = null;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) { return; }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    window.clearTimeout(toastT);
+    toastT = window.setTimeout(function () { el.classList.remove("is-show"); }, 3200);
+  }
+  function flashPreview() {
+    var out = document.getElementById("dhOutPanel");
+    if (!out) { return; }
+    if (window.pcvGo && document.body.classList.contains("pcv-active") && !document.body.classList.contains("pcv-docs")) {
+      window.pcvGo("docs");
+    }
+    window.setTimeout(function () {
+      try { out.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { out.scrollIntoView(); }
+      out.classList.remove("is-flash");
+      void out.offsetWidth;
+      out.classList.add("is-flash");
+      window.setTimeout(function () { out.classList.remove("is-flash"); }, 1900);
+    }, 90);
+  }
+  function confirmPick() {
+    if (!pickedAny()) {
+      syncSum();
+      toast("장비 수량(또는 정산 금액)을 먼저 골라 주세요.");
+      return;
+    }
+    syncSum();
+    if (window.__DH_SUMMARY) { try { window.__DH_SUMMARY(); } catch (e) {} }
+    close();
+    flashPreview();
+    toast("계산 결과를 3단계 요약 · 4단계 서류 · 배치도에 반영했습니다.");
+  }
+  /* 4단계 보조 바로가기 (배치도·비목 판정표) */
+  function gotoEl(id) {
+    if (!id) { return; }
+    var pcv = document.body.classList.contains("pcv-active");
+    if (id === "dbp") {
+      if (pcv && window.pcvGo && !document.body.classList.contains("pcv-dbp")) { window.pcvGo("dbp"); return; }
+      var t = document.getElementById("dbpToggle");
+      var b = document.getElementById("dbpBody");
+      if (t && b && b.hidden) { t.click(); }
+    }
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { el.scrollIntoView(); }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    if (t.closest("#qcConfirm")) { e.preventDefault(); confirmPick(); return; }
+    var g = t.closest("[data-goto]");
+    if (g) { e.preventDefault(); gotoEl(g.getAttribute("data-goto")); }
+  }, true);
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && calc.classList.contains("is-sheet")) { close(); }
   });
