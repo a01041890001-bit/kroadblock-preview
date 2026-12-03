@@ -618,7 +618,18 @@ body{word-break:keep-all}
 <style>
 /* ===================== r8: 결재용 예상 견적서 · 공무팀 무료 서류 도우미 ===================== */
 .qdoc-open{width:100%;margin-top:14px;border-color:rgba(255,210,30,.45);background:rgba(255,210,30,.07);color:#ffe95c}
-.qdoc-open:hover{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.7)}
+.pngm{position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(3,6,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pngm[hidden]{display:none}
+.pngm-panel{display:flex;flex-direction:column;width:100%;max-width:1080px;max-height:100%;margin:0 auto;background:#0c1524;border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.pngm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#132339,#0b1421);border-bottom:1px solid var(--line);flex:0 0 auto}
+.pngm-bar strong{font-size:14px;font-weight:900;letter-spacing:-.02em;color:#fff}
+.pngm-x{border:0;background:transparent;color:#cbd5e1;font-size:19px;font-weight:900;line-height:1;padding:4px 9px;cursor:pointer}
+.pngm-body{flex:1 1 auto;min-height:120px;overflow:auto;-webkit-overflow-scrolling:touch;background:#0a1320;display:flex;align-items:flex-start;justify-content:center;padding:8px}
+.pngm-body img{display:block;width:100%;max-width:100%;height:auto;background:#fff;border-radius:6px;touch-action:pinch-zoom;-webkit-user-select:auto;user-select:auto}
+.pngm-loading{margin:0;padding:28px 14px;color:#cbd5e1;font-size:12.5px;font-weight:800;text-align:center;line-height:1.6}
+.pngm-tip{margin:0;padding:8px 12px;font-size:11px;font-weight:800;line-height:1.55;color:#fbbf24;background:rgba(251,191,36,.09);border-top:1px solid rgba(255,255,255,.08)}
+.pngm-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);flex:0 0 auto}
+.pngm-btns .btn{flex:1 1 160px}.qdoc-open:hover{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.7)}
 .qdoc{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;padding:12px;background:rgba(3,6,11,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .qdoc[hidden]{display:none}
 .qdoc-panel{display:flex;flex-direction:column;width:100%;max-width:880px;max-height:100%;margin:0 auto;background:#0c1524;border:1px solid var(--line-strong);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -1256,6 +1267,36 @@ body.qsheet-open{overflow:hidden}
 #dbcLaneChips{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dbc-lane-state{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
 .dbc-signstate{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.dbc-sign-custom{display:grid;gap:6px;padding:8px;border-radius:11px;border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
+.dbc-sign-custom[hidden]{display:none}
+.dbc-sign-add{display:flex;align-items:center;gap:6px}
+.dbc-sign-add input{flex:1 1 auto;min-width:0;height:36px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:#0a1320;color:#fff;font:inherit;font-size:13.5px;font-weight:800;-webkit-appearance:none;appearance:none}
+.dbc-sign-add span{flex:0 0 auto;font-size:10px;font-weight:800;color:#9fb0c4;line-height:1.15;text-align:center}
+.dbc-sign-add .dbc-chip{flex:0 0 auto;min-height:36px}
+.field-row{display:flex;gap:6px;align-items:stretch}
+.field-row input{flex:1 1 auto;min-width:0}
+.btn-map{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,210,30,.42);background:rgba(255,210,30,.1);color:#ffe066;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn-map:hover{background:rgba(255,210,30,.18)}
+.mapm{position:fixed;inset:0;z-index:330;display:flex;align-items:center;justify-content:center;padding:8px;background:rgba(3,6,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mapm[hidden]{display:none}
+.mapm-panel{display:flex;flex-direction:column;width:100%;max-width:900px;max-height:100%;margin:0 auto;background:#0c1524;border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.mapm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:linear-gradient(135deg,#132339,#0b1421);border-bottom:1px solid var(--line);flex:0 0 auto}
+.mapm-bar strong{font-size:13.5px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.mapm-search{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.mapm-search input{flex:1 1 auto;min-width:0;height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0a1320;color:#fff;font:inherit;font-size:13px;font-weight:800}
+.mapm-search .btn{flex:0 0 auto;min-height:38px;padding:0 13px;font-size:12px}
+.mapm-list{margin:0;padding:0;list-style:none;max-height:132px;overflow:auto;border-bottom:1px solid var(--line);flex:0 0 auto}
+.mapm-list:empty{display:none}
+.mapm-list li{padding:8px 12px;font-size:11.5px;font-weight:700;color:#cfdaea;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer}
+.mapm-list li:hover{background:rgba(255,255,255,.06)}
+.mapm-map{flex:1 1 auto;min-height:220px;height:min(56vh,430px);background:#0a1320}
+.mapm-legend{display:flex;gap:6px;padding:7px 10px 0;flex:0 0 auto}
+.mapm-legend button{flex:1 1 0;padding:7px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:#0c1624;color:#cfdaea;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.mapm-legend button.is-on{background:rgba(255,210,30,.16);border-color:rgba(255,210,30,.55);color:#ffe066}
+.mapm-info{margin:0;padding:8px 12px;font-size:11.5px;font-weight:800;line-height:1.55;color:#cbd5e1;flex:0 0 auto}
+.mapm-info b{color:#ffe066}
+.mapm-btns{display:flex;flex-wrap:wrap;gap:7px;padding:9px 10px;border-top:1px solid var(--line);flex:0 0 auto}
+.mapm-btns .btn{flex:1 1 130px;min-height:42px;font-size:12.5px}
 @media (min-width:560px){
   .dbc-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dbc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2781,7 +2822,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           <div class="dh-two">
             <div class="field">
               <label for="dhPlace">5. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
-              <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
+              <div class="field-row">
+                <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
+                <button type="button" class="btn-map" id="dhMapBtn" aria-label="지도에서 현장 위치 찾기">📍 지도에서 찾기</button>
+              </div>
+              <input type="hidden" id="dhCoord" value="">
             </div>
             <div class="field">
               <label for="dhTime">6. 작업 일정 · 시간 <span class="opt">(선택)</span></label>
@@ -3072,21 +3117,32 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               </div>
             </div>
             <div class="dbc-row" id="dbcRowSign">
-              <span class="dbc-lbl">전방 간판 · 구조물 <em class="dbc-em">(눌러서 켜고 끄면 갓길에 앞 → 뒤 순서로 배치 · 경찰서 신고서 공사안내판 개수 자동)</em></span>
-              <div class="dbc-chips" id="dbcSignPreset" role="group" aria-label="간판 개수 빠른 선택">
-                <button type="button" class="dbc-chip dbc-chip-sm" data-preset="3" aria-pressed="false">간판 3개<br>500·300·100m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-preset="4" aria-pressed="false">간판 4개<br>700·400·200·100m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-preset="5" aria-pressed="false">간판 5개<br>1km·700·400·200·100m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-preset="hw" aria-pressed="false">고속도로 5종<br>80·1km·60·로봇·400m</button>
+              <span class="dbc-lbl">전방 간판 거리 <em class="dbc-em">(먼 거리 → 가까운 거리 순서로 자동 배치 · 경찰서 신고서 공사안내판 개수 자동)</em></span>
+              <div class="dbc-chips" id="dbcSignMode" role="group" aria-label="전방 간판 거리 모드">
+                <button type="button" class="dbc-chip dbc-chip-sm" data-signmode="nat" aria-pressed="false">국도 기본<br>500 · 300 · 100m</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-signmode="hw" aria-pressed="false">고속도로 기본<br>1.5km · 1km · 700 · 400 · 200 · 100m</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-signmode="custom" aria-pressed="false">✏️ 직접 선택 · 입력</button>
               </div>
-              <div class="dbc-chips" id="dbcSignChips" role="group" aria-label="거리별 간판 개별 켜고 끄기">
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="1km" aria-pressed="false">1km</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="700m" aria-pressed="false">700m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="500m" aria-pressed="false">500m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="400m" aria-pressed="false">400m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="300m" aria-pressed="false">300m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="200m" aria-pressed="false">200m</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-sign="100m" aria-pressed="false">100m</button>
+              <div class="dbc-sign-custom" id="dbcSignCustom" hidden>
+                <div class="dbc-chips" id="dbcSignChips" role="group" aria-label="거리별 간판 개별 켜고 끄기">
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="2km" aria-pressed="false">2km</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="1.5km" aria-pressed="false">1.5km</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="1km" aria-pressed="false">1km</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="700m" aria-pressed="false">700m</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="500m" aria-pressed="false">500m</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="400m" aria-pressed="false">400m</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="300m" aria-pressed="false">300m</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="200m" aria-pressed="false">200m</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="100m" aria-pressed="false">100m</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-sign="50m" aria-pressed="false">50m</button>
+                </div>
+                <div class="dbc-sign-add">
+                  <input type="number" id="dbcSignM" min="10" max="3000" step="10" inputmode="numeric" placeholder="예) 350" aria-label="간판 거리 직접 입력(m)">
+                  <span>m<br>간판 추가</span>
+                  <button type="button" class="dbc-chip dbc-chip-sm" id="dbcSignAdd">+ 추가</button>
+                </div>
+              </div>
+              <div class="dbc-chips" id="dbcSignExtra" role="group" aria-label="제한속도 · 로봇신호수">
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="80" aria-pressed="false">80 (제한속도)</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="60" aria-pressed="false">60 (제한속도)</button>
                 <button type="button" class="dbc-chip dbc-chip-sm" data-sign="로봇신호수" aria-pressed="false">로봇신호수</button>
@@ -3116,8 +3172,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
           </div>
 
           <div class="dbp-actions">
-            <button type="button" class="btn btn-primary" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
-            <button type="button" class="btn btn-ghost" id="dbpPngBtn" style="margin-top:8px">🖼️ 배치도 그림(PNG) 저장</button>
+            <button type="button" class="btn btn-primary" id="dbpPreviewBtn">🔍 배치도 확인 · 이미지(PNG) 저장</button>
+            <button type="button" class="btn btn-ghost" id="dbpPrintBtn" style="margin-top:8px">🖨️ 배치도 A4 인쇄 / PDF 저장</button>
           </div>
           <div class="cta-lite" role="note">
             <p>배치도가 어렵거나 현장 맞춤이 필요하시면 <b>문자·전화</b> 주세요. 현장 주소만 주시면 <b>K지점 위성배치도 원본</b>을 무료로 그려 드립니다.</p>
@@ -3278,6 +3334,50 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     <p class="ps-cap">※ 위 배치도는 「도로교통법 시행규칙」 별지 제22호서식 도로공사 신고서에 첨부하는 <b>공사 현장 세부 도면(차단 배치도)</b>입니다. 개념도(축척 아님)이며 실제 설치 위치·거리는 현장 여건과 관할 경찰서·도로관리청 지침에 따라 조정합니다.</p>
     <p class="ps-foot">전국 도로차단 서비스 · 010-4189-0001 · 카카오톡 채널 https://pf.kakao.com/_VYTeX</p>
   </section>
+</div>
+
+<div class="mapm" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapmTitle" hidden>
+  <div class="mapm-panel">
+    <div class="mapm-bar">
+      <strong id="mapmTitle">📍 지도에서 현장 위치 찾기</strong>
+      <button type="button" class="pngm-x" id="mapmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="mapm-search">
+      <input type="text" id="mapSearch" placeholder="예) 여수 백야대교 · 화성 팔탄면 · 익산 선화1로 76" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="btn btn-primary" id="mapSearchBtn">검색</button>
+    </div>
+    <ul class="mapm-list" id="mapList"></ul>
+    <div class="mapm-legend">
+      <button type="button" id="mapLayerMap" class="is-on">🗺️ 일반지도</button>
+      <button type="button" id="mapLayerSat">🛰️ 위성지도</button>
+    </div>
+    <div class="mapm-map" id="mapBox"></div>
+    <p class="mapm-info" id="mapInfo">지도를 눌러 현장 위치를 잡으세요. 지명으로 검색해도 됩니다.</p>
+    <div class="mapm-btns">
+      <button type="button" class="btn btn-primary" id="mapApply">✅ 이 위치로 적용</button>
+      <a class="btn btn-ghost" id="mapNaver" href="https://map.naver.com" target="_blank" rel="noopener">네이버지도</a>
+      <button type="button" class="btn btn-ghost" id="mapClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="pngm" id="pngModal" role="dialog" aria-modal="true" aria-labelledby="pngmTitle" hidden>
+  <div class="pngm-panel">
+    <div class="pngm-bar">
+      <strong id="pngmTitle">🔍 배치도 확인 · 이미지(PNG) 저장</strong>
+      <button type="button" class="pngm-x" id="pngmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="pngm-body" id="pngmBody">
+      <img id="pngmImg" alt="표준 차단 배치도 미리보기 (상단 위성 위치도 + 하단 선형 배치도)" style="display:none">
+      <p class="pngm-loading" id="pngmLoading">고해상도 이미지를 만드는 중… 잠시만 기다려 주세요</p>
+    </div>
+    <div class="pngm-tip" id="pngmTip">📌 저장이 안 되면 이 이미지를 <b>길게 눌러 “이미지 저장”</b>을 고르면 갤러리에 바로 들어갑니다. (안드로이드 · 아이폰 동일)</div>
+    <div class="pngm-btns">
+      <button type="button" class="btn btn-primary" id="pngmSave">📷 이미지(PNG) 저장</button>
+      <button type="button" class="btn btn-ghost" id="pngmPrint">🖨️ PDF 인쇄</button>
+      <button type="button" class="btn btn-ghost" id="pngmClose2">닫기</button>
+    </div>
+  </div>
 </div>
 
 <div class="qdoc" id="quoteDocModal" role="dialog" aria-modal="true" aria-labelledby="quoteDocTitle" hidden>
@@ -4851,6 +4951,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
      고속도로 실제 순서 : 80 → 1km → 700m → 로봇신호수 → 400m  (m=550 으로 700m와 400m 사이) */
   var SIGN_DEF = {
     "80": { m: 9999, label: "80", kind: "speed" },   /* 정렬용 : 항상 맨 앞 */
+    "2km": { m: 2000, label: "2km", kind: "dist" },
+    "1.5km": { m: 1500, label: "1.5km", kind: "dist" },
     "1km": { m: 1000, label: "1km", kind: "dist" },
     "700m": { m: 700, label: "700m", kind: "dist", merge: true },   /* 차선 합류 방향 표시 */
     "60": { m: 640, label: "60", kind: "speed" },   /* 1km 공사중 뒤 · 로봇신호수 앞 (도공 순서) */
@@ -4859,8 +4961,15 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     "300m": { m: 300, label: "300m", kind: "dist" },
     "200m": { m: 200, label: "200m", kind: "dist" },
     "100m": { m: 100, label: "100m", kind: "dist" },
+    "50m": { m: 50, label: "50m", kind: "dist" },
     "로봇신호수": { m: 550, label: "로봇신호수", kind: "robot" }
   };
+  /* 전방 예고 간판 거리 모드 — 국도 기본 / 고속도로 기본 / 직접 선택 */
+  var SIGN_MODE = {
+    nat: ["500m", "300m", "100m"],
+    hw: ["1.5km", "1km", "700m", "400m", "200m", "100m"]
+  };
+  var signMode = "";
   var SIGN_PRESET = {
     hw: ["80", "1km", "60", "로봇신호수", "400m"],
     nat: ["700m", "400m", "200m", "100m"],
@@ -4991,6 +5100,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     def: SIGN_DEF,
     preset: SIGN_PRESET,
     presets: SIGN_PRESETS,
+    modes: SIGN_MODE,
     keys: function () { return Object.keys(SIGN_DEF); },
     isOn: function (k) { return !!signSet[k]; },
     toggle: function (k) { if (SIGN_DEF[k]) { signSet[k] = !signSet[k]; } },
@@ -5004,9 +5114,31 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     syncRoad: function (road) {
       if (road === signRoadKey) { return false; }
       signRoadKey = road;
+      if (signMode === "custom") { return false; }        /* 직접 선택은 도로가 바뀌어도 유지 */
       signSet = {};
-      (SIGN_PRESET[road] || SIGN_PRESET.nat).forEach(function (k) { signSet[k] = true; });
+      var list = signMode ? SIGN_MODE[signMode] : (SIGN_PRESET[road] || SIGN_PRESET.nat);
+      (list || []).forEach(function (k) { if (SIGN_DEF[k]) { signSet[k] = true; } });
       return true;
+    },
+    mode: function () { return signMode; },
+    modeSet: function (m) {
+      if (!SIGN_MODE[m]) { return false; }
+      signSet = {};
+      SIGN_MODE[m].forEach(function (k) { if (SIGN_DEF[k]) { signSet[k] = true; } });
+      signMode = m;
+      signRoadKey = curRoad();
+      return true;
+    },
+    toCustom: function () { signMode = "custom"; signRoadKey = curRoad(); },
+    addDist: function (v) {
+      var m = Math.round(Number(v));
+      if (!m || m < 10 || m > 3000) { return ""; }
+      var key = (m >= 1000) ? ((m / 1000).toFixed(m % 1000 === 0 ? 0 : 1) + "km") : (m + "m");
+      if (!SIGN_DEF[key]) { SIGN_DEF[key] = { m: m, label: key, kind: "dist" }; }
+      signSet[key] = true;
+      signMode = "custom";
+      signRoadKey = curRoad();
+      return key;
     }
   };
 
@@ -6493,8 +6625,135 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     img.onerror = function () { URL.revokeObjectURL(url); };
     img.src = url;
   }
-  var pngBtn = document.getElementById("dbpPngBtn");
-  if (pngBtn) { pngBtn.addEventListener("click", function (e) { e.preventDefault(); saveChartPng(); }); }
+  /* ---------------- 배치도 확인 · 고해상도 PNG 미리보기/저장 (Android 호환) ---------------- */
+  var pngModal = document.getElementById("pngModal");
+  var pngImg = document.getElementById("pngmImg");
+  var pngLoading = document.getElementById("pngmLoading");
+  var lastPng = { url: "", name: "" };
+
+  function pngFileName() {
+    var d = new Date();
+    var nm = siteName().replace(/[^0-9A-Za-z가-힣]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 20);
+    return "차단배치도_" + (nm || "현장") + "_" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + ".png";
+  }
+
+  /* 인라인 SVG → 2x canvas → PNG data URL (외부 이미지·CORS 없음 → tainted canvas 불가) */
+  function svgToPng(svgEl, scale, cb) {
+    if (!svgEl) { cb(null); return; }
+    var vb = svgEl.viewBox && svgEl.viewBox.baseVal;
+    var vw = Math.max(1, Math.round((vb && vb.width) || 1200));
+    var vh = Math.max(1, Math.round((vb && vb.height) || 900));
+    var clone = svgEl.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
+    clone.setAttribute("width", vw);
+    clone.setAttribute("height", vh);
+    try {
+      var st = document.createElementNS("http://www.w3.org/2000/svg", "style");
+      st.textContent = "text{font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','NanumGothic','맑은 고딕',sans-serif}";
+      clone.insertBefore(st, clone.firstChild);
+    } catch (e0) {}
+    var src = new XMLSerializer().serializeToString(clone);
+    var img = new Image();
+    var done = false;
+    function fin(u) { if (done) { return; } done = true; cb(u); }
+    img.onload = function () {
+      try {
+        var cv = document.createElement("canvas");
+        cv.width = Math.round(vw * scale);
+        cv.height = Math.round(vh * scale);
+        var cx = cv.getContext("2d");
+        cx.fillStyle = "#ffffff";
+        cx.fillRect(0, 0, cv.width, cv.height);
+        cx.drawImage(img, 0, 0, cv.width, cv.height);
+        fin(cv.toDataURL("image/png"));
+      } catch (e1) { fin(null); }
+    };
+    img.onerror = function () { fin(null); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+  }
+
+  function openPngPreview() {
+    if (!pngModal) { return; }
+    render();
+    lastPng.url = ""; lastPng.name = "";
+    if (pngImg) { pngImg.removeAttribute("src"); pngImg.style.display = "none"; }
+    if (pngLoading) { pngLoading.style.display = "block"; pngLoading.textContent = "고해상도 이미지를 만드는 중… 잠시만 기다려 주세요"; }
+    pngModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    window.setTimeout(function () {
+      svgToPng(stage.querySelector("svg"), 2, function (url) {
+        if (!url) {
+          if (pngLoading) { pngLoading.textContent = "이미지를 만들지 못했습니다. 「PDF 인쇄」를 이용하시거나 전화 주시면 바로 보내드립니다."; }
+          return;
+        }
+        lastPng.url = url;
+        lastPng.name = pngFileName();
+        if (pngImg) { pngImg.src = url; pngImg.style.display = "block"; }
+        if (pngLoading) { pngLoading.style.display = "none"; }
+      });
+    }, 60);
+  }
+
+  function closePngPreview() {
+    if (!pngModal) { return; }
+    pngModal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function savePng() {
+    if (!lastPng.url) { return; }
+    var name = lastPng.name || pngFileName();
+    var blob = null;
+    try {
+      var parts = lastPng.url.split(",");
+      var bin = atob(parts[1]), n = bin.length, u8 = new Uint8Array(n);
+      for (var i = 0; i < n; i++) { u8[i] = bin.charCodeAt(i); }
+      blob = new Blob([u8], { type: "image/png" });
+    } catch (e) { blob = null; }
+    /* 1) 안드로이드·iOS 공유시트(사진에 저장/카톡 전송) */
+    if (blob && navigator.canShare) {
+      try {
+        var file = new File([blob], name, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: "표준 차단 배치도" }).catch(function () {});
+          return;
+        }
+      } catch (e2) {}
+    }
+    /* 2) 일반 다운로드 */
+    if (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(function () { a.remove(); }, 900);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      return;
+    }
+    /* 3) 마지막 수단 : 새 창에 이미지 열기 (길게 눌러 저장) */
+    try { window.open(lastPng.url, "_blank"); } catch (e3) {}
+  }
+
+  var previewBtn = document.getElementById("dbpPreviewBtn");
+  if (previewBtn) { previewBtn.addEventListener("click", function (e) { e.preventDefault(); openPngPreview(); }); }
+  if (pngModal) {
+    var pngSaveBtn = document.getElementById("pngmSave");
+    var pngPrintBtn = document.getElementById("pngmPrint");
+    var pngCloseBtn = document.getElementById("pngmClose");
+    var pngCloseBtn2 = document.getElementById("pngmClose2");
+    if (pngSaveBtn) { pngSaveBtn.addEventListener("click", function (e) { e.preventDefault(); savePng(); }); }
+    if (pngPrintBtn) { pngPrintBtn.addEventListener("click", function (e) { e.preventDefault(); closePngPreview(); window.setTimeout(doPrint, 120); }); }
+    if (pngCloseBtn) { pngCloseBtn.addEventListener("click", closePngPreview); }
+    if (pngCloseBtn2) { pngCloseBtn2.addEventListener("click", closePngPreview); }
+    pngModal.addEventListener("click", function (e) { if (e.target === pngModal) { closePngPreview(); } });
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && !pngModal.hidden) { closePngPreview(); }
+    });
+  }
   window.addEventListener("afterprint", function () {
     document.body.classList.remove("dbp-print-mode");
   });
@@ -6741,20 +7000,26 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   function syncSignChips(road) {
     var S = signApi();
     if (!S) { return; }
-    var changed = S.syncRoad(road);
-    var keys = S.active().map(function (s) { return s.key; }).sort();
-    $$("#dbcSignChips .dbc-chip").forEach(function (b) {
+    var rk = road || curRoad();
+    if (!S.mode()) { S.modeSet(rk === "hw" ? "hw" : "nat"); }
+    var changed = S.syncRoad(rk);
+    var keys = S.active().filter(function (s) { return s.kind === "dist"; }).map(function (s) { return s.key; }).sort();
+    var keysStr = keys.join(",");
+    $$("#dbcSignChips .dbc-chip, #dbcSignExtra .dbc-chip").forEach(function (b) {
       var on = S.isOn(b.getAttribute("data-sign"));
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    $$("#dbcSignPreset .dbc-chip").forEach(function (b) {
-      var p = b.getAttribute("data-preset");
-      var list = (p === "hw") ? S.preset.hw : (((S.presets[parseInt(p, 10) - 3] || {}).keys) || []);
-      var same = !!list.length && list.slice().sort().join(",") === keys.join(",");
-      b.classList.toggle("is-on", same);
-      b.setAttribute("aria-pressed", same ? "true" : "false");
+    $$("#dbcSignMode .dbc-chip").forEach(function (b) {
+      var m = b.getAttribute("data-signmode");
+      var on;
+      if (m === "custom") { on = (S.mode() === "custom"); }
+      else { on = S.mode() !== "custom" && keysStr !== "" && keysStr === ((S.modes || {})[m] || []).slice().sort().join(","); }
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    var custEl = document.getElementById("dbcSignCustom");
+    if (custEl) { custEl.hidden = (S.mode() !== "custom"); }
     var stateEl = document.getElementById("dbcSignState");
     if (stateEl) {
       var ch = signChainText();
@@ -6770,19 +7035,45 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (changed) { dbpRender(); }
   }
 
+  var signAddBtn = document.getElementById("dbcSignAdd");
+  var signMInput = document.getElementById("dbcSignM");
+  if (signAddBtn) {
+    signAddBtn.addEventListener("click", function () {
+      var S = signApi();
+      if (!S) { return; }
+      var key = S.addDist(signMInput ? signMInput.value : "");
+      if (!key) {
+        if (signMInput) {
+          signMInput.style.borderColor = "#f87171";
+          try { signMInput.focus(); } catch (e) {}
+          window.setTimeout(function () { signMInput.style.borderColor = ""; }, 1400);
+        }
+        return;
+      }
+      if (signMInput) { signMInput.value = ""; }
+      syncBar(); dbpRender(); syncPolice();
+    });
+  }
+  if (signMInput) {
+    signMInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); if (signAddBtn) { signAddBtn.click(); } }
+    });
+  }
+
   if (bar) {
     bar.addEventListener("click", function (ev) {
       var S = signApi(), S2 = laneApi();
-      var pBtn = (S && ev.target.closest) ? ev.target.closest("[data-preset]") : null;
+      var pBtn = (S && ev.target.closest) ? ev.target.closest("[data-signmode]") : null;
       if (pBtn) {
-        var pv = pBtn.getAttribute("data-preset");
-        S.apply(pv === "hw" ? S.preset.hw : (((S.presets[parseInt(pv, 10) - 3] || {}).keys) || []));
+        var mv = pBtn.getAttribute("data-signmode");
+        if (mv === "custom") { S.toCustom(); } else { S.modeSet(mv); }
         syncBar(); dbpRender(); syncPolice();
         return;
       }
       var sBtn = (S && ev.target.closest) ? ev.target.closest("[data-sign]") : null;
       if (sBtn) {
         S.toggle(sBtn.getAttribute("data-sign"));
+        S.toCustom();
         syncBar(); dbpRender(); syncPolice();
         return;
       }
@@ -7598,6 +7889,223 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   document.addEventListener("click", function () { window.setTimeout(sync, 60); }, true);
   document.addEventListener("input", function () { window.setTimeout(sync, 80); }, true);
   window.setTimeout(sync, 600);
+})();
+</script>
+<script>
+/* ===================== 📍 현장 위치 지도 선택 (Leaflet + OpenStreetMap · Nominatim) =====================
+   주소 검색 / 지도 클릭 → 역지오코딩으로 주소·좌표를 받아 1단계 「공사 구간·위치」에 넣는다.
+   지도 타일은 화면용일 뿐이고, 배치도 PNG는 순수 인라인 SVG로만 그리므로 canvas 오염(CORS) 없음. */
+(function () {
+  "use strict";
+  var modal = document.getElementById("mapModal");
+  if (!modal) { return; }
+  var btn = document.getElementById("dhMapBtn");
+  var placeEl = document.getElementById("dhPlace");
+  var coordEl = document.getElementById("dhCoord");
+  var searchEl = document.getElementById("mapSearch");
+  var listEl = document.getElementById("mapList");
+  var infoEl = document.getElementById("mapInfo");
+  var naverEl = document.getElementById("mapNaver");
+  var boxEl = document.getElementById("mapBox");
+  var layerMapBtn = document.getElementById("mapLayerMap");
+  var layerSatBtn = document.getElementById("mapLayerSat");
+
+  var map = null, marker = null, satLayer = null, baseLayer = null;
+  var pick = null;
+  var leafletPromise = null;
+
+  function setInfo(html) { if (infoEl) { infoEl.innerHTML = html; } }
+  function fmt(lat, lng) { return lat.toFixed(5) + ", " + lng.toFixed(5); }
+
+  function loadLeaflet() {
+    if (window.L && window.L.map) { return Promise.resolve(true); }
+    if (leafletPromise) { return leafletPromise; }
+    leafletPromise = new Promise(function (resolve) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      document.head.appendChild(css);
+      var s = document.createElement("script");
+      s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      s.async = true;
+      s.onload = function () { resolve(!!(window.L && window.L.map)); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+      window.setTimeout(function () { if (!(window.L && window.L.map)) { resolve(false); } }, 9000);
+    });
+    return leafletPromise;
+  }
+
+  function shortName(j) {
+    if (!j) { return ""; }
+    var a = j.address || {};
+    var head = a.road || a.highway || a.pedestrian || a.bridge || a.suburb || a.village || a.town || a.hamlet || a.neighbourhood || a.district || a.city_district || a.amenity || a.tourism || "";
+    if (!head) { head = String(j.display_name || "").split(",")[0].trim(); }
+    var num = a.house_number || "";
+    var mid = a.city || a.county || a.town || a.village || a.province || a.state || "";
+    if (head) {
+      var s1 = head + (num ? " " + num : "");
+      if (mid && mid !== head) { s1 += " · " + mid; }
+      return s1.slice(0, 26);
+    }
+    var s2 = String(j.display_name || "").replace(/,?\s*(대한민국|South Korea)\s*$/, "").trim();
+    return s2.slice(0, 26);
+  }
+
+  function revGeo(lat, lng) {
+    var url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=ko&lat=" + lat + "&lon=" + lng;
+    return fetch(url, { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return shortName(j); })
+      .catch(function () { return ""; });
+  }
+
+  function setPick(lat, lng) {
+    pick = { lat: lat, lng: lng, label: "" };
+    if (marker) { marker.setLatLng([lat, lng]); }
+    if (naverEl) { naverEl.href = "https://map.naver.com/p/search/" + encodeURIComponent(fmt(lat, lng)); }
+    setInfo("📍 <b>" + fmt(lat, lng) + "</b> · 주소 확인 중…");
+    revGeo(lat, lng).then(function (name) {
+      if (!pick || Math.abs(pick.lat - lat) > 1e-9 || Math.abs(pick.lng - lng) > 1e-9) { return; }
+      pick.label = name || "";
+      setInfo("📍 <b>" + (name || "주소 미확인(좌표로 적용 가능)") + "</b><br><span style='color:#9fb0c4'>위도·경도 " + fmt(lat, lng) + "</span>");
+    });
+  }
+
+  function initMap(lat, lng) {
+    if (map) { map.setView([lat, lng], 16); map.invalidateSize(); return; }
+    map = window.L.map(boxEl, { zoomControl: true, attributionControl: true }).setView([lat, lng], 16);
+    baseLayer = window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: "© OpenStreetMap contributors"
+    }).addTo(map);
+    satLayer = window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19, attribution: "© Esri · Maxar"
+    });
+    marker = window.L.marker([lat, lng], { draggable: true }).addTo(map);
+    marker.on("dragend", function () {
+      var p = marker.getLatLng();
+      setPick(p.lat, p.lng);
+    });
+    map.on("click", function (e) { setPick(e.latlng.lat, e.latlng.lng); });
+    window.setTimeout(function () { if (map) { map.invalidateSize(); } }, 200);
+  }
+
+  function useLayer(sat) {
+    if (!map) { return; }
+    if (sat) { if (baseLayer) { map.removeLayer(baseLayer); } satLayer.addTo(map); }
+    else { if (map.hasLayer(satLayer)) { map.removeLayer(satLayer); } baseLayer.addTo(map); }
+    if (layerMapBtn) { layerMapBtn.classList.toggle("is-on", !sat); }
+    if (layerSatBtn) { layerSatBtn.classList.toggle("is-on", sat); }
+  }
+
+  function doSearch() {
+    var q = (searchEl && searchEl.value || "").trim();
+    if (!q) { if (searchEl) { searchEl.focus(); } return; }
+    if (listEl) { listEl.innerHTML = ""; }
+    var cm = q.match(/^(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    if (cm) {
+      var la = parseFloat(cm[1]), ln = parseFloat(cm[2]);
+      if (map) { map.setView([la, ln], 17); }
+      setPick(la, ln);
+      return;
+    }
+    setInfo("🔎 「" + q + "」 검색 중…");
+    var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ko&q=" + encodeURIComponent(q);
+    fetch(url, { headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        if (!list || !list.length) {
+          setInfo("검색 결과가 없습니다. 지도를 직접 눌러 위치를 잡거나, 아래 네이버지도에서 확인해 주세요.");
+          if (naverEl) { naverEl.href = "https://map.naver.com/p/search/" + encodeURIComponent(q); }
+          return;
+        }
+        list.forEach(function (it) {
+          var li = document.createElement("li");
+          li.textContent = shortName(it);
+          li.addEventListener("click", function () {
+            var la = parseFloat(it.lat), ln = parseFloat(it.lon);
+            if (map) { map.setView([la, ln], 16); }
+            setPick(la, ln);
+            if (listEl) { listEl.innerHTML = ""; }
+          });
+          if (listEl) { listEl.appendChild(li); }
+        });
+        var f = list[0], la0 = parseFloat(f.lat), ln0 = parseFloat(f.lon);
+        if (map) { map.setView([la0, ln0], 16); }
+        setPick(la0, ln0);
+        if (naverEl) { naverEl.href = "https://map.naver.com/p/search/" + encodeURIComponent(q); }
+      })
+      .catch(function () {
+        setInfo("주소 검색 서버에 연결하지 못했습니다. 지도를 직접 누르거나 좌표를 입력해 적용하세요.");
+        if (naverEl) { naverEl.href = "https://map.naver.com/p/search/" + encodeURIComponent(q); }
+      });
+  }
+
+  function openModal() {
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (listEl) { listEl.innerHTML = ""; }
+    var la0 = 36.35, ln0 = 127.85;
+    var cur = coordEl ? String(coordEl.value || "") : "";
+    var m = cur.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+    if (m) { la0 = parseFloat(m[1]); ln0 = parseFloat(m[2]); }
+    if (searchEl && placeEl && !searchEl.value) { searchEl.value = String(placeEl.value || "").replace(/\s*\(-?\d[\d.]*,\s*-?\d[\d.]*\)\s*$/, ""); }
+    setInfo("지도를 눌러 현장 위치를 잡으세요. 지명으로 검색해도 됩니다.");
+    loadLeaflet().then(function (ok) {
+      if (!ok) {
+        if (boxEl) {
+          boxEl.innerHTML = '<div style="padding:16px;color:#cbd5e1;font-size:12px;font-weight:700;line-height:1.7">'
+            + '지도 화면을 불러오지 못했습니다(오프라인 · 차단 환경).<br>'
+            + '① 위 검색창에 지명을 넣고 검색 → 목록에서 고르면 주소·좌표가 적용됩니다.<br>'
+            + '② “34.6265, 127.6362” 처럼 좌표를 직접 넣고 검색해도 적용됩니다.<br>'
+            + '③ 아래 네이버지도로 위치를 확인하세요.</div>';
+        }
+        setInfo("지도를 불러오지 못했습니다. 검색·좌표 입력으로 적용할 수 있습니다.");
+        return;
+      }
+      initMap(la0, ln0);
+    });
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function applyPick() {
+    if (!pick) { setInfo("먼저 지도를 눌러 위치를 잡거나, 지명을 검색해 주세요."); return; }
+    var coords = pick.lat.toFixed(4) + ", " + pick.lng.toFixed(4);
+    var nm = String(pick.label || "").replace(/\s*\(-?\d[\d.]*,\s*-?\d[\d.]*\)\s*$/, "").slice(0, 26);
+    var txt = (nm ? nm + " " : "현장 ") + "(" + coords + ")";
+    if (placeEl) {
+      placeEl.value = txt.slice(0, 90);
+      placeEl.dispatchEvent(new Event("input", { bubbles: true }));
+      placeEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (coordEl) { coordEl.value = pick.lat.toFixed(6) + "," + pick.lng.toFixed(6); }
+    closeModal();
+  }
+
+  if (btn) { btn.addEventListener("click", function (e) { e.preventDefault(); openModal(); }); }
+  var sb = document.getElementById("mapSearchBtn");
+  if (sb) { sb.addEventListener("click", function (e) { e.preventDefault(); doSearch(); }); }
+  if (searchEl) {
+    searchEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); doSearch(); }
+    });
+  }
+  var ap = document.getElementById("mapApply");
+  if (ap) { ap.addEventListener("click", function (e) { e.preventDefault(); applyPick(); }); }
+  var c1 = document.getElementById("mapmClose");
+  var c2 = document.getElementById("mapClose2");
+  if (c1) { c1.addEventListener("click", closeModal); }
+  if (c2) { c2.addEventListener("click", closeModal); }
+  if (layerMapBtn) { layerMapBtn.addEventListener("click", function () { useLayer(false); }); }
+  if (layerSatBtn) { layerSatBtn.addEventListener("click", function () { useLayer(true); }); }
+  modal.addEventListener("click", function (e) { if (e.target === modal) { closeModal(); } });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) { closeModal(); }
+  });
 })();
 </script>
 </body>
