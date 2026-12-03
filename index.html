@@ -4970,6 +4970,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     hw: ["1.5km", "1km", "700m", "400m", "200m", "100m"]
   };
   var signMode = "";
+  var signModeUser = false;   /* 사용자가 모드를 직접 골랐는가 */
   var SIGN_PRESET = {
     hw: ["80", "1km", "60", "로봇신호수", "400m"],
     nat: ["700m", "400m", "200m", "100m"],
@@ -5114,22 +5115,24 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     syncRoad: function (road) {
       if (road === signRoadKey) { return false; }
       signRoadKey = road;
-      if (signMode === "custom") { return false; }        /* 직접 선택은 도로가 바뀌어도 유지 */
+      if (signModeUser && signMode === "custom") { return false; }   /* 직접 선택은 유지 */
+      if (!signModeUser) { signMode = (road === "hw" ? "hw" : "nat"); }
       signSet = {};
-      var list = signMode ? SIGN_MODE[signMode] : (SIGN_PRESET[road] || SIGN_PRESET.nat);
-      (list || []).forEach(function (k) { if (SIGN_DEF[k]) { signSet[k] = true; } });
+      (SIGN_MODE[signMode] || []).forEach(function (k) { if (SIGN_DEF[k]) { signSet[k] = true; } });
       return true;
     },
+    modeUser: function () { return signModeUser; },
     mode: function () { return signMode; },
     modeSet: function (m) {
       if (!SIGN_MODE[m]) { return false; }
       signSet = {};
       SIGN_MODE[m].forEach(function (k) { if (SIGN_DEF[k]) { signSet[k] = true; } });
       signMode = m;
+      signModeUser = true;
       signRoadKey = curRoad();
       return true;
     },
-    toCustom: function () { signMode = "custom"; signRoadKey = curRoad(); },
+    toCustom: function () { signMode = "custom"; signModeUser = true; signRoadKey = curRoad(); },
     addDist: function (v) {
       var m = Math.round(Number(v));
       if (!m || m < 10 || m > 3000) { return ""; }
@@ -5137,6 +5140,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       if (!SIGN_DEF[key]) { SIGN_DEF[key] = { m: m, label: key, kind: "dist" }; }
       signSet[key] = true;
       signMode = "custom";
+      signModeUser = true;
       signRoadKey = curRoad();
       return key;
     }
@@ -7001,7 +7005,6 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var S = signApi();
     if (!S) { return; }
     var rk = road || curRoad();
-    if (!S.mode()) { S.modeSet(rk === "hw" ? "hw" : "nat"); }
     var changed = S.syncRoad(rk);
     var keys = S.active().filter(function (s) { return s.kind === "dist"; }).map(function (s) { return s.key; }).sort();
     var keysStr = keys.join(",");
