@@ -8,6 +8,11 @@
 <meta name="naver-site-verification" content="cef1e9b58093d41c1e19c03920a06b09b69b1131" />
 <meta name="google-site-verification" content="Tdpq2bN9PEuQTJHn-MwBgyVQf7zfl2pqIxCPoGgeAEI" />
 <meta name="theme-color" content="#070c14">
+<!-- 2026-12-03 보안 강화 : 외부 악성 스크립트·프레임 삽입 차단 (기존 Google Fonts · Pretendard(jsdelivr) · Leaflet(unpkg) · Google Forms 접수 · 네이버/OSM 지도 타일 · 방문자 카운터만 허용) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <title>전국 도로차단 서비스 | 현장 주소만 남기면 24시간 전국 배차 상담</title>
 <meta name="description" content="현장 주소와 전화번호만 남겨주세요. TMA 몇 대가 필요한지 몰라도 됩니다. 필요한 장비·인력은 저희가 산정해 바로 전화 상담드립니다. 24시간 전국 통합 배차 010-4189-0001.">
 <meta property="og:title" content="전국 도로차단 서비스 | 현장 주소만 남기면 24시간 배차 상담">
@@ -2307,6 +2312,55 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   .cta-free-note{font-size:10.8px;line-height:1.62}
   .dbm-flow li{font-size:10px;padding:3px 7px}
 }
+</style>
+<style id="sec-guard">
+/* =========================================================================
+   🛡️ 2026-12-03 보안 강화 — ① 일등도로안전 워터마크(서류·배치도 전 종)
+                              ② 복제·화면 촬영 도용 방지 (선택·드래그·우클릭·저장 단축키)
+   ※ 모든 입력 폼(input·textarea·select·button)은 그대로 사용 가능합니다.
+   ========================================================================= */
+
+/* ---------- ① 공통 워터마크 패턴 (진한 네이비 · 대각선 반복) ---------- */
+.wm-fixed{position:fixed!important;inset:0!important;z-index:2147483000!important;pointer-events:none!important;
+  background-repeat:repeat!important;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.26'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+
+/* A4 견적서 · 경찰서 신고서 · 비목 판정표 : 종이 위에 진하게 (화면 + 인쇄/PDF 동일) */
+.qsheet,.ps-page,#bimokSheet{position:relative}
+/* 비목 판정표는 화면(어두운 패널)에서는 흰 글씨 워터마크 */
+#bimokSheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background-repeat:repeat;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%23ffffff'%20fill-opacity%3D'0.28'%20stroke%3D'%23000000'%20stroke-opacity%3D'0.35'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)}
+.qsheet::after,.ps-page::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  background-repeat:repeat;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.26'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+}
+/* 견적서 미리보기 창은 넘치는 내용을 자르므로 시트 기준으로 다시 깔아 준다 */
+#quoteDocModal .qdoc-scroll{position:relative}
+@media print{
+  .qsheet::after,.ps-page::after,#bimokSheet::after{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.28'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+  }
+}
+
+/* ---------- ② 복제 방지 : 서류·배치도·도면은 선택/드래그/길게누르기 차단 ---------- */
+#dbpStage,#dbpPrint,.qsheet,#policePrint,#psDbpStage,#bimokSheet,
+.dh-protect,.dhcheck-sample,.dbp-stage{
+  -webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;
+  -webkit-touch-callout:none!important;-webkit-user-drag:none!important
+}
+#dbpStage img,#dbpPrint img,.qsheet img{-webkit-user-drag:none}
+/* ※ PNG 미리보기(#pngmBody)는 「길게 눌러 저장」 기능을 그대로 쓰셔야 하므로 막지 않습니다. */
+#dbpStage svg text,.qsheet,.ps-page{ -webkit-touch-callout:none }
+/* 입력 폼은 예외 — 정상 입력·복사 가능 */
+input,textarea,select,option,label,[contenteditable="true"]{
+  -webkit-user-select:auto!important;user-select:auto!important;-webkit-touch-callout:default!important
+}
+
+/* 공무팀 서류 도우미 샘플(어두운 패널 · 흰 종이) 워터마크 — 일등도로안전으로 교체 */
+.dh-protect .dh-wm{opacity:1;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%23ffffff'%20fill-opacity%3D'0.28'%20stroke%3D'%23000000'%20stroke-opacity%3D'0.35'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.dhcheck-wm{opacity:1;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.28'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 </style>
 </head>
 <body>
@@ -5666,17 +5720,21 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       chip(cx, cy, txt, tone);
     }
     function wm(y0, y1) {
-      var out = [], stepX = 318, stepY = 60, ang = -20, row = 0;
+      /* 일등도로안전 워터마크 — 위성 지도(어두운 배경) 위에서도 폰 촬영에 선명하게 남도록 흰색 굵은 글씨 */
+      var out = [], stepX = 380, stepY = 92, ang = -22, row = 0;
       for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
-        for (var wx = -40 + off; wx < W + 80; wx += stepX) {
+        for (var wx = -60 + off; wx < W + 100; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
-            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="12" font-weight="900" ' +
-            'fill="#0f172a" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".48" stroke-width=".5" letter-spacing=".3">' +
-            '전국도로차단서비스 · 시안용(무단출력금지) · 010-4189-0001</text></g>');
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="17" font-weight="900" ' +
+            'fill="#ffffff" fill-opacity=".34" stroke="#000000" stroke-opacity=".35" stroke-width=".7" letter-spacing=".5">' +
+            '일등도로안전 · 010-4189-0001</text></g>');
         }
         row += 1;
       }
+      out.push('<g transform="rotate(-22 ' + fx(W / 2) + ' ' + fx((y0 + y1) / 2) + ')">' +
+        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="72" font-weight="900" ' +
+        'fill="#ffffff" fill-opacity=".20" stroke="#000000" stroke-opacity=".22" stroke-width="1" letter-spacing="3">일등도로안전</text></g>');
       return out.join("");
     }
 
@@ -5969,19 +6027,25 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     function P(s) { g.push(s); }
 
     /* ---------- 시안 보호 : 기존 #dbp와 동일한 워터마크·모자이크 가림 ---------- */
-    function wmText() { return "전국도로차단서비스 · 시안용(무단출력금지) · 010-4189-0001"; }
+    function wmText() { return "일등도로안전 · 010-4189-0001"; }
     function watermarkLayer(y0, y1) {
-      var out = [], stepX = 318, stepY = 60, ang = -20, row = 0;
+      /* 일등도로안전 워터마크 — 교차로 배치도에도 진한 네이비 대각선 반복 + 중앙 대형 */
+      var out = [], stepX = 380, stepY = 92, ang = -22, row = 0;
+      if (y0 == null) { y0 = 92; }
+      if (y1 == null) { y1 = H - 40; }
       for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
-        for (var wx = -40 + off; wx < W + 80; wx += stepX) {
+        for (var wx = -60 + off; wx < W + 100; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
-            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="12" font-weight="900" ' +
-            'fill="#0f172a" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".48" stroke-width=".5" letter-spacing=".3">' +
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="17" font-weight="900" ' +
+            'fill="#0f172a" fill-opacity=".30" stroke="#ffffff" stroke-opacity=".5" stroke-width=".7" letter-spacing=".5">' +
             wmText() + '</text></g>');
         }
         row += 1;
       }
+      out.push('<g transform="rotate(-22 ' + fx(W / 2) + ' ' + fx((y0 + y1) / 2) + ')">' +
+        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="72" font-weight="900" ' +
+        'fill="#0f172a" fill-opacity=".13" stroke="#ffffff" stroke-opacity=".35" stroke-width="1" letter-spacing="3">일등도로안전</text></g>');
       return out.join("");
     }
     function veil(x, y, w, h) {
@@ -6231,7 +6295,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     /* ---------- 시안 보호 워터마크 · 배너 ---------- */
     P(watermarkLayer(130, banY - 8));
     P('<rect x="40" y="' + banY + '" width="' + (W - 80) + '" height="34" rx="8" fill="#0f2744"/>');
-    P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 시안용(무단출력금지) · 010-4189-0001</text>');
+    P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">일등도로안전 · 010-4189-0001 · 시안용(무단출력금지)</text>');
 
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + MAPH2) + '" width="' + W + '" height="' + (H + MAPH2) + '" role="img" aria-label="왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 표준 차단 배치도 · 위성 위치도 시안">' +
       '<defs>' +
@@ -6301,21 +6365,26 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
        · 사이트에서 캐프처·출력해 공짜로 쓰지 못하도록 도면 전체에 워터마크를 깔고,
          이정(K지점)·현장·공사일자·구간 기준거리 같은 핵심 수치는 모자이크로 가린다.
          (제출용 원본은 상담 시 워터마크·가림 없이 무료로 그려 드린다) */
-    function wmText() { return "전국도로차단서비스 · 시안용(무단출력금지) · 010-4189-0001"; }
+    function wmText() { return "일등도로안전 · 010-4189-0001"; }
     function watermarkLayer(y0, y1) {
-      var out = [], stepX = 318, stepY = 60, ang = -20, row = 0;
+      /* 일등도로안전 워터마크 — 선형 배치도(흰 바탕) 위에 진한 네이비 대각선 반복 + 중앙 대형.
+         PNG 저장 이미지에도 그대로 박힌다(같은 SVG를 canvas로 굽기 때문). */
+      var out = [], stepX = 380, stepY = 92, ang = -22, row = 0;
       if (y0 == null) { y0 = 92; }
       if (y1 == null) { y1 = H - 40; }
       for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
-        for (var wx = -40 + off; wx < W + 80; wx += stepX) {
+        for (var wx = -60 + off; wx < W + 100; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
-            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="12" font-weight="900" ' +
-            'fill="#0f172a" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".48" stroke-width=".5" letter-spacing=".3">' +
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="17" font-weight="900" ' +
+            'fill="#0f172a" fill-opacity=".30" stroke="#ffffff" stroke-opacity=".5" stroke-width=".7" letter-spacing=".5">' +
             wmText() + '</text></g>');
         }
         row += 1;
       }
+      out.push('<g transform="rotate(-22 ' + fx(W / 2) + ' ' + fx((y0 + y1) / 2) + ')">' +
+        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="72" font-weight="900" ' +
+        'fill="#0f172a" fill-opacity=".13" stroke="#ffffff" stroke-opacity=".35" stroke-width="1" letter-spacing="3">일등도로안전</text></g>');
       return out.join("");
     }
     function veil(x, y, w, h) {
@@ -6919,7 +6988,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     /* ---------- 시안 보호 워터마크 (도면 전체에 촘촘히) ---------- */
     P(watermarkLayer(130, banY - 8));
     P('<rect x="40" y="' + banY + '" width="' + (W - 80) + '" height="34" rx="8" fill="#0f2744"/>');
-    P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">전국 도로차단 서비스 · 시안용(무단출력금지) · 010-4189-0001</text>');
+    P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">일등도로안전 · 010-4189-0001 · 시안용(무단출력금지)</text>');
 
     /* ---------- 상단 : 위성 위치도 시안 (도공 승인본 2단 구조) ----------
        상단 = K지점 위성 위치도, 하단 = 선형 차량 배치도. 실제 위성영상이 아닌 시안이며,
@@ -8870,6 +8939,54 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     if (tryOpen() || ++n > 30) { clearInterval(t); }
   }, 100);
   window.addEventListener("load", function () { if (tryOpen()) { clearInterval(t); } });
+})();
+</script>
+<script>
+/* ===================== 🛡️ 2026-12-03 복제·화면 촬영 도용 방지 =====================
+   배치도 · 서류(A4 견적서 · 경찰서 신고서 · 비목 판정표 · 서류 도우미 샘플)는
+   선택·드래그·우클릭·저장 단축키를 막는다. 입력 폼(input·textarea·select)은 그대로 쓸 수 있다. */
+(function () {
+  "use strict";
+  var PROTECT = "#dbpStage,#dbpPrint,#psDbpStage,.qsheet,#policePrint,#bimokSheet,.dh-protect,.dhcheck-sample";
+  var toastTimer = null;
+
+  function closest(el, sel) {
+    try { return (el && el.closest) ? el.closest(sel) : null; } catch (e) { return null; }
+  }
+  function inProtected(el) { return !!closest(el, PROTECT); }
+  function isForm(el) { return !!closest(el, "input,textarea,select,option,[contenteditable='true']"); }
+  function warn(msg) {
+    var t = document.getElementById("toast");
+    if (!t) { return; }
+    t.textContent = msg;
+    t.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("is-show"); }, 2600);
+  }
+  var MSG = "무단 복사·저장은 지원하지 않습니다. 수정 가능한 원본(엑셀·한글·PDF)은 전화 010-4189-0001 · 카카오톡으로 무료 요청하세요.";
+
+  ["contextmenu", "dragstart", "selectstart", "copy", "cut"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (isForm(e.target)) { return; }              /* 입력 폼은 정상 사용 */
+      if (!inProtected(e.target)) { return; }
+      e.preventDefault();
+      if (ev === "contextmenu" || ev === "copy" || ev === "cut") { warn(MSG); }
+      return false;
+    }, true);
+  });
+
+  /* 저장 · 소스보기 · 개발자도구 단축키 (Ctrl/⌘ + S · U, Ctrl/⌘ + Shift + I/J/C, F12) */
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    var hit = (k === "f12") ||
+              (mod && !e.shiftKey && !e.altKey && (k === "s" || k === "u")) ||
+              (mod && e.shiftKey && (k === "i" || k === "j" || k === "c"));
+    if (!hit) { return; }
+    e.preventDefault();
+    warn("이 페이지는 무단 저장·복제를 막고 있습니다. 서류 원본은 010-4189-0001 로 요청해 주세요.");
+    return false;
+  }, true);
 })();
 </script>
 </body>
