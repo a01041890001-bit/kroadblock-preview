@@ -1297,7 +1297,10 @@ body.qsheet-open{overflow:hidden}
 @media(max-width:900px){#docs-helper .dh-wrap{gap:10px}}
 @media print{.qsheet,.qsheet-open #hs .qcalc.is-sheet{display:none!important}}
 #dbcSignChips{grid-template-columns:repeat(3,minmax(0,1fr))}
-#dbcLaneChips{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dbcWidthChips{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:6px}
+#dbcLaneChips{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))}
+.dbc-chip{touch-action:manipulation}
+#dbcLaneChips .dbc-chip[hidden],#dbcLaneWrap[hidden]{display:none}
 .dbc-lane-state{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
 .dbc-signstate{margin:0;font-size:10px;font-weight:800;color:#ffe066;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
 .dbc-sign-custom{display:grid;gap:6px;padding:8px;border-radius:11px;border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
@@ -3066,16 +3069,24 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <input type="text" class="dbc-km" id="dbpKm" placeholder="예) 호남선 하행 84.7k ~ 88.9k (분향육교 천안방면)" maxlength="44" autocomplete="off" enterkeyhint="done">
             </div>
             <div class="dbc-row" id="dbcRowLane">
-              <span class="dbc-lbl">차단 형태 <em class="dbc-em">(1~4차로 중복 선택 · 도로 위쪽이 1차로)</em></span>
-              <div class="dbc-chips" id="dbcLaneChips" role="group" aria-label="통제 차로 선택 (중복 가능)">
-                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="1" aria-pressed="false">1차로</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="2" aria-pressed="false">2차로</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="3" aria-pressed="false">3차로</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-lane="4" aria-pressed="false">4차로</button>
+              <span class="dbc-lbl">도로 폭 · 차단 형태 <em class="dbc-em">(도면은 작업 방향 편도만 표시 · 교행만 왕복)</em></span>
+              <div class="dbc-chips" id="dbcWidthChips" role="group" aria-label="도로 폭 선택">
+                <button type="button" class="dbc-chip dbc-chip-sm" data-width="1" aria-pressed="false">왕복 2차로 (교행)</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-width="2" aria-pressed="false">편도 2차로 (왕복4)</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-width="3" aria-pressed="false">편도 3차로 (왕복6)</button>
+                <button type="button" class="dbc-chip dbc-chip-sm" data-width="4" aria-pressed="false">편도 4차로 (왕복8)</button>
               </div>
-              <div class="dbc-chips" id="dbcModeChips" role="group" aria-label="갓길 작업 · 전면통제">
-                <button type="button" class="dbc-chip dbc-chip-sm" data-mode="shoulder" aria-pressed="false">갓길 작업</button>
-                <button type="button" class="dbc-chip dbc-chip-sm" data-mode="full" aria-pressed="false">전면통제·우회</button>
+              <div id="dbcLaneWrap">
+                <div class="dbc-chips" id="dbcLaneChips" role="group" aria-label="통제 차로 선택 (연속 중복 가능)">
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-lane="1" aria-pressed="false">1차로</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-lane="2" aria-pressed="false">2차로</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-lane="3" aria-pressed="false">3차로</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-lane="4" aria-pressed="false">4차로</button>
+                </div>
+                <div class="dbc-chips" id="dbcModeChips" role="group" aria-label="갓길 작업 · 전면통제" style="margin-top:5px">
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-mode="shoulder" aria-pressed="false">갓길 작업</button>
+                  <button type="button" class="dbc-chip dbc-chip-sm" data-mode="full" aria-pressed="false">전면통제·우회</button>
+                </div>
               </div>
               <p class="dbc-lane-state" id="dbcLaneState"></p>
             </div>
@@ -4967,8 +4978,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   /* ===================== 🚧 통제 차로 (1~4차로 중복 선택) =====================
      도로 위쪽(중앙분리대·반대방향 쪽)이 1차로, 아래로 2·3차로, 갓길 바로 위가 4차로.
      lo~hi 는 이어진 한 덩어리로 통제하는 차로 구간(예: 3·4차로 → lo=3, hi=4). */
-  var laneState = { lo: 1, hi: 1, mode: "lane" };
-  var laneTouched = false;   /* 사용자가 차로 칩을 직접 누른 뒤에는 구간 늘리기/줄이기로 동작 */
+  var laneState = { lo: 1, hi: 1, mode: "lane", width: null };
+  var laneTouched = true;   /* 처음 1차로 켜진 상태에서 2차로 누르면 바로 1·2차로로 연결 */
   function laneBase(road) { return (ROADP[road] || ROADP.hw).lanes; }
   function laneActive() {
     var a = [];
@@ -4976,9 +4987,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     return a;
   }
   function laneTotalNow() {
-    var n = laneBase(curRoad());
+    var n = laneState.width ? laneState.width : laneBase(curRoad());
     if (laneState.mode === "lane") { n = Math.max(n, laneState.hi); }
-    return n;
+    return Math.min(4, Math.max(2, n));
   }
   function laneTitleNow() {
     if (laneState.mode === "shoulder") { return "갓길·노견 작업"; }
@@ -5023,6 +5034,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     },
     setMode: function (m) {
       laneState.mode = (m === "shoulder") ? "shoulder" : (m === "full" ? "full" : "lane");
+    },
+    setWidth: function (w) {
+      w = Math.max(2, Math.min(4, parseInt(w, 10) || 2));
+      laneState.width = w;
+      if (laneState.hi > w) { laneState.hi = w; }
+      if (laneState.lo > w) { laneState.lo = w; }
+      if (laneState.mode !== "shoulder" && laneState.mode !== "full") { laneState.mode = "lane"; }
     },
     /* 서류 도우미의 작업 형태(단일 선택)를 차로 상태로 옮긴다 */
     setFromType: function (t) {
@@ -5989,7 +6007,7 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var tmaAdvX0 = lcsUp ? (lcsX + lcsW + 18) : (RX0 + 26);
     var zoneNeed = 12 + (lcsUp ? advW + 20 : 0) + (tmaInline ? advW + 18 : 0) +
       (signs.length ? signs.length * 48 + 26 : 0) + tmaSlot + 98;
-    var taperRun = Math.max(96, Math.min(260, (bandH + 46) * 1.15 * (T.short ? 0.8 : 1)));
+    var taperRun = Math.max(nc >= 2 ? Math.min(340, 110 + nc * 78) : 96, Math.min(340, (bandH + 46) * 1.15 * (T.short ? 0.8 : 1)));
     var zoneMin = Math.max(T.short ? 300 : 262, RX0 + (lcsUp ? advW + 26 : 0) + tmaSlot + 190);
     var taperX0 = Math.max(zoneMin, RX0 + zoneNeed);
     /* 오른쪽(테이퍼 → 작업차량 → 실공사구간 → 해제 테이퍼)이 도로 폭을 넘지 않도록 앞 구간 폭에 상한을 둔다 */
@@ -6138,12 +6156,40 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     }
     var boxY = boxCy - boxH2 / 2;
 
-    /* ---------- 통제구간 음영 (진입·해제 테이퍼 사선을 그대로 따라간다) ---------- */
-    P('<path d="M' + fx(taperX0) + ' ' + fx(yA) + ' L' + fx(taperX1) + ' ' + fx(yB) +
-      ' L' + fx(boxX1 + 10) + ' ' + fx(yB) + ' L' + fx(boxX1 + 10 + relRun) + ' ' + fx(yA) +
-      ' Z" fill="#0f172a" opacity=".085"/>');
+    /* ---------- 계단식 테이퍼 포인트 (다차로 차단 시: 1차로 사선 → 직선 완충(TMA) → 2차로 사선 …) ---------- */
+    var stepN = (!isSh && nc >= 2) ? Math.min(4, nc) : 1;
+    var taperPts = [[taperX0, yA]];
+    var flatSegs = [];
+    if (stepN === 1) {
+      taperPts.push([taperX1, yB]);
+    } else {
+      var stLen = Math.max(56, Math.min(76, Math.round(taperRun * 0.38 / (stepN - 1))));
+      var slLen = (taperRun - stLen * (stepN - 1)) / stepN;
+      var dyStep = (yB - yA) / stepN;
+      var cxT = taperX0, cyT = yA;
+      for (var si = 0; si < stepN; si++) {
+        cxT += slLen;
+        cyT += dyStep;
+        taperPts.push([cxT, cyT]);
+        if (si < stepN - 1) {
+          var fX0 = cxT;
+          cxT += stLen;
+          taperPts.push([cxT, cyT]);
+          var laneNumStep = mergeUp ? (hi - si) : (lo + si);
+          flatSegs.push({ x0: fX0, x1: cxT, lane: laneNumStep });
+        }
+      }
+    }
 
-    /* ---------- 라바콘 : 진입 테이퍼 → 경계 도류 → 해제 테이퍼 ---------- */
+    /* ---------- 통제구간 음영 (진입 계단식 테이퍼·해제 테이퍼 경계를 그대로 따라간다) ---------- */
+    var shPath = "M" + fx(taperPts[0][0]) + " " + fx(taperPts[0][1]);
+    for (var pi2 = 1; pi2 < taperPts.length; pi2++) {
+      shPath += " L" + fx(taperPts[pi2][0]) + " " + fx(taperPts[pi2][1]);
+    }
+    shPath += " L" + fx(boxX1 + 10) + " " + fx(yB) + " L" + fx(boxX1 + 10 + relRun) + " " + fx(yA) + " Z";
+    P('<path d="' + shPath + '" fill="#0f172a" opacity=".085"/>');
+
+    /* ---------- 라바콘 : 진입 테이퍼(단일 or 계단식) → 경계 도류 → 해제 테이퍼 ---------- */
     /* 실제 라바콘 400×750mm 비례 : 주황 몸체 + 흰 반사띠 2줄 + 검정 받침 */
     function cone(x, y, s) {
       s = s || 1;
@@ -6160,10 +6206,23 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       o += '<rect x="' + fx(x - 5.4 * s) + '" y="' + fx(y - 2.2 * s) + '" width="' + fx(10.8 * s) + '" height="' + fx(2.4 * s) + '" rx="' + fx(0.7 * s) + '" fill="#1f2937"/>';
       return o;
     }
-    var taperN = 7;
-    for (i = 0; i < taperN; i++) {
-      var t1 = i / (taperN - 1);
-      P(cone(taperX0 + t1 * taperRun, yA + t1 * (yB - yA), 1));
+    if (stepN === 1) {
+      var taperN = 7;
+      for (i = 0; i < taperN; i++) {
+        var t1 = i / (taperN - 1);
+        P(cone(taperX0 + t1 * taperRun, yA + t1 * (yB - yA), 1));
+      }
+    } else {
+      for (var si2 = 0; si2 < taperPts.length - 1; si2++) {
+        var p0 = taperPts[si2], p1 = taperPts[si2 + 1];
+        var isFlat = Math.abs(p1[1] - p0[1]) < 0.5;
+        var segN = isFlat ? 3 : 4;
+        for (var sj = 0; sj < segN; sj++) {
+          if (si2 > 0 && sj === 0) { continue; }
+          var st = sj / (segN - 1);
+          P(cone(p0[0] + st * (p1[0] - p0[0]), p0[1] + st * (p1[1] - p0[1]), 1));
+        }
+      }
     }
     for (i = 1; i <= 4; i++) {
       var t2 = i / 4;
@@ -6320,14 +6379,43 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       }
     });
 
-    /* ---------- 통제 차로 안쪽 : TMA·유도차 ---------- */
+    /* ---------- 통제 차로 안쪽 : TMA·유도차 ----------
+       다차로 계단식일 때:
+       - 각 단계 직선 완충구간(flatSegs)에 TMA 1대씩 앞쪽부터 배치
+       - 나머지 차량은 라바콘 경계 차선(열린 차로와 맞닿은 최외곽 통제 차로: mergeUp?lo:hi)에 작업구간 앞으로 일렬 배치 */
     var vehUsed = [];
-    for (i = 0; i < drawN; i++) {
-      var rowIdx = i % useRows, colIdx = Math.floor(i / useRows);
-      var row = rows[rowIdx] || rows[0];
-      var vx = vehX0 + colIdx * (vw + vGap);
-      P(vehIcon(vx, row.yBot, vw, row.vh, vehAll[i].label));
-      vehUsed.push({ x: vx, yBot: row.yBot, vh: row.vh, label: vehAll[i].label });
+    var borderLane = isSh ? 0 : (isFull ? lanes : (mergeUp ? lo : hi));
+    var borderRowY = isSh ? (SHB - 4) : (TOP + borderLane * laneH - 5);
+    var borderRowH = isSh ? Math.max(20, Math.min(30, SH - 16)) : Math.min(42, laneH - 20);
+    var stepPlaced = 0;
+    if (flatSegs.length && drawN >= 2) {
+      var maxStepVeh = Math.min(flatSegs.length, drawN - 1);
+      for (var fs = 0; fs < maxStepVeh; fs++) {
+        var seg = flatSegs[fs];
+        var svw = Math.max(36, Math.min(vw, (seg.x1 - seg.x0) - 6));
+        var svx = seg.x0 + ((seg.x1 - seg.x0) - svw) / 2;
+        var syBot = TOP + seg.lane * laneH - 5;
+        var svh = Math.min(42, laneH - 20);
+        P(vehIcon(svx, syBot, svw, svh, vehAll[fs].label));
+        vehUsed.push({ x: svx, yBot: syBot, vh: svh, label: vehAll[fs].label });
+        stepPlaced++;
+      }
+    }
+    var remN = drawN - stepPlaced;
+    if (remN > 0) {
+      var remAvail = Math.max(60, (boxX0 - 10) - (taperX1 + 14));
+      var rvw = Math.max(38, Math.min(82, Math.round((remAvail - 12 * (remN - 1)) / remN)));
+      var rGap = remN > 1 ? Math.max(8, Math.min(90, (remAvail - remN * rvw) / (remN - 1))) : 0;
+      var rxStart = taperX1 + 16;
+      if (rxStart + remN * rvw + (remN - 1) * rGap > boxX0 - 8) {
+        rxStart = Math.max(taperX1 + 8, (boxX0 - 8) - (remN * rvw + (remN - 1) * rGap));
+      }
+      for (i = 0; i < remN; i++) {
+        var vi = stepPlaced + i;
+        var vx = rxStart + i * (rvw + rGap);
+        P(vehIcon(vx, borderRowY, rvw, borderRowH, vehAll[vi].label));
+        vehUsed.push({ x: vx, yBot: borderRowY, vh: borderRowH, label: vehAll[vi].label });
+      }
     }
 
     /* ---------- 실공사구간 ---------- */
@@ -6966,24 +7054,37 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   function syncLaneChips() {
     var L = laneApi();
     if (!L) { return; }
+    var isCross = !!(window.__DBP_CROSS && window.__DBP_CROSS.on());
+    var w = isCross ? 1 : L.total();
+    $$("#dbcWidthChips .dbc-chip").forEach(function (b) {
+      var bw = parseInt(b.getAttribute("data-width"), 10) || 0;
+      var on = (bw === w);
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var wrap = document.getElementById("dbcLaneWrap");
+    if (wrap) { wrap.hidden = isCross; }
     $$("#dbcLaneChips .dbc-chip").forEach(function (b) {
       var k = parseInt(b.getAttribute("data-lane"), 10) || 0;
-      var on = L.on(k);
+      b.hidden = (k > w);
+      var on = !isCross && L.on(k);
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     $$("#dbcModeChips .dbc-chip").forEach(function (b) {
-      var on = L.mode() === b.getAttribute("data-mode");
+      var on = !isCross && L.mode() === b.getAttribute("data-mode");
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var el = document.getElementById("dbcLaneState");
     if (el) {
-      el.textContent = (L.mode() === "lane")
-        ? L.title() + " " + L.detail()
-        : (L.mode() === "full")
-          ? "전면통제·우회 (전체 " + L.total() + "차로 전면 통제)"
-          : "갓길·노견 작업 (차로 통제 없음 · 전체 " + L.total() + "차로 유지)";
+      el.textContent = isCross
+        ? "왕복 2차로(편도 1차로) · 양단 신호수 교대통행"
+        : (L.mode() === "lane")
+          ? L.title() + " " + L.detail()
+          : (L.mode() === "full")
+            ? "전면통제·우회 (전체 " + w + "차로 전면 통제)"
+            : "갓길·노견 작업 (차로 통제 없음 · 전체 " + w + "차로 유지)";
     }
   }
 
@@ -7074,6 +7175,21 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       if (sBtn) {
         S.toggle(sBtn.getAttribute("data-sign"));
         S.toCustom();
+        syncBar(); dbpRender(); syncPolice();
+        return;
+      }
+      var wBtn = (S2 && ev.target.closest) ? ev.target.closest("[data-width]") : null;
+      if (wBtn) {
+        var wv = parseInt(wBtn.getAttribute("data-width"), 10) || 2;
+        if (wv === 1) {
+          if (window.__DBP_CROSS) { window.__DBP_CROSS.set(true); }
+          var natW = $('#dhRoadGroup .dh-chip[data-road="nat"]');
+          if (natW && !natW.classList.contains("is-on")) { natW.click(); }
+        } else {
+          if (window.__DBP_CROSS && window.__DBP_CROSS.on()) { window.__DBP_CROSS.set(false); }
+          S2.setWidth(wv);
+          setDhTypeFromLanes();
+        }
         syncBar(); dbpRender(); syncPolice();
         return;
       }
