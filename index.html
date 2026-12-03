@@ -5366,9 +5366,19 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     P('<path d="' + d + '" fill="none" stroke="#2b3626" stroke-width="' + (opt.w1 || 30) + '" opacity=".32"/>');
     P('<path d="' + d + '" fill="none" stroke="#ddc793" stroke-width="' + (opt.w2 || 23) + '"/>');
     P('<path d="' + d + '" fill="none" stroke="#f7f0da" stroke-width="2.6" stroke-dasharray="15 12"/>');
+    /* 진행 방향 셰브런 — 왼쪽 진입 → 오른쪽 진행/작업/해제를 도로 위에 표시해
+       아래 선형 배치도와 좌우 방향이 그대로 이어지게 한다(오른쪽 통행 차로 위). */
+    (opt.flow || []).forEach(function (ft) {
+      var a = bez(Math.max(0, ft - 0.02)), b2 = bez(Math.min(1, ft + 0.02));
+      var vx = b2[0] - a[0], vy = b2[1] - a[1], vl = Math.sqrt(vx * vx + vy * vy) || 1;
+      vx /= vl; vy /= vl;
+      var q = bez(ft);
+      P('<g transform="translate(' + fx(q[0] - vy * 7.5) + ',' + fx(q[1] + vx * 7.5) + ') rotate(' + fx(Math.atan2(vy, vx) * 180 / Math.PI) + ')" opacity=".9">' +
+        '<path d="M-6.2 -5 L1.8 0 L-6.2 5" fill="none" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>');
+    });
     /* 나들목(IC) — 고속도로만 */
     if (opt.ic) {
-      var ic = bez(0.9);
+      var ic = bez(opt.icT || 0.9);
       P('<path d="M' + fx(ic[0]) + ' ' + fx(ic[1]) + ' C ' + fx(ic[0] - 54) + ' ' + fx(ic[1] - 26) + ', ' + fx(ic[0] - 40) + ' ' + fx(ic[1] - 86) + ', ' + fx(ic[0] + 46) + ' ' + fx(ic[1] - 96) + '" fill="none" stroke="#ddc793" stroke-width="14"/>');
       P('<rect x="' + fx(ic[0] - 44) + '" y="' + fx(ic[1] - 104) + '" width="30" height="19" rx="4" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>');
       P('<text x="' + fx(ic[0] - 29) + '" y="' + fx(ic[1] - 90) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">IC</text>');
@@ -5382,7 +5392,8 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var mk = [];
     (opt.markers || []).forEach(function (m) {
       var pt = bez(m.t), w = tw(m.text) + 18;
-      var cx = pt[0] + m.dx, cy = pt[1] + m.dy;
+      /* end : 칩 오른쪽 끝을 마커 x 기준으로 잡아(칩 폭 자동 반영) 지시선이 칩을 가로지르지 않게 한다 */
+      var cx = (m.end != null) ? (pt[0] + m.end - w) : (pt[0] + m.dx), cy = pt[1] + m.dy;
       if (cx < MX0 + 6) { cx = MX0 + 6; }
       if (cx + w > MX1 - 6) { cx = MX1 - 6 - w; }
       if (cy < MY0 + 4) { cy = MY0 + 4; }
@@ -5432,18 +5443,21 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     var m1 = kmRaw() ? kmRaw().replace(/[0-9]/g, "■") : "■■.■k";
     if (kind === "hw") {
       return {
-        h: MAPH2, ic: true, w1: 30, w2: 23,
+        h: MAPH2, ic: true, icT: 0.90, w1: 30, w2: 23,
         title: "① 현장 위성 위치도 · K지점(이정) 표기",
-        route: [[1098, 394], [880, 300], [610, 200], [232, 96]],
-        places: [["○○마을", 300, 118], ["△△리", 140, 286], ["□□마을", 772, 322], ["◎◎육교", 940, 300], ["○○천", 600, 292], ["△△방면", 1046, 156]],
+        /* 왼쪽(진입) → 오른쪽(작업·해제) : 지도 왼쪽 가장자리에서 들어와 오른쪽으로 빠져나가며,
+           아래 선형 배치도와 좌우 진행 방향이 그대로 이어진다. */
+        route: [[20, 128], [420, 182], [880, 268], [1180, 326]],
+        flow: [0.12, 0.34, 0.56, 0.78],
+        places: [["○○마을", 80, 86], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎육교", 880, 392], ["○○천", 300, 228], ["▶ △△방면", 1088, 368]],
         markers: [
-          { t: 0.06, dx: -250, dy: -14, text: "1.5km VMS " + m1 },
-          { t: 0.27, dx: -246, dy: 26, text: "2차로 PLCS " + m1 },
-          { t: 0.40, dx: -236, dy: 46, text: "2차로 테이퍼 " + m1 },
-          { t: 0.55, dx: -226, dy: 62, text: "작업보호차량 TMA3" },
-          { t: 0.95, dx: 26, dy: -40, text: "작업종점 " + m1 }
+          { t: 0.228, end: -12, dy: 26, text: "1.5km VMS " + m1 },
+          { t: 0.388, end: -12, dy: 26, text: "2차로 PLCS " + m1 },
+          { t: 0.502, end: -12, dy: 26, text: "2차로 테이퍼 " + m1 },
+          { t: 0.628, end: -12, dy: 26, text: "작업보호차량 TMA3" },
+          { t: 0.890, end: -12, dy: 26, text: "작업종점 " + m1 }
         ],
-        placard: { t: 0.70, dx: -150, dy: -52, l1: "○○육교 △△방면", l2: "2차로 작업" },
+        placard: { t: 0.68, dx: -210, dy: -108, l1: "○○육교 △△방면", l2: "2차로 작업" },
         box: {
           sub: "(○○선 △△방면 2차로 차단)",
           lines: ["TMA3 : " + (tmaN || 1) + "대", "PLCS : " + (plcsN ? "2차로 " + plcsN + "대" : "미투입"), "신호수 : " + (sigN || 2) + "명"]
@@ -5473,16 +5487,19 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
     return {
       h: MAPH2, w1: 26, w2: 20,
       title: "① 현장 위성 위치도 · 국도 이정(K지점)",
-      route: [[1086, 352], [900, 330], [520, 236], [176, 148]],
-      places: [["○○마을", 300, 120], ["△△리", 150, 292], ["□□마을", 762, 330], ["◎◎교차로", 930, 300], ["○○천", 600, 292], ["△△방면", 1046, 160]],
+      /* 왼쪽(진입) → 오른쪽(작업·해제) : 지도 왼쪽 가장자리에서 들어와 오른쪽으로 빠져나가며,
+         아래 선형 배치도와 좌우 진행 방향이 그대로 이어진다. */
+      route: [[20, 164], [430, 214], [880, 282], [1180, 330]],
+      flow: [0.10, 0.33, 0.55, 0.78],
+      places: [["○○마을", 90, 104], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎교차로", 880, 392], ["○○천", 752, 164], ["▶ △△방면", 1088, 366]],
       markers: [
-        { t: 0.05, dx: -128, dy: -62, text: "500m 예고 " + m1 },
-        { t: 0.19, dx: -148, dy: -96, text: "300m 예고 " + m1 },
-        { t: 0.31, dx: -168, dy: -132, text: "100m 예고 " + m1 },
-        { t: 0.44, dx: -196, dy: 34, text: "라바콘 테이퍼" },
-        { t: 0.58, dx: -184, dy: -34, text: "TMA 작업보호 " + (tmaN || 1) + "대" },
-        { t: 0.72, dx: -172, dy: 30, text: "작업구간 (실공사구간)" },
-        { t: 0.93, dx: -150, dy: -26, text: "해제 지점 " + m1 }
+        { t: 0.185, end: -12, dy: 26, text: "500m 예고 " + m1 },
+        { t: 0.304, end: -12, dy: 26, text: "300m 예고 " + m1 },
+        { t: 0.409, end: -12, dy: 26, text: "100m 예고 " + m1 },
+        { t: 0.507, end: -12, dy: 26, text: "라바콘 테이퍼" },
+        { t: 0.617, end: -12, dy: 26, text: "TMA 작업보호 " + (tmaN || 1) + "대" },
+        { t: 0.746, end: -12, dy: 26, text: "작업구간 (실공사구간)" },
+        { t: 0.879, end: -12, dy: 26, text: "해제 지점 " + m1 }
       ],
       box: {
         sub: "(국도 ○○호선 △△방면 1차로 차단)",
