@@ -6,9 +6,9 @@
 <!-- 프로토타입: 검색 노출 차단(승인 후 메인 연결 시 해제) -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070c14">
-<title>배차 관제 프로토타입 | 직영 10대 풀배차 · 외주 매칭 · 전국 도로차단 서비스</title>
+<title>배차 관제 프로토타입 | 직영 10대 풀배차 · 협력업체 매칭 · 전국 도로차단 서비스</title>
 <meta name="description" content="직영 10대 풀배차 현황판과 전국 9개 권역 협력업체 배차 콜 보드, 30초 협력업체 등록 프로토타입.">
-<meta property="og:title" content="배차 관제 프로토타입 | 직영 10대 · 외주 매칭">
+<meta property="og:title" content="배차 관제 프로토타입 | 직영 10대 · 협력업체 매칭">
 <meta property="og:description" content="직영 10대가 차면 전국 협력업체 콜 보드로 자동 전환. 30초 등록 후 콜 수락.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chadan.co.kr/dispatch.html">
@@ -400,7 +400,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
     <div class="hero-grid">
       <div>
         <p class="pill"><span class="dot" aria-hidden="true"></span> PROTOTYPE · 고객 화면에는 아직 노출 안 됨</p>
-        <h1>직영 10대 <span class="hl">풀배차</span>,<br class="pc"> 넘치는 물량은 <span class="hl2">외주</span>로</h1>
+        <h1>직영 10대 <span class="hl">풀배차</span>,<br class="pc"> 넘치는 물량은 <span class="hl2">협력업체</span>로</h1>
         <p class="lead">국도 기준 직영 <b>10대</b>가 먼저 찹니다. 10대가 차면 <b>자동으로 전국 협력업체 콜 보드</b>로 넘어가고, 검증된 협력업체 팀이 <b>30초 등록 → 콜 수락</b>으로 받아갑니다.</p>
         <ol class="steps">
           <li><b>1</b> 직영 배차 (자리 있으면 바로)</li>
@@ -507,7 +507,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
 
     <p class="channel" id="channelNote">
       <span aria-hidden="true">🔒</span>
-      <span>콜 대기 중에는 <b>상세 번지·원청 담당자 번호를 가립니다.</b> 외주 업체가 ‘배차 수락 신청’을 하고 관리자가 승인하면 그때 열립니다.</span>
+      <span>콜 대기 중에는 <b>상세 번지·원청 담당자 번호를 가립니다.</b> 협력업체가 ‘배차 수락 신청’을 하고 관리자가 승인하면 그때 열립니다.</span>
     </p>
 
     <div class="calls" id="calls" aria-live="polite"></div>
@@ -1170,7 +1170,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
     save(); renderFleet();
     var run = running();
     if(run === 10) toast('10/10 풀배차 — 전국 협력업체 배차 전환 모드 ON');
-    else if(run === 0) toast('가동 0대 — 모든 발주가 외주로 넘어갑니다');
+    else if(run === 0) toast('가동 0대 — 모든 발주가 협력업체로 넘어갑니다');
     else toast(VEHICLES[i].no + '호차 ' + (state.fleet[i] ? '가동' : '대기') + ' 전환 · 잔여 ' + (10-run) + '대');
   });
 
