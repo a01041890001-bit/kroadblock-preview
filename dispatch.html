@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070c14">
 <title>배차 관제 프로토타입 | 직영 10대 풀배차 · 외주 매칭 · 전국 도로차단 서비스</title>
-<meta name="description" content="직영 10대 풀배차 현황판과 전국 9개 권역 외주 배차 콜 보드, 30초 외주 협력사 등록 프로토타입.">
+<meta name="description" content="직영 10대 풀배차 현황판과 전국 9개 권역 협력업체 배차 콜 보드, 30초 협력업체 등록 프로토타입.">
 <meta property="og:title" content="배차 관제 프로토타입 | 직영 10대 · 외주 매칭">
-<meta property="og:description" content="직영 10대가 차면 외주 협력사 콜 보드로 자동 전환. 30초 등록 후 콜 수락.">
+<meta property="og:description" content="직영 10대가 차면 전국 협력업체 콜 보드로 자동 전환. 30초 등록 후 콜 수락.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chadan.co.kr/dispatch.html">
 <meta property="og:site_name" content="전국 도로차단 서비스">
@@ -369,7 +369,7 @@ dialog::backdrop{background:rgba(3,6,11,.72);-webkit-backdrop-filter:blur(3px);b
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
-/* 외주 파트너 화면으로 볼 때 */
+/* 협력업체 화면으로 볼 때 */
 body.is-partner #fleet{display:none}
 body.is-partner [data-admin-only]{display:none!important}
 body.is-partner [data-partner-only]{display:block}
@@ -388,7 +388,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
     <div class="top-r">
       <div class="seg" role="group" aria-label="화면 시점 전환">
         <button type="button" data-view="admin" aria-pressed="true">관리자</button>
-        <button type="button" data-view="partner" aria-pressed="false">외주 파트너</button>
+        <button type="button" data-view="partner" aria-pressed="false">협력업체</button>
       </div>
       <a class="tel" href="tel:01041890001" aria-label="직통전화 010-4189-0001">☎ 직통</a>
     </div>
@@ -401,22 +401,22 @@ body:not(.is-partner) [data-partner-only]{display:none}
       <div>
         <p class="pill"><span class="dot" aria-hidden="true"></span> PROTOTYPE · 고객 화면에는 아직 노출 안 됨</p>
         <h1>직영 10대 <span class="hl">풀배차</span>,<br class="pc"> 넘치는 물량은 <span class="hl2">외주</span>로</h1>
-        <p class="lead">국도 기준 직영 <b>10대</b>가 먼저 찹니다. 10대가 차면 <b>자동으로 외주 협력사 콜 보드</b>로 넘어가고, 검증된 외주 팀이 <b>30초 등록 → 콜 수락</b>으로 받아갑니다.</p>
+        <p class="lead">국도 기준 직영 <b>10대</b>가 먼저 찹니다. 10대가 차면 <b>자동으로 전국 협력업체 콜 보드</b>로 넘어가고, 검증된 협력업체 팀이 <b>30초 등록 → 콜 수락</b>으로 받아갑니다.</p>
         <ol class="steps">
           <li><b>1</b> 직영 배차 (자리 있으면 바로)</li>
-          <li><b>2</b> 10/10 → 외주 전환</li>
+          <li><b>2</b> 10/10 → 협력업체 전환</li>
           <li><b>3</b> 승인 후 상세 공개</li>
         </ol>
-        <p class="lead" data-partner-only style="margin-top:12px;color:#b9ffd6;font-weight:800">지금은 <b>외주 협력사가 보는 화면</b>입니다. 로그인 없이 30초 등록하면 바로 콜을 볼 수 있습니다.</p>
+        <p class="lead" data-partner-only style="margin-top:12px;color:#b9ffd6;font-weight:800">지금은 <b>협력업체가 보는 화면</b>입니다. 로그인 없이 30초 등록하면 바로 콜을 볼 수 있습니다.</p>
       </div>
       <aside class="hero-side" data-admin-only aria-label="배차 현황 요약">
         <div class="hs-card">
           <div class="hs-h"><b>지금 배차 현황</b><span>LIVE</span></div>
           <div class="hs-row"><span>직영 가동</span><b class="y" id="hsRun">7 / 10</b></div>
-          <div class="hs-row"><span>외주 콜 대기</span><b id="hsOpen">6건</b></div>
+          <div class="hs-row"><span>협력업체 콜 대기</span><b id="hsOpen">6건</b></div>
           <div class="hs-row"><span>승인 대기</span><b id="hsReq">1건</b></div>
           <div class="hs-row"><span>매칭 완료</span><b class="g" id="hsMatch">2건</b></div>
-          <p class="hs-flow">직영 잔여 <b id="hsLeft">3대</b> · 다 차면 자동으로 외주 보드로 넘어갑니다.</p>
+          <p class="hs-flow">직영 잔여 <b id="hsLeft">3대</b> · 다 차면 자동으로 협력업체 보드로 넘어갑니다.</p>
         </div>
       </aside>
     </div>
@@ -432,7 +432,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
       </div>
       <button type="button" class="btn btn-ghost btn-sm" id="resetBtn">데모 초기화</button>
     </div>
-    <p class="sec-note">차량을 눌러 가동/대기로 바꿔 보세요. <b style="color:#ffe066">10대가 모두 차면</b> 외주 전환 모드가 자동으로 켜집니다.</p>
+    <p class="sec-note">차량을 눌러 가동/대기로 바꿔 보세요. <b style="color:#ffe066">10대가 모두 차면</b> 협력업체 전환 모드가 자동으로 켜집니다.</p>
 
     <div class="fleet">
       <div class="fleet-main">
@@ -443,7 +443,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
           </div>
           <div class="mode" id="modeChip" aria-live="polite">
             <span class="sw" aria-hidden="true"></span>
-            <span id="modeText">외주 전환 대기</span>
+            <span id="modeText">협력업체 전환 대기</span>
           </div>
         </div>
 
@@ -464,8 +464,8 @@ body:not(.is-partner) [data-partner-only]{display:none}
         <div class="switch-on" id="switchBanner" hidden>
           <span class="ico-on" aria-hidden="true">🚦</span>
           <span class="tx">
-            <b>외주 협력사 배차 전환 모드 ON</b>
-            <span>직영 10대 풀배차. 지금 들어오는 발주는 전부 외주 콜 보드로 넘어갑니다.</span>
+            <b>전국 협력업체 배차 전환 모드 ON</b>
+            <span>직영 10대 풀배차. 지금 들어오는 발주는 전부 협력업체 콜 보드로 넘어갑니다.</span>
           </span>
           <button type="button" class="btn btn-green btn-sm go" id="goBoard">콜 보드 열기 →</button>
         </div>
@@ -481,21 +481,21 @@ body:not(.is-partner) [data-partner-only]{display:none}
         </div>
         <p class="sec-note" style="margin:12px 0 0;font-size:11px">국도 기준 직영 10대 · TMA-1 5대 / TMA-3 3대 / PLCS 1대 / 사인카 1대 (예시). 실제 편성은 오빠가 확정해 주면 그대로 반영합니다.</p>
         <div style="margin-top:12px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,210,30,.25);background:rgba(255,210,30,.06)">
-          <p style="font-size:11px;font-weight:700;color:#d8c790;letter-spacing:-.02em;line-height:1.55">발주가 들어오면 → 직영 잔여가 있으면 <b style="color:#ffe066">자동 배차</b>, 10/10이면 <b style="color:#8affc0">외주 콜 보드로 자동 이관</b>. 아래 ‘발주 1건 투입’으로 이 흐름을 바로 볼 수 있습니다.</p>
+          <p style="font-size:11px;font-weight:700;color:#d8c790;letter-spacing:-.02em;line-height:1.55">발주가 들어오면 → 직영 잔여가 있으면 <b style="color:#ffe066">자동 배차</b>, 10/10이면 <b style="color:#8affc0">협력업체 콜 보드로 자동 이관</b>. 아래 ‘발주 1건 투입’으로 이 흐름을 바로 볼 수 있습니다.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ========== 02 외주 콜 보드 ========== -->
+  <!-- ========== 02 협력업체 콜 보드 ========== -->
   <section class="sec wrap" id="board" aria-labelledby="boardTitle">
     <div class="sec-h">
       <div class="sec-t">
         <span class="sec-no">02</span>
-        <h2 id="boardTitle">전국 9개 권역 외주 배차 콜</h2>
+        <h2 id="boardTitle">전국 9개 권역 협력업체 배차 콜</h2>
         <span class="sub">kp-rss 장점 흡수</span>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" id="newBtn" data-admin-only>＋ 새 외주 콜 등록</button>
+      <button type="button" class="btn btn-primary btn-sm" id="newBtn" data-admin-only>＋ 새 협력업체 콜 등록</button>
     </div>
 
     <div class="board-bar">
@@ -513,12 +513,12 @@ body:not(.is-partner) [data-partner-only]{display:none}
     <div class="calls" id="calls" aria-live="polite"></div>
   </section>
 
-  <!-- ========== 03 외주 파트너 ========== -->
+  <!-- ========== 03 협력업체 ========== -->
   <section class="sec wrap" id="partner" aria-labelledby="partnerTitle">
     <div class="sec-h">
       <div class="sec-t">
         <span class="sec-no">03</span>
-        <h2 id="partnerTitle">외주 협력사 2단계 등록</h2>
+        <h2 id="partnerTitle">협력업체 2단계 등록</h2>
         <span class="sub">로그인 벽 제거</span>
       </div>
     </div>
@@ -625,14 +625,14 @@ body:not(.is-partner) [data-partner-only]{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 새 외주 콜 등록 -->
+<!-- 새 협력업체 콜 등록 -->
 <dialog id="dlgNew" aria-labelledby="dlgNewTitle">
   <form method="dialog" class="dlg-h">
-    <h3 id="dlgNewTitle">새 외주 콜 등록</h3>
+    <h3 id="dlgNewTitle">새 협력업체 콜 등록</h3>
     <button class="x" value="cancel" aria-label="닫기">✕</button>
   </form>
   <div class="dlg-b">
-    <p class="lead">직영 10대를 넘어선 발주를 외주 콜 보드에 올립니다. <b>상세 번지·원청 번호는 여기 적어도 승인 전까지 가려집니다.</b></p>
+    <p class="lead">직영 10대를 넘어선 발주를 협력업체 콜 보드에 올립니다. <b>상세 번지·원청 번호는 여기 적어도 승인 전까지 가려집니다.</b></p>
     <form id="newForm" novalidate>
       <div class="two-f">
         <div class="field">
@@ -701,7 +701,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
           <button type="button" data-p="1200000">120만</button>
           <button type="button" data-p="1400000">140만</button>
         </div>
-        <p class="hint">외주 팀에 지급할 금액 기준입니다. 원청 견적 금액은 콜 보드에 노출하지 않습니다. <b id="nPriceFmt" style="color:#8affc0"></b></p>
+        <p class="hint">협력업체 팀에 지급할 금액 기준입니다. 원청 견적 금액은 콜 보드에 노출하지 않습니다. <b id="nPriceFmt" style="color:#8affc0"></b></p>
       </div>
       <p class="err" id="nErr" role="alert"></p>
       <button type="submit" class="btn btn-primary btn-block">콜 보드에 올리기</button>
@@ -843,7 +843,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
     var on = (run === 10);
     var chip = $('modeChip'), txt = $('modeText');
     chip.classList.toggle('on', on);
-    txt.textContent = on ? '외주 전환 ON' : '외주 전환 대기';
+    txt.textContent = on ? '협력업체 전환 ON' : '협력업체 전환 대기';
     var banner = $('switchBanner');
     if(on && banner.hidden){
       banner.hidden = false;
@@ -866,12 +866,12 @@ body:not(.is-partner) [data-partner-only]{display:none}
     }
     save(); renderFleet();
     if(!silent){
-      if(n === 10) toast('10/10 풀배차 — 외주 협력사 배차 전환 모드 ON');
+      if(n === 10) toast('10/10 풀배차 — 전국 협력업체 배차 전환 모드 ON');
       else toast('직영 ' + n + '대 가동 · 잔여 ' + (10-n) + '대');
     }
   }
 
-  /* 데모 발주 대기열 (직영이 차면 외주 보드로 넘어감) */
+  /* 데모 발주 대기열 (직영이 차면 협력업체 보드로 넘어감) */
   var queue = [
     {region:'전북', place:'전북 김제시 백구면 일대', detail:'월봉리 24-3', time:'21:00', night:true, equip:'TMA-1 1대 + 신호수 1명', price:600000},
     {region:'서울·경기', place:'경기 안성시 일죽면 일대', detail:'송천리 118', time:'23:00', night:true, equip:'TMA-1 1대', price:600000},
@@ -1017,7 +1017,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
       price: Number(data.price) || 0, state: 'open', applicants: [], matchedBy: ''
     });
     save(); rerender();
-    if(!silent) toast('외주 콜 등록 완료 — #' + id, true);
+    if(!silent) toast('협력업체 콜 등록 완료 — #' + id, true);
     setTimeout(function(){
       var el = document.querySelector('.call[data-id="' + id + '"]');
       if(el){
@@ -1169,7 +1169,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
     state.fleet[i] = !state.fleet[i];
     save(); renderFleet();
     var run = running();
-    if(run === 10) toast('10/10 풀배차 — 외주 협력사 배차 전환 모드 ON');
+    if(run === 10) toast('10/10 풀배차 — 전국 협력업체 배차 전환 모드 ON');
     else if(run === 0) toast('가동 0대 — 모든 발주가 외주로 넘어갑니다');
     else toast(VEHICLES[i].no + '호차 ' + (state.fleet[i] ? '가동' : '대기') + ' 전환 · 잔여 ' + (10-run) + '대');
   });
@@ -1215,7 +1215,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
     if(act === 'approve'){
       if(c.state !== 'requested'){ rerender(); return; }
       c.state = 'matched';
-      c.matchedBy = (c.applicants && c.applicants[0]) ? c.applicants[0].name : '외주 협력사';
+      c.matchedBy = (c.applicants && c.applicants[0]) ? c.applicants[0].name : '협력업체';
       c.contact = '김○○ 소장 010-○○○○-4471';
       save(); rerender();
       toast('매칭 완료 · ' + c.matchedBy + '에 상세 정보가 공개됩니다', true);
@@ -1261,7 +1261,7 @@ body:not(.is-partner) [data-partner-only]{display:none}
       equip: equip, price: price
     });
     closeDialog($('dlgNew'));
-    toast('외주 콜 등록 완료 — #' + id, true);
+    toast('협력업체 콜 등록 완료 — #' + id, true);
   });
 
   /* 파트너 등록 */
