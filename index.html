@@ -1232,6 +1232,25 @@ body{word-break:keep-all}
 #hs .qcalc.is-sheet .qcalc-body{display:block!important;max-width:520px;margin:0 auto}
 #hs .qcalc.is-sheet .qcalc-toggle{max-width:520px;margin:0 auto 10px;display:flex;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
 body.qsheet-open{overflow:hidden}
+/* ===== 챕터(아코디언) — 한 화면에 한 단계만 ===== */
+#docs-helper .dh-wrap{grid-template-columns:1fr!important}
+.chap{border:1px solid rgba(255,255,255,.1);border-radius:14px;background:var(--panel);overflow:hidden;margin:0}
+.chap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 14px;font-size:14.5px;font-weight:900;color:#eaf0f9;letter-spacing:-.03em;-webkit-tap-highlight-color:transparent}
+.chap>summary::-webkit-details-marker{display:none}
+.chap>summary .cn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,#ffe066,#f0b200);color:#191307;font-size:12.5px;font-weight:900}
+.chap>summary .cs{margin-left:auto;max-width:56%;font-size:11.5px;font-weight:700;color:#8fa0b6;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chap>summary .cv{flex:0 0 auto;color:#8fa0b6;font-size:12px}
+.chap[open]>summary{border-bottom:1px solid rgba(255,255,255,.08)}
+.chap[open]>summary .cv::before{content:"▴"}
+.chap:not([open])>summary .cv::before{content:"▾"}
+.chap-body{display:grid;gap:12px;padding:14px}
+.chap-body>.field{margin:0}
+/* 긴 설명·경고 문구는 접어 둔다 */
+#docs-helper .section-head p,#docs-helper .dbp-lead,#docs-helper .dbp-manual,
+#docs-helper .dh-protect-note,#docs-helper .dh-note,#docs-helper .dbp-note,
+#docs-helper .dhcheck-lead,#docs-helper .pfr-lead,#docs-helper .dhc-lede,
+#docs-helper .dhcheck-cols .dhcheck-info{display:none!important}
+@media(max-width:900px){#docs-helper .dh-wrap{gap:10px}}
 @media print{.qsheet,.qsheet-open #hs .qcalc.is-sheet{display:none!important}}
 #dbcSignChips{grid-template-columns:repeat(3,minmax(0,1fr))}
 #dbcLaneChips{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -2595,15 +2614,33 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
       </div>
 
       <nav class="step-rail" aria-label="공무팀 서류 만들기 단계">
-        <a href="#dhStep1"><b>1</b>도로·작업 형태</a>
-        <a href="#dhStep2"><b>2</b>현장·일자</a>
+        <a href="#chapSite"><b>1</b>현장 정보</a>
+        <a href="#chapRoad"><b>2</b>도로·작업</a>
         <a href="#dhStep3"><b>3</b>장비·견적</a>
-        <a href="#dhOutPanel"><b>4</b>서류·A4 출력</a>
+        <a href="#dhOutPanel"><b>4</b>서류·출력</a>
       </nav>
 
       <div class="dh-wrap">
         <div class="dh-card">
-          <div class="step-head" id="dhStep1"><span class="n">STEP 1</span><span class="t">도로 구분 · 작업 형태</span><span class="s">누르기만 하면 신고 문구가 바로 바뀝니다</span></div>
+          <details class="chap" id="chapSite" open>
+            <summary><span class="cn">1</span>현장 정보<span class="cs" id="csSite">주소 · 공사명 · 일시</span><span class="cv" aria-hidden="true"></span></summary>
+            <div class="chap-body">
+          <div class="dh-two">
+            <div class="field">
+              <label for="dhPlace">3. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
+              <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="dhTime">4. 작업 시간 <span class="opt">(선택)</span></label>
+              <input type="text" id="dhTime" placeholder="예) 09:00 ~ 17:00" autocomplete="off">
+            </div>
+          </div>
+            </div>
+          </details>
+          <details class="chap" id="chapRoad">
+            <summary><span class="cn">2</span>도로 · 작업 형태<span class="cs" id="csRoad">고속도로 · 1차로</span><span class="cv" aria-hidden="true"></span></summary>
+            <div class="chap-body">
+
           <div class="field">
             <span class="label">1. 도로 구분</span>
             <div class="dh-chips" id="dhRoadGroup" role="group" aria-label="도로 구분 선택">
@@ -2630,23 +2667,13 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <input type="text" id="dhTypeText" placeholder="예) 교량 신축이음 보수 및 2차로 부분통제" autocomplete="off" maxlength="80" enterkeyhint="done">
             </div>
           </div>
-
-          <div class="step-head" id="dhStep2"><span class="n">STEP 2</span><span class="t">현장 정보</span><span class="s">현장·일자·시간이 서류와 배치도에 그대로 들어갑니다</span></div>
-          <div class="dh-two">
-            <div class="field">
-              <label for="dhPlace">3. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
-              <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
             </div>
-            <div class="field">
-              <label for="dhTime">4. 작업 시간 <span class="opt">(선택)</span></label>
-              <input type="text" id="dhTime" placeholder="예) 09:00 ~ 17:00" autocomplete="off">
-            </div>
-          </div>
+          </details>
+                    <span class="dh-basis">✔ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조</span>
 
-          <span class="dh-basis">✔ 기준: 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · 도로교통법 제69조</span>
-
-          <div class="dh-step-card" id="dhStep3">
-            <div class="step-head"><span class="n">STEP 3</span><span class="t">장비 · 수량 · 예상 견적</span></div>
+          <details class="chap" id="dhStep3">
+            <summary><span class="cn">3</span>장비 · 수량 · 견적<span class="cs" id="csCalc">장비 미선택</span><span class="cv" aria-hidden="true"></span></summary>
+            <div class="chap-body" style="background:rgba(255,210,30,.05)">
             <p class="dhc-lede">TMA · PLCS · 신호수 대수와 작업 일수만 눌러 주세요. 고른 장비가 <b>서류·배치도·금액</b>에 그대로 반영됩니다.</p>
             <div class="dhc-sum">
               <span class="dhc-sum-items" id="dhCalcItems">장비 미선택 — 계산기를 열어 수량을 골라 주세요</span>
@@ -2656,11 +2683,12 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <button type="button" class="btn btn-calc" data-calc-open><span aria-hidden="true">🧮</span> 계산기 열기 · 장비·수량 조정</button>
               <span class="dhc-hint">닫으면 서류 화면으로 그대로 돌아옵니다</span>
             </div>
-          </div>
+            </div>
+          </details>
         </div>
 
         <div class="dh-out" id="dhOutPanel">
-          <div class="step-head" style="margin:0 0 8px"><span class="n">STEP 4</span><span class="t">서류 확인 · A4 출력</span><span class="s">문구 복사 · 견적서 PDF</span></div>
+          <div class="step-head" style="margin:0 0 8px"><span class="n">4</span><span class="t">서류 미리보기 · 저장/출력</span></div>
           <div class="dh-out-head">
             <strong><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg> 생성된 신고 · 설치계획 문구<span class="dh-sample-tag">🔒 샘플</span></strong>
             <span class="copy-state" id="dhState">선택에 따라 실시간 반영</span>
@@ -2754,9 +2782,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <div class="dbp-body" id="dbpBody" hidden>
           <p class="dbp-lead">위에서 고른 <b>도로 구분 · 작업 형태</b>, 상담 폼·서류 도우미의 <b>현장 · 공사일자</b>, 견적 계산기의 <b>장비 대수</b>가 그림에 그대로 반영됩니다. 국토교통부 「도로 공사장 교통관리지침(2024.6)」 · <b>한국도로공사 승인 배치도 기준</b>으로 그려 드립니다. 고속도로는 <b>커브 · 터널 진입 전 직선구간에서 시거를 확보</b>해 테이퍼를 잡고, 그 전방에 간판 · PLCS · 신호수를 순서대로 세웁니다.</p>
           <nav class="step-rail" aria-label="경찰서 배치도 만들기 단계">
-            <a href="#dbcStep1"><b>1</b>도로·차단 유형</a>
-            <a href="#dbcStep2"><b>2</b>현장·표지·장비</a>
-            <a href="#dbcStep3"><b>3</b>배치도 확인</a>
+            <a href="#chapDbp1"><b>1</b>도로·차단 유형</a>
+            <a href="#chapDbp2"><b>2</b>현장·구간</a>
+            <a href="#chapDbp3"><b>3</b>표지·장비</a>
+            <a href="#dbcStep3"><b>4</b>배치도·출력</a>
           </nav>
           <div class="dbp-manual" role="note" aria-label="한국도로공사 승인 배치도 기준 순서">
             <p class="dbm-t">🏗️ 한국도로공사 승인 배치도 기준 순서<span>직선구간 확보 → 커브 · 터널 진입 전 선행 배치 → 테이퍼(핵심 구간) → 작업보호 TMA → 작업구간 → 작업종점</span></p>
@@ -2780,7 +2809,9 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               <strong>🎛️ 실시간 배치도 컨트롤</strong>
               <span id="dbcState">눌러만 주세요 — 그림 · 견적 계산기 · 서류가 바로 바뀝니다</span>
             </div>
-            <div class="step-head" id="dbcStep1"><span class="n">STEP 1</span><span class="t">도로 구분 · 차단 유형</span><span class="s">왕복 2차로 교행 포함</span></div>
+            <details class="chap" id="chapDbp1" open>
+              <summary><span class="cn">1</span>도로 · 차단 유형<span class="cs" id="csDbp1">고속도로 · 1차로</span><span class="cv" aria-hidden="true"></span></summary>
+              <div class="chap-body" style="background:none;border:0;padding:10px 0 0">
             <div class="dbc-row">
               <span class="dbc-lbl">배치 유형 <em class="dbc-em">(왕복 2차로에서 1개 차로를 막고 남은 차로로 양방향 교대 통행)</em></span>
               <div class="dbc-chips" id="dbcLayout" role="group" aria-label="배치 유형 선택">
@@ -2803,6 +2834,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
                 <button type="button" class="dbc-chip" data-road="urban" aria-pressed="false">도심·시내</button>
               </div>
             </div>
+              </div>
+            </details>
+            <details class="chap" id="chapDbp2">
+              <summary><span class="cn">2</span>현장 위치 · 구간<span class="cs" id="csDbp2">이정 입력(선택)</span><span class="cv" aria-hidden="true"></span></summary>
+              <div class="chap-body" style="background:none;border:0;padding:10px 0 0">
             <div class="dbc-row" id="dbcRowKm">
               <span class="dbc-lbl">고속도로 이정(K지점) <em class="dbc-em">(선택 · 실제 제출용 도면에는 그대로 표기 · 웹 그림은 가림)</em></span>
               <input type="text" class="dbc-km" id="dbpKm" placeholder="예) 호남선 하행 84.7k ~ 88.9k (분향육교 천안방면)" maxlength="44" autocomplete="off" enterkeyhint="done">
@@ -2821,7 +2857,11 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               </div>
               <p class="dbc-lane-state" id="dbcLaneState"></p>
             </div>
-            <div class="step-head" id="dbcStep2"><span class="n">STEP 2</span><span class="t">현장 · 표지판 · 장비</span><span class="s">간판·신호수·TMA 대수</span></div>
+              </div>
+            </details>
+            <details class="chap" id="chapDbp3">
+              <summary><span class="cn">3</span>표지판 · 신호수 · 장비<span class="cs" id="csDbp3">표준 구성</span><span class="cv" aria-hidden="true"></span></summary>
+              <div class="chap-body" style="background:none;border:0;padding:10px 0 0">
             <div class="dbc-row">
               <span class="dbc-lbl">투입 차량·인원 <em style="font-style:normal;font-weight:700;color:#9fb0c4;font-size:9.5px">(견적 계산기 수량과 연동)</em></span>
               <div class="dbc-steps" id="dbcSteps">
@@ -2854,8 +2894,10 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
               </div>
               <p class="dbc-signstate" id="dbcSignState"></p>
             </div>
+              </div>
+            </details>
           </div>
-          <div class="step-head" id="dbcStep3"><span class="n">STEP 3</span><span class="t">배치도 확인 · 서식 뽑기</span><span class="s">A4 인쇄 · PNG · 경찰서 신고서</span></div>
+          <div class="step-head" id="dbcStep3"><span class="n">4</span><span class="t">배치도 미리보기 · 저장/출력</span></div>
           <div class="dbp-stage" id="dbpStage" role="img" aria-label="도로 구분과 작업 형태에 맞춘 표준 차단 배치도"></div>
           <div class="dbp-meta" id="dbpMeta"></div>
           <p class="dbp-legend" id="dbpLegend"></p>
@@ -6882,6 +6924,49 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
   bodyEl.addEventListener("input", function () { window.setTimeout(syncSum, 40); });
   window.setTimeout(syncSum, 400);
   syncSum();
+})();
+</script>
+
+<script>
+/* ===================== 📑 챕터(아코디언) 동작 — 한 번에 한 챕터만 · 완료 챕터는 한 줄 요약 ===================== */
+(function () {
+  "use strict";
+  var chaps = Array.prototype.slice.call(document.querySelectorAll("details.chap"));
+  chaps.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open || !d.parentNode) { return; }
+      Array.prototype.forEach.call(d.parentNode.querySelectorAll(":scope > details.chap"), function (o) {
+        if (o !== d && o.open) { o.open = false; }
+      });
+    });
+  });
+  function txt(id) { var e = document.getElementById(id); return e ? String(e.value || "").replace(/\s+/g, " ").trim() : ""; }
+  function on(sel) { var b = document.querySelector(sel + " .is-on") || document.querySelector(sel + " [aria-pressed='true']"); return b ? b.textContent.trim() : ""; }
+  function items() {
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".qc-item"), function (it) {
+      var n = it.querySelector("[data-qty]"), v = n ? String(n.textContent).replace(/[^0-9]/g, "") : "0";
+      if (v && v !== "0") { out.push(it.getAttribute("data-name") + " " + v); }
+    });
+    return out.join(" · ");
+  }
+  function cs(id, val) { var e = document.getElementById(id); if (e && val) { e.textContent = val; } }
+  function sync() {
+    var place = txt("dhPlace") || txt("siteAddr");
+    cs("csSite", place ? place.slice(0, 26) : "주소 · 공사명 · 일시");
+    var road = (document.querySelector("#dhRoadGroup .dh-chip.is-on") || {}).textContent;
+    var type = (document.querySelector("#dhTypeGroup .dh-chip.is-on") || {}).textContent;
+    if (road) { cs("csRoad", String(road).trim() + (type ? " · " + String(type).trim() : "")); cs("csDbp1", String(road).trim() + (type ? " · " + String(type).trim() : "")); }
+    var it = items(), tot = document.getElementById("qcTotal");
+    cs("csCalc", it ? it + " · " + (tot ? tot.textContent : "") : "장비 미선택");
+    var km = txt("dbpKm");
+    cs("csDbp2", km ? km.replace(/[0-9]/g, "■").slice(0, 24) : "이정 입력(선택)");
+    var n = document.querySelectorAll("#dbcSignChips .is-on").length;
+    cs("csDbp3", (n ? "표지 " + n + "개" : "표지 없음") + " · " + (document.querySelector("#dbcSteps .dbc-step.is-on .dbc-n") ? "장비 선택" : "표준 구성"));
+  }
+  document.addEventListener("click", function () { window.setTimeout(sync, 60); }, true);
+  document.addEventListener("input", function () { window.setTimeout(sync, 80); }, true);
+  window.setTimeout(sync, 600);
 })();
 </script>
 </body>
