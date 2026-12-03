@@ -1126,13 +1126,6 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 .kakao-direct .kd-tx small{font-size:11px;font-weight:800;opacity:.7;margin-top:2px}
 .kakao-direct .kd-go{margin-left:auto;font-size:12.5px;font-weight:900;opacity:.8;white-space:nowrap}
 .kakao-direct:active{opacity:.85}
-/* 모바일 첫 화면 전화 상담 버튼 (현장 긴급 문의용) */
-.m-call{display:none}
-@media (max-width:680px){
-  .m-call{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 9px;padding:14px 15px;border-radius:14px;background:linear-gradient(180deg,#17b95f,#0e9c4c);color:#fff;text-decoration:none;font-size:15.5px;font-weight:900;letter-spacing:-.03em;box-shadow:0 10px 24px rgba(18,170,88,.26)}
-  .m-call svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-  .m-call:active{opacity:.88}
-}
 @media (max-width:359px){
 #hs .field-row{grid-template-columns:48fr 52fr;gap:6px}
 #hs .field-row input[type="date"]{font-size:13.5px;padding:0 6px 0 9px}
@@ -1866,7 +1859,6 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   }
   #hs .card input[type="text"],#hs .card input[type="tel"],#hs .card input[type="date"]{padding:14px 15px;font-size:15px}
   #hs .card .submit{height:60px;font-size:17px;margin-top:16px}
-  }
   #hs .field{margin-bottom:12px}
   #hs .field label{font-size:12.5px;margin-bottom:7px;color:#b8c6d8}
   #hs .field input{height:46px;font-size:15px;border-radius:11px;background:#0e1c2e;border-color:rgba(255,255,255,.13)}
@@ -2423,8 +2415,6 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
         <input type="hidden" name="form-name" value="dispatch-simple">
         <p hidden><label>봇 방지: <input name="bot-field"></label></p>
         <input type="hidden" name="ref" id="refField" value="">
-
-        <a class="m-call" href="tel:01041890001" aria-label="010-4189-0001 전화 상담"><svg aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001 전화 상담</a>
 
         <a class="kakao-direct" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담">
           <svg aria-hidden="true"><use href="#i-chat"/></svg>
