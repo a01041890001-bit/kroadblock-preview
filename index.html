@@ -1245,10 +1245,10 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 .kb-hazard{height:5px;background:repeating-linear-gradient(135deg,#ffd21e 0 9px,#121a26 9px 18px);opacity:.85}
 .kb-top{position:sticky;top:0;z-index:60;background:rgba(7,12,20,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
 .kb-top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 16px}
-.kb-brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.kb-brand{display:inline-flex;align-items:center;gap:9px;min-width:0;flex:0 1 auto;overflow:hidden}
 .kb-brand img{width:32px;height:32px;border-radius:9px;display:block;flex:0 0 auto;box-shadow:0 4px 14px rgba(255,150,0,.25);object-fit:cover}
-.kb-brand-t{display:flex;flex-direction:column;font-size:14.5px;font-weight:900;letter-spacing:-.045em;line-height:1.15;white-space:nowrap}
-.kb-brand-t em{font-style:normal;font-size:10px;font-weight:700;color:var(--yellow);letter-spacing:.02em;margin-top:2px}
+.kb-brand-t{display:block;min-width:0;font-size:14.5px;font-weight:900;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-brand-t em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--yellow);letter-spacing:.02em;margin-top:2px}
 .kb-call{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;background:linear-gradient(180deg,#22c46a,#12a052);color:#fff;font-size:13.5px;font-weight:900;letter-spacing:-.03em;box-shadow:0 6px 16px rgba(18,160,82,.34);white-space:nowrap;font-variant-numeric:tabular-nums}
 .kb-call svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kb-call:active{transform:translateY(1px)}
@@ -2597,6 +2597,44 @@ html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.
   #hs .hero-note{font-size:13.5px}
   .qr-side p{font-size:14px}
   .price-table thead th{font-size:12.5px}
+}
+</style>
+<style id="mobile-fixes-20261204">
+/* ==========================================================================
+   모바일 수정 (2026-12-04)
+   1] 상단 헤더 : 로고·타이틀 / 검색창 / 잠금 버튼이 서로 겹치지 않게
+   2] 협력사 지명원 PDF 버튼 : 아이콘이 358×358로 뻥튀기되던 문제 + 컴팩트 배치
+   ========================================================================== */
+@media (max-width:520px){
+  .kb-top-in{gap:8px;padding:0 12px}
+  .kb-brand{gap:8px}
+  .kb-brand img{width:30px;height:30px;border-radius:9px}
+  .kb-brand-t{font-size:13.5px}
+  .kb-brand-t em{font-size:9.5px}
+  .kb-search{flex:1 1 auto;width:auto;min-width:0;max-width:150px}
+  .kb-search input{font-size:12px;padding:0 9px 0 31px}
+  .kb-search-ico{left:10px;width:13px;height:13px}
+  .kb-search-drop{width:min(270px,calc(100vw - 24px))}
+  .kb-admin{width:27px;height:27px;font-size:11px}
+}
+@media (max-width:359px){
+  .kb-brand img{width:28px;height:28px}
+  .kb-brand-t{font-size:13px}
+  .kb-search{max-width:130px}
+}
+/* ----- 협력 5개사 + 자사 지명원 PDF 버튼 ----- */
+.p-btn svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#docs-helper .partners{margin:18px 0 0}
+#docs-helper .p-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin:0 0 10px;font-size:13px;font-weight:800;color:#a9b8ca;letter-spacing:-.02em;line-height:1.45;text-align:center;word-break:keep-all}
+#docs-helper .p-title span{color:#94a3b8;font-weight:600;font-size:12px}
+#docs-helper .p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#docs-helper .p-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:800;color:#d6e0ee;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-decoration:none}
+#docs-helper .p-btn svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+#docs-helper .p-btn:hover{background:rgba(255,210,30,.12);border-color:rgba(255,210,30,.45);color:#fff}
+@media (min-width:960px){
+  #docs-helper .p-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #docs-helper .p-btn{height:46px;font-size:13.5px}
+  #docs-helper .p-title{font-size:13.5px}
 }
 </style>
 </head>
@@ -8988,7 +9026,9 @@ html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.
     document.body.classList.add("qsheet-open");
     if (hsEl) { hsEl.style.setProperty("display", "block", "important"); }
     if (label) { label.textContent = OPEN_LBL; }
-    try { window.scrollTo(0, 0); } catch (e) {}
+    /* 페이지 스크롤은 그대로 두고, 시트 자체만 맨 위에서 시작한다.
+       (예전엔 window.scrollTo(0,0) 이라 닫으면 보던 자리를 잃고 첫 화면으로 튕겼음) */
+    try { calc.scrollTop = 0; } catch (e) {}
     syncSum();
   }
   function close() {
@@ -9739,6 +9779,73 @@ html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.
       document.body.insertBefore(hint, document.body.firstChild);
     }
   } catch (e) {}
+})();
+</script>
+<script>
+/* ===================== 모달 「닫기」 후 스크롤 위치 유지 (2026-12-04) =====================
+   증상: 계산기·서류 도우미·배치도 등 창에서 「닫기」를 누르면 보던 자리를 잃고
+         페이지 맨 위(첫 화면)로 튕겨 올라갔다.
+   처리: 닫기 버튼을 누른 순간의 스크롤 위치를 기억해 두고, 닫힌 뒤에도
+         스크롤이 0(맨 위)으로 돌아가 있으면 원래 자리로 다시 되돌린다.
+         (의도적으로 다른 곳으로 이동하는 버튼은 스크롤이 0이 아니므로 건드리지 않음) */
+(function () {
+  "use strict";
+  var CLOSERS = "#qcClose,#docsModalClose,#dbpModalX,#dbpModalClose,#bimokX,#bimokClose," +
+                "#qdClose,#mapmClose,#mapClose2,#pngmClose,#pngmClose2,#lbClose," +
+                "[data-pdn-close],.modal2-x,.pdn-x,.pngm-x";
+  var OPENERS = "#qcalcToggle,[data-calc-open],a[href=\"#docs-helper\"],a[href=\"#dbp\"]," +
+                "#dbpToggle,[data-goto=\"bimokSheet\"],#dhA4Open,[data-pdn-open]";
+  function y() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  var lastY = 0, openY = null;
+  /* 스크롤이 0이 아닐 때의 마지막 위치를 계속 기억 (창이 열리며 0으로 튀어도 보관됨) */
+  window.addEventListener("scroll", function () { var v = y(); if (v > 40) { lastY = v; } }, { passive: true });
+  function keep(origin) {
+    if (!(origin > 40)) { return; }
+    var tries = 0;
+    function fix() {
+      tries++;
+      var cur = y();
+      /* 이미 제자리면 끝. 레이아웃이 늦게 정리돼 덜 올라간 경우는 다시 맞춘다. */
+      if (Math.abs(cur - origin) <= 8 || tries > 10) { return; }
+      if (cur < 40 || cur < origin - 40) {
+        try { window.scrollTo(0, origin); } catch (e) {}
+        window.setTimeout(fix, 90);
+      }
+    }
+    window.setTimeout(fix, 40);
+    window.requestAnimationFrame(function () { window.setTimeout(fix, 10); });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    /* 1) 창을 여는 순간의 자리를 저장 (이미 0으로 튀기 전) */
+    if (t.closest(OPENERS)) { openY = y(); }
+    /* 2) 닫기 버튼이면 그 자리(없으면 마지막으로 보던 자리)로 되돌린다 */
+    if (t.closest(CLOSERS)) {
+      keep(openY !== null && openY > 40 ? openY : lastY);
+      openY = null;
+    }
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.key === "Esc") {
+      var open = document.querySelector("#dbpModal:not([hidden]),#bimokModal:not([hidden])," +
+        "body.docs-modal-open,body.qsheet-open,body.modal-open");
+      if (open) { keep(openY !== null && openY > 40 ? openY : lastY); openY = null; }
+    }
+  }, true);
+})();
+</script>
+<script>
+/* 좁은 화면에서는 헤더 검색창 안내문을 짧게 (칸 밖으로 글자가 잘리지 않게) */
+(function () {
+  var si = document.getElementById("kbSearchInput");
+  if (!si) { return; }
+  function setPh() {
+    var narrow = window.matchMedia && window.matchMedia("(max-width:520px)").matches;
+    si.setAttribute("placeholder", narrow ? "배치도·산안비·단가" : "배치도·산안비·단가 검색");
+  }
+  setPh();
+  window.addEventListener("resize", setPh);
 })();
 </script>
 </body>
