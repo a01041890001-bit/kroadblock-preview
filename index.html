@@ -1206,7 +1206,11 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 .kb-search-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#e2e8f0;font-size:12.5px;font-weight:800;text-align:left;cursor:pointer}
 .kb-search-item:hover{background:rgba(255,207,58,.14);color:#ffe27a}
 .kb-search-item span{font-size:11px;font-weight:600;color:#94a3b8}
-@media (max-width:359px){.kb-brand-t{font-size:13px}.kb-search{width:128px}}
+/* 관리자 창(admin.html) 진입 아이콘 — 고객 시선을 해치지 않게 아주 작고 흐리게 */
+.kb-admin{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid rgba(148,163,184,.16);background:rgba(15,23,42,.5);font-size:12px;line-height:1;opacity:.42;filter:grayscale(.35);transition:opacity .16s,border-color .16s,background .16s}
+.kb-admin span{line-height:1}
+.kb-admin:hover,.kb-admin:focus-visible{opacity:1;border-color:rgba(255,207,58,.5);background:rgba(255,207,58,.12)}
+@media (max-width:359px){.kb-brand-t{font-size:13px}.kb-search{width:128px}.kb-admin{width:26px;height:26px;font-size:11px}}
 .hero-cases{margin:26px auto 0;max-width:var(--maxw);padding:16px 18px;border-radius:16px;background:rgba(13,22,38,.66);border:1px solid rgba(148,163,184,.16)}
 .hc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .hc-head p{margin:0;font-size:14px;font-weight:900;color:#f1f5f9;letter-spacing:-.02em}
@@ -2422,6 +2426,7 @@ input,textarea,select,option,label,[contenteditable="true"]{
       </div>
       <div class="kb-search-drop" id="kbSearchDrop" role="listbox" aria-label="검색 결과"></div>
     </div>
+    <a class="kb-admin" href="/admin.html" aria-label="관리자" title="관리자"><span aria-hidden="true">🔒</span></a>
   </div>
 </header>
 

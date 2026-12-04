@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070c14">
+<title>관리자 · 접수 관리 | 전국 도로차단 서비스</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<style>
+  :root{
+    --bg:#070c14;--panel:#0f172a;--panel2:#111c31;--line:rgba(148,163,184,.22);
+    --txt:#eef2f8;--muted:#93a5ba;--yellow:#ffcf3a;--green:#22c46a;--blue:#3b82f6;--red:#f05252;
+    --maxw:760px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 520px at 50% -220px,#13223a 0%,#070c14 62%) no-repeat,#070c14;
+    color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.5;letter-spacing:-.02em;min-height:100vh;padding-bottom:40px;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 14px}
+
+  /* ── 상단 바 ── */
+  .top{position:sticky;top:0;z-index:30;background:rgba(7,12,20,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.07)}
+  .top-in{display:flex;align-items:center;gap:10px;height:56px;max-width:var(--maxw);margin:0 auto;padding:0 14px}
+  .top-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .top-t b{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .top-t span{font-size:11px;font-weight:700;color:var(--muted)}
+  .top-sp{flex:1}
+  .ibtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 11px;
+    border-radius:10px;border:1px solid var(--line);background:rgba(15,23,42,.8);color:var(--txt);
+    font-size:12.5px;font-weight:800;white-space:nowrap}
+  .ibtn:active{transform:translateY(1px)}
+  .ibtn:disabled{opacity:.45}
+  .ibtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ── PIN ── */
+  .gate{max-width:390px;margin:12vh auto 0;padding:0 14px}
+  .gate-card{background:linear-gradient(180deg,#111c31,#0d1626);border:1px solid var(--line);
+    border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:center}
+  .gate-ico{font-size:34px;line-height:1}
+  .gate-card h1{margin:12px 0 6px;font-size:19px;font-weight:900;letter-spacing:-.03em}
+  .gate-card p{margin:0 0 20px;font-size:13px;color:var(--muted);font-weight:600}
+  .pin-in{width:100%;height:54px;border-radius:14px;border:1px solid var(--line);background:rgba(7,12,20,.9);
+    color:var(--txt);font-size:24px;font-weight:900;letter-spacing:.42em;text-align:center;outline:none;
+    font-variant-numeric:tabular-nums;padding-left:.42em}
+  .pin-in:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,207,58,.16)}
+  .pin-btn{width:100%;height:50px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd75e,#f5b800);
+    color:#1a1300;font-size:15px;font-weight:900;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(245,184,0,.28)}
+  .pin-btn:active{transform:translateY(1px)}
+  .pin-btn:disabled{opacity:.6}
+  .pin-err{min-height:18px;margin-top:10px;color:#ff9c9c;font-size:12.5px;font-weight:700}
+  .gate-foot{margin-top:14px;font-size:11.5px;color:#64748b;font-weight:600}
+
+  /* ── 툴바 ── */
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 10px}
+  .chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(15,23,42,.8);color:#cbd5e1;font-size:12px;font-weight:800}
+  .chip b{margin-left:4px;font-variant-numeric:tabular-nums;color:#8fa1b8}
+  .chip.on{background:rgba(255,207,58,.16);border-color:rgba(255,207,58,.6);color:#ffe27a}
+  .chip.on b{color:#ffcf3a}
+  .toggle{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(15,23,42,.8);color:#cbd5e1;font-size:11.5px;font-weight:800}
+  .toggle.on{border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.16);color:#93c5fd}
+
+  .status-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 10px;
+    font-size:11.5px;color:var(--muted);font-weight:700}
+  .status-line b{color:#cbd5e1;font-variant-numeric:tabular-nums}
+
+  /* ── 카드 ── */
+  .list{display:grid;gap:10px}
+  .card{background:linear-gradient(180deg,#111c31,#0e1728);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  .card.is-new{border-color:rgba(255,207,58,.42)}
+  .c-top{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+  .c-time{font-size:12px;font-weight:900;color:#ffe27a;font-variant-numeric:tabular-nums}
+  .c-src{font-size:10.5px;font-weight:800;color:#93a5ba;background:rgba(148,163,184,.14);
+    border-radius:6px;padding:2px 7px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .c-ref{font-size:10.5px;font-weight:800;color:#a7f3d0;background:rgba(34,196,106,.14);border-radius:6px;padding:2px 7px}
+  .c-sp{flex:1}
+  .c-addr{display:flex;align-items:flex-start;gap:8px;margin:0 0 6px}
+  .c-addr p{margin:0;font-size:15px;font-weight:900;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+  .c-memo{margin:0 0 9px;font-size:12.5px;font-weight:600;color:#b9c6d6;white-space:pre-wrap;word-break:break-word}
+  .c-tel{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#bfdbfe}
+  .c-tel svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+  .c-bot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(148,163,184,.18)}
+  .c-states{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+  .st{height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(15,23,42,.9);
+    color:#a8b6c8;font-size:11.5px;font-weight:800;white-space:nowrap}
+  .st.on{color:#0b1220;font-weight:900}
+  .st.on[data-s="신규"]{background:#ffcf3a;border-color:#ffcf3a}
+  .st.on[data-s="통화완료"]{background:#60a5fa;border-color:#60a5fa}
+  .st.on[data-s="배차확정"]{background:#22c46a;border-color:#22c46a;color:#04220f}
+  .st.on[data-s="보류"]{background:#f59e0b;border-color:#f59e0b;color:#2a1700}
+  .st.on[data-s="완료"]{background:#94a3b8;border-color:#94a3b8}
+  .callbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 15px;
+    border-radius:11px;background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-size:13px;font-weight:900;
+    box-shadow:0 6px 16px rgba(37,99,235,.32)}
+  .callbtn svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .callbtn:active{transform:translateY(1px)}
+
+  .empty{text-align:center;padding:52px 16px;color:var(--muted)}
+  .empty b{display:block;font-size:34px;margin-bottom:10px}
+  .empty p{margin:0;font-size:13.5px;font-weight:700}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:99;
+    background:rgba(15,23,42,.97);border:1px solid var(--line);border-radius:12px;padding:11px 16px;
+    font-size:13px;font-weight:800;color:#e2e8f0;box-shadow:0 14px 34px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.err{border-color:rgba(240,82,82,.6);color:#ffb4b4}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="top-t">
+      <b>🔒 접수 관리</b>
+      <span id="topSub">전국 도로차단 서비스</span>
+    </div>
+    <div class="top-sp"></div>
+    <button class="ibtn" id="btnReload" type="button" aria-label="새로고침" hidden>
+      <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg><span>새로고침</span>
+    </button>
+    <button class="ibtn" id="btnLock" type="button" aria-label="잠금" hidden>
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg><span>잠금</span>
+    </button>
+  </div>
+</header>
+
+<!-- PIN 입력 -->
+<section class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-ico">🔒</div>
+    <h1>관리자 확인</h1>
+    <p>접수 내역은 비밀번호를 아는 사람만 볼 수 있습니다.</p>
+    <input class="pin-in" id="pin" type="tel" inputmode="numeric" autocomplete="off"
+           maxlength="8" placeholder="••••" aria-label="관리자 비밀번호">
+    <button class="pin-btn" id="pinBtn" type="button">확인</button>
+    <div class="pin-err" id="pinErr" role="alert"></div>
+    <div class="gate-foot">비밀번호는 서버에서 확인하며, 창을 닫으면 지워집니다.</div>
+  </div>
+</section>
+
+<!-- 접수 목록 -->
+<section class="wrap" id="app" hidden>
+  <div class="bar">
+    <div class="chips" id="chips" role="tablist" aria-label="상태 필터"></div>
+    <button class="toggle" id="tglClick" type="button" aria-pressed="true">전화클릭 숨김</button>
+  </div>
+  <div class="status-line">
+    <span id="countLine">—</span>
+    <span id="updLine"></span>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  /* 관리자 API는 Apps Script 서버에서 PIN을 검증합니다.
+     이 파일에는 비밀번호도, 고객 데이터도 들어 있지 않습니다. */
+  var API = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec";
+  var SS = "krb_admin_pin";              // sessionStorage 키 (창 닫으면 사라짐)
+  var STATES = ["신규", "통화완료", "배차확정", "보류", "완료"];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { pin: "", items: [], filter: "전체", hideClick: true, busy: false, timer: null };
+
+  /* ───────── 전송 (JSONP: 정적 호스팅에서도 CORS 없이 동작) ───────── */
+  var seq = 0;
+  function api(params, done) {
+    var fn = "__krbAdmin" + (++seq) + "_" + new Date().getTime();
+    var el = document.createElement("script");
+    var finished = false;
+    function cleanup() {
+      try { delete window[fn]; } catch (e) { window[fn] = undefined; }
+      if (el.parentNode) { el.parentNode.removeChild(el); }
+    }
+    function finish(data) { if (finished) { return; } finished = true; done(data); cleanup(); }
+    window[fn] = finish;
+    el.onerror = function () { finish({ ok: false, error: "network" }); };
+    var q = [];
+    for (var k in params) {
+      if (Object.prototype.hasOwnProperty.call(params, k)) {
+        q.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+      }
+    }
+    el.src = API + "?" + q.join("&") + "&callback=" + fn;
+    document.body.appendChild(el);
+    setTimeout(function () { finish({ ok: false, error: "timeout" }); }, 15000);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  function digits(s) { return String(s == null ? "" : s).replace(/[^0-9]/g, ""); }
+  function telOf(s) {
+    var d = digits(s);
+    if (d.length === 11) { return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7); }
+    if (d.length === 10) { return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6); }
+    return String(s == null ? "" : s);
+  }
+
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast on" + (isErr ? " err" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = "toast" + (isErr ? " err" : ""); }, 2400);
+  }
+
+  /* ───────── PIN ───────── */
+  function showGate(msg) {
+    $("gate").hidden = false;
+    $("app").hidden = true;
+    $("btnReload").hidden = true;
+    $("btnLock").hidden = true;
+    $("topSub").textContent = "전국 도로차단 서비스";
+    $("pinErr").textContent = msg || "";
+    var p = $("pin");
+    p.value = "";
+    setTimeout(function () { try { p.focus(); } catch (e) {} }, 120);
+  }
+  function unlock(pin) {
+    state.pin = pin;
+    try { sessionStorage.setItem(SS, pin); } catch (e) {}
+    $("gate").hidden = true;
+    $("app").hidden = false;
+    $("btnReload").hidden = false;
+    $("btnLock").hidden = false;
+    load(true);
+    clearInterval(state.timer);
+    state.timer = setInterval(function () { if (!document.hidden) { load(false); } }, 60000);
+  }
+  function lock() {
+    state.pin = ""; state.items = [];
+    try { sessionStorage.removeItem(SS); } catch (e) {}
+    clearInterval(state.timer); state.timer = null;
+    $("list").innerHTML = "";
+    showGate("");
+    toast("잠갔습니다");
+  }
+
+  /* ───────── 목록 ───────── */
+  function load(showSpinner) {
+    if (!state.pin || state.busy) { return; }
+    state.busy = true;
+    if (showSpinner) { $("btnReload").disabled = true; $("countLine").textContent = "불러오는 중…"; }
+    api({ action: "admin_list", pin: state.pin, hideClick: state.hideClick ? "1" : "0" }, function (res) {
+      state.busy = false;
+      $("btnReload").disabled = false;
+      if (!res || !res.ok) {
+        if (res && (res.error === "invalid_pin")) {
+          try { sessionStorage.removeItem(SS); } catch (e) {}
+          state.pin = ""; clearInterval(state.timer); state.timer = null;
+          showGate("비밀번호가 맞지 않습니다. 다시 입력해 주세요.");
+          return;
+        }
+        if (showSpinner) { toast("목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); }
+        $("countLine").textContent = state.items.length ? "저장된 목록 표시 중 · 연결 재시도" : "—";
+        return;
+      }
+      if (res.statuses && res.statuses.length) { STATES = res.statuses; }
+      state.items = res.items || [];
+      render(res);
+    });
+  }
+
+  function counts() {
+    var c = { "전체": state.items.length };
+    for (var i = 0; i < STATES.length; i++) { c[STATES[i]] = 0; }
+    for (var j = 0; j < state.items.length; j++) {
+      var s = state.items[j].status || "신규";
+      c[s] = (c[s] || 0) + 1;
+    }
+    return c;
+  }
+  function renderChips() {
+    var c = counts();
+    var html = "";
+    var keys = ["전체"].concat(STATES);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      html += '<button class="chip' + (state.filter === k ? " on" : "") + '" type="button" role="tab" data-f="' + esc(k) + '">'
+        + esc(k) + "<b>" + (c[k] || 0) + "</b></button>";
+    }
+    $("chips").innerHTML = html;
+  }
+  function render(res) {
+    renderChips();
+    var shown = state.items.filter(function (it) {
+      return state.filter === "전체" || (it.status || "신규") === state.filter;
+    });
+    $("countLine").innerHTML = "전체 <b>" + state.items.length + "</b>건 · 표시 <b>" + shown.length + "</b>건";
+    $("updLine").textContent = res.updatedAt ? "기준 " + res.updatedAt : "";
+    if (!shown.length) {
+      $("list").innerHTML = '<div class="empty"><b>📭</b><p>'
+        + (state.items.length ? "이 상태의 접수가 없습니다." : "아직 접수 내역이 없습니다.")
+        + "</p></div>";
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < shown.length; i++) {
+      var it = shown[i];
+      var st = it.status || "신규";
+      var tel = telOf(it.phone);
+      html += '<article class="card' + (st === "신규" ? " is-new" : "") + '" data-row="' + it.row + '">'
+        + '<div class="c-top">'
+        + '<span class="c-time">' + esc(it.time) + "</span>"
+        + (it.source ? '<span class="c-src">' + esc(it.source) + "</span>" : "")
+        + (it.ref ? '<span class="c-ref">추천 ' + esc(it.ref) + "</span>" : "")
+        + '<span class="c-sp"></span>'
+        + (it.phone ? '<a class="c-tel" href="tel:' + esc(digits(it.phone)) + '">' + esc(tel) + "</a>" : "")
+        + "</div>"
+        + '<div class="c-addr"><p>' + (esc(it.address) || "현장주소 미기재") + "</p></div>"
+        + (it.memo ? '<p class="c-memo">' + esc(it.memo) + "</p>" : "")
+        + '<div class="c-bot">'
+        + '<div class="c-states">'
+        + STATES.map(function (s) {
+            return '<button class="st' + (s === st ? " on" : "") + '" type="button" data-s="' + esc(s) + '">' + esc(s) + "</button>";
+          }).join("")
+        + "</div>"
+        + (it.phone
+            ? '<a class="callbtn" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
+              + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
+            : "")
+        + "</div></article>";
+    }
+    $("list").innerHTML = html;
+  }
+
+  /* ───────── 상태 저장 ───────── */
+  function setStatus(row, status, btn) {
+    if (!state.pin || state.busy) { return; }
+    var it = null;
+    for (var i = 0; i < state.items.length; i++) { if (state.items[i].row === row) { it = state.items[i]; } }
+    if (!it) { return; }
+    var before = it.status;
+    if (before === status) { return; }
+    it.status = status;
+    render({ updatedAt: $("updLine").textContent.replace(/^기준 /, "") });
+    if (btn) { btn.classList.add("on"); }
+    state.busy = true;
+    api({ action: "admin_status", pin: state.pin, row: row, status: status }, function (res) {
+      state.busy = false;
+      if (!res || !res.ok) {
+        it.status = before;
+        render({ updatedAt: "" });
+        toast("상태 저장에 실패했어요. 다시 눌러 주세요.", true);
+        return;
+      }
+      toast(status + "로 저장했습니다");
+    });
+  }
+
+  /* ───────── 이벤트 ───────── */
+  $("pinBtn").addEventListener("click", submitPin);
+  $("pin").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); submitPin(); }
+  });
+  $("pin").addEventListener("input", function () {
+    $("pinErr").textContent = "";
+    this.value = this.value.replace(/[^0-9]/g, "");
+  });
+  function submitPin() {
+    var pin = digits($("pin").value);
+    if (pin.length < 4) { $("pinErr").textContent = "비밀번호를 입력해 주세요."; return; }
+    $("pinBtn").disabled = true;
+    $("pinErr").textContent = "";
+    api({ action: "admin_list", pin: pin, hideClick: "1" }, function (res) {
+      $("pinBtn").disabled = false;
+      if (res && res.ok) {
+        unlock(pin);
+        return;
+      }
+      if (res && res.error === "invalid_pin") { $("pinErr").textContent = "비밀번호가 맞지 않습니다."; }
+      else { $("pinErr").textContent = "연결하지 못했어요. 잠시 후 다시 시도해 주세요."; }
+      $("pin").select();
+    });
+  }
+  $("btnLock").addEventListener("click", lock);
+  $("btnReload").addEventListener("click", function () { load(true); toast("새로고침"); });
+  $("tglClick").addEventListener("click", function () {
+    state.hideClick = !state.hideClick;
+    this.classList.toggle("on", state.hideClick);
+    this.setAttribute("aria-pressed", state.hideClick ? "true" : "false");
+    load(true);
+  });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-f]");
+    if (!b) { return; }
+    state.filter = b.getAttribute("data-f");
+    render({ updatedAt: $("updLine").textContent.replace(/^기준 /, "") });
+  });
+  $("list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-s]");
+    if (!b) { return; }
+    var card = b.closest("[data-row]");
+    if (!card) { return; }
+    setStatus(Number(card.getAttribute("data-row")), b.getAttribute("data-s"), b);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && state.pin) { load(false); }
+  });
+
+  /* ───────── 시작 ───────── */
+  (function boot() {
+    $("tglClick").classList.add("on");
+    var saved = "";
+    try { saved = sessionStorage.getItem(SS) || ""; } catch (e) {}
+    if (saved) {
+      $("pin").value = saved;
+      submitPin();
+    } else {
+      showGate("");
+    }
+  })();
+})();
+</script>
+</body>
+</html>
