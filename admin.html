@@ -170,6 +170,75 @@
   .fl-close:active{transform:translateY(1px)}
   .fl-foot{padding:9px 14px 11px;border-top:1px solid rgba(148,163,184,.14);font-size:10px;font-weight:700;color:#7f90a5;line-height:1.5}
 
+  /* ── 탭 · 고객DB (2026-12-04) ── */
+  .tabs{display:flex;gap:7px;padding:11px 0 0}
+  .tab{flex:1 1 0;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(15,23,42,.82);
+    color:#cbd5e1;font-size:13.5px;font-weight:900;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .tab b{font-size:11px;font-weight:900;color:#8fa1b8;background:rgba(148,163,184,.16);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+  .tab.on{background:linear-gradient(180deg,rgba(255,207,58,.18),rgba(255,207,58,.05));border-color:rgba(255,207,58,.62);color:#ffe27a}
+  .tab.on b{color:#1a1300;background:var(--yellow)}
+  .tab:active{transform:translateY(1px)}
+
+  .db-tools{display:flex;gap:7px;padding:12px 0 8px}
+  .db-q{flex:1 1 auto;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(7,12,20,.9);
+    color:var(--txt);font-size:13.5px;font-weight:700;padding:0 13px;outline:none}
+  .db-q:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,207,58,.14)}
+  .db-add{flex:0 0 auto;height:42px;padding:0 14px;border:0;border-radius:12px;
+    background:linear-gradient(180deg,#ffd75e,#f5b800);color:#1a1300;font-size:13px;font-weight:900;letter-spacing:-.02em;
+    box-shadow:0 8px 20px rgba(245,184,0,.24)}
+  .db-add:active{transform:translateY(1px)}
+  .db-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px 10px;
+    font-size:11.5px;color:var(--muted);font-weight:700}
+  .db-line b{color:#cbd5e1;font-variant-numeric:tabular-nums}
+  .db-backup{height:30px;padding:0 11px;border-radius:9px;border:1px solid rgba(59,130,246,.5);
+    background:rgba(59,130,246,.16);color:#bfdbfe;font-size:11.5px;font-weight:900;white-space:nowrap}
+  .db-backup:disabled{opacity:.5}
+  .db-backup:active{transform:translateY(1px)}
+
+  .db-list{display:grid;gap:9px}
+  .db-card{background:linear-gradient(180deg,#111c31,#0e1728);border:1px solid var(--line);border-radius:15px;
+    padding:12px 13px;box-shadow:0 8px 20px rgba(0,0,0,.26);cursor:pointer}
+  .db-card:active{transform:translateY(1px)}
+  .db-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .db-name{font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+  .db-src{font-size:10.5px;font-weight:800;color:#a7f3d0;background:rgba(34,196,106,.14);border-radius:6px;padding:2px 7px}
+  .db-sp{flex:1}
+  .db-at{font-size:11px;font-weight:800;color:#7f90a5;font-variant-numeric:tabular-nums}
+  .db-memo{margin:6px 0 0;font-size:12.8px;font-weight:600;color:#b9c6d6;white-space:pre-wrap;word-break:break-word}
+  .db-memo.is-empty{color:#64748b;font-weight:700}
+  .db-bot{display:flex;align-items:center;gap:9px;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(148,163,184,.18)}
+  .db-tel{font-size:13px;font-weight:900;color:#bfdbfe;font-variant-numeric:tabular-nums}
+  .callbtn.sm{height:34px;padding:0 12px;font-size:12px;margin-left:auto}
+
+  /* ── 고객 등록·수정 모달 ── */
+  .mo-back{position:fixed;inset:0;z-index:85;background:rgba(3,7,13,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+  .mo-card{width:100%;max-width:420px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#121e35,#0c1524);border:1px solid rgba(148,163,184,.26);border-radius:18px;
+    box-shadow:0 26px 70px rgba(0,0,0,.62);overflow:hidden}
+  .mo-head{display:flex;align-items:center;gap:8px;padding:13px 14px 11px;border-bottom:1px solid rgba(148,163,184,.16)}
+  .mo-head b{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .mo-sp{flex:1}
+  .mo-x{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:30px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(15,23,42,.92);color:#cbd5e1;font-size:13px;font-weight:800}
+  .mo-body{padding:13px 14px 6px;overflow-y:auto;display:grid;gap:11px}
+  .mo-field{display:grid;gap:6px}
+  .mo-field span{font-size:11.5px;font-weight:900;color:#9db0c6}
+  .mo-field span i{font-style:normal;color:#ffcf3a}
+  .mo-field input,.mo-field textarea{width:100%;border-radius:11px;border:1px solid var(--line);background:rgba(7,12,20,.9);
+    color:var(--txt);font-family:inherit;font-size:15px;font-weight:800;padding:11px 12px;outline:none;letter-spacing:-.02em}
+  .mo-field textarea{min-height:84px;resize:vertical;font-size:14px;font-weight:700;line-height:1.5}
+  .mo-field input:focus,.mo-field textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,207,58,.14)}
+  .mo-field input.ro{background:rgba(148,163,184,.1);color:#93a5ba}
+  .mo-hint{margin:0;font-size:11px;font-weight:700;color:#7f90a5;line-height:1.5}
+  .mo-err{min-height:16px;margin:2px 0 0;font-size:12px;font-weight:800;color:#ff9c9c;line-height:1.45}
+  .mo-foot{display:flex;gap:8px;padding:11px 14px 14px;border-top:1px solid rgba(148,163,184,.14)}
+  .mo-cancel{flex:0 0 92px;height:46px;border:0;border-radius:12px;background:rgba(148,163,184,.17);color:#e2e8f0;font-size:13.5px;font-weight:900}
+  .mo-save{flex:1;height:46px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffd75e,#f5b800);color:#1a1300;
+    font-size:14px;font-weight:900;letter-spacing:-.02em;box-shadow:0 8px 20px rgba(245,184,0,.24)}
+  .mo-save:disabled{opacity:.6}
+  .mo-save:active,.mo-cancel:active{transform:translateY(1px)}
+
   [hidden]{display:none!important}
 </style>
 </head>
@@ -205,25 +274,44 @@
   </div>
 </section>
 
-<!-- 접수 목록 -->
+<!-- 접수 목록 / 고객 DB -->
 <section class="wrap" id="app" hidden>
-  <div class="flow-bar">
-    <button class="flow-chip" id="btnFlow" type="button" aria-haspopup="dialog" aria-controls="flowModal">
-      <span class="fc-ico" aria-hidden="true">📊</span>
-      <span>오늘 <b id="fcToday">–</b> · 누적 <b id="fcTotal">–</b></span>
-      <span class="fc-sp"></span>
-      <span class="fc-go">유입경로 ›</span>
-    </button>
+  <div class="tabs" role="tablist" aria-label="관리자 탭">
+    <button class="tab on" id="tabDispatch" type="button" role="tab" aria-selected="true" aria-controls="paneDispatch">📋 배차 접수</button>
+    <button class="tab" id="tabDb" type="button" role="tab" aria-selected="false" aria-controls="paneDb">👥 고객 DB <b id="tabDbCount">0</b></button>
   </div>
-  <div class="bar">
-    <div class="chips" id="chips" role="tablist" aria-label="상태 필터"></div>
-    <button class="toggle" id="tglClick" type="button" aria-pressed="true">전화클릭 숨김</button>
+
+  <div id="paneDispatch">
+    <div class="flow-bar">
+      <button class="flow-chip" id="btnFlow" type="button" aria-haspopup="dialog" aria-controls="flowModal">
+        <span class="fc-ico" aria-hidden="true">📊</span>
+        <span>오늘 <b id="fcToday">–</b> · 누적 <b id="fcTotal">–</b></span>
+        <span class="fc-sp"></span>
+        <span class="fc-go">유입경로 ›</span>
+      </button>
+    </div>
+    <div class="bar">
+      <div class="chips" id="chips" role="tablist" aria-label="상태 필터"></div>
+      <button class="toggle" id="tglClick" type="button" aria-pressed="true">전화클릭 숨김</button>
+    </div>
+    <div class="status-line">
+      <span id="countLine">—</span>
+      <span id="updLine"></span>
+    </div>
+    <div class="list" id="list"></div>
   </div>
-  <div class="status-line">
-    <span id="countLine">—</span>
-    <span id="updLine"></span>
+
+  <div id="paneDb" hidden>
+    <div class="db-tools">
+      <input class="db-q" id="dbQ" type="search" placeholder="이름 · 전화번호 · 업체명 검색" autocomplete="off" enterkeyhint="search" aria-label="고객 검색">
+      <button class="db-add" id="dbAdd" type="button">+ 고객 등록</button>
+    </div>
+    <div class="db-line">
+      <span id="dbCount">—</span>
+      <button class="db-backup" id="dbBackup" type="button">📥 DB 백업</button>
+    </div>
+    <div class="db-list" id="dbList"></div>
   </div>
-  <div class="list" id="list"></div>
 </section>
 
 <!-- 유입경로 상세 모달 -->
@@ -241,6 +329,34 @@
   </div>
 </div>
 
+<!-- 고객 등록·비고 수정 모달 -->
+<div class="mo-back" id="dbModal" hidden>
+  <div class="mo-card" role="dialog" aria-modal="true" aria-labelledby="dbmTitle">
+    <div class="mo-head">
+      <b id="dbmTitle">+ 고객 등록</b>
+      <span class="mo-sp"></span>
+      <button class="mo-x" id="dbmX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="mo-body">
+      <label class="mo-field"><span>이름 <i>*</i></span>
+        <input id="dbmName" type="text" maxlength="40" placeholder="예) 김현장 과장" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="mo-field"><span>전화번호 <i>*</i></span>
+        <input id="dbmPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="mo-field"><span>비고 (업체명/현장)</span>
+        <textarea id="dbmMemo" rows="3" maxlength="300" placeholder="예) 대성건설 · 익산 성당면 국도 3호선 TMA 1대"></textarea>
+      </label>
+      <p class="mo-hint" id="dbmHint" hidden>이름·전화번호는 삭제·변경 사고를 막기 위해 수정할 수 없습니다. 비고만 고칠 수 있어요.</p>
+      <p class="mo-err" id="dbmErr" role="alert"></p>
+    </div>
+    <div class="mo-foot">
+      <button class="mo-cancel" id="dbmCancel" type="button">닫기</button>
+      <button class="mo-save" id="dbmSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -252,7 +368,8 @@
   var SS = "krb_admin_pin";              // sessionStorage 키 (창 닫으면 사라짐)
   var STATES = ["신규", "통화완료", "배차확정", "보류", "완료"];
   var $ = function (id) { return document.getElementById(id); };
-  var state = { pin: "", items: [], filter: "전체", hideClick: true, busy: false, timer: null };
+  var state = { pin: "", items: [], filter: "전체", hideClick: true, busy: false, timer: null, tab: "dispatch" };
+  var dbState = { items: [], loaded: false, busy: false, pending: false, editRow: 0 };
 
   /* ───────── 전송 (JSONP: 정적 호스팅에서도 CORS 없이 동작) ───────── */
   var seq = 0;
@@ -313,22 +430,43 @@
   }
   function unlock(pin) {
     state.pin = pin;
+    lastAct = Date.now();
     try { sessionStorage.setItem(SS, pin); } catch (e) {}
     $("gate").hidden = true;
     $("app").hidden = false;
     $("btnReload").hidden = false;
     $("btnLock").hidden = false;
-    load(true);
+    if (state.tab === "db") { dbLoad(true); } else { load(true); }
     clearInterval(state.timer);
-    state.timer = setInterval(function () { if (!document.hidden) { load(false); } }, 60000);
+    state.timer = setInterval(function () {
+      if (document.hidden) { return; }
+      if (state.tab === "db") { dbLoad(false); } else { load(false); }
+    }, 60000);
   }
-  function lock() {
+  function lock(msg) {
     state.pin = ""; state.items = [];
     try { sessionStorage.removeItem(SS); } catch (e) {}
     clearInterval(state.timer); state.timer = null;
+    try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
+    dbState.items = []; dbState.loaded = false;
     $("list").innerHTML = "";
-    showGate("");
-    toast("잠갔습니다");
+    $("dbList").innerHTML = "";
+    $("dbCount").textContent = "—";
+    showGate(msg || "");
+    toast(msg || "잠갔습니다");
+  }
+  /* 비밀번호 오류·잠금으로 세션을 끊을 때 */
+  function hardLock(msg) {
+    state.pin = ""; state.items = [];
+    try { sessionStorage.removeItem(SS); } catch (e) {}
+    clearInterval(state.timer); state.timer = null;
+    try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
+    showGate(msg || "");
+  }
+  function handleLocked(res) {
+    var mins = Math.max(1, Math.ceil(((res && res.retryAfter) ? res.retryAfter : 600) / 60));
+    hardLock("비밀번호를 5회 틀려 " + mins + "분 동안 잠겼습니다. 잠시 후 다시 시도해 주세요.");
+    toast("잠시 잠겼습니다 (" + mins + "분)", true);
   }
 
   /* ───────── 목록 ───────── */
@@ -341,11 +479,10 @@
       $("btnReload").disabled = false;
       if (!res || !res.ok) {
         if (res && (res.error === "invalid_pin")) {
-          try { sessionStorage.removeItem(SS); } catch (e) {}
-          state.pin = ""; clearInterval(state.timer); state.timer = null;
-          showGate("비밀번호가 맞지 않습니다. 다시 입력해 주세요.");
+          hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요.");
           return;
         }
+        if (res && res.error === "locked") { handleLocked(res); return; }
         if (showSpinner) { toast("목록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); }
         $("countLine").textContent = state.items.length ? "저장된 목록 표시 중 · 연결 재시도" : "—";
         return;
@@ -443,6 +580,219 @@
     });
   }
 
+  /* ───────── 👥 고객 DB (2026-12-04) ───────── */
+  function setTab(t) {
+    state.tab = (t === "db") ? "db" : "dispatch";
+    var isDb = state.tab === "db";
+    $("paneDispatch").hidden = isDb;
+    $("paneDb").hidden = !isDb;
+    $("tabDispatch").classList.toggle("on", !isDb);
+    $("tabDb").classList.toggle("on", isDb);
+    $("tabDispatch").setAttribute("aria-selected", isDb ? "false" : "true");
+    $("tabDb").setAttribute("aria-selected", isDb ? "true" : "false");
+    if (isDb) { dbLoad(true); }
+  }
+
+  function dbLoad(showMsg) {
+    if (!state.pin) { return; }
+    if (dbState.busy) { dbState.pending = true; return; }
+    dbState.busy = true;
+    if (showMsg || !dbState.loaded) { $("dbCount").textContent = "불러오는 중…"; }
+    api({ action: "list_customers", pin: state.pin }, function (res) {
+      dbState.busy = false;
+      var again = dbState.pending; dbState.pending = false;
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+        $("dbCount").textContent = dbState.items.length ? "저장된 목록 표시 중 · 연결 재시도" : "—";
+        if (showMsg) { toast("고객 DB를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); }
+        return;
+      }
+      dbState.items = res.items || [];
+      dbState.loaded = true;
+      dbRender();
+      if (again) { dbLoad(false); }
+    });
+  }
+
+  function dbRender() {
+    var q = String($("dbQ").value || "").trim().toLowerCase();
+    var dq = digits(q);
+    var rows = dbState.items.filter(function (it) {
+      if (!q) { return true; }
+      var hay = (it.name + " " + it.phone + " " + it.memo + " " + it.source).toLowerCase();
+      if (hay.indexOf(q) >= 0) { return true; }
+      return dq.length >= 2 && digits(it.phone).indexOf(dq) >= 0;
+    });
+    $("tabDbCount").textContent = String(dbState.items.length);
+    $("dbCount").innerHTML = "전체 <b>" + dbState.items.length + "</b>명 · 표시 <b>" + rows.length + "</b>명";
+    if (!rows.length) {
+      $("dbList").innerHTML = '<div class="empty"><b>👥</b><p>'
+        + (dbState.items.length ? "검색 결과가 없습니다." : "아직 저장한 고객이 없습니다.<br>‘+ 고객 등록’으로 전화 온 고객을 바로 저장하세요.")
+        + "</p></div>";
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < rows.length; i++) {
+      var it = rows[i];
+      var tel = telOf(it.phone);
+      html += '<article class="db-card" data-crow="' + it.row + '" role="button" tabindex="0" aria-label="' + esc(it.name) + ' 비고 수정">'
+        + '<div class="db-top"><b class="db-name">' + esc(it.name) + "</b>"
+        + (it.source ? '<span class="db-src">' + esc(it.source) + "</span>" : "")
+        + '<span class="db-sp"></span><span class="db-at">' + esc(it.at) + "</span></div>"
+        + (it.memo ? '<p class="db-memo">' + esc(it.memo) + "</p>" : '<p class="db-memo is-empty">비고 없음 · 똑러서 입력</p>')
+        + '<div class="db-bot">'
+        + '<a class="db-tel" href="tel:' + esc(digits(it.phone)) + '">' + esc(tel) + "</a>"
+        + '<a class="callbtn sm" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
+        + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
+        + "</div></article>";
+    }
+    $("dbList").innerHTML = html;
+  }
+
+  function openDbModal(row) {
+    dbState.editRow = row || 0;
+    var it = null;
+    for (var i = 0; i < dbState.items.length; i++) { if (dbState.items[i].row === row) { it = dbState.items[i]; } }
+    $("dbmTitle").textContent = it ? "✏️ 비고 수정" : "+ 고객 등록";
+    $("dbmName").value = it ? it.name : "";
+    $("dbmPhone").value = it ? it.phone : "";
+    $("dbmMemo").value = it ? it.memo : "";
+    $("dbmName").readOnly = !!it;
+    $("dbmPhone").readOnly = !!it;
+    $("dbmName").classList.toggle("ro", !!it);
+    $("dbmPhone").classList.toggle("ro", !!it);
+    $("dbmHint").hidden = !it;
+    $("dbmErr").textContent = "";
+    $("dbmSave").disabled = false;
+    $("dbmSave").textContent = "저장";
+    $("dbModal").hidden = false;
+    try { document.body.style.overflow = "hidden"; } catch (e) {}
+    setTimeout(function () { try { (it ? $("dbmMemo") : $("dbmName")).focus(); } catch (e) {} }, 90);
+  }
+  function closeDbModal() {
+    $("dbModal").hidden = true;
+    try { document.body.style.overflow = ""; } catch (e) {}
+    dbState.editRow = 0;
+  }
+  function dbSave() {
+    if (!state.pin) { return; }
+    var editing = dbState.editRow || 0;
+    var name = String($("dbmName").value || "").trim();
+    var phone = String($("dbmPhone").value || "").trim();
+    var memo = String($("dbmMemo").value || "").trim();
+    if (!editing) {
+      if (name.length < 1) { $("dbmErr").textContent = "이름을 입력해 주세요."; $("dbmName").focus(); return; }
+      if (digits(phone).length < 7) { $("dbmErr").textContent = "전화번호를 정확히 입력해 주세요."; $("dbmPhone").focus(); return; }
+    }
+    var params = editing
+      ? { action: "update_customer", pin: state.pin, row: editing, memo: memo }
+      : { action: "add_customer", pin: state.pin, name: name, phone: phone, memo: memo, source: "전화" };
+    $("dbmSave").disabled = true;
+    $("dbmSave").textContent = "저장 중…";
+    api(params, function (res) {
+      $("dbmSave").disabled = false;
+      $("dbmSave").textContent = "저장";
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { closeDbModal(); handleLocked(res); return; }
+        if (res && res.error === "duplicate") {
+          $("dbmErr").textContent = "이미 등록된 번호입니다" + (res.name ? "(" + res.name + ")" : "") + ". 그 고객을 눌러 비고를 수정해 주세요.";
+          return;
+        }
+        if (res && res.error === "bad_phone") { $("dbmErr").textContent = "전화번호를 정확히 입력해 주세요."; return; }
+        if (res && res.error === "bad_name") { $("dbmErr").textContent = "이름을 입력해 주세요."; return; }
+        $("dbmErr").textContent = "저장하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        return;
+      }
+      closeDbModal();
+      toast(editing ? "비고를 저장했습니다" : "고객을 등록했습니다");
+      if (!editing && res.item) {
+        dbState.items.unshift(res.item);
+        dbState.loaded = true;
+        dbRender();
+      }
+      dbLoad(false);
+    });
+  }
+
+  /* 📥 DB 백업 — UTF-8 BOM CSV (엑셀에서 바로 열림, 삭제·수정 없이 읽기만) */
+  function dbCsv() {
+    if (!state.pin) { return; }
+    $("dbBackup").disabled = true;
+    api({ action: "list_customers", pin: state.pin }, function (res) {
+      $("dbBackup").disabled = false;
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        toast("백업 파일을 만들지 못했어요.", true);
+        return;
+      }
+      var items = (res.items || []).slice().reverse();
+      var rows = [["등록일시", "이름", "전화번호", "비고(업체명/현장)", "유입구분", "최종수정"]];
+      for (var i = 0; i < items.length; i++) {
+        rows.push([items[i].atFull || items[i].at, items[i].name, items[i].phone, items[i].memo, items[i].source, items[i].editedFull || items[i].edited]);
+      }
+      var csv = rows.map(function (r) {
+        return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\r\n");
+      var d = new Date();
+      var stamp = d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2)
+        + "_" + ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2);
+      try {
+        var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "고객DB_백업_" + stamp + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { try { URL.revokeObjectURL(a.href); if (a.parentNode) { a.parentNode.removeChild(a); } } catch (e) {} }, 1500);
+        toast("백업 파일을 내려받았습니다 (" + items.length + "명)");
+      } catch (e) {
+        toast("이 브라우저에서는 파일 저장이 막혀 있어요.", true);
+      }
+    });
+  }
+
+  /* ───────── 이중 보안 2: 30분 무활동 자동 잠금 ───────── */
+  var IDLE_MS = 30 * 60 * 1000;
+  var lastAct = Date.now();
+  function touchAct() { lastAct = Date.now(); }
+  ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, touchAct, { passive: true });
+  });
+  setInterval(function () {
+    if (state.pin && Date.now() - lastAct > IDLE_MS) { lock("30분 동안 사용이 없어 자동으로 잠겼습니다."); }
+  }, 20000);
+
+  /* ───────── 고객 DB 이벤트 ───────── */
+  $("tabDispatch").addEventListener("click", function () { setTab("dispatch"); });
+  $("tabDb").addEventListener("click", function () { setTab("db"); });
+  $("dbAdd").addEventListener("click", function () { openDbModal(0); });
+  $("dbQ").addEventListener("input", dbRender);
+  $("dbBackup").addEventListener("click", dbCsv);
+  $("dbList").addEventListener("click", function (e) {
+    if (e.target.closest("a")) { return; }
+    var card = e.target.closest("[data-crow]");
+    if (!card) { return; }
+    openDbModal(Number(card.getAttribute("data-crow")));
+  });
+  $("dbList").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") { return; }
+    var card = e.target.closest("[data-crow]");
+    if (!card) { return; }
+    e.preventDefault();
+    openDbModal(Number(card.getAttribute("data-crow")));
+  });
+  $("dbmX").addEventListener("click", closeDbModal);
+  $("dbmCancel").addEventListener("click", closeDbModal);
+  $("dbmSave").addEventListener("click", dbSave);
+  $("dbModal").addEventListener("click", function (e) { if (e.target === this) { closeDbModal(); } });
+  $("dbmMemo").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); dbSave(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("dbModal").hidden) { e.preventDefault(); closeDbModal(); }
+  });
+
   /* ───────── 이벤트 ───────── */
   $("pinBtn").addEventListener("click", submitPin);
   $("pin").addEventListener("keydown", function (e) {
@@ -463,13 +813,20 @@
         unlock(pin);
         return;
       }
-      if (res && res.error === "invalid_pin") { $("pinErr").textContent = "비밀번호가 맞지 않습니다."; }
+      if (res && res.error === "locked") { handleLocked(res); return; }
+      if (res && res.error === "invalid_pin") {
+        var left = (typeof res.remaining === "number") ? res.remaining : null;
+        $("pinErr").textContent = "비밀번호가 맞지 않습니다." + (left !== null && left > 0 ? " (남은 시도 " + left + "회)" : "");
+      }
       else { $("pinErr").textContent = "연결하지 못했어요. 잠시 후 다시 시도해 주세요."; }
       $("pin").select();
     });
   }
-  $("btnLock").addEventListener("click", lock);
-  $("btnReload").addEventListener("click", function () { load(true); toast("새로고침"); });
+  $("btnLock").addEventListener("click", function () { lock(); });
+  $("btnReload").addEventListener("click", function () {
+    if (state.tab === "db") { dbLoad(true); toast("새로고침"); return; }
+    load(true); toast("새로고침");
+  });
   $("tglClick").addEventListener("click", function () {
     state.hideClick = !state.hideClick;
     this.classList.toggle("on", state.hideClick);
@@ -490,7 +847,10 @@
     setStatus(Number(card.getAttribute("data-row")), b.getAttribute("data-s"), b);
   });
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && state.pin) { load(false); }
+    if (document.hidden) { return; }
+    if (!state.pin) { return; }
+    if (Date.now() - lastAct > IDLE_MS) { lock("30분 동안 사용이 없어 자동으로 잠겼습니다."); return; }
+    if (state.tab === "db") { dbLoad(false); } else { load(false); }
   });
 
   /* ───────── 시작 ───────── */
