@@ -691,7 +691,11 @@
   var app = $("app");
   function onShown() {
     if (app && !app.hidden && !opened) { opened = true; chip(); }
-    if (app && app.hidden) { opened = false; }
+    if (app && app.hidden) {
+      opened = false;
+      /* 잠그면 열려 있는 유입 모달도 같이 닫는다 */
+      try { if (!$("flowModal").hidden) { close(); } } catch (e) {}
+    }
   }
   try {
     new MutationObserver(onShown).observe(app, { attributes: true, attributeFilter: ["hidden"] });
