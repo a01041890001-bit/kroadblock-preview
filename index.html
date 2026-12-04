@@ -9387,6 +9387,34 @@ html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.
   }
   paint(isPc());
 
+  /* 새로고침이 이전 화면의 확대 배율을 그대로 물려받으면 PC 화면이 확대된 채로 열립니다(모바일로 돌아올 땐 반대로 축소된 채).
+     로드 직후 뷰포트를 한 번 다시 지정해 지금 모드에 맞는 배율로 정확히 잡습니다. */
+  function refitViewport(){
+    try {
+      var vpEl = document.getElementById("chadanViewport");
+      if (!vpEl) { return; }
+      var want = vpEl.getAttribute("content") || "";
+      if (!want) { return; }
+      vpEl.setAttribute("content", isPc() ? "width=1280" : "width=device-width, initial-scale=1");
+      setTimeout(function(){ if (vpEl.getAttribute("content") !== want) { vpEl.setAttribute("content", want); } }, 0);
+    } catch (e) {}
+  }
+  function viewportOff(){
+    try {
+      var vv = window.visualViewport;
+      if (!vv) { return false; }
+      return isPc() ? (vv.width > window.innerWidth * 1.5) : (vv.scale < 0.9 || vv.scale > 1.15);
+    } catch (e) { return false; }
+  }
+  try {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function(){ setTimeout(refitViewport, 100); });
+    } else {
+      setTimeout(refitViewport, 100);
+    }
+    window.addEventListener("load", function(){ if (viewportOff()) { setTimeout(refitViewport, 0); } });
+  } catch (e) {}
+
   /* 휴대폰인데 브라우저 「데스크톱 사이트」 모드 때문에 PC 화면으로 열린 경우에만 안내 */
   try {
     var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
