@@ -8396,7 +8396,7 @@ input,textarea,select,option,label,[contenteditable="true"]{
         · 자동화 브라우저(navigator.webdriver) · ?internal=1 기기 · ?notrack=1 접속은 제외
         · 같은 날 같은 기기는 방문 1회만 (1일 1명)
         · kroadblock_ext_visit_total / kroadblock_ext_visit_YYYYMMDD
-        · kroadblock_ext_src_naver | _kakao | _google | _direct
+        · kroadblock_ext_src_naver | _kakao | _google | _daum | _insta | _other | _direct
         · kroadblock_ext_click_dbp / kroadblock_ext_click_docs
    · ?internal=1 → 이 기기를 영구 제외(localStorage kb_internal) · ?internal=0 → 해제
    · 조회 : downloads/kroadblock-counter.sh
@@ -8485,15 +8485,43 @@ input,textarea,select,option,label,[contenteditable="true"]{
   }
 
   /* ---------- B) 관리자 전용 순수 외부 유입 ---------- */
-  function srcClass() {
-    var s = "";
+  /* 유입경로 분류 (2026-12-04 세분화)
+     naver · kakao · google · daum · insta · other(그 밖의 외부 링크) · direct(직접 접속)
+     · referrer 의 호스트와 utm_source/utm_medium/utm_campaign 을 함께 본다
+     · 자사 도메인(chadan.co.kr) 안에서의 이동은 외부 유입이 아니다 */
+  function refHost() {
     try {
-      s = (document.referrer || "") + " " + param("utm_source") + " " + param("utm_medium") + " " + param("utm_campaign");
+      var r = document.referrer || "";
+      if (!r) { return ""; }
+      var m = /^[a-z][a-z0-9+.-]*:\/\/([^\/?#:]+)/i.exec(r);
+      return m ? m[1].toLowerCase() : "";
+    } catch (e) { return ""; }
+  }
+  function isSelfHost(h) {
+    if (!h) { return false; }
+    if (/(^|\.)chadan\.co\.kr$/.test(h)) { return true; }
+    try { if (h === String(location.hostname || "").toLowerCase()) { return true; } } catch (e) {}
+    return false;
+  }
+  function srcClass() {
+    var ref = "", host = "", s = "", us = "";
+    try {
+      ref = document.referrer || "";
+      host = refHost();
+      us = param("utm_source").toLowerCase();
+      s = (ref + " " + us + " " + param("utm_medium") + " " + param("utm_campaign")).toLowerCase();
     } catch (e) {}
-    s = s.toLowerCase();
+    /* 1) 인스타그램 — 프로필 링크(instagram.com) · l.instagram.com · utm_source=ig/insta/instagram */
+    if (host === "instagram.com" || /(^|\.)instagram\.com$/.test(host) || /instagr\.am$/.test(host)) { return "insta"; }
+    if (us === "ig" || us === "insta" || us === "instagram") { return "insta"; }
+    /* 2) 검색·포털 */
     if (s.indexOf("naver") > -1) { return "naver"; }
     if (s.indexOf("kakao") > -1) { return "kakao"; }
     if (s.indexOf("google") > -1) { return "google"; }
+    if (s.indexOf("daum") > -1) { return "daum"; }
+    /* 3) 그 밖의 외부 링크 — 자사 도메인이 아닌 referrer 가 있으면 기타 */
+    if (ref && !isSelfHost(host)) { return "other"; }
+    /* 4) 직접 접속 (referrer 없음·자사 내 이동) */
     return "direct";
   }
   function extVisit() {

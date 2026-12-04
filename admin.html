@@ -117,6 +117,59 @@
     opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .toast.err{border-color:rgba(240,82,82,.6);color:#ffb4b4}
+  /* ── 유입 카운터 칩 (관리자 전용) ── */
+  .flow-bar{position:sticky;top:56px;z-index:24;padding:10px 0 2px;
+    background:linear-gradient(180deg,rgba(7,12,20,.97),rgba(7,12,20,.9) 72%,rgba(7,12,20,0))}
+  .flow-chip{display:flex;align-items:center;gap:7px;width:100%;height:40px;padding:0 13px;border-radius:12px;
+    border:1px solid rgba(255,207,58,.4);
+    background:linear-gradient(180deg,rgba(255,207,58,.15),rgba(255,207,58,.04)),rgba(15,23,42,.94);
+    color:#ffe27a;font-size:13px;font-weight:900;letter-spacing:-.02em;text-align:left}
+  .flow-chip:active{transform:translateY(1px)}
+  .flow-chip .fc-ico{font-size:14px;line-height:1}
+  .flow-chip b{font-variant-numeric:tabular-nums;color:#fff;font-weight:900}
+  .flow-chip .fc-sp{flex:1}
+  .flow-chip .fc-go{font-size:11px;font-weight:800;color:#ffd75e;opacity:.9;white-space:nowrap}
+
+  /* ── 유입경로 모달 ── */
+  .fl-back{position:fixed;inset:0;z-index:80;background:rgba(3,7,13,.74);-webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+  .fl-card{width:100%;max-width:520px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#121e35,#0c1524);border:1px solid rgba(148,163,184,.26);border-radius:18px;
+    box-shadow:0 26px 70px rgba(0,0,0,.62);overflow:hidden}
+  .fl-head{display:flex;align-items:center;gap:8px;padding:13px 14px 11px;border-bottom:1px solid rgba(148,163,184,.16)}
+  .fl-head b{font-size:15px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+  .fl-head .stamp{font-size:10.5px;font-weight:700;color:#8fa1b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fl-sp{flex:1}
+  .fl-hbtn{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:0 9px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(15,23,42,.92);color:#cbd5e1;font-size:12px;font-weight:800}
+  .fl-hbtn:disabled{opacity:.5}
+  .fl-hbtn:active{transform:translateY(1px)}
+  .fl-body{padding:12px 14px 14px;overflow-y:auto;display:grid;gap:9px;flex:1 1 auto}
+  .fl-sec{border:1px solid rgba(148,163,184,.18);border-radius:13px;background:rgba(7,12,20,.55);padding:11px 12px}
+  .fl-sec h3{margin:0 0 9px;font-size:12px;font-weight:900;color:#9db0c6;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .fl-sec h3 span{font-size:10px;font-weight:700;color:#64748b}
+  .fl-nums{display:flex;gap:8px}
+  .fl-num{flex:1;min-width:0;background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.14);border-radius:10px;padding:8px 11px}
+  .fl-num em{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#93a5ba}
+  .fl-num strong{display:block;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.2;color:#fff;white-space:nowrap}
+  .fl-num.sm strong{font-size:15px}
+  .fl-num strong i{font-style:normal;font-size:11.5px;font-weight:800;color:#93a5ba;margin-left:2px;letter-spacing:0}
+  .fl-src{display:grid;gap:6px}
+  .fl-row{display:grid;grid-template-columns:54px 1fr 78px;align-items:center;gap:8px}
+  .fl-row .nm{font-size:11.5px;font-weight:800;color:#cbd5e1;white-space:nowrap}
+  .fl-bar{height:8px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden}
+  .fl-bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .45s ease}
+  .fl-row .vl{font-size:11.5px;font-weight:800;color:#8fa1b8;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fl-row .vl b{color:#e2e8f0}
+  .fl-sum{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(148,163,184,.18);font-size:11px;font-weight:800;color:#8fa1b8;text-align:right}
+  .fl-sum b{color:#e2e8f0;font-variant-numeric:tabular-nums}
+  .fl-load{padding:22px 4px;text-align:center;font-size:12.5px;font-weight:700;color:#93a5ba;line-height:1.5}
+  .fl-note{margin:0;font-size:10.5px;font-weight:700;color:#f0a5a5;line-height:1.45}
+  .fl-close{width:100%;height:44px;border:0;border-radius:12px;background:rgba(148,163,184,.17);color:#e2e8f0;
+    font-size:13.5px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+  .fl-close:active{transform:translateY(1px)}
+  .fl-foot{padding:9px 14px 11px;border-top:1px solid rgba(148,163,184,.14);font-size:10px;font-weight:700;color:#7f90a5;line-height:1.5}
+
   [hidden]{display:none!important}
 </style>
 </head>
@@ -154,6 +207,14 @@
 
 <!-- 접수 목록 -->
 <section class="wrap" id="app" hidden>
+  <div class="flow-bar">
+    <button class="flow-chip" id="btnFlow" type="button" aria-haspopup="dialog" aria-controls="flowModal">
+      <span class="fc-ico" aria-hidden="true">📊</span>
+      <span>오늘 <b id="fcToday">–</b> · 누적 <b id="fcTotal">–</b></span>
+      <span class="fc-sp"></span>
+      <span class="fc-go">유입경로 ›</span>
+    </button>
+  </div>
   <div class="bar">
     <div class="chips" id="chips" role="tablist" aria-label="상태 필터"></div>
     <button class="toggle" id="tglClick" type="button" aria-pressed="true">전화클릭 숨김</button>
@@ -164,6 +225,21 @@
   </div>
   <div class="list" id="list"></div>
 </section>
+
+<!-- 유입경로 상세 모달 -->
+<div class="fl-back" id="flowModal" hidden>
+  <div class="fl-card" role="dialog" aria-modal="true" aria-labelledby="flTitle">
+    <div class="fl-head">
+      <b id="flTitle">📊 유입 현황</b>
+      <span class="stamp" id="flStamp"></span>
+      <span class="fl-sp"></span>
+      <button class="fl-hbtn" id="flRefresh" type="button" aria-label="새로고침" title="새로고침">↻</button>
+      <button class="fl-hbtn" id="flClose" type="button" aria-label="닫기" title="닫기">✕</button>
+    </div>
+    <div class="fl-body" id="flBody"></div>
+    <div class="fl-foot">순수 외부 유입은 자동화 브라우저·내부 기기(?internal=1)·?notrack=1 접속과 같은 기기의 하루 두 번째 방문을 빼고 셉니다. 모든 값은 KST 기준입니다.</div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -429,6 +505,198 @@
       showGate("");
     }
   })();
+})();
+</script>
+
+<script>
+/* ================= 📊 유입 카운터 · 유입경로 모달 (2026-12-04) =================
+   · PIN 잠금 해제 후 관리자 화면(#app)에서만 보인다.
+   · 값은 CountAPI 에서 그때그때 읽는다(get). 접수 관리 쪽 API·로직과는 완전히 따로 돈다.
+   · 키 : kroadblock_ext_visit_total / kroadblock_ext_visit_YYYYMMDD (순수 외부 유입)
+          kroadblock_ext_src_naver|kakao|google|daum|insta|other|direct (유입경로 누적)
+          kroadblock_ext_click_dbp|docs (배치도·서류도우미 클릭 누적)
+          kroadblock_visit_total / kroadblock_visit_d_YYYYMMDD (화면 배지 참고) */
+(function () {
+  "use strict";
+  var GET = "https://countapi.mileshilliard.com/api/v1/get/";
+  var SRC = [
+    { k: "naver",  nm: "네이버",   c: "#22c55e" },
+    { k: "kakao",  nm: "카카오",   c: "#f5d90a" },
+    { k: "google", nm: "구글",     c: "#60a5fa" },
+    { k: "daum",   nm: "다음",     c: "#a78bfa" },
+    { k: "insta",  nm: "인스타",   c: "#f472b6" },
+    { k: "other",  nm: "기타 외부", c: "#94a3b8" },
+    { k: "direct", nm: "직접 접속", c: "#ffcf3a" }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var busy = false, opened = false;
+
+  function pad(n) { return ("0" + n).slice(-2); }
+  function dayKST() {
+    var d = new Date((new Date()).getTime() + 9 * 3600 * 1000);
+    return "" + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
+  }
+  function stampKST() {
+    var d = new Date((new Date()).getTime() + 9 * 3600 * 1000);
+    return pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+  }
+  function fmt(n) {
+    try { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); } catch (e) { return String(n); }
+  }
+
+  /* 키 하나 읽기 — 성공하면 숫자, 키가 없으면 0, 연결 실패면 null */
+  function one(key) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin(v) { if (!done) { done = true; resolve(v); } }
+      setTimeout(function () { fin(null); }, 12000);
+      try {
+        fetch(GET + encodeURIComponent(key) + "?t=" + (new Date()).getTime(), { cache: "no-store" })
+          .then(function (r) {
+            return r.json().then(function (d) {
+              fin((d && typeof d.value === "number") ? d.value : 0);
+            })["catch"](function () { fin(r.ok ? null : 0); });
+          })
+          ["catch"](function () { fin(null); });
+      } catch (e) { fin(null); }
+    });
+  }
+  function all(keys) {
+    var names = Object.keys(keys);
+    return Promise.all(names.map(function (n) { return one(keys[n]); })).then(function (vals) {
+      var o = { __fail: 0 };
+      for (var i = 0; i < names.length; i++) {
+        if (vals[i] === null) { o.__fail++; o[names[i]] = null; }
+        else { o[names[i]] = vals[i]; }
+      }
+      return o;
+    });
+  }
+
+  /* ── 상단 칩 (오늘 · 누적) ── */
+  function chip() {
+    var d = dayKST();
+    return all({
+      today: "kroadblock_ext_visit_" + d,
+      total: "kroadblock_ext_visit_total"
+    }).then(function (o) {
+      $("fcToday").textContent = (o.today === null) ? "?" : fmt(o.today);
+      $("fcTotal").textContent = (o.total === null) ? "?" : fmt(o.total);
+    })["catch"](function () {
+      $("fcToday").textContent = "?";
+      $("fcTotal").textContent = "?";
+    });
+  }
+
+  /* ── 모달 본문 ── */
+  function num(lbl, v, unit, color, small) {
+    return '<div class="fl-num' + (small ? " sm" : "") + '"><em>' + lbl + "</em>"
+      + '<strong style="color:' + color + '">' + (v === null ? "—" : fmt(v)) + "<i>" + unit + "</i></strong></div>";
+  }
+  function draw(o) {
+    var d = dayKST();
+    var sum = 0, i;
+    for (i = 0; i < SRC.length; i++) { sum += (o["s_" + SRC[i].k] || 0); }
+    var srcHtml = "";
+    for (i = 0; i < SRC.length; i++) {
+      var s = SRC[i], v = o["s_" + s.k] || 0;
+      var pct = sum > 0 ? Math.round(v * 1000 / sum) / 10 : 0;
+      var w = v > 0 ? Math.max(3, pct) : 0;
+      srcHtml += '<div class="fl-row"><span class="nm">' + s.nm + "</span>"
+        + '<span class="fl-bar"><i style="width:' + w + "%;background:" + s.c + '"></i></span>'
+        + '<span class="vl"><b>' + fmt(v) + "</b>명 · " + pct + "%</span></div>";
+    }
+
+    var h = "";
+    h += '<div class="fl-sec"><h3>순수 외부 유입 <span>자동화·내부 기기 제외 · 같은 기기 1일 1회</span></h3>'
+      + '<div class="fl-nums">' + num("오늘", o.today, "명", "#ffcf3a") + num("누적", o.total, "명", "#ffffff") + "</div></div>";
+    h += '<div class="fl-sec"><h3>어디서 들어왔나요? <span>유입경로별 누적</span></h3>'
+      + '<div class="fl-src">' + srcHtml + "</div>"
+      + '<div class="fl-sum">유입경로 합계 <b>' + fmt(sum) + "</b>명</div></div>";
+    h += '<div class="fl-sec"><h3>사이트 내 주요 클릭 <span>누적</span></h3><div class="fl-nums">'
+      + num("차단 배치도", o.dbp, "회", "#60a5fa") + num("서류 도우미", o.docs, "회", "#22c46a") + "</div></div>";
+    h += '<div class="fl-sec"><h3>참고 · 화면 배지 <span>테스트 접속 포함</span></h3><div class="fl-nums">'
+      + num("오늘", o.vt, "명", "#cbd5e1", true) + num("누적", o.vtot, "명", "#cbd5e1", true) + "</div></div>";
+    if (o.__fail) { h += '<p class="fl-note">일부 값을 불러오지 못했습니다(— 표시). ↻ 로 다시 시도해 주세요.</p>'; }
+    h += '<button class="fl-close" id="flClose2" type="button">닫기</button>';
+
+    var body = $("flBody");
+    body.innerHTML = h;
+    $("flStamp").textContent = "KST " + stampKST();
+    var c2 = $("flClose2");
+    if (c2) { c2.addEventListener("click", close); }
+  }
+
+  function load() {
+    if (busy) { return; }
+    busy = true;
+    $("flRefresh").disabled = true;
+    $("flBody").innerHTML = '<div class="fl-load">불러오는 중…</div>';
+    $("flStamp").textContent = "";
+    var d = dayKST();
+    var keys = {
+      today: "kroadblock_ext_visit_" + d,
+      total: "kroadblock_ext_visit_total",
+      dbp: "kroadblock_ext_click_dbp",
+      docs: "kroadblock_ext_click_docs",
+      vt: "kroadblock_visit_d_" + d,
+      vtot: "kroadblock_visit_total"
+    };
+    for (var i = 0; i < SRC.length; i++) { keys["s_" + SRC[i].k] = "kroadblock_ext_src_" + SRC[i].k; }
+    all(keys).then(function (o) {
+      if (o.__fail && o.__fail === Object.keys(keys).length) {
+        $("flBody").innerHTML = '<div class="fl-load">카운터 서버에 연결하지 못했습니다.<br>잠시 후 ↻(새로고침)로 다시 시도해 주세요.</div>'
+          + '<button class="fl-close" id="flClose2" type="button">닫기</button>';
+        var c2 = $("flClose2");
+        if (c2) { c2.addEventListener("click", close); }
+        return;
+      }
+      draw(o);
+      $("fcToday").textContent = (o.today === null) ? "?" : fmt(o.today);
+      $("fcTotal").textContent = (o.total === null) ? "?" : fmt(o.total);
+    })["catch"](function () {
+      $("flBody").innerHTML = '<div class="fl-load">불러오지 못했습니다. ↻ 로 다시 시도해 주세요.</div>';
+    })["then"](function () {
+      busy = false;
+      $("flRefresh").disabled = false;
+    });
+  }
+
+  var back = null;
+  function openModal() {
+    back = $("flowModal");
+    back.hidden = false;
+    try { document.body.style.overflow = "hidden"; } catch (e) {}
+    $("flRefresh").disabled = false;
+    load();
+    try { $("flClose").focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() {
+    var b = back || $("flowModal");
+    b.hidden = true;
+    try { document.body.style.overflow = ""; } catch (e) {}
+    try { $("btnFlow").focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  if (!document.getElementById("btnFlow")) { return; }
+  $("btnFlow").addEventListener("click", openModal);
+  $("flClose").addEventListener("click", close);
+  $("flRefresh").addEventListener("click", load);
+  $("flowModal").addEventListener("click", function (e) { if (e.target === this) { close(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("flowModal").hidden) { e.preventDefault(); close(); }
+  });
+
+  /* 잠금 해제되어 #app 이 보이면 칩 숫자를 한 번 채운다 */
+  var app = $("app");
+  function onShown() {
+    if (app && !app.hidden && !opened) { opened = true; chip(); }
+    if (app && app.hidden) { opened = false; }
+  }
+  try {
+    new MutationObserver(onShown).observe(app, { attributes: true, attributeFilter: ["hidden"] });
+  } catch (e) {}
+  onShown();
 })();
 </script>
 </body>
