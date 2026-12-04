@@ -2,7 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" id="chadanViewport" content="width=device-width, initial-scale=1">
+<!-- 2026-12-04 화면 모드 : 기본은 항상 휴대폰(모바일) 화면. 푸터 「PC 화면 보기」를 누른 기기만 PC(폭 1280) 화면으로 열립니다. -->
+<script>
+(function(){
+  var root = document.documentElement;
+  var mode = "";
+  try { mode = localStorage.getItem("chadan_view") || ""; } catch (e) { mode = ""; }
+  if (mode === "pc") {
+    root.setAttribute("data-view", "pc");
+    root.className += " view-pc";
+    var vpMeta = document.getElementById("chadanViewport");
+    if (vpMeta) { vpMeta.setAttribute("content", "width=1280"); }
+  } else {
+    root.setAttribute("data-view", "mobile");
+  }
+})();
+</script>
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://chadan.co.kr/">
 <meta name="naver-site-verification" content="cef1e9b58093d41c1e19c03920a06b09b69b1131" />
@@ -2432,6 +2448,34 @@ input,textarea,select,option,label,[contenteditable="true"]{
   }
 }
 </script>
+<style id="viewmode-css">
+/* =========================================================================
+   📱 2026-12-04 화면 모드 — 기본은 휴대폰(모바일) 화면, 푸터 「PC 화면 보기」를 누른 사람만 PC 화면
+   ========================================================================= */
+.footer-bottom .viewmode-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#c3cfdf;
+  font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;cursor:pointer;
+  white-space:nowrap;transition:color .18s,border-color .18s,background .18s
+}
+.footer-bottom .viewmode-btn:hover,
+.footer-bottom .viewmode-btn:focus-visible{color:#ffe066;border-color:rgba(255,210,30,.65);background:rgba(255,210,30,.10);outline:none}
+.footer-bottom .viewmode-btn .vm-ico{font-size:13px;line-height:1}
+html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.55);color:#ffe066;background:rgba(255,210,30,.10)}
+/* PC 화면이 기본인 넓은 화면(마우스)에서는 버튼을 숨김 — 휴대폰·태블릿에서는 그대로 보입니다 */
+@media (min-width:960px) and (pointer:fine){.footer-bottom .viewmode-btn{display:none}}
+@media (max-width:680px){.footer-bottom .viewmode-btn{align-self:flex-start;margin-top:2px}}
+
+/* 휴대폰이 브라우저 「데스크톱 사이트」 모드로 열렸을 때만 뜨는 안내 띠 */
+.viewmode-hint{display:none;align-items:center;gap:10px;padding:10px 14px;background:#ffd21e;color:#1a1204;
+  font-size:12.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;border-bottom:1px solid rgba(0,0,0,.15)}
+.viewmode-hint.is-open{display:flex}
+.viewmode-hint p{margin:0;flex:1 1 auto}
+.viewmode-hint b{font-weight:900}
+.viewmode-hint .vmh-x{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.12);
+  color:#1a1204;font-size:13px;font-weight:900;line-height:1;cursor:pointer}
+.viewmode-hint .vmh-x:hover{background:rgba(0,0,0,.22)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -3432,6 +3476,7 @@ input,textarea,select,option,label,[contenteditable="true"]{
   <div class="wrap footer-bottom">
     <p>© <span id="year">2026</span> 전국 도로차단 서비스. 전국 도로차단 · 교통안전시설 통합 배차.</p>
     <p class="tel-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전국 통합 배차 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
+    <button type="button" class="viewmode-btn" id="viewModeBtn" aria-pressed="false" aria-label="PC 화면으로 보기"><span class="vm-ico" aria-hidden="true">🖥️</span><span class="vm-txt">PC 화면 보기</span></button>
   </div>
 </footer>
 
@@ -9297,6 +9342,64 @@ input,textarea,select,option,label,[contenteditable="true"]{
     warn("이 페이지는 무단 저장·복제를 막고 있습니다. 서류 원본은 010-4189-0001 로 요청해 주세요.");
     return false;
   }, true);
+})();
+</script>
+
+<script>
+/* =========================================================================
+   📱 화면 모드 전환 — 기본은 휴대폰 화면, 푸터 「PC 화면 보기」를 누른 기기만 PC 화면
+   · PC 모드: viewport width=1280 + html[data-view="pc"] → 실제 PC 레이아웃
+   · 모바일 모드: width=device-width, initial-scale=1 → 휴대폰 레이아웃
+   · 선택값은 localStorage(chadan_view)에 저장되어 다음 방문에도 유지
+   ========================================================================= */
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById("viewModeBtn");
+  var ico = btn ? btn.querySelector(".vm-ico") : null;
+  var txt = btn ? btn.querySelector(".vm-txt") : null;
+  var isPc = function(){ return root.getAttribute("data-view") === "pc"; };
+
+  function paint(pc){
+    if (txt) { txt.textContent = pc ? "모바일 화면 보기" : "PC 화면 보기"; }
+    if (ico) { ico.textContent = pc ? "📱" : "🖥️"; }
+    if (btn) {
+      btn.setAttribute("aria-pressed", pc ? "true" : "false");
+      btn.setAttribute("aria-label", pc ? "휴대폰(모바일) 화면으로 보기" : "PC 화면으로 보기");
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener("click", function(){
+      var next = !isPc();
+      try { localStorage.setItem("chadan_view", next ? "pc" : "mobile"); } catch (e) {}
+      paint(next);
+      /* viewport·레이아웃을 처음부터 다시 잡아야 실제 PC 화면/휴대폰 화면이 정확히 나옵니다(iOS Safari 포함) */
+      try { location.reload(); } catch (e) { location.href = location.href; }
+    });
+  }
+  paint(isPc());
+
+  /* 휴대폰인데 브라우저 「데스크톱 사이트」 모드 때문에 PC 화면으로 열린 경우에만 안내 */
+  try {
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var screenW = (window.screen && window.screen.width) || 0;
+    var hintOff = false;
+    try { hintOff = sessionStorage.getItem("chadan_vm_hint") === "off"; } catch (e) { hintOff = false; }
+    if (!isPc() && coarse && window.innerWidth >= 900 && screenW && screenW <= 560 && !hintOff) {
+      var hint = document.createElement("div");
+      hint.className = "viewmode-hint is-open";
+      hint.setAttribute("role", "status");
+      hint.innerHTML = '<p>📱 휴대폰이 <b>데스크톱 사이트</b> 모드로 열려 PC 화면으로 보입니다. 브라우저 메뉴(⋮)에서 <b>데스크톱 사이트</b>를 끄면 휴대폰 화면으로 열립니다.</p><button type="button" class="vmh-x" aria-label="안내 닫기">✕</button>';
+      var x = hint.querySelector(".vmh-x");
+      if (x) {
+        x.addEventListener("click", function(){
+          hint.parentNode.removeChild(hint);
+          try { sessionStorage.setItem("chadan_vm_hint", "off"); } catch (e) {}
+        });
+      }
+      document.body.insertBefore(hint, document.body.firstChild);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
