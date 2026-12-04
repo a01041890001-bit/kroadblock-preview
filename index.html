@@ -9796,9 +9796,19 @@ html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.
   var OPENERS = "#qcalcToggle,[data-calc-open],a[href=\"#docs-helper\"],a[href=\"#dbp\"]," +
                 "#dbpToggle,[data-goto=\"bimokSheet\"],#dhA4Open,[data-pdn-open]";
   function y() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function modalOpen() {
+    var b = document.body.classList;
+    if (b.contains("qsheet-open") || b.contains("modal-open") || b.contains("docs-modal-open")) { return true; }
+    return !!document.querySelector("#dbpModal:not([hidden]),#bimokModal:not([hidden])");
+  }
   var lastY = 0, openY = null;
+  function remember() { var v = y(); if (v > 40 && !modalOpen()) { lastY = v; } }
   /* 스크롤이 0이 아닐 때의 마지막 위치를 계속 기억 (창이 열리며 0으로 튀어도 보관됨) */
-  window.addEventListener("scroll", function () { var v = y(); if (v > 40) { lastY = v; } }, { passive: true });
+  window.addEventListener("scroll", remember, { passive: true });
+  /* 손을 대는 순간의 위치 → 창이 열리면서 스크롤이 튀기 전 값을 잡을 수 있다 */
+  ["pointerdown", "touchstart", "mousedown"].forEach(function (ev) {
+    document.addEventListener(ev, remember, { passive: true, capture: true });
+  });
   function keep(origin) {
     if (!(origin > 40)) { return; }
     var tries = 0;
@@ -9808,7 +9818,12 @@ html[data-view="pc"] .footer-bottom .viewmode-btn{border-color:rgba(255,210,30,.
       /* 이미 제자리면 끝. 레이아웃이 늦게 정리돼 덜 올라간 경우는 다시 맞춘다. */
       if (Math.abs(cur - origin) <= 8 || tries > 10) { return; }
       if (cur < 40 || cur < origin - 40) {
+        /* 사이트에 scroll-behavior:smooth 가 걸려 있어 그냥 scrollTo 하면 천천히 미끄러진다.
+           복원은 애니메이션 없이 바로 이동시킨다. */
+        var de = document.documentElement, prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = "auto";
         try { window.scrollTo(0, origin); } catch (e) {}
+        de.style.scrollBehavior = prev;
         window.setTimeout(fix, 90);
       }
     }
