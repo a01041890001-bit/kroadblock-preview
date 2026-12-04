@@ -6,7 +6,7 @@
 <script>
 /* 2026-12-04 테마 : 한국 시간(Asia/Seoul) 기준 06:00~17:59 = 주간(화이트), 18:00~05:59 = 야간(다크).
    · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임(흰 화면 번쩍임)을 막습니다.
-   · ?theme=light · ?theme=dark 를 붙이면 그 모드로 미리 볼 수 있습니다(푸터 버튼도 같은 역할). */
+   · ?theme=light · ?theme=dark 를 붙이면 그 모드로 미리 볼 수 있습니다(첫 화면 상단·푸터 버튼도 같은 역할). */
 (function () {
   var root = document.documentElement, th = "", q = "", saved = "";
   try { var m = /[?&]theme=(light|dark)/.exec(location.search || ""); if (m) { q = m[1]; } } catch (e) {}
@@ -616,8 +616,24 @@ ul{margin:0;padding:0;list-style:none}
 :where(html[data-theme="light"]) .footer-bottom{color:#475569}
 .footer-bottom p{margin:0}
 /* ---------- 방문자 수 배지 (오늘 · 누적) — 첫 화면 우측 상단 ---------- */
-.kb-vc-wrap{display:flex;justify-content:flex-end;margin:0 0 12px}
+/* 주간·야간 전환 버튼과 배지를 세로로 쌓는 칸 (배지 바로 위에 버튼) */
+.kb-vc-stack{display:flex;flex-direction:column;align-items:flex-end;gap:7px;margin:0 0 12px}
+.kb-vc-wrap{display:flex;justify-content:flex-end;margin:0}
 .kb-vc-wrap[hidden]{display:none!important}
+/* ---------- 주간·야간 전환 버튼 (오늘·누적 배지 바로 위 · 둥근 알약) ---------- */
+.kb-theme-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(255,210,30,.62);background:linear-gradient(180deg,rgba(255,210,30,.20),rgba(6,11,19,.88));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ffe07a;
+  font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 1px rgba(255,210,30,.06) inset;
+  transition:background .18s,border-color .18s,color .18s,transform .12s,box-shadow .18s}
+.kb-theme-btn:hover{border-color:rgba(255,210,30,.95);background:linear-gradient(180deg,rgba(255,210,30,.32),rgba(6,11,19,.92));box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,210,30,.14) inset}
+.kb-theme-btn:active{transform:translateY(1px)}
+.kb-theme-btn:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
+.kb-theme-btn .kt-ico{font-size:13px;line-height:1}
+:where(html[data-theme="light"]) .kb-theme-btn{border:1px solid rgba(15,23,42,.55);background:linear-gradient(180deg,rgba(15,23,42,.93),rgba(15,23,42,.99));color:#fff;box-shadow:0 6px 18px rgba(15,23,42,.18),0 0 0 1px rgba(255,255,255,.08) inset}
+:where(html[data-theme="light"]) .kb-theme-btn:hover{border-color:#0f172a;background:linear-gradient(180deg,#16233a,#0b1524);box-shadow:0 8px 22px rgba(15,23,42,.24),0 0 0 1px rgba(255,255,255,.1) inset}
+:where(html[data-theme="light"]) .kb-theme-btn:focus-visible{outline:2px solid #b45309;outline-offset:2px}
 .kb-vcount{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,210,30,.5);background:linear-gradient(180deg,rgba(255,210,30,.18),rgba(9,17,29,.8));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12px;font-weight:800;letter-spacing:.02em;color:#f6d548;line-height:1;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 1px rgba(255,210,30,.08) inset}
 :where(html[data-theme="light"]) .kb-vcount{border:1px solid rgba(217,119,6,0.675);background:linear-gradient(180deg,rgba(217,119,6,0.153),rgba(255,255,255,0.8));color:#b45309;box-shadow:0 6px 18px rgba(15,23,42,0.088),0 0 0 1px rgba(245,158,11,0.064) inset}
 .kb-vcount .vc-row{display:inline-flex;align-items:baseline;gap:4px}
@@ -629,7 +645,9 @@ ul{margin:0;padding:0;list-style:none}
 :where(html[data-theme="light"]) .kb-vcount .vc-sep{color:rgba(15,23,42,0.45)}
 @media (min-width:960px){
   #hs .hg-grid{position:relative}
-  .kb-vc-wrap{position:absolute;top:8px;right:10px;margin:0;z-index:6}
+  /* 배지는 지금 자리(top:8px) 그대로 두고, 전환 버튼만 그 바로 위로 */
+  .kb-vc-stack{position:absolute;top:-33px;right:10px;margin:0;z-index:6}
+  .kb-vc-wrap{position:static;top:auto;right:auto;margin:0;z-index:auto}
   .kb-vcount{padding:7px 15px;background:rgba(6,11,19,.85)}
 :where(html[data-theme="light"]) .kb-vcount{background:rgba(255,255,255,0.85)}
 }
@@ -3723,12 +3741,15 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     <section class="hero">
       <div class="hg-grid">
       <div class="hg-copy">
+      <div class="kb-vc-stack">
+      <button type="button" class="kb-theme-btn js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="주간(화이트) 화면으로 바꾸기" title="누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동"><span class="kt-ico" aria-hidden="true">☀️</span><span class="kt-txt">주간 화면</span></button>
       <div class="kb-vc-wrap" id="kbVcount" hidden>
         <span class="kb-vcount" role="status" aria-label="방문자 수">
           <span class="vc-row"><em>오늘</em><b data-v="today">–</b></span>
           <span class="vc-sep" aria-hidden="true">·</span>
           <span class="vc-row"><em>누적</em><b data-v="total">–</b></span>
         </span>
+      </div>
       </div>
       <div class="hs-id">
         <p class="id-main"><b>도로차단 · TMA · PLCS · 신호수</b><i>|</i><span>24시간 전국 통합배차</span></p>
@@ -4694,7 +4715,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   <div class="wrap footer-bottom">
     <p>© <span id="year">2026</span> 전국 도로차단 서비스. 전국 도로차단 · 교통안전시설 통합 배차.</p>
     <p class="tel-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전국 통합 배차 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
-    <span class="footer-modes"><button type="button" class="viewmode-btn" id="viewModeBtn" aria-pressed="false" aria-label="PC 화면으로 보기"><span class="vm-ico" aria-hidden="true">🖥️</span><span class="vm-txt">PC 화면 보기</span></button><button type="button" class="viewmode-btn theme-btn" id="themeBtn" aria-pressed="false" aria-label="주간(화이트) 모드로 바꾸기"><span class="vm-ico th-ico" aria-hidden="true">🌙</span><span class="th-txt">야간 모드</span></button></span>
+    <span class="footer-modes"><button type="button" class="viewmode-btn" id="viewModeBtn" aria-pressed="false" aria-label="PC 화면으로 보기"><span class="vm-ico" aria-hidden="true">🖥️</span><span class="vm-txt">PC 화면 보기</span></button><button type="button" class="viewmode-btn theme-btn js-theme-btn" id="themeBtn" aria-pressed="false" aria-label="주간(화이트) 화면으로 바꾸기" title="누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동"><span class="vm-ico th-ico" aria-hidden="true">☀️</span><span class="th-txt">주간 화면</span></button></span>
   </div>
 </footer>
 
@@ -10891,30 +10912,30 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
    ========================================================================= */
 (function () {
   var root = document.documentElement;
-  var btn = document.getElementById("themeBtn");
-  var ico = btn ? btn.querySelector(".th-ico") : null;
-  var txt = btn ? btn.querySelector(".th-txt") : null;
+  var btns = [].slice.call(document.querySelectorAll(".js-theme-btn"));
   var meta = document.querySelector('meta[name="theme-color"]');
   function isLight() { return root.getAttribute("data-theme") === "light"; }
   function paint() {
     var light = isLight();
-    if (ico) { ico.textContent = light ? "☀️" : "🌙"; }
-    if (txt) { txt.textContent = light ? "주간 모드" : "야간 모드"; }
-    if (btn) {
+    btns.forEach(function (btn) {
+      var ico = btn.querySelector(".th-ico, .kt-ico");
+      var txt = btn.querySelector(".th-txt, .kt-txt");
+      if (ico) { ico.textContent = light ? "🌙" : "☀️"; }
+      if (txt) { txt.textContent = light ? "야간 화면" : "주간 화면"; }
       btn.setAttribute("aria-pressed", light ? "true" : "false");
-      btn.setAttribute("aria-label", light ? "야간(다크) 모드로 바꾸기" : "주간(화이트) 모드로 바꾸기");
-      btn.setAttribute("title", light ? "누르면 야간(다크) 모드로 바뀝니다 · 기본은 시간대 자동" : "누르면 주간(화이트) 모드로 바뀝니다 · 기본은 시간대 자동");
-    }
+      btn.setAttribute("aria-label", light ? "야간(다크) 화면으로 바꾸기" : "주간(화이트) 화면으로 바꾸기");
+      btn.setAttribute("title", light ? "누르면 야간(다크) 화면으로 바뀝니다 · 기본은 시간대 자동" : "누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동");
+    });
     if (meta) { meta.setAttribute("content", light ? "#ffffff" : "#070c14"); }
   }
-  if (btn) {
+  btns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var next = isLight() ? "dark" : "light";
       root.setAttribute("data-theme", next);
       try { sessionStorage.setItem("chadan_theme", next); } catch (e) {}
       paint();
     });
-  }
+  });
   paint();
 })();
 </script>
