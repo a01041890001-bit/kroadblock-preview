@@ -1063,6 +1063,28 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 .qs-notes p.key{color:#111;font-weight:900;font-size:9.5px}
 .qs-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:10px;padding-top:7px;border-top:1px solid #d5dae1;font-size:8.5px;color:#333;flex-wrap:wrap}
 .qs-foot b{font-size:9px}
+/* ---------- 2026-12-05 보완: 공급자 정보 · 기본값 경고 · 안전시설물 정산 입력 ---------- */
+.qs-supplier{display:grid;gap:1px;margin-top:8px;padding:6px 8px;border:1px solid #b9c1cc;border-radius:3px;background:#f8fafc;font-size:9px;line-height:1.55;color:#111}
+.qs-supplier b{font-size:9.5px;letter-spacing:.04em}
+.qs-supplier span{color:#555}
+.qs-supplier .qs-biz{font-weight:800;color:#111}
+.qs-alert{margin:4px 0 6px;padding:6px 8px;border:1.5px solid #b91c1c;border-radius:3px;background:#fef2f2;color:#7f1d1d;font-size:9.5px;font-weight:800;line-height:1.5}
+.qs-alert.is-warn{border-color:#b45309;background:#fffbeb;color:#7c2d12}
+.qs-alert b{font-weight:900}
+.qs-amt{width:100%;max-width:84px;padding:1px 3px;border:1px dashed #9aa4b2;border-radius:3px;background:#fff;font:inherit;font-size:9.5px;font-weight:800;text-align:right;color:#111}
+.qs-amt:focus{outline:2px solid #b45309;outline-offset:0}
+.qs-inc-out{display:block;font-variant-numeric:tabular-nums}
+.qs-inc-hint{display:block;font-size:7.5px;font-weight:600;color:#6b7280;letter-spacing:0}
+@media print{.qs-amt{display:none!important}.qs-inc-out{display:block!important}.qs-inc-hint{display:none!important}}
+/* 3단계 요약의 주간/야간 단가 칩 (2026-12-05) */
+.dhc-mode{display:flex;gap:5px;margin-top:4px}
+.dhc-mode button{flex:1 1 0;min-height:30px;padding:5px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#cfdaea;font:inherit;font-size:11px;font-weight:900;letter-spacing:-.03em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dhc-mode button[aria-pressed="true"]{background:linear-gradient(135deg,#ffd21e,#f59e0b);border-color:transparent;color:#191307}
+:where(html[data-theme="light"]) .dhc-mode button{border:1px solid rgba(15,23,42,.17);background:#fff;color:#334155}
+:where(html[data-theme="light"]) .dhc-mode button[aria-pressed="true"]{background:linear-gradient(180deg,#fbbf24,#d97706);border-color:#d97706;color:#231603}
+.dh-mode-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,210,30,.45);background:rgba(255,210,30,.1);font-size:9.5px;font-weight:900;color:#ffe066;letter-spacing:-.02em}
+.dh-mode-badge.is-night{border-color:rgba(125,211,252,.55);background:rgba(125,211,252,.12);color:#7dd3fc}
+:where(html[data-theme="light"]) .dh-mode-badge{border-color:rgba(217,119,6,.45);background:rgba(217,119,6,.07);color:#b45309}
 @media (max-width:640px){
   .qsheet{padding:15px 11px;border-radius:0;box-shadow:none;font-size:10.5px}
   .qs-title{font-size:15.5px;letter-spacing:.12em}
@@ -1153,6 +1175,9 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 :where(html[data-theme="light"]) .dh-sum-card .dh-a4-sum{color:#0f172a}
 .dh-more{display:grid;grid-template-columns:1fr;gap:8px;margin-top:9px}
 .dh-more-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border-radius:11px;border:1px solid rgba(255,210,30,.34);background:rgba(255,210,30,.07);color:#ffe28a;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.03em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.dh-more-btn{text-decoration:none}
+.dh-more-cap{margin:10px 0 0;font-size:10.5px;font-weight:800;color:#8fa0b6;letter-spacing:-.02em;word-break:keep-all}
+:where(html[data-theme="light"]) .dh-more-cap{color:#475569}
 :where(html[data-theme="light"]) .dh-more-btn{border:1px solid rgba(217,119,6,0.459);background:rgba(217,119,6,0.06);color:#b45309}
 .dh-more-btn:hover{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.7);color:#fff6c9}
 :where(html[data-theme="light"]) .dh-more-btn:hover{background:rgba(217,119,6,0.128);border-color:rgba(217,119,6,0.75);color:#b45309}
@@ -2114,6 +2139,10 @@ body.qsheet-open{overflow:hidden}
 @media (min-width:520px){.pfr-tools{grid-template-columns:1fr 1fr}}
 .pfr-tools .btn{width:100%;padding:11px 8px;font-size:12.5px;border-radius:11px}
 .pfr-sheet{background:#fff;color:#111;border-radius:10px;border:1px solid #cbd5e1;padding:10px 9px 12px;overflow-x:auto;color-scheme:light;max-width:900px;margin:0 auto;width:100%}
+.pfr-miss{margin:0 0 8px;padding:8px 10px;border-radius:9px;border:1px solid rgba(248,113,113,.65);background:rgba(127,29,29,.28);color:#fecaca;font-size:11px;font-weight:800;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.pfr-miss b{color:#fff}
+:where(html[data-theme="light"]) .pfr-miss{border:1px solid #fca5a5;background:#fef2f2;color:#991b1b}
+:where(html[data-theme="light"]) .pfr-miss b{color:#7f1d1d}
 .pfr-sheet .pfs-org{font-size:9px;font-weight:800;color:#334155;margin:0 0 5px;text-align:right;line-height:1.4}
 .pfr-sheet .pfs-title{font-size:16px;font-weight:900;text-align:center;letter-spacing:.26em;margin:0 0 3px;color:#0f172a;text-indent:.26em}
 .pfr-sheet .pfs-note{font-size:9px;color:#475569;margin:0 0 6px;line-height:1.4}
@@ -4630,12 +4659,12 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
           </div>
           <div class="dh-two">
             <div class="field">
-              <label for="dhManager">3. 담당자 <span class="opt">(성명 · 직책)</span></label>
-              <input type="text" id="dhManager" placeholder="예) 홍길동 현장소장" autocomplete="name" maxlength="30" enterkeyhint="next">
+              <label for="dhManager">3. 발주처 담당자 <span class="opt">(성명 · 직책)</span></label>
+              <input type="text" id="dhManager" placeholder="예) 홍길동 주무관" autocomplete="name" maxlength="30" enterkeyhint="next">
             </div>
             <div class="field">
-              <label for="dhManagerTel">4. 담당자 연락처 <span class="opt">(선택)</span></label>
-              <input type="tel" id="dhManagerTel" placeholder="예) 010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="20">
+              <label for="dhManagerTel">4. 발주처 담당자 연락처 <span class="opt">(선택)</span></label>
+              <input type="tel" id="dhManagerTel" placeholder="예) 063-000-0000" inputmode="tel" autocomplete="tel" maxlength="20">
             </div>
           </div>
           <div class="dh-two">
@@ -4653,6 +4682,29 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
               <input type="text" id="dhTime" placeholder="예) 2026.12.05 · 09:00 ~ 17:00" autocomplete="off">
             </div>
           </div>
+          <div class="dh-two">
+            <div class="field">
+              <label for="dhSiteMgr">7. 시공사 현장 담당자 <span class="opt">(우리 쪽 · 신고서 시공사 칸)</span></label>
+              <input type="text" id="dhSiteMgr" placeholder="방철원" value="방철원" autocomplete="off" maxlength="30" enterkeyhint="next">
+            </div>
+            <div class="field">
+              <label for="dhSiteTel">8. 현장 담당자 연락처</label>
+              <input type="tel" id="dhSiteTel" placeholder="010-4189-0001" value="010-4189-0001" inputmode="tel" autocomplete="off" maxlength="20">
+            </div>
+          </div>
+          <div class="dh-two">
+            <div class="field">
+              <label for="dhEndDate">9. 공사 종료일 <span class="opt">(선택 · 비우면 일수로 자동 계산)</span></label>
+              <input type="date" id="dhEndDate" autocomplete="off">
+            </div>
+            <div class="field">
+              <label>10. 주 · 야간 단가 <span class="opt">(계산기 · 견적서 · 신고서가 함께 바뀝니다)</span></label>
+              <div class="dhc-mode" role="group" aria-label="주간·야간 단가 선택">
+                <button type="button" data-pmode="day" aria-pressed="true">☀️ 주간</button>
+                <button type="button" data-pmode="night" aria-pressed="false">🌙 야간</button>
+              </div>
+            </div>
+          </div>
             </div>
           </details>
           <details class="chap" id="chapRoad">
@@ -4665,7 +4717,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
           <details class="dh-extra" id="dhTypeExtra">
             <summary>그 밖의 작업 형태 — 야간 · TMA · 직접 입력 <span class="opt">(필요할 때만)</span></summary>
             <div class="dh-chips" id="dhTypeGroup" role="group" aria-label="그 밖의 작업 형태 선택">
-              <button type="button" class="dh-chip is-on" data-type="lane1" aria-pressed="true" hidden>1차로 부분통제</button>
+              <button type="button" class="dh-chip is-on" data-type="lane1" aria-pressed="true" hidden>1차로 통제</button>
               <button type="button" class="dh-chip" data-type="lanes" aria-pressed="false" hidden>2차로·다차로 통제</button>
               <button type="button" class="dh-chip" data-type="shoulder" aria-pressed="false" hidden>갓길·노견 작업</button>
               <button type="button" class="dh-chip" data-type="full" aria-pressed="false" hidden>전면통제·우회</button>
@@ -4708,6 +4760,11 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
             <div class="dhc-sum">
               <span class="dhc-sum-items" id="dhCalcItems">장비 미선택 — 계산기를 열어 수량을 골라 주세요</span>
               <span class="dhc-sum-total">예상 합계(VAT 포함) <b id="dhCalcTotal">0원</b></span>
+              <div class="dhc-mode" id="dhCalcMode" role="group" aria-label="주간·야간 단가 선택">
+                <button type="button" data-pmode="day" aria-pressed="true">☀️ 주간 단가</button>
+                <button type="button" data-pmode="night" aria-pressed="false">🌙 야간 단가</button>
+              </div>
+              <span class="dh-mode-badge" id="dhModeBadge">☀️ 주간 단가 적용</span>
             </div>
             <div class="dhc-btns">
               <button type="button" class="btn btn-calc" data-calc-open><span aria-hidden="true">🧮</span> 계산기 열기 · 장비·수량 조정</button>
@@ -4728,7 +4785,17 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
             <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
           </div>
           <div class="dh-more">
+            <button type="button" class="dh-more-btn" data-goto="police">📄 경찰서 신고서 (별지 22호)</button>
+            <button type="button" class="dh-more-btn" data-goto="dbp">🗺️ 차단 배치도</button>
             <button type="button" class="dh-more-btn" data-goto="bimokSheet">🧾 비목 판정표</button>
+          </div>
+          <p class="dh-more-cap">준공 · 정산 서류 — 1단계 현장 정보가 그대로 넘어갑니다</p>
+          <div class="dh-more">
+            <a class="dh-more-btn" id="dhProtoWork" href="proto-docs.html?tab=work" target="_blank" rel="noopener">📋 작업확인서 · 배치일지</a>
+            <a class="dh-more-btn" id="dhProtoPhoto" href="proto-docs.html?tab=photo" target="_blank" rel="noopener">📷 사진대지</a>
+            <a class="dh-more-btn" id="dhProtoSheet" href="proto-docs.html?tab=sheet" target="_blank" rel="noopener">🧮 정산내역서(을지)</a>
+            <a class="dh-more-btn" id="dhProtoChk" href="proto-docs.html?tab=chk" target="_blank" rel="noopener">✅ 준공 증빙 체크리스트</a>
+            <a class="dh-more-btn" id="dhProtoTbm" href="proto-docs.html?tab=tbm" target="_blank" rel="noopener">🧑‍🏭 TBM 안전보건교육일지</a>
           </div>
           <p class="dh-note">※ 실제 배치 기준은 현장 여건 및 관할 경찰서·도로관리청 지침에 따라 최종 조정하세요.<br>※ 경찰서 신고서·체크리스트·견적서의 수정 가능한 원본(엑셀·한글·PDF)이 필요하시면 상담 접수 또는 카카오톡 채널로 요청 시 무료로 보내드립니다.</p>
         </div>
@@ -5113,6 +5180,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
                 <button type="button" class="btn btn-primary" id="pfrPrintBtn">🖨️ 신고서 + 배치도 한 세트 A4 인쇄</button>
                 <button type="button" class="btn btn-ghost" id="pfrRefillBtn">🔄 현장 정보로 다시 채우기</button>
               </div>
+              <p class="pfr-miss" id="pfrMiss" hidden role="status" aria-live="polite"></p>
               <div class="pfr-sheet" id="pfrSheet" aria-live="polite"></div>
               <p class="pfr-warn">※ 공사 시행 <b>3일 전</b>까지 관할 경찰서장에게 신고해야 합니다(긴급 시공은 안전조치 후 지체 없이). 첨부서류 4종 — ① 교통관리·교통안전시설 설치계획 ② 공사 현장 위치도 및 세부 도면(2쪽 배치도) ③ 도로점용 허가증 등 시행 근거 서류 ④ 위임장·대리인 신분증 사본(대리 신고 시). 수수료 없음.</p>
             </div>
@@ -5522,6 +5590,106 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
 })();
 </script>
 <script>
+/* ===================== 🌙 주·야간 단일 상태 (PMODE · 2026-12-05) =====================
+   계산기 주/야간 버튼 · 2단계 「야간 집중 작업」 칩 · 3단계 요약 칩 · 견적서 작업시간/단가 ·
+   신고서 ☑야간이 서로 다른 값을 보이던 문제를 한 곳(PMODE)으로 모읍니다.
+   · 사람이 직접 누른 선택(userSet)이 작업시간보다 우선합니다 — 다르면 문서에 경고를 찍습니다.
+   · 작업시간을 먼저 적 은 경우(18:00~06:00과 겹침)는 야간으로 자동 인식합니다. */
+(function () {
+  "use strict";
+  var key = "day";
+  var userSet = false;
+  var subs = [];
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el || !msg) { return; }
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("is-show"); }, 3200);
+  }
+  /* 작업시간 문자열에서 주/야간 판단 : "2026.12.08 · 22:00~05:00" 처럼 날짜가 같이 와도
+     날짜(12-08)를 시간으로 잘못 읽지 않도록 콜론(또는 '시')을 반드시 붙인다. */
+  function nightByTime(text) {
+    var m = String(text || "").match(/(\d{1,2})(?::|시)\s*(\d{0,2})\s*[~\-–∼]\s*(\d{1,2})(?::|시)\s*(\d{0,2})/);
+    if (!m) { return null; }
+    var h1 = parseInt(m[1], 10), mi1 = parseInt(m[2] || "0", 10);
+    var h2 = parseInt(m[3], 10), mi2 = parseInt(m[4] || "0", 10);
+    if (!(h1 >= 0 && h1 <= 24 && h2 >= 0 && h2 <= 24)) { return null; }
+    var a = h1 * 60 + mi1, b = h2 * 60 + mi2;
+    if (b <= a) { b += 1440; }               /* 자정을 넘는 작업(22:00~05:00) */
+    return (a < 30 * 60 && b > 18 * 60);     /* 18:00 ~ 다음날 06:00 과 겹치면 야간 */
+  }
+  function paint() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pmode]"), function (b) {
+      var on = b.getAttribute("data-pmode") === key;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("is-on", on);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#qcalcBody [data-mode]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-mode") === key ? "true" : "false");
+    });
+    var badge = document.getElementById("dhModeBadge");
+    if (badge) {
+      badge.textContent = key === "night" ? "🌙 야간 단가 적용" : "☀️ 주간 단가 적용";
+      badge.classList.toggle("is-night", key === "night");
+    }
+  }
+  function set(k, opt) {
+    k = (k === "night") ? "night" : "day";
+    opt = opt || {};
+    var changed = (k !== key);
+    key = k;
+    if (opt.user) { userSet = true; }
+    paint();
+    if (changed) { subs.forEach(function (f) { try { f(key); } catch (e) {} }); }
+    if (changed && opt.toast) { toast(opt.toast); }
+  }
+  function syncFromTime(quiet) {
+    var el = document.getElementById("dhTime");
+    var n = nightByTime(el ? el.value : "");
+    if (n === null) { return; }
+    if (n && key !== "night") {
+      if (userSet) { paint(); return; }     /* 직접 고른 값은 건드리지 않는다(문서에 경고) */
+      set("night", { toast: quiet ? "" : "작업시간이 야간(18:00~06:00)이라 야간 단가로 맞췄습니다." });
+    } else if (!n && key === "night" && !userSet) {
+      set("day", {});
+    }
+  }
+  window.__PMODE = {
+    key: function () { return key; },
+    isNight: function () { return key === "night"; },
+    label: function () { return key === "night" ? "야간" : "주간"; },
+    userSet: function () { return userSet; },
+    set: set,
+    syncFromTime: syncFromTime,
+    nightByTime: nightByTime,
+    subscribe: function (f) { if (typeof f === "function") { subs.push(f); } },
+    /* 작업시간과 고른 시간대가 어긋나는가 — 견적서·신고서 경고용 (다르면 그 시간대를 돌려줌) */
+    mismatch: function () {
+      var el = document.getElementById("dhTime");
+      var n = nightByTime(el ? el.value : "");
+      if (n === null) { return null; }
+      return (n !== (key === "night")) ? (n ? "night" : "day") : null;
+    }
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-pmode]") : null;
+    if (!b) { return; }
+    e.preventDefault();
+    set(b.getAttribute("data-pmode"), { user: true });
+  }, true);
+  var t = document.getElementById("dhTime");
+  if (t) {
+    t.addEventListener("input", function () { syncFromTime(false); });
+    t.addEventListener("change", function () { syncFromTime(false); });
+  }
+  paint();
+  syncFromTime(true);
+})();
+</script>
+<script>
 /* ============ 접히는 직접 견적 계산기 (기본 접힘) ============ */
 (function () {
   "use strict";
@@ -5533,10 +5701,25 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   var LBL_CLOSED = "📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾";
   var LBL_OPEN = "▴ 닫기";
   var MAX_QTY = 20;
-  var mode = "day";
+  var mode = (window.__PMODE ? window.__PMODE.key() : "day");
   var state = { supply: 0, vat: 0, total: 0, net: 0, gross: 0 };
 
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-mode]"));
+  /* 주·야간은 PMODE 하나로 돌아갑니다 — 2단계 칩·3단계 요약 칩을 눌렀을 때도 여기가 함께 바뀝니다 */
+  if (window.__PMODE) {
+    window.__PMODE.subscribe(function (k) {
+      if (k === mode) { return; }
+      mode = k;
+      modeBtns.forEach(function (x) {
+        var on = x.getAttribute("data-mode") === k;
+        if (x.getAttribute("aria-pressed") !== (on ? "true" : "false")) {
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+      });
+      hint("");
+      render();
+    });
+  }
   var items = Array.prototype.slice.call(document.querySelectorAll(".qc-item"));
   var dayInput = document.getElementById("qcDays");
   var supplyEl = document.getElementById("qcSupply");
@@ -5729,6 +5912,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (totalEl) { totalEl.textContent = won(total); }
     syncSanbi();
     syncSetNote();
+    /* 수량이 바뀌면 비목 배지(정산 비목 · 산안비 경고)도 다시 계산 */
+    if (window.__BIMOK && document.getElementById("bimokBadge")) {
+      window.__BIMOK.paint(window.__BIMOK.key(), true);
+    }
   }
 
   function quoteText() {
@@ -5772,6 +5959,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       });
       hint("");
       render();
+      if (window.__PMODE) {
+        window.__PMODE.set(mode, { user: true });
+        hint(mode === "night" ? "야간 단가로 계산했습니다 — 견적서 · 신고서도 야간으로 함께 바뀝니다." : "주간 단가로 계산했습니다.", true);
+      }
     });
   });
 
@@ -6012,7 +6203,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
 
   var TYPES = {
     lane1: {
-      name: "1차로 부분통제",
+      name: "1차로 통제",
       detail: [
         "통제 대상 차로(1차로)를 도류화시설로 분리하고, 감속유도(테이퍼) 구간을 충분히 확보한 뒤 작업 공간을 조성한다.",
         "주행 차로는 유지하되 감속 유도와 합류부 시인성 확보를 우선하고, 작업 종료 후 차로 복구 순서를 사전에 정한다.",
@@ -6199,9 +6390,18 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
         var LN0 = window.__DBP_LANES;
         var back = LN0 ? (LN0.mode() === "full" ? "full" : (LN0.mode() === "shoulder" ? "shoulder" : (LN0.count() >= 2 ? "lanes" : "lane1"))) : "lane1";
         var tgt0 = document.querySelector('#dhTypeGroup .dh-chip[data-type="' + back + '"]');
-        if (tgt0 && tgt0 !== btn) { tgt0.click(); return; }
+        if (tgt0 && tgt0 !== btn) {
+          /* 야간 집중 작업을 끄면 주·야간 상태도 함께 주간으로 (2026-12-05 단일화) */
+          if (nt === "night" && window.__PMODE) { window.__PMODE.set("day", { user: true }); }
+          tgt0.click();
+          return;
+        }
       }
       STATE.type = nt;
+      /* 야간 집중 작업을 고르면 계산기·견적서·신고서의 주/야간도 같이 야간으로 (2026-12-05 단일화) */
+      if (nt === "night" && window.__PMODE) {
+        window.__PMODE.set("night", { user: true, toast: "야간 집중 작업 — 계산기 단가·견적서·신고서를 모두 야간으로 맞췄습니다." });
+      }
       Array.prototype.forEach.call(document.querySelectorAll("#dhTypeGroup .dh-chip"), function (b) {
         var on = b === btn;
         b.classList.toggle("is-on", on);
@@ -6291,7 +6491,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     });
     var roadN = qty("TMA1") + qty("TMA2") + qty("TMA3") + qty("PLCS") + qty("신호수");
     var extra = (key === "sanan" && roadN > 0)
-      ? '<div class="bo-warn">⚠ 계산기에 담긴 TMA·PLCS·신호수 ' + roadN + '건은 산안비로 정산되지 않습니다. 통행안전관리대책(건진법)으로 2장 분리 발행하세요.</div>'
+      ? '<div class="bo-warn">⚠ 계산기에 담긴 TMA·PLCS·신호수 ' + roadN + '건은 산안비로 정산되지 않습니다. <b>견적서는 통행안전관리대책(건진법 §60①4)으로 자동 분리 발행</b>됩니다 — 산안비는 보호구·TBM·현장 안 장비유도원만 별지 제1호로 정리하세요.</div>'
       : (d.warn ? '<div class="bo-warn">⚠ ' + d.warn + '</div>' : "");
     var html = '<div class="bo-head">' + d.label + ' <span class="bo-tag">' + d.tag + '</span></div>' +
       '<div>' + d.head + '</div>' +
@@ -6302,7 +6502,9 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       '<div class="bo-tip">' + d.tip + '</div>';
     if (out) { out.innerHTML = html; }
     if (badge) {
-      badge.innerHTML = '<div class="bo-head">정산 비목 : ' + d.label + ' <span class="bo-tag">' + d.tag + '</span></div>' + extra;
+      var bLabel = (key === "sanan" && roadN > 0) ? "건설기술진흥법 안전관리비" : d.label;
+      var bTag = (key === "sanan" && roadN > 0) ? "산안비 불가 품목 → 통행안전관리대책 자동 분리" : d.tag;
+      badge.innerHTML = '<div class="bo-head">정산 비목 : ' + bLabel + ' <span class="bo-tag">' + bTag + '</span></div>' + extra;
     }
   }
   chips.forEach(function (b) {
@@ -6362,8 +6564,13 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   }
 
   function calcMode() {
-    var b = document.querySelector("#qcalcBody [data-mode][aria-pressed='true']");
-    var night = b && b.getAttribute("data-mode") === "night";
+    var night;
+    if (window.__PMODE) {
+      night = window.__PMODE.isNight();
+    } else {
+      var b = document.querySelector("#qcalcBody [data-mode][aria-pressed='true']");
+      night = !!(b && b.getAttribute("data-mode") === "night");
+    }
     return { key: night ? "night" : "day", label: night ? "야간" : "주간" };
   }
   /* 💰 정산 금액 — ① 계상액(VAT 별도) ② 지급 총액(VAT 포함)을 구분해 읽는다.
@@ -6415,8 +6622,14 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   }
   function typeLabel() {
     var b = document.querySelector("#dhTypeGroup .dh-chip.is-on");
-    if (b && b.getAttribute("data-type") === "custom") {
-      return val("dhTypeText") || "직접 입력";
+    var t = b ? b.getAttribute("data-type") : "";
+    if (t === "custom") { return val("dhTypeText") || "직접 입력"; }
+    /* 야간·TMA는 칩 이름을 그대로(작업 성격) — 차로 형태는 배치도가 정한 실제 값(전면통제 등)을 쓴다.
+       칩 이름만 쓰면 편도 1차선 전면통제가 「1차로 통제」로 나가 서류와 현장이 어긋난다(P1-1). */
+    if (t !== "night" && t !== "tma" && window.__DBP_LANES && window.__DBP_LANES.title) {
+      var tt = window.__DBP_LANES.title();
+      var dt = window.__DBP_LANES.detail ? window.__DBP_LANES.detail() : "";
+      if (tt) { return tt + (dt ? " " + dt : ""); }
     }
     return b ? (b.textContent || "").trim() : "";
   }
@@ -6484,11 +6697,28 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     return out;
   }
   var ITEM_ORDER = { "TMA1": 1, "TMA2": 2, "TMA3": 3, "PLCS": 4, "신호수": 5, "야간 벌룬": 6 };
+  /* 🧾 안전시설물(라바콘·표지판) 실지출 정산 — 견적서 칸에 금액을 적으면 유상(실지출),
+     비우면 지금처럼 포함(무상). 지침 §53 「실제 납부·지출·부담한 객관적 서류」 대응. */
+  var SETTLE = { cone: 0, sign: 0 };
+  function settleSum() { return (SETTLE.cone || 0) + (SETTLE.sign || 0); }
   function itemRows() {
     var c = calcRows();
-    var rows = c.rows.length ? c.rows : stdRows(c.mode);
+    var sanan = !!(window.__BIMOK && window.__BIMOK.key() === "sanan");
+    /* 산안비 모드에서는 표준구성(TMA3·PLCS·신호수2)을 마음대로 채우지 않는다(P0-1) */
+    var std = (!c.rows.length && !sanan);
+    var rows = c.rows.length ? c.rows : (std ? stdRows(c.mode) : []);
     rows.sort(function (a, b) { return (ITEM_ORDER[a.name] || 9) - (ITEM_ORDER[b.name] || 9); });
-    return { rows: rows, days: c.days, mode: c.mode };
+    return { rows: rows, days: c.days, mode: c.mode, isStd: std };
+  }
+  /* 기본값 그대로 인쇄되는 것을 막기 위한 필수 3항목 점검 (P1-2) */
+  function draftMissing() {
+    var miss = [];
+    if (!val("dhPlace") && !val("siteAddr")) { miss.push("현장 위치"); }
+    var picked = window.__DBP_PICKED ? !!window.__DBP_PICKED() : true;
+    if (!picked) { miss.push("도로·차단형태"); }
+    var cc = calcRows();
+    if (!cc.rows.length && !budget().mode) { miss.push("장비 수량"); }
+    return miss;
   }
   function includedRows() {
     var S = window.__DBP_SIGNS;
@@ -6499,8 +6729,8 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     })();
     var coneN = road === "hw" ? 50 : (road === "urban" ? 25 : 35);
     return [
-      { name: "안전표지판 (공사중·차선감소·제한속도)", spec: "1200×2400 · D900", spec2: "표준 배치", qty: signN },
-      { name: "라바콘 도류화·경계", spec: "400×750", spec2: "테이퍼 " + (road === "hw" ? "20" : "15") + "m 이내", qty: coneN }
+      { key: "sign", name: "안전표지판 (공사중·차선감소·제한속도)", spec: "1200×2400 · D900", spec2: "표준 배치", qty: signN },
+      { key: "cone", name: "라바콘 도류화·경계", spec: "400×750", spec2: "테이퍼 " + (road === "hw" ? "20" : "15") + "m 이내", qty: coneN }
     ];
   }
 
@@ -6527,13 +6757,20 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
         '<td class="num">' + (r.unitPrice ? money(amount) : "별도 협의") + "</td>" +
         "</tr>";
     });
-    /* 수량 근거만 남기는 포함 품목(라바콘·표지판) — 단가표상 '별도 협의'라 금액은 포함 처리 */
+    /* 수량 근거 + 실지출 정산 칸 — 금액을 적으면 유상, 비우면 포함(무상) */
     inc.forEach(function (r) {
+      var amt = SETTLE[r.key] || 0;
+      var unit = (amt > 0 && r.qty > 0) ? Math.round(amt / r.qty) : 0;
+      listSum += amt;
       body += "<tr>" +
         '<td class="name">' + esc(r.name) + ' <span class="qs-sm">' + esc(r.spec) + "</span></td>" +
         "<td>" + esc(r.spec2 || "표준 배치") + "</td>" +
         "<td>" + r.qty + "</td><td>—</td>" +
-        '<td class="num">포함</td><td class="num">포함</td></tr>';
+        '<td class="num">' + (amt > 0 ? money(unit) : "포함") + "</td>" +
+        '<td class="num">' +
+          '<span class="qs-inc-out">' + (amt > 0 ? money(amt) : "포함(무상)") + "</span>" +
+          '<input class="qs-amt" type="text" inputmode="numeric" autocomplete="off" data-inc="' + r.key + '" value="' + (amt > 0 ? money(amt) : "") + '" placeholder="포함(무상)" aria-label="' + esc(r.name) + ' 실지출 금액 (원 · 비우면 무상)">' +
+        "</td></tr>";
     });
 
     var supply, vat, grand, adjust = 0, surplus = 0;
@@ -6565,10 +6802,25 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     var manager = val("dhManager") || "미정";
     var road = chipLabel("#dhRoadGroup", "미정");
     var typeName = typeLabel() || "미정";
-    var timeText = val("dhTime") || c.mode.label + " 작업(협의)";
+    var rawTime = val("dhTime");
+    var timeText = rawTime ? (rawTime + " · " + c.mode.label + " 단가 적용") : (c.mode.label + " 작업(협의)");
     var BM = window.__BIMOK;
+    var bimokKey = BM ? BM.key() : "safety";
     var bimokLabel = BM ? BM.label() : "미선택";
     var bimokQuote = BM ? BM.quote() : "";
+    /* ⛔ 산안비를 골랐는데 계산기 품목(TMA·PLCS·신호수)이 담겨 있으면 — 문서 자체가 모순된다.
+       발주처 결재용으로는 통행안전관리대책(건진법 §60①4) 견적서로 자동 분리해 발행한다. */
+    var sananSplit = (bimokKey === "sanan" && rows.length > 0);
+    var sananEmpty = (bimokKey === "sanan" && rows.length === 0);
+    if (sananSplit) {
+      bimokLabel = "건설기술진흥법 안전관리비";
+      bimokQuote = "시행규칙 §60①4 통행안전관리대책 (산안비 불가 품목 자동 분리)";
+    }
+    /* 작업시간과 고른 주/야간이 어긋나면 견적서에 바로 보이는 경고를 찍는다 */
+    var mmMode = window.__PMODE ? window.__PMODE.mismatch() : null;
+    var modeWarn = mmMode ? (mmMode === "night"
+      ? "작업시간이 야간(18:00~06:00)인데 주간 단가로 작성되었습니다 — 위 3단계 「🌙 야간 단가」를 누르세요."
+      : "작업시간이 주간인데 야간 단가로 작성되었습니다 — 위 3단계 「☀️ 주간 단가」를 누르세요.") : "";
 
     var h = [];
     h.push('<div class="qs-head">');
@@ -6583,10 +6835,22 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     h.push("  </div>");
     h.push("</div>");
 
+    /* ⛔ 문서 맨 위(금액보다 위)에 모순·미입력 경고를 먼저 보여 준다 */
+    if (sananSplit) {
+      h.push('<p class="qs-alert">⛔ <b>산업안전보건관리비(산안비)로는 청구할 수 없는 품목</b>입니다 — TMA·PLCS·공사장 밖 신호수는 통행안전관리대책(건진법 §60①4)입니다. 이 견적서는 <b>통행안전관리대책(건설기술진흥법 안전관리비)</b>으로 자동 분리해 발행했습니다.</p>');
+    } else if (sananEmpty) {
+      h.push('<p class="qs-alert is-warn">⚠ <b>산안비로 청구할 품목이 없습니다</b> — TMA·PLCS·라바콘·공사장 밖 신호수는 산안비 사용 불가(고용노동부 회시)입니다. 산안비는 보호구·TBM·장비유도원처럼 <b>현장 안 근로자 보호</b> 항목만 별지 제1호에 정리하세요.</p>');
+    }
+    if (modeWarn) { h.push('<p class="qs-alert is-warn">⚠ ' + esc(modeWarn) + '</p>'); }
+    var miss = draftMissing();
+    if (miss.length) {
+      h.push('<p class="qs-alert is-warn">⚠ <b>기본값 미리보기</b> — ' + esc(miss.join(" · ")) + ' 칸이 비어 있습니다. 이 상태로 인쇄하면 발주처에 맞지 않는 견적이 나갈 수 있습니다. 1~3단계를 채운 뒤 다시 열어 주세요.</p>');
+    }
+
     h.push('<table class="qs-meta">');
     h.push('<colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup>');
     h.push("<tr><th>견적번호</th><td>" + esc(quoteNo) + "</td><th>견적일자</th><td>" + todayText() + "</td></tr>");
-    h.push("<tr><th>수신</th><td><b>" + esc(client) + " 귀중</b></td><th>담당자</th><td>" + esc(manager) + "</td></tr>");
+    h.push("<tr><th>수신</th><td><b>" + esc(client) + " 귀중</b></td><th>발주처 담당</th><td>" + esc(manager) + "</td></tr>");
     h.push('<tr><th>공사명</th><td colspan="3">' + esc(site) + "</td></tr>");
     h.push("<tr><th>작업일정</th><td>" + esc(schedLabel()) + "</td><th>작업일수</th><td>" + days + "일</td></tr>");
     h.push("<tr><th>작업시간</th><td>" + esc(timeText) + "</td><th>도로구분</th><td>" + esc(road) + "</td></tr>");
@@ -6597,11 +6861,19 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     h.push('<p class="qs-sec">■ 품목별 산출내역 ' + ((b.mode && !surplus)
       ? "<span>(1일 단가 × 수량 × 작업일수 " + days + "일 · " + (b.mode === "net" ? "계상액 " + money(b.net) + "원(VAT 별도)" : "지급 총액 " + money(b.total) + "원(VAT 포함)") + " 기준)</span>"
       : "<span>(1일 단가 × 수량 × 작업일수 " + days + "일)</span>") + "</p>");
+    if (sananSplit) {
+      h.push('<p class="qs-sec" style="color:#b91c1c">⛔ 산안비 불가 → 통행안전관리대책(건진법 §60①4) 품목 <span>(산안비 견적서와 2장 분리 발행)</span></p>');
+    }
     h.push('<table class="qs-items">');
     h.push('<colgroup><col style="width:31%"><col style="width:13%"><col style="width:9%"><col style="width:9%"><col style="width:19%"><col style="width:19%"></colgroup>');
     h.push("<thead><tr><th>품목</th><th>규격</th><th>수량</th><th>일수</th><th>단가(원)</th><th>금액(원)</th></tr></thead>");
     h.push("<tbody>" + body + "</tbody>");
     h.push("</table>");
+    if (settleSum() > 0) {
+      h.push('<p class="qs-sec">✅ 안전시설물 실지출 반영 <span>(라바콘 ' + money(SETTLE.cone) + '원 · 안전표지판 ' + money(SETTLE.sign) + '원 · 교통관리지침 §53 실제 지출 근거)</span></p>');
+    } else {
+      h.push('<p class="qs-sec">ℹ️ 안전시설물(라바콘·표지판)은 <b>포함(무상)</b>입니다. <span>실지출로 정산하려면 오른쪽 금액 칸에 금액을 적으세요.</span></p>');
+    }
 
     h.push('<table class="qs-total">');
     h.push('<colgroup><col style="width:66%"><col style="width:34%"></colgroup>');
@@ -6632,6 +6904,12 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (negoNames.length) {
       h.push("  <p>※ 별도 협의 항목(금액 미포함): " + esc(negoNames.join(", ")) + "</p>");
     }
+    if (settleSum() > 0) {
+      h.push("  <p>※ 안전시설물(라바콘·안전표지판)은 실지출 정산으로 반영했습니다 — 입고·사용내역·세금계산서 등 실제 지출을 증빙하세요(교통관리지침 §53).</p>");
+    }
+    if (miss.length) {
+      h.push('  <p style="color:#b91c1c;font-weight:800">※ 위 ' + esc(miss.join(" · ")) + ' 칸이 비어 있어 기본값으로 산출된 견적입니다 — 인쇄 전에 1~3단계에서 채워 주세요.</p>');
+    }
     h.push('  <p class="key">· 본 견적번호로 카카오톡 채널 접수 시 주 · 야간 및 당일 긴급 대체 차량 우선 배차를 지원합니다.</p>');
     h.push("  <p>· 본 문서는 자동 산출된 예상 견적서이며, 최종 계약 금액 및 배차는 현장 여건 · 구간 길이 · 야간 연장 여부에 따라 상담 후 확정됩니다(세금계산서 아님).</p>");
     h.push("  <p>· 견적 유효기간: 견적일로부터 14일.</p>");
@@ -6639,6 +6917,15 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     h.push("  <p>· 제외 및 별도 협의: 안전펜스 · 특수표지판 설치, 지정 시간 초과 대기 및 우천 · 돌발 연장 작업.</p>");
     h.push("  <p>※ 최종 정산 인정 여부는 발주처 및 감리단 · 관할 노동지청 기준으로 확인하시기 바랍니다.</p>");
     h.push("</div>");
+
+    /* 🏢 공급자(계약 상대) 정보 — 발주처 결재는 사업자정보가 없으면 결재선에서 멈춘다.
+       계좌번호는 웹 즉시 출력본에 넣지 않는다(스크래핑·사칭 위험) — 정식 세금계산서·원본에만 기재. */
+    h.push('<div class="qs-supplier">');
+    h.push('  <b>공급자 (계약 상대)</b>');
+    h.push('  <span class="qs-biz">일등도로안전 · 대표 방철원 · 사업자등록번호 612-26-15475</span>');
+    h.push('  <span>소재지 : 전북 익산시 선화1로 76 · 담당 : 방철원 010-4189-0001</span>');
+    h.push('  <span>입금계좌 : 정식 세금계산서 · 원본 발송 시 기재 (웹 즉시 출력본에는 표기하지 않음)</span>');
+    h.push('</div>');
 
     h.push('<div class="qs-foot">');
     h.push("  <span><b>전국 도로차단 서비스</b> · 010-4189-0001 · https://pf.kakao.com/_VYTeX</span>");
@@ -6665,7 +6952,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     if (scrollBox) { scrollBox.scrollTop = 0; }
-    if (!calcRows().rows.length && !budget().mode) {
+    var missOpen = draftMissing();
+    if (missOpen.length) {
+      toast("기본값 미리보기입니다 — " + missOpen.join(" · ") + "를 채운 뒤 다시 열어야 결재용 견적서가 됩니다.");
+    } else if (!calcRows().rows.length && !budget().mode) {
       toast("장비를 아직 고르지 않아 기본 견적서로 열었습니다. 「🧮 직접 견적 계산기 열기」에서 수량을 고르면 금액이 자동으로 채워집니다.");
     }
     var desktop = window.matchMedia && window.matchMedia("(min-width: 900px)").matches;
@@ -6710,6 +7000,28 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if ((e.key === "Escape" || e.key === "Esc") && isOpen()) { closeModal(); }
   });
 
+  /* 🧾 라바콘·안전표지판 실지출 금액 — 적으면 품목 단가/합계에 반영, 비우면 포함(무상) */
+  if (sheetEl) {
+    sheetEl.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute || !t.classList || !t.classList.contains("qs-amt")) { return; }
+      var k = t.getAttribute("data-inc");
+      if (k !== "cone" && k !== "sign") { return; }
+      var n = parseInt(digitsOf(t.value), 10) || 0;
+      SETTLE[k] = Math.max(0, Math.min(99000000, n));
+      render();
+      toast(SETTLE[k] > 0
+        ? "안전시설물 실지출 " + money(SETTLE[k]) + "원을 견적 단가 · 합계에 반영했습니다."
+        : "금액을 비웠습니다 — 포함(무상)으로 표시합니다.");
+    });
+    sheetEl.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && ev.target && ev.target.classList && ev.target.classList.contains("qs-amt")) {
+        ev.preventDefault();
+        ev.target.blur();
+      }
+    });
+  }
+
   /* 계산기 · 서류 도우미 입력이 바뀌면 요약과 열린 견적서를 갱신 */
   function syncAll() {
     refreshSummary();
@@ -6721,7 +7033,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       setTimeout(syncAll, 0);
     }
   }, true);
-  ["qcDays", "qcSanbi", "dhTime", "dhPlace", "dhTypeText", "sDate", "siteAddr", "dhClient", "dhWork", "dhManager", "dhManagerTel"].forEach(function (id) {
+  ["qcDays", "qcSanbi", "dhTime", "dhPlace", "dhTypeText", "sDate", "siteAddr", "dhClient", "dhWork", "dhManager", "dhManagerTel", "dhSiteMgr", "dhSiteTel", "dhEndDate"].forEach(function (id) {
     var el = $(id);
     if (!el) { return; }
     el.addEventListener("input", syncAll);
@@ -6743,6 +7055,8 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   }
 
   refreshSummary();
+  /* 주·야간이 바뀌면 열린 견적서와 4단계 요약을 바로 다시 그린다 (2026-12-05 단일화) */
+  if (window.__PMODE) { window.__PMODE.subscribe(function () { refreshSummary(); if (isOpen()) { render(); } }); }
   /* ✅ 계산기 '확인' 버튼에서도 4단계 견적 요약을 바로 다시 계산할 수 있게 공유 */
   window.__DH_SUMMARY = syncAll;
 })();
@@ -6870,7 +7184,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     urban: { label: "도심·시내도로", lanes: 2, cone: "10", adv: "0.20~0.50km", advNote: "제한속도 30~60km/h 구간별", speed: "30~60km/h" }
   };
   var TYPE_D = {
-    lane1: { name: "1차로 부분통제", close: 1 },
+    lane1: { name: "1차로 통제", close: 1 },
     lanes: { name: "2차로·다차로 통제", close: 2 },
     shoulder: { name: "갓길·노견 작업", close: 0, shoulder: true },
     tma: { name: "이동·단기 작업(TMA)", close: 1, short: true },
@@ -6961,6 +7275,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     var bits = [];
     if (laneState.full) {
       bits.push("전면통제·우회");
+    } else if (laneFullByCount()) {
+      /* 편도 1차선(또는 전체 차로를 다 막는 경우)은 부분통제가 아니라 실제 전면통제다 (P1-1).
+         현장은 전부 막았는데 서류에 '부분통제'로 나가면 사고 시 서류·현장이 어긋난다. */
+      bits.push(laneTotalNow() <= 1 ? "전면통제(교대통행/우회)" : "전면통제(전 차로)");
     } else {
       if (laneState.shoulder) { bits.push("갓길·노견 작업"); }
       if (laneState.lane) { bits.push(laneActive().join("·") + "차로 통제"); }
@@ -6969,8 +7287,13 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (!bits.length) { bits.push(laneActive().join("·") + "차로 통제"); }
     return bits.join(" · ");
   }
+  function laneFullByCount() {
+    if (laneState.full || !laneState.lane || laneState.shoulder) { return false; }
+    var total = laneTotalNow();
+    return total > 0 && (laneState.hi - laneState.lo + 1) >= total;
+  }
   function laneDetailNow() {
-    if (!laneState.lane || laneState.full) { return ""; }
+    if (!laneState.lane || laneState.full || laneFullByCount()) { return ""; }
     return "(전체 " + laneTotalNow() + "차로 중 " + (laneState.hi - laneState.lo + 1) + "차로)";
   }
   window.__DBP_LANES = {
@@ -6986,9 +7309,12 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     count: function () { return laneState.lane ? (laneState.hi - laneState.lo + 1) : 0; },
     total: laneTotalNow,
     roadLanes: function () { return laneTotalNow(); },
+    fullByCount: laneFullByCount,
+    picked: function () { return lanePicked; },
     setRoadLanes: function (n) {
       var minL = (curRoad() === "hw") ? 2 : 1;
       n = Math.max(minL, Math.min(5, parseInt(n, 10) || minL));
+      lanePicked = true;   /* 편도 차선 수를 직접 골랐다 = 차단 형태를 정했다 */
       laneState.roadLanes = n;
       if (laneState.hi > n) { laneState.hi = n; }
       if (laneState.lo > n) { laneState.lo = n; }
@@ -7021,6 +7347,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     },
     /* 갓길 · 전면통제 · 교량 작업 — 누를 때마다 켜고 끄는 스위치 */
     setMode: function (m) {
+      lanePicked = true;   /* 전면통제·갓길·교량을 직접 골랐다 = 차단 형태를 정했다 */
       if (m === "shoulder") {
         laneState.shoulder = !laneState.shoulder;
         if (laneState.shoulder) {
@@ -9020,7 +9347,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     urban: { lanes: 2, adv: "0.20~0.50km (제한속도별)", cone: "10m 이내", speed: "30~60km/h" }
   };
   var TYPE_NAME = {
-    lane1: "1차로 부분통제", lanes: "2차로·다차로 통제", shoulder: "갓길·노견 작업",
+    lane1: "1차로 통제", lanes: "2차로·다차로 통제", shoulder: "갓길·노견 작업",
     tma: "이동·단기 작업(TMA)", bridge: "교량·터널 보수", full: "전면통제·우회",
     night: "야간 집중 작업", custom: "직접 입력"
   };
@@ -9266,6 +9593,19 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (changed) { dbpRender(); }
   }
 
+  /* 편도 1차선 전체(또는 전 차로)를 막으면 — 실제로는 전면통제다. 토스트로 바로 알려 준다. */
+  function announceFull() {
+    var L = laneApi();
+    if (!L || !L.fullByCount || !L.fullByCount()) { return; }
+    var el = document.getElementById("toast");
+    if (!el) { return; }
+    el.textContent = "편도 " + L.total() + "차로 전체를 막는 배치입니다 — 서류 · 신고서에 「전면통제(교대통행/우회)」로 표기합니다.";
+    el.classList.add("is-show");
+    clearTimeout(announceFull._t);
+    announceFull._t = setTimeout(function () { el.classList.remove("is-show"); }, 3400);
+  }
+  window.__DBP_PICKED = function () { var L = laneApi(); return !!(L && L.picked && L.picked()); };
+
   var signAddBtn = document.getElementById("dbcSignAdd");
   var signMInput = document.getElementById("dbcSignM");
   if (signAddBtn) {
@@ -9313,6 +9653,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
         S2.setRoadLanes(parseInt(rlBtn.getAttribute("data-roadlanes"), 10) || 2);
         setDhTypeFromLanes();
         syncBar(); dbpRender(); syncPolice();
+        announceFull();
         return;
       }
       var lBtn = (S2 && ev.target.closest) ? ev.target.closest("[data-lane]") : null;
@@ -9321,6 +9662,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
         S2.toggle(parseInt(lBtn.getAttribute("data-lane"), 10) || 1);
         setDhTypeFromLanes();
         syncBar(); dbpRender(); syncPolice();
+        announceFull();
         return;
       }
       var mBtn = (S2 && ev.target.closest) ? ev.target.closest("[data-mode]") : null;
@@ -9433,26 +9775,67 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   var LBL_CLOSED = "📄 경찰서 도로공사신고서 (별지 제22호) 보기 ▾";
   var LBL_OPEN = "▴ 신고서 접기";
 
+  /* 🚓 경찰서 자동 판별 — 현장 위치(주소)의 시·군 이름으로 관할 경찰서를 찾는다.
+     기본값 「익산경찰서」 고정은 타 지역 현장에서 그대로 인쇄·제출되는 사고 위험이 있었다(P1-4). */
+  var STATION_MAP = [
+    ["익산", "익산경찰서"], ["전주", "전주덕진경찰서"], ["완산", "전주완산경찰서"], ["덕진", "전주덕진경찰서"],
+    ["군산", "군산경찰서"], ["정읍", "정읍경찰서"], ["남원", "남원경찰서"], ["김제", "김제경찰서"],
+    ["부안", "부안경찰서"], ["고창", "고창경찰서"], ["순창", "순창경찰서"], ["임실", "임실경찰서"],
+    ["진안", "진안경찰서"], ["무주", "무주경찰서"], ["장수", "장수경찰서"], ["완주", "완주경찰서"],
+    ["여수", "여수경찰서"], ["순천", "순천경찰서"], ["목포", "목포경찰서"], ["광양", "광양경찰서"],
+    ["나주", "나주경찰서"], ["담양", "담양경찰서"], ["곡성", "곡성경찰서"], ["구례", "구례경찰서"],
+    ["고흥", "고흥경찰서"], ["보성", "보성경찰서"], ["화순", "화순경찰서"], ["장흥", "장흥경찰서"],
+    ["강진", "강진경찰서"], ["해남", "해남경찰서"], ["영암", "영암경찰서"], ["무안", "무안경찰서"],
+    ["함평", "함평경찰서"], ["영광", "영광경찰서"], ["장성", "장성경찰서"], ["완도", "완도경찰서"],
+    ["진도", "진도경찰서"], ["신안", "신안경찰서"],
+    ["천안", "천안서북경찰서"], ["아산", "아산경찰서"], ["공주", "공주경찰서"], ["보령", "보령경찰서"],
+    ["서산", "서산경찰서"], ["논산", "논산경찰서"], ["당진", "당진경찰서"], ["수원", "수원중부경찰서"],
+    ["성남", "성남중원경찰서"], ["고양", "고양일산동부경찰서"], ["용인", "용인동부경찰서"], ["인천", "인천중부경찰서"],
+    ["대전", "대전중부경찰서"], ["청주", "청주흥덕경찰서"], ["충주", "충주경찰서"], ["제천", "제천경찰서"],
+    ["춘천", "춘천경찰서"], ["원주", "원주경찰서"], ["강릉", "강릉경찰서"], ["대구", "대구중부경찰서"],
+    ["포항", "포항남부경찰서"], ["경주", "경주경찰서"], ["구미", "구미경찰서"], ["안동", "안동경찰서"],
+    ["창원", "창원중부경찰서"], ["김해", "김해중부경찰서"], ["진주", "진주경찰서"], ["양산", "양산경찰서"],
+    ["울산", "울산중부경찰서"], ["부산", "부산진경찰서"], ["제주", "제주서부경찰서"], ["서귀포", "서귀포경찰서"]
+  ];
+  function stationOf(place) {
+    var p = String(place || "");
+    if (!p) { return ""; }
+    for (var i = 0; i < STATION_MAP.length; i++) {
+      if (p.indexOf(STATION_MAP[i][0]) >= 0) { return STATION_MAP[i][1]; }
+    }
+    return "";
+  }
+
   function autoVals() {
     var r = curRoad(), t = curType();
     var R = ROAD_BASE[r] || ROAD_BASE.hw;
     var place = inVal("dhPlace") || inVal("siteAddr");
-    var mgr = inVal("dhManager") || "방철원";
-    var mgrTel = inVal("dhManagerTel") || "010-4189-0001";
+    /* 발주처 담당자(1단계 3·4번) ↔ 시공사 · 현장책임자 담당자(1단계 7·8번)를 분리한다.
+       예전에는 발주처 담당자가 시공사·현장책임자 칸에 그대로 복사됐다(P0-3). */
+    var ordMgr = inVal("dhManager");
+    var ordTel = inVal("dhManagerTel");
+    var siteMgr = inVal("dhSiteMgr") || "방철원";
+    var siteTel = inVal("dhSiteTel") || "010-4189-0001";
     var nDays = dayCount();
     var start = inVal("sDate");
+    /* 1) 작업시간에서 날짜·시간을 먼저 읽는다 (sDate가 비어 있는 경우가 많다) */
+    var timeRaw = String(inVal("dhTime"));
+    if (!start) {
+      var dm0 = timeRaw.match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/);
+      if (dm0) { start = dm0[1] + "-" + pad2(Number(dm0[2])) + "-" + pad2(Number(dm0[3])); }
+    }
+    var t1 = "09:00", t2 = "17:00";
+    var m = timeRaw.match(/(\d{1,2})(?::|시)\s*(\d{0,2})\s*[~\-–∼]\s*(\d{1,2})(?::|시)\s*(\d{0,2})/);
+    if (m) { t1 = pad2(m[1]) + ":" + (m[2] || "00"); t2 = pad2(m[3]) + ":" + (m[4] || "00"); }
+    /* 2) 시작일이 정해진 '뒤에' 종료일을 계산한다 — 예전에는 순서가 반대라 종료일이 비었다(P0-3) */
     var end = "";
-    if (start) {
+    var endInput = inVal("dhEndDate");        /* 1단계에 직접 적은 종료일이 있으면 그것을 우선 */
+    if (endInput) {
+      end = endInput;
+    } else if (start) {
       var p = start.split("-");
       var d0 = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
       if (!isNaN(d0.getTime())) { d0.setDate(d0.getDate() + nDays - 1); end = isoOf(d0); }
-    }
-    var t1 = "09:00", t2 = "17:00";
-    var m = String(inVal("dhTime")).match(/(\d{1,2})\s*[:시]?\s*(\d{2})?\s*[~\-–∼]\s*(\d{1,2})\s*[:시]?\s*(\d{2})?/);
-    if (m) { t1 = pad2(m[1]) + ":" + (m[2] || "00"); t2 = pad2(m[3]) + ":" + (m[4] || "00"); }
-    if (!start) {
-      var dm = String(inVal("dhTime")).match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/);
-      if (dm) { start = dm[1] + "-" + pad2(Number(dm[2])) + "-" + pad2(Number(dm[3])); }
     }
     var crossOn = !!(window.__DBP_CROSS && window.__DBP_CROSS.on());
     var LN = laneApi();
@@ -9467,6 +9850,8 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       lanesClose = close0 === -1 ? lanesAll : close0;
     }
     if (crossOn) { lanesAll = 2; lanesClose = 1; }
+    /* 일부통제/전체통제 — 전체 차로를 다 막으면 「양방향 전체」, 나머지는 「일부」 */
+    var fullClose = (lanesAll > 0 && lanesClose >= lanesAll);
     var from = "", to = "";
     var mm = place.match(/^(.{1,24}?)\s*[~∼]\s*(.{1,18})$/);
     if (mm) { from = mm[1].trim(); to = mm[2].trim(); }
@@ -9483,7 +9868,8 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       if (S && S.active().length) { etc.push("전방 안내표지 " + S.active().length + "개(" + signChainText() + ") 설치"); }
     }
     if (crossOn) { etc.push("양방향 교대통행(교행) — 양단 대기선·통제 신호수 2명 배치·무선 교신"); }
-    if (isNight()) { etc.push("야간 벌룬·경광등 점등"); }
+    var nightNow = window.__PMODE ? window.__PMODE.isNight() : isNight();
+    if (nightNow) { etc.push("야간 벌룬·경광등 점등"); }
     etc.push("안전펜스는 현장 여건에 따라 추가 설치");
     var vehN = qty("TMA1") + qty("TMA2") + qty("TMA3") + qty("PLCS");
     var sigN = qty("신호수") || 2;
@@ -9492,9 +9878,12 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       reporterBirth: "",
       reporterAddr: "전북 익산시 선화1로 76",
       reporterPhone: "010-4189-0001",
-      orderer: "", ordererMgr: "", ordererTel: "",
-      builder: "일등도로안전", builderMgr: mgr, builderTel: mgrTel,
-      chief: mgr, chiefTel: mgrTel,
+      /* 발주처 — 1단계 수신처 · 발주처 담당자와 연결(예전엔 의도적으로 공란이었다) */
+      orderer: inVal("dhClient"),
+      ordererMgr: ordMgr,
+      ordererTel: ordTel,
+      builder: "일등도로안전", builderMgr: siteMgr, builderTel: siteTel,
+      chief: siteMgr, chiefTel: siteTel,
       gubun: "pre",
       workName: inVal("dhWork") || (crossOn
         ? ((ROAD_LABEL[r] || "국도·지방도") + " 왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 도로차단·교통안전시설 설치공사" + (place ? " (" + place.slice(0, 30) + ")" : ""))
@@ -9503,22 +9892,24 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       purpose: "도로 포장·시설 보수 공사에 따른 차로 통제와 교통안전시설 설치로 공사구간 통행 안전 확보",
       startDate: start,
       endDate: end,
-      dayNight: isNight() ? "night" : "day",
+      dayNight: (window.__PMODE ? window.__PMODE.isNight() : isNight()) ? "night" : "day",
       tStart: t1,
       tEnd: t2,
       dayCount: String(nDays),
       place: place,
       fromName: from,
       toName: to,
-      extent: "part",
-      sdStart: false,
+      extent: fullClose ? "all" : "part",
+      /* 일부통제면 방향 체크가 필수 — 기점에서 시작하는 차단이 기본(수정 가능) */
+      sdStart: !fullClose,
       sdEnd: false,
       lanesAll: String(lanesAll),
       lanesClose: String(lanesClose),
       roadType: r === "hw" ? "highway" : "trunk",
       sign1: String(crossOn ? 6 : (signCount() || 2)), sign2: "2", cone: String(crossOn ? 21 : 40), board: String(vehN || 2), drum: "4", lamp: "2", signal: String(crossOn ? Math.max(2, sigN) : sigN),
+      lampSignal: "—",
       etc: etc.join(" · "),
-      station: "익산경찰서",
+      station: stationOf(place),
       signDate: isoOf(new Date())
     };
   }
@@ -9548,6 +9939,32 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
         if (el.value !== s) { el.value = s; }
       }
     });
+    paintMiss();
+  }
+
+  /* 인쇄 전에 비었거나 어긋나는 칸 — 반려 1순위를 인쇄 전에 잡아 준다 */
+  function missList() {
+    var miss = [];
+    if (!V.startDate) { miss.push("공사기간 시작일"); }
+    if (!V.endDate) { miss.push("공사기간 종료일"); }
+    if (!V.orderer) { miss.push("발주처 기관·회사"); }
+    if (!V.station) { miss.push("수신 경찰서"); }
+    if (String(V.extent) === "part" && !V.sdStart && !V.sdEnd) { miss.push("공사구간 방향(기점/종점)"); }
+    var mm2 = window.__PMODE ? window.__PMODE.mismatch() : null;
+    if (mm2) { miss.push("공사시간 주/야간(작업시간과 선택이 다름)"); }
+    if (String(V.dayNight) === "night" && V.tStart && V.tEnd) {
+      var np = window.__PMODE ? window.__PMODE.nightByTime(V.tStart + "~" + V.tEnd) : null;
+      if (np === false) { miss.push("공사시간(야간인데 주간 시간대)"); }
+    }
+    return miss;
+  }
+  function paintMiss() {
+    var el = document.getElementById("pfrMiss");
+    if (!el) { return; }
+    var miss = missList();
+    if (!miss.length) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.innerHTML = "⚠ 인쇄 전에 채울 칸 : <b>" + esc(miss.join(" · ")) + "</b> — 신고서 안에서 직접 고쳐도 됩니다.";
   }
 
   function syncPolice() {
@@ -9639,13 +10056,14 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       fcol("공사안내판 (개)", txt("sign1", "2")) + fcol("안내판 (개)", txt("sign2", "2")) +
       fcol("교통안전울타리·교통콘 (개)", txt("cone", "40")) + fcol("발광 사인보드 (개)", txt("board", "2")) +
       fcol("PE드럼 (개)", txt("drum", "4")) + fcol("경광등 (개)", txt("lamp", "2")) + fcol("신호수 (명)", txt("signal", "2")) +
+      fcol("지시표시등 (개)", txt("lampSignal", "—")) +
       '</div></td></tr>');
     h.push('<tr><th>기타 시설</th><td><div class="pfc-row">' + txt("etc", "예) 안전펜스(10m) 설치 · 작업보호자동차 배치") + '</div></td></tr>');
     h.push('<tr><td colspan="2" class="pfs-decl">「도로교통법」 제69조제1항 및 같은 법 시행규칙 제42조에 따라 위와 같이 신고합니다.' +
       '<div class="pfs-sign"><span>' + date("signDate") + '</span><span>신고인 ' + txt("reporterName", "성명", "flex:0 1 120px") +
       ' <b style="font-size:8.5px;font-weight:800">(서명 또는 인)</b></span><span style="color:#64748b">대리인 ____________ (서명 또는 인)</span></div></td></tr>');
     h.push('<tr><th>수신</th><td class="pfs-to"><div class="pfc-row" style="justify-content:center">' +
-      txt("station", "익산경찰서", "flex:0 1 104px;text-align:center") + '<span style="white-space:nowrap">장 귀하</span></div></td></tr>');
+      txt("station", "관할 경찰서 — 예) 익산경찰서", "flex:0 1 150px;text-align:center") + '<span style="white-space:nowrap">장 귀하</span></div></td></tr>');
     h.push('<tr><th>첨부서류</th><td class="pfs-attach">1. 공사구간의 교통관리 및 교통안전시설의 설치 계획(필요한 경우에만 첨부) 2. 공사 현장 위치도 및 세부 도면 <b>(2쪽 배치도)</b> 3. 도로점용 허가증 등 도로공사 시행의 근거가 되는 서류 4. 위임장 및 대리인의 신분증 사본(대리인이 신고하는 경우만 해당) · <b>수수료 없음</b></td></tr>');
     h.push('</table>');
     return h.join("");
@@ -9680,6 +10098,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       if (t.type === "checkbox") { V[k] = t.checked; }
       else { V[k] = t.value; }
       dirty[k] = true;
+      paintMiss();
     });
     pfSheet.addEventListener("change", function (ev) {
       var t = ev.target;
@@ -9689,6 +10108,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       if (t.type === "checkbox") { V[k] = t.checked; }
       else { V[k] = t.value; }
       dirty[k] = true;
+      paintMiss();
     });
   }
 
@@ -9761,7 +10181,50 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     done: function () { document.body.classList.remove("police-print-mode"); }
   };
 
+  /* 주·야간이 바뀌면 신고서 ☑야간도 함께 바뀌게 */
+  if (window.__PMODE) { window.__PMODE.subscribe(function () { syncPolice(); }); }
+
   syncBar();
+})();
+</script>
+<script>
+/* ===================== 📑 4단계 → proto-docs.html 정산 서류 5종 연결 (2026-12-05) =====================
+   사진대지·작업확인서·정산내역서·체크리스트·TBM은 proto-docs.html에 이미 구현돼 있는데
+   메인에서 가는 링크가 없었다(P0-5). 1단계 현장 정보를 쿼리로 넘겨 바로 열어 준다. */(function () {
+  "use strict";
+  function v(id) { var el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; }
+  var LINKS = { dhProtoWork: "work", dhProtoPhoto: "photo", dhProtoSheet: "sheet", dhProtoChk: "chk", dhProtoTbm: "tbm" };
+  function build(tab) {
+    var q = ["tab=" + tab];
+    var site = v("dhWork") || v("dhPlace") || v("siteAddr");
+    if (site) { q.push("site=" + encodeURIComponent(site)); }
+    var client = v("dhClient");
+    if (client) { q.push("client=" + encodeURIComponent(client)); }
+    var place = v("dhPlace") || v("siteAddr");
+    if (place) { q.push("route=" + encodeURIComponent(place)); }
+    var iso = v("sDate");
+    if (!iso) {
+      var m = v("dhTime").match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/);
+      if (m) { iso = m[1] + "-" + (Number(m[2]) < 10 ? "0" : "") + Number(m[2]) + "-" + (Number(m[3]) < 10 ? "0" : "") + Number(m[3]); }
+    }
+    if (iso) { q.push("date=" + encodeURIComponent(iso)); }
+    var days = parseInt(v("qcDays"), 10);
+    if (days > 0) { q.push("days=" + days); }
+    q.push("night=" + ((window.__PMODE && window.__PMODE.isNight()) ? "1" : "0"));
+    var lanes = window.__DBP_LANES;
+    if (lanes && lanes.title) { q.push("lanes=" + encodeURIComponent(lanes.title() + (lanes.detail ? " " + lanes.detail() : ""))); }
+    return "proto-docs.html?" + q.join("&");
+  }
+  Object.keys(LINKS).forEach(function (id) {
+    var a = document.getElementById(id);
+    if (!a) { return; }
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var url = build(LINKS[id]);
+      var w = window.open(url, "_blank");
+      if (!w) { location.href = url; }
+    });
+  });
 })();
 </script>
 
@@ -10336,6 +10799,18 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (id === "dbp") {
       if (window.__DBP_OPEN) { window.__DBP_OPEN(); }
       else { var t0 = document.getElementById("dbpToggle"); if (t0) { t0.click(); } }
+      return;
+    }
+    if (id === "police") {
+      /* 경찰서 신고서는 배치도 창 안에 있다 — 창을 열고 신고서까지 펼쳐 준다 */
+      if (window.__DBP_OPEN) { window.__DBP_OPEN(); }
+      var pfB = document.getElementById("pfrBody");
+      var pfT = document.getElementById("pfrToggle");
+      if (pfB && pfB.hidden && pfT) { pfT.click(); }
+      window.setTimeout(function () {
+        var el = document.getElementById("policeForm") || document.getElementById("pfrSheet");
+        if (el && el.scrollIntoView) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); } }
+      }, 160);
       return;
     }
     if (id === "bimokSheet") {

@@ -2237,6 +2237,29 @@ applyState();
 renderPhotos();
 render();
 
+/* 메인 「공무팀 서류 도우미」 4단계에서 현장 정보를 넘겨받아 바로 채우기 (2026-12-05)
+   ?site=공사명 &date=YYYY-MM-DD &days=3 &night=0|1 &client=발주처 &route=구간 &lanes=1차로 통제 */
+(function(){
+  var qs = null;
+  try{ qs = new URLSearchParams(location.search); }catch(e){ return; }
+  if(!qs) return;
+  var touched = false;
+  function put(id, val){ if(!val) return; var el = document.getElementById(id); if(!el) return; el.value = val; touched = true; }
+  put('fSite', qs.get('site'));
+  put('fDate', qs.get('date'));
+  put('fClient', qs.get('client'));
+  put('fRoute', qs.get('route'));
+  put('fLanes', qs.get('lanes'));
+  var d = parseInt(qs.get('days') || '', 10);
+  if(d > 0){ var dp = document.getElementById('fDays'); if(dp){ dp.value = d; touched = true; } }
+  var n = qs.get('night');
+  if(n === '1' || n === '0'){
+    var nf = document.getElementById('fNight');
+    if(nf){ nf.value = n; initPrice(false, n === '1'); touched = true; }
+  }
+  if(touched){ calcAsan(); render(); }
+})();
+
 /* 헤더 높이 저장 */
 function syncHeaderHeight(){
   var h = $('.app-header');
