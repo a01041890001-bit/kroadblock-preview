@@ -239,6 +239,62 @@
   .mo-save:disabled{opacity:.6}
   .mo-save:active,.mo-cancel:active{transform:translateY(1px)}
 
+  /* ── 📋 영업 DB (2026-12-05 v6) ── */
+  .sl-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sl-chips::-webkit-scrollbar{display:none}
+  .sl-chip{flex:0 0 auto;height:31px;padding:0 11px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(15,23,42,.82);color:#a9b8cb;font-size:11.5px;font-weight:900;letter-spacing:-.02em;
+    display:inline-flex;align-items:center;gap:5px}
+  .sl-chip b{font-size:10.5px;color:#7f90a5;font-variant-numeric:tabular-nums}
+  .sl-chip.on{background:rgba(255,207,58,.16);border-color:rgba(255,207,58,.6);color:#ffe27a}
+  .sl-chip.on b{color:#ffe27a}
+  .sl-chip:active{transform:translateY(1px)}
+
+  .sl-list{display:grid;gap:9px}
+  .sl-card{background:linear-gradient(180deg,#111c31,#0e1728);border:1px solid var(--line);border-radius:15px;
+    padding:11px 13px;box-shadow:0 8px 20px rgba(0,0,0,.26);cursor:pointer}
+  .sl-card:active{transform:translateY(1px)}
+  .sl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sl-tier{font-size:10px;font-weight:900;border-radius:6px;padding:2px 6px;letter-spacing:-.02em;white-space:nowrap}
+  .sl-tier.t1{color:#ffd9d9;background:rgba(239,68,68,.24)}
+  .sl-tier.t2{color:#ffe7b0;background:rgba(245,158,11,.22)}
+  .sl-tier.t3{color:#c8f0d4;background:rgba(34,196,106,.2)}
+  .sl-tier.t4{color:#cfd8e3;background:rgba(148,163,184,.2)}
+  .sl-name{font-size:14.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;word-break:break-all}
+  .sl-sp{flex:1}
+  .sl-st{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .sl-st.s1{color:#b7f5c8;background:rgba(34,196,106,.2)}
+  .sl-st.s2{color:#bfdbfe;background:rgba(59,130,246,.2)}
+  .sl-st.s3{color:#ffc9c9;background:rgba(239,68,68,.18)}
+  .sl-st.s4{color:#cbd5e1;background:rgba(148,163,184,.18)}
+  .sl-meta{margin:5px 0 0;font-size:11.5px;font-weight:800;color:#8fa1b8}
+  .sl-work{margin:5px 0 0;font-size:12.6px;font-weight:700;color:#c3cfdd;line-height:1.42;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sl-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .sl-amt{font-size:13px;font-weight:900;color:#ffe27a;font-variant-numeric:tabular-nums}
+  .sl-date{font-size:11px;font-weight:800;color:#7f90a5;font-variant-numeric:tabular-nums}
+  .sl-bot{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(148,163,184,.18)}
+  .sl-tel{font-size:13px;font-weight:900;color:#bfdbfe;font-variant-numeric:tabular-nums;text-decoration:none}
+  .sl-fax{font-size:11.5px;font-weight:800;color:#93a5ba;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-fax.none{color:#64748b}
+  .sl-bot .callbtn.sm{margin-left:auto}
+  .sl-more{width:100%;height:44px;margin-top:10px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(148,163,184,.13);color:#dbe4ee;font-size:13px;font-weight:900}
+  .sl-more:active{transform:translateY(1px)}
+  .mo-field select{width:100%;border-radius:11px;border:1px solid var(--line);background:rgba(7,12,20,.9);
+    color:var(--txt);font-family:inherit;font-size:15px;font-weight:800;padding:11px 12px;outline:none;letter-spacing:-.02em}
+  .mo-field select:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,207,58,.14)}
+  .sl-opt{display:grid;gap:8px}
+  .sl-opt button{height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(15,23,42,.92);
+    color:#dbe4ee;font-size:14px;font-weight:900;letter-spacing:-.02em;text-align:left;padding:0 14px}
+  .sl-opt button.on{border-color:rgba(255,207,58,.7);background:rgba(255,207,58,.16);color:#ffe27a}
+  .sl-opt button:active{transform:translateY(1px)}
+
+  @media (max-width:430px){
+    .tab{font-size:11.5px;height:40px;gap:4px;padding:0 4px;letter-spacing:-.04em}
+    .tab b{font-size:10px;padding:1px 5px}
+  }
+
   [hidden]{display:none!important}
 </style>
 </head>
@@ -279,6 +335,7 @@
   <div class="tabs" role="tablist" aria-label="관리자 탭">
     <button class="tab on" id="tabDispatch" type="button" role="tab" aria-selected="true" aria-controls="paneDispatch">📋 배차 접수</button>
     <button class="tab" id="tabDb" type="button" role="tab" aria-selected="false" aria-controls="paneDb">👥 고객 DB <b id="tabDbCount">0</b></button>
+    <button class="tab" id="tabSales" type="button" role="tab" aria-selected="false" aria-controls="paneSales">📋 영업 DB <b id="tabSalesCount">0</b></button>
   </div>
 
   <div id="paneDispatch">
@@ -311,6 +368,21 @@
       <button class="db-backup" id="dbBackup" type="button">📥 DB 백업</button>
     </div>
     <div class="db-list" id="dbList"></div>
+  </div>
+
+  <div id="paneSales" hidden>
+    <div class="db-tools">
+      <input class="db-q" id="slQ" type="search" placeholder="업체명 · 지역 · 공사명 · 전화번호" autocomplete="off" enterkeyhint="search" aria-label="영업처 검색">
+      <button class="db-add" id="slAdd" type="button">+ 영업처</button>
+    </div>
+    <div class="sl-chips" id="slTierChips" role="tablist" aria-label="구분 필터"></div>
+    <div class="sl-chips" id="slStatChips" role="tablist" aria-label="팩스 발송 상태 필터"></div>
+    <div class="db-line">
+      <span id="slCount">—</span>
+      <button class="db-backup" id="slBackup" type="button">📥 CSV 백업</button>
+    </div>
+    <div class="sl-list" id="slList"></div>
+    <button class="sl-more" id="slMore" type="button" hidden>더 보기</button>
   </div>
 </section>
 
@@ -359,6 +431,81 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- + 영업처 등록 모달 -->
+<div class="mo-back" id="slModal" hidden>
+  <div class="mo-card" role="dialog" aria-modal="true" aria-labelledby="slmTitle">
+    <div class="mo-head">
+      <b id="slmTitle">+ 영업처 등록</b>
+      <span class="mo-sp"></span>
+      <button class="mo-x" id="slmX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="mo-body">
+      <label class="mo-field"><span>업체명 <i>*</i></span>
+        <input id="slmName" type="text" maxlength="60" placeholder="예) (주)대농종합건설" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="mo-field"><span>구분</span>
+        <select id="slmTier">
+          <option value="1순위">1순위 · 즉시 전화</option>
+          <option value="2순위">2순위 · 착공 임박</option>
+          <option value="3순위">3순위 · 팩스 선투입</option>
+          <option value="기존보유" selected>기존보유</option>
+        </select>
+      </label>
+      <label class="mo-field"><span>지역</span>
+        <input id="slmRegion" type="text" maxlength="30" placeholder="예) 충남 보령" autocomplete="off">
+      </label>
+      <label class="mo-field"><span>전화번호 <i>*</i></span>
+        <input id="slmPhone" type="tel" inputmode="tel" maxlength="20" placeholder="041-000-0000" autocomplete="off">
+      </label>
+      <label class="mo-field"><span>팩스번호</span>
+        <input id="slmFax" type="tel" inputmode="tel" maxlength="20" placeholder="041-000-0001" autocomplete="off">
+      </label>
+      <label class="mo-field"><span>대표공사명</span>
+        <textarea id="slmWork" rows="2" maxlength="200" placeholder="예) 국도36호선 봉생교 등 6개소 보수공사"></textarea>
+      </label>
+      <label class="mo-field"><span>발주처</span>
+        <input id="slmClient" type="text" maxlength="40" placeholder="예) 예산국토관리사무소" autocomplete="off">
+      </label>
+      <label class="mo-field"><span>계약금액 (원)</span>
+        <input id="slmAmount" type="tel" inputmode="numeric" maxlength="15" placeholder="예) 499500000" autocomplete="off">
+      </label>
+      <label class="mo-field"><span>계약·개찰일</span>
+        <input id="slmDate" type="text" maxlength="40" placeholder="예) 12/05 계약" autocomplete="off">
+      </label>
+      <label class="mo-field"><span>비고</span>
+        <textarea id="slmMemo" rows="2" maxlength="400" placeholder="예) 대표 홍길동 / 단기 공사"></textarea>
+      </label>
+      <p class="mo-hint">삭제 기능은 없습니다. 등록한 뒤에는 팩스 발송 상태만 바꿀 수 있어요.</p>
+      <p class="mo-err" id="slmErr" role="alert"></p>
+    </div>
+    <div class="mo-foot">
+      <button class="mo-cancel" id="slmCancel" type="button">닫기</button>
+      <button class="mo-save" id="slmSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📠 팩스 발송 상태 변경 모달 -->
+<div class="mo-back" id="slStatModal" hidden>
+  <div class="mo-card" role="dialog" aria-modal="true" aria-labelledby="slsTitle">
+    <div class="mo-head">
+      <b id="slsTitle">📠 팩스 발송 상태</b>
+      <span class="mo-sp"></span>
+      <button class="mo-x" id="slsX" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="mo-body">
+      <p class="mo-hint" id="slsWho" style="font-size:12.5px;color:#cbd5e1;font-weight:900"></p>
+      <div class="sl-opt" id="slsOpts"></div>
+      <p class="mo-hint">1차완료 = 엔팩스 완전전달 · 12/8예약 = 12월 8일 11:10 예약 · 미발송 = 발송 전·실패 · 번호미확인 = 팩스번호 없음</p>
+      <p class="mo-err" id="slsErr" role="alert"></p>
+    </div>
+    <div class="mo-foot">
+      <button class="mo-cancel" id="slsCancel" type="button">닫기</button>
+      <button class="mo-save" id="slsSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -370,6 +517,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var state = { pin: "", items: [], filter: "전체", hideClick: true, busy: false, timer: null, tab: "dispatch" };
   var dbState = { items: [], loaded: false, busy: false, pending: false, editRow: 0 };
+  var salesState = { items: [], loaded: false, busy: false, pending: false, q: "", tier: "전체", status: "전체", show: 40, editRow: 0, pick: "" };
 
   /* ───────── 전송 (JSONP: 정적 호스팅에서도 CORS 없이 동작) ───────── */
   var seq = 0;
@@ -436,11 +584,11 @@
     $("app").hidden = false;
     $("btnReload").hidden = false;
     $("btnLock").hidden = false;
-    if (state.tab === "db") { dbLoad(true); } else { load(true); }
+    refreshTab(true);
     clearInterval(state.timer);
     state.timer = setInterval(function () {
       if (document.hidden) { return; }
-      if (state.tab === "db") { dbLoad(false); } else { load(false); }
+      refreshTab(false);
     }, 60000);
   }
   function lock(msg) {
@@ -449,9 +597,13 @@
     clearInterval(state.timer); state.timer = null;
     try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
     dbState.items = []; dbState.loaded = false;
+    salesState.items = []; salesState.loaded = false; salesState.show = 40;
     $("list").innerHTML = "";
     $("dbList").innerHTML = "";
     $("dbCount").textContent = "—";
+    $("slList").innerHTML = "";
+    $("slCount").textContent = "—";
+    $("tabSalesCount").textContent = "0";
     showGate(msg || "");
     toast(msg || "잠갔습니다");
   }
@@ -461,6 +613,8 @@
     try { sessionStorage.removeItem(SS); } catch (e) {}
     clearInterval(state.timer); state.timer = null;
     try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
+    try { if (!$("slModal").hidden) { closeSlModal(); } } catch (e) {}
+    try { if (!$("slStatModal").hidden) { closeSlStat(); } } catch (e) {}
     showGate(msg || "");
   }
   function handleLocked(res) {
@@ -580,17 +734,28 @@
     });
   }
 
-  /* ───────── 👥 고객 DB (2026-12-04) ───────── */
+  /* ───────── 👥 고객 DB (2026-12-04) / 📋 영업 DB (2026-12-05) ───────── */
   function setTab(t) {
-    state.tab = (t === "db") ? "db" : "dispatch";
+    state.tab = (t === "db" || t === "sales") ? t : "dispatch";
+    var isD = state.tab === "dispatch";
     var isDb = state.tab === "db";
-    $("paneDispatch").hidden = isDb;
+    var isS = state.tab === "sales";
+    $("paneDispatch").hidden = !isD;
     $("paneDb").hidden = !isDb;
-    $("tabDispatch").classList.toggle("on", !isDb);
+    $("paneSales").hidden = !isS;
+    $("tabDispatch").classList.toggle("on", isD);
     $("tabDb").classList.toggle("on", isDb);
-    $("tabDispatch").setAttribute("aria-selected", isDb ? "false" : "true");
+    $("tabSales").classList.toggle("on", isS);
+    $("tabDispatch").setAttribute("aria-selected", isD ? "true" : "false");
     $("tabDb").setAttribute("aria-selected", isDb ? "true" : "false");
+    $("tabSales").setAttribute("aria-selected", isS ? "true" : "false");
     if (isDb) { dbLoad(true); }
+    if (isS) { salesLoad(true); }
+  }
+  function refreshTab(show) {
+    if (state.tab === "db") { dbLoad(show); return; }
+    if (state.tab === "sales") { salesLoad(show); return; }
+    load(show);
   }
 
   function dbLoad(showMsg) {
@@ -752,6 +917,259 @@
     });
   }
 
+  /* ───────── 📋 영업 DB (2026-12-05 v6) — 낙찰업체 마스터 ───────── */
+  var SL_STATES = ["1차완료", "12/8예약", "미발송", "번호미확인"];
+  var SL_TIERS = ["1순위", "2순위", "3순위", "기존보유"];
+  function comma3(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function wonFmt(v) {
+    var n = Number(v || 0);
+    if (!n) { return ""; }
+    var eok = Math.floor(n / 100000000);
+    var man = Math.round((n % 100000000) / 10000);
+    if (eok && man) { return comma3(eok) + "억 " + comma3(man) + "만"; }
+    if (eok) { return comma3(eok) + "억"; }
+    return comma3(man) + "만";
+  }
+  function stClass(s) { return s === "1차완료" ? "s1" : s === "12/8예약" ? "s2" : s === "미발송" ? "s3" : "s4"; }
+  function tierClass(t) { return t === "1순위" ? "t1" : t === "2순위" ? "t2" : t === "3순위" ? "t3" : "t4"; }
+  function tierRank(t) { var i = SL_TIERS.indexOf(t); return i < 0 ? 9 : i; }
+
+  function salesLoad(showMsg) {
+    if (!state.pin) { return; }
+    if (salesState.busy) { salesState.pending = true; return; }
+    salesState.busy = true;
+    if (showMsg || !salesState.loaded) { $("slCount").textContent = "불러오는 중…"; }
+    api({ action: "list_sales", pin: state.pin }, function (res) {
+      salesState.busy = false;
+      var again = salesState.pending; salesState.pending = false;
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+        $("slCount").textContent = salesState.items.length ? "저장된 목록 표시 중 · 연결 재시도" : "—";
+        if (showMsg) { toast("영업 DB를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); }
+        return;
+      }
+      salesState.items = res.items || [];
+      salesState.loaded = true;
+      salesRender();
+      if (again) { salesLoad(false); }
+    });
+  }
+
+  function slChips() {
+    var cS = { "전체": salesState.items.length };
+    var cT = { "전체": salesState.items.length };
+    for (var i = 0; i < salesState.items.length; i++) {
+      var s = salesState.items[i].status, t = salesState.items[i].tier;
+      cS[s] = (cS[s] || 0) + 1;
+      cT[t] = (cT[t] || 0) + 1;
+    }
+    var th = "";
+    var tkeys = ["전체"].concat(SL_TIERS);
+    for (var a = 0; a < tkeys.length; a++) {
+      var tk = tkeys[a];
+      th += '<button class="sl-chip' + (salesState.tier === tk ? " on" : "") + '" type="button" data-st="' + esc(tk) + '">'
+        + esc(tk) + "<b>" + (cT[tk] || 0) + "</b></button>";
+    }
+    $("slTierChips").innerHTML = th;
+    var sh = "";
+    var skeys = ["전체"].concat(SL_STATES);
+    for (var b = 0; b < skeys.length; b++) {
+      var sk = skeys[b];
+      sh += '<button class="sl-chip' + (salesState.status === sk ? " on" : "") + '" type="button" data-ss="' + esc(sk) + '">'
+        + (sk === "전체" ? "팩스 전체" : esc(sk)) + "<b>" + (cS[sk] || 0) + "</b></button>";
+    }
+    $("slStatChips").innerHTML = sh;
+  }
+
+  function salesRender() {
+    var q = String($("slQ").value || "").trim().toLowerCase();
+    var dq = digits(q);
+    salesState.q = q;
+    var rows = salesState.items.filter(function (it) {
+      if (salesState.tier !== "전체" && it.tier !== salesState.tier) { return false; }
+      if (salesState.status !== "전체" && it.status !== salesState.status) { return false; }
+      if (!q) { return true; }
+      var hay = (it.name + " " + it.region + " " + it.work + " " + it.client + " " + it.memo + " " + it.date).toLowerCase();
+      if (hay.indexOf(q) >= 0) { return true; }
+      return dq.length >= 2 && (digits(it.phone).indexOf(dq) >= 0 || digits(it.fax).indexOf(dq) >= 0);
+    });
+    rows.sort(function (a, b) { return (tierRank(a.tier) - tierRank(b.tier)) || (a.no - b.no); });
+    $("tabSalesCount").textContent = String(salesState.items.length);
+    $("slCount").innerHTML = "전체 <b>" + salesState.items.length + "</b>곳 · 표시 <b>" + rows.length + "</b>곳";
+    slChips();
+    var show = rows.slice(0, salesState.show);
+    if (!show.length) {
+      $("slList").innerHTML = '<div class="empty"><b>📋</b><p>'
+        + (salesState.items.length ? "조건에 맞는 영업처가 없습니다." : "영업 DB가 비어 있습니다.<br>‘+ 영업처’로 새 낙찰업체를 바로 넣을 수 있어요.")
+        + "</p></div>";
+      $("slMore").hidden = true;
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < show.length; i++) {
+      var it = show[i];
+      var tel = telOf(it.phone);
+      var amt = wonFmt(it.amount);
+      var meta = [it.region, it.client].filter(function (x) { return x && x !== "-"; }).join(" · ");
+      html += '<article class="sl-card" data-srow="' + it.row + '" role="button" tabindex="0" aria-label="' + esc(it.name) + ' 팩스 상태 변경">'
+        + '<div class="sl-top"><span class="sl-tier ' + tierClass(it.tier) + '">' + esc(it.tier) + "</span>"
+        + '<b class="sl-name">' + esc(it.name) + "</b>"
+        + '<span class="sl-sp"></span><span class="sl-st ' + stClass(it.status) + '">' + esc(it.status) + "</span></div>"
+        + (meta ? '<p class="sl-meta">' + esc(meta) + "</p>" : "")
+        + (it.work ? '<p class="sl-work">' + esc(it.work) + "</p>" : "")
+        + '<div class="sl-row">'
+        + (amt ? '<b class="sl-amt">' + esc(amt) + "</b>" : "")
+        + (it.date ? '<span class="sl-date">' + esc(it.date) + "</span>" : "")
+        + "</div>"
+        + '<div class="sl-bot">'
+        + (it.phone
+            ? '<a class="sl-tel" href="tel:' + esc(digits(it.phone)) + '">' + esc(tel) + "</a>"
+            : '<span class="sl-tel" style="color:#64748b">번호 미확인</span>')
+        + '<span class="sl-fax' + (it.fax ? "" : " none") + '">📠 ' + (it.fax ? esc(it.fax) : "팩스 없음") + "</span>"
+        + (it.phone
+            ? '<a class="callbtn sm" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
+              + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
+            : "")
+        + "</div></article>";
+    }
+    $("slList").innerHTML = html;
+    var left = rows.length - show.length;
+    $("slMore").hidden = left <= 0;
+    $("slMore").textContent = "더 보기 (남은 " + left + "곳)";
+  }
+
+  function openSlModal() {
+    $("slmName").value = ""; $("slmRegion").value = ""; $("slmPhone").value = "";
+    $("slmFax").value = ""; $("slmWork").value = ""; $("slmClient").value = "";
+    $("slmAmount").value = ""; $("slmDate").value = ""; $("slmMemo").value = "";
+    $("slmTier").value = "기존보유";
+    $("slmErr").textContent = "";
+    $("slmSave").disabled = false; $("slmSave").textContent = "저장";
+    $("slModal").hidden = false;
+    try { document.body.style.overflow = "hidden"; } catch (e) {}
+    setTimeout(function () { try { $("slmName").focus(); } catch (e) {} }, 90);
+  }
+  function closeSlModal() {
+    $("slModal").hidden = true;
+    try { document.body.style.overflow = ""; } catch (e) {}
+  }
+  function slSave() {
+    if (!state.pin) { return; }
+    var name = String($("slmName").value || "").trim();
+    var phone = String($("slmPhone").value || "").trim();
+    if (name.length < 1) { $("slmErr").textContent = "업체명을 입력해 주세요."; $("slmName").focus(); return; }
+    if (digits(phone).length < 7) { $("slmErr").textContent = "전화번호를 정확히 입력해 주세요."; $("slmPhone").focus(); return; }
+    $("slmSave").disabled = true; $("slmSave").textContent = "저장 중…";
+    api({
+      action: "add_sales", pin: state.pin, name: name, tier: $("slmTier").value,
+      region: $("slmRegion").value, phone: phone, fax: $("slmFax").value,
+      work: $("slmWork").value, client: $("slmClient").value,
+      amount: digits($("slmAmount").value), date: $("slmDate").value, memo: $("slmMemo").value
+    }, function (res) {
+      $("slmSave").disabled = false; $("slmSave").textContent = "저장";
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { closeSlModal(); handleLocked(res); return; }
+        if (res && res.error === "duplicate") {
+          $("slmErr").textContent = "이미 등록된 업체입니다" + (res.name ? " (" + res.name + ")" : "") + ". 목록에서 눌러 상태를 바꿔 주세요.";
+          return;
+        }
+        if (res && res.error === "bad_phone") { $("slmErr").textContent = "전화번호를 정확히 입력해 주세요."; return; }
+        if (res && res.error === "bad_name") { $("slmErr").textContent = "업체명을 입력해 주세요."; return; }
+        $("slmErr").textContent = "저장하지 못했어요. 잠시 후 다시 시도해 주세요.";
+        return;
+      }
+      closeSlModal();
+      toast("영업처를 등록했습니다");
+      salesLoad(false);
+    });
+  }
+
+  function openSlStat(row) {
+    var it = null;
+    for (var i = 0; i < salesState.items.length; i++) { if (salesState.items[i].row === row) { it = salesState.items[i]; } }
+    if (!it) { return; }
+    salesState.editRow = row;
+    salesState.pick = it.status;
+    $("slsWho").textContent = it.name + (it.fax ? "  ·  📠 " + it.fax : "  ·  팩스번호 없음");
+    $("slsErr").textContent = "";
+    $("slsSave").disabled = false; $("slsSave").textContent = "저장";
+    slStatOpts();
+    $("slStatModal").hidden = false;
+    try { document.body.style.overflow = "hidden"; } catch (e) {}
+  }
+  function slStatOpts() {
+    var html = "";
+    for (var i = 0; i < SL_STATES.length; i++) {
+      var s = SL_STATES[i];
+      html += '<button type="button" class="' + (salesState.pick === s ? "on" : "") + '" data-pick="' + esc(s) + '">' + esc(s) + "</button>";
+    }
+    $("slsOpts").innerHTML = html;
+  }
+  function closeSlStat() {
+    $("slStatModal").hidden = true;
+    try { document.body.style.overflow = ""; } catch (e) {}
+    salesState.editRow = 0;
+  }
+  function slStatSave() {
+    var row = salesState.editRow || 0;
+    var status = salesState.pick || "";
+    if (!row || !status || !state.pin) { return; }
+    $("slsSave").disabled = true; $("slsSave").textContent = "저장 중…";
+    api({ action: "update_sales", pin: state.pin, row: row, status: status }, function (res) {
+      $("slsSave").disabled = false; $("slsSave").textContent = "저장";
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { closeSlStat(); handleLocked(res); return; }
+        $("slsErr").textContent = "저장하지 못했어요. 다시 시도해 주세요.";
+        return;
+      }
+      for (var i = 0; i < salesState.items.length; i++) {
+        if (salesState.items[i].row === row) { salesState.items[i].status = status; }
+      }
+      closeSlStat();
+      salesRender();
+      toast("팩스 상태를 " + status + "로 저장했습니다");
+    });
+  }
+
+  function slCsv() {
+    if (!state.pin) { return; }
+    $("slBackup").disabled = true;
+    api({ action: "list_sales", pin: state.pin }, function (res) {
+      $("slBackup").disabled = false;
+      if (!res || !res.ok) {
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        toast("백업 파일을 만들지 못했어요.", true);
+        return;
+      }
+      var items = res.items || [];
+      var rows = [["연번", "구분", "업체명", "지역", "전화번호", "팩스번호", "대표공사명", "발주처", "계약금액", "계약·개찰일", "팩스발송상태", "비고", "최종수정"]];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        rows.push([it.no, it.tier, it.name, it.region, it.phone, it.fax, it.work, it.client,
+          it.amount || "", it.date, it.status, it.memo, it.editedFull || it.edited || ""]);
+      }
+      var csv = rows.map(function (r) {
+        return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\r\n");
+      var d = new Date();
+      var stamp = d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2)
+        + "_" + ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2);
+      try {
+        var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "영업DB_백업_" + stamp + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { try { URL.revokeObjectURL(a.href); if (a.parentNode) { a.parentNode.removeChild(a); } } catch (e) {} }, 1500);
+        toast("영업 DB 백업을 내려받았습니다 (" + items.length + "곳)");
+      } catch (e) {
+        toast("이 브라우저에서는 파일 저장이 막혀 있어요.", true);
+      }
+    });
+  }
+
   /* ───────── 이중 보안 2: 30분 무활동 자동 잠금 ───────── */
   var IDLE_MS = 30 * 60 * 1000;
   var lastAct = Date.now();
@@ -766,6 +1184,49 @@
   /* ───────── 고객 DB 이벤트 ───────── */
   $("tabDispatch").addEventListener("click", function () { setTab("dispatch"); });
   $("tabDb").addEventListener("click", function () { setTab("db"); });
+  $("tabSales").addEventListener("click", function () { setTab("sales"); });
+  $("slQ").addEventListener("input", function () { salesState.show = 40; salesRender(); });
+  $("slAdd").addEventListener("click", openSlModal);
+  $("slBackup").addEventListener("click", slCsv);
+  $("slMore").addEventListener("click", function () { salesState.show += 40; salesRender(); });
+  $("slTierChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-st]"); if (!b) { return; }
+    salesState.tier = b.getAttribute("data-st"); salesState.show = 40; salesRender();
+  });
+  $("slStatChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ss]"); if (!b) { return; }
+    salesState.status = b.getAttribute("data-ss"); salesState.show = 40; salesRender();
+  });
+  $("slList").addEventListener("click", function (e) {
+    if (e.target.closest("a")) { return; }
+    var card = e.target.closest("[data-srow]");
+    if (!card) { return; }
+    openSlStat(Number(card.getAttribute("data-srow")));
+  });
+  $("slList").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") { return; }
+    var card = e.target.closest("[data-srow]");
+    if (!card) { return; }
+    e.preventDefault();
+    openSlStat(Number(card.getAttribute("data-srow")));
+  });
+  $("slmX").addEventListener("click", closeSlModal);
+  $("slmCancel").addEventListener("click", closeSlModal);
+  $("slmSave").addEventListener("click", slSave);
+  $("slModal").addEventListener("click", function (e) { if (e.target === this) { closeSlModal(); } });
+  $("slsX").addEventListener("click", closeSlStat);
+  $("slsCancel").addEventListener("click", closeSlStat);
+  $("slsSave").addEventListener("click", slStatSave);
+  $("slStatModal").addEventListener("click", function (e) { if (e.target === this) { closeSlStat(); } });
+  $("slsOpts").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick]"); if (!b) { return; }
+    salesState.pick = b.getAttribute("data-pick"); slStatOpts();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") { return; }
+    if (!$("slModal").hidden) { e.preventDefault(); closeSlModal(); }
+    else if (!$("slStatModal").hidden) { e.preventDefault(); closeSlStat(); }
+  });
   $("dbAdd").addEventListener("click", function () { openDbModal(0); });
   $("dbQ").addEventListener("input", dbRender);
   $("dbBackup").addEventListener("click", dbCsv);
@@ -824,8 +1285,7 @@
   }
   $("btnLock").addEventListener("click", function () { lock(); });
   $("btnReload").addEventListener("click", function () {
-    if (state.tab === "db") { dbLoad(true); toast("새로고침"); return; }
-    load(true); toast("새로고침");
+    refreshTab(true); toast("새로고침");
   });
   $("tglClick").addEventListener("click", function () {
     state.hideClick = !state.hideClick;
@@ -850,7 +1310,7 @@
     if (document.hidden) { return; }
     if (!state.pin) { return; }
     if (Date.now() - lastAct > IDLE_MS) { lock("30분 동안 사용이 없어 자동으로 잠겼습니다."); return; }
-    if (state.tab === "db") { dbLoad(false); } else { load(false); }
+    refreshTab(false);
   });
 
   /* ───────── 시작 ───────── */
