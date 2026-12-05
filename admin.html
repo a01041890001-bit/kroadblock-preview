@@ -1011,7 +1011,10 @@
       var it = show[i];
       var tel = telOf(it.phone);
       var amt = wonFmt(it.amount);
-      var meta = [it.region, it.client].filter(function (x) { return x && x !== "-"; }).join(" · ");
+      var regKey = String(it.region || "").replace(/\s/g, "");
+      var cliKey = String(it.client || "").replace(/\s/g, "");
+      var cliShow = (cliKey && cliKey !== regKey && cliKey.indexOf(regKey) !== 0) ? it.client : "";
+      var meta = [it.region, cliShow].filter(function (x) { return x && x !== "-"; }).join(" · ");
       html += '<article class="sl-card" data-srow="' + it.row + '" role="button" tabindex="0" aria-label="' + esc(it.name) + ' 팩스 상태 변경">'
         + '<div class="sl-top"><span class="sl-tier ' + tierClass(it.tier) + '">' + esc(it.tier) + "</span>"
         + '<b class="sl-name">' + esc(it.name) + "</b>"
@@ -1128,7 +1131,7 @@
       }
       closeSlStat();
       salesRender();
-      toast("팩스 상태를 " + status + "로 저장했습니다");
+      toast("팩스 상태 저장 완료 · " + status);
     });
   }
 
