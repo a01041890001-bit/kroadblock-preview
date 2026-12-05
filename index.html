@@ -9915,7 +9915,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     return false;
   }
   function srcClass() {
-    var ref = "", host = "", s = "", us = "";
+    var ref = "", host = "", s = "", us = "", ua = "";
     try {
       ref = document.referrer || "";
       host = refHost();
@@ -9930,9 +9930,20 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (s.indexOf("kakao") > -1) { return "kakao"; }
     if (s.indexOf("google") > -1) { return "google"; }
     if (s.indexOf("daum") > -1) { return "daum"; }
-    /* 3) 그 밖의 외부 링크 — 자사 도메인이 아닌 referrer 가 있으면 기타 */
+    /* 3) 인앱 브라우저 — referrer 없이(또는 판별 안 되는 referrer 로) 링크를 열어도 앱 이름으로 집계 (2026-12-05)
+       · 카카오톡 : "... KAKAOTALK 10.4.3"
+       · 네이버 앱 : "... NAVER(inapp; search; 1200; ...)" · "NAVER;" · 안드로이드 웹뷰 "NAVER"
+       · 인스타그램 : "... Instagram 320.0.0 ..."
+       위 1)·2)에서 utm_source·referrer 로 이미 판별된 경우가 우선이므로 그 순서는 그대로다. */
+    try { ua = navigator.userAgent || ""; } catch (e) {}
+    if (ua) {
+      if (/KAKAOTALK/i.test(ua)) { return "kakao"; }
+      if (/Instagram/i.test(ua)) { return "insta"; }
+      if (/NAVER/i.test(ua)) { return "naver"; }   /* NAVER(inapp; ... · NAVER; 모두 포함 */
+    }
+    /* 4) 그 밖의 외부 링크 — 자사 도메인이 아닌 referrer 가 있으면 기타 */
     if (ref && !isSelfHost(host)) { return "other"; }
-    /* 4) 직접 접속 (referrer 없음·자사 내 이동) */
+    /* 5) 직접 접속 (referrer 없음·자사 내 이동) */
     return "direct";
   }
   function extVisit() {
