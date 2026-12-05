@@ -3627,8 +3627,9 @@ html:where([data-theme="light"]){background:#fff}
 :where(html[data-theme="light"]) .kb-search-drop{background:#fff;border:1px solid var(--hair);box-shadow:0 18px 36px -12px rgba(15,23,42,.25)}
 :where(html[data-theme="light"]) .kb-admin{color:#64748b}
 :where(html[data-theme="light"]) .kb-hazard,:where(html[data-theme="light"]) #hs .hazard{background:repeating-linear-gradient(135deg,#f59e0b 0 9px,#0f172a 9px 18px);opacity:.9}
-:where(html[data-theme="light"]) .hs-photo{opacity:.06;filter:grayscale(.4) brightness(1.02) saturate(.6) contrast(.95)}
-:where(html[data-theme="light"]) .hs-photo::after{background:linear-gradient(180deg, rgba(255,255,255,.72) 0%, rgba(255,255,255,.88) 40%, rgba(255,255,255,.97) 72%, rgba(255,255,255,1) 100%)}
+:where(html[data-theme="light"]) .hs-photo{z-index:0;opacity:.17;filter:grayscale(1) contrast(1.10) brightness(1.02);background-size:auto 730px;background-position:center 100%}
+:where(html[data-theme="light"]) .hs-photo::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.02) 44%,rgba(255,255,255,.56) 78%,rgba(255,255,255,.96) 100%)}
+:where(html[data-theme="light"]) #hs .wrap{position:relative;z-index:1}
 :where(html[data-theme="light"]) #hs{color:var(--ink);background-image:none;background-color:transparent}
 :where(html[data-theme="light"]) #hs .hs-id p{text-shadow:none}
 :where(html[data-theme="light"]) #hs .id-main{color:#334155}
