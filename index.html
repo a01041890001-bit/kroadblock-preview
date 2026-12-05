@@ -3204,22 +3204,133 @@ input,textarea,select,option,label,[contenteditable="true"]{
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "전국 도로차단 서비스",
-  "url": "https://chadan.co.kr/",
-  "description": "싸인카 대여·임대 비용 상담부터 도로차단 차량(TMA·PLCS)·신호수 배차까지 24시간 전국에서 진행하는 도로차단 업체입니다. 도로공사 신고서(도로교통법 시행규칙 별지 제22호서식)·표준 차단 배치도·품목별 견적서를 무료로 만들어 드립니다.",
-  "serviceType": ["도로차단", "교통안전시설 설치", "싸인카(TMA 충격흡수차량)·PLCS·신호수 배차"],
-  "areaServed": { "@type": "Country", "name": "대한민국" },
-  "provider": {
-    "@type": "Organization",
-    "name": "전국 도로차단 서비스",
-    "url": "https://chadan.co.kr/",
-    "telephone": "+82-10-4189-0001"
-  },
-  "availableChannel": {
-    "@type": "ServiceChannel",
-    "servicePhone": { "@type": "ContactPoint", "telephone": "+82-10-4189-0001", "contactType": "24시간 배차 상담" }
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://chadan.co.kr/#organization",
+      "name": "일등도로안전",
+      "alternateName": ["전국 도로차단 서비스", "차단불러"],
+      "url": "https://chadan.co.kr/",
+      "logo": "https://chadan.co.kr/brand-icon-72.png",
+      "image": "https://chadan.co.kr/og-main.jpg",
+      "description": "도로차단·도로통제·교통안전시설물 설치와 TMA(싸인카)·PLCS 차량 운영 업체. 전국 도로차단 서비스를 운영합니다.",
+      "telephone": "+82-10-4189-0001",
+      "taxID": "612-26-15475",
+      "foundingDate": "2023-09-18",
+      "founder": { "@type": "Person", "name": "방철원" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "선화1로 76",
+        "addressLocality": "익산시",
+        "addressRegion": "전북특별자치도",
+        "addressCountry": "KR"
+      },
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "sameAs": [
+        "https://blog.naver.com/kroadblock",
+        "https://pf.kakao.com/_VYTeX",
+        "https://www.instagram.com/kroadblock_official/"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-10-4189-0001",
+          "contactType": "24시간 배차 상담",
+          "areaServed": "KR",
+          "availableLanguage": "ko"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://chadan.co.kr/#service",
+      "name": "전국 도로차단 서비스",
+      "url": "https://chadan.co.kr/",
+      "description": "싸인카 대여·임대 비용 상담부터 도로차단 차량(TMA·PLCS)·신호수 배차까지 24시간 전국에서 진행하는 도로차단 업체입니다. 도로공사 신고서(도로교통법 시행규칙 별지 제22호서식)·표준 차단 배치도·품목별 견적서를 무료로 만들어 드립니다.",
+      "serviceType": ["도로차단", "교통안전시설 설치", "싸인카(TMA 충격흡수차량)·PLCS·신호수 배차"],
+      "areaServed": [
+        { "@type": "Country", "name": "대한민국" },
+        { "@type": "AdministrativeArea", "name": "서울·경기" },
+        { "@type": "AdministrativeArea", "name": "전북" },
+        { "@type": "AdministrativeArea", "name": "광주·전남" },
+        { "@type": "AdministrativeArea", "name": "대전·세종·충남" },
+        { "@type": "AdministrativeArea", "name": "충북" },
+        { "@type": "AdministrativeArea", "name": "강원" },
+        { "@type": "AdministrativeArea", "name": "대구·경북" },
+        { "@type": "AdministrativeArea", "name": "부산·울산·경남" },
+        { "@type": "AdministrativeArea", "name": "제주" }
+      ],
+      "audience": { "@type": "BusinessAudience", "name": "도로공사·건설사 현장소장, 공무팀, 관급공사 발주처" },
+      "provider": { "@id": "https://chadan.co.kr/#organization" },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "servicePhone": { "@type": "ContactPoint", "telephone": "+82-10-4189-0001", "contactType": "24시간 배차 상담" }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://chadan.co.kr/#website",
+      "url": "https://chadan.co.kr/",
+      "name": "전국 도로차단 서비스",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://chadan.co.kr/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://chadan.co.kr/#faq",
+      "isPartOf": { "@id": "https://chadan.co.kr/#website" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "싸인카 대여·임대 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "싸인카(TMA)는 등급과 주·야간, 대수, 기간에 따라 다릅니다. 1대·1일 기준으로 TMA1(소형) 주간 50만 원·야간 60만 원, TMA2(중형) 주간 70만 원·야간 80만 원, TMA3(고속도로 대형) 주간 100만 원·야간 110만 원입니다(VAT 별도). 현장 주소와 연락처를 남기면 필요한 대수와 정확한 견적을 바로 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TMA(도로차단 차량)는 몇 대가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "도로 유형, 차로 수, 통제 구간 길이, 작업 시간대에 따라 다릅니다. 왕복 2차로 편측 통제는 TMA 1대와 신호수로 가능한 경우가 많고, 고속도로 장기 공사는 TMA 3대와 PLCS 1대 등 5대 1세트 기준으로 배치합니다. 장비 대수를 모르셔도 현장 주소와 연락처만 남기면 저희가 산정해 바로 전화드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경찰서 도로공사 신고서와 차단 배치도를 무료로 만들어 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 무료입니다. 도로교통법 시행규칙 별지 제22호서식 도로공사 신고서와 표준 차단 배치도(위성 위치도와 선형 2단)를 A4로 제작해 드립니다. 현장 위치와 도로 유형, 차로 수, 통제 형태만 알려 주시면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "산업안전보건관리비(산안비)로 정산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "산안비 정산 서류(비목 판정표 3분류, 정산내역서, 사진대지)를 무료로 만들어 드립니다. 다만 고용노동부 회시 기준으로 라바콘·PE드럼·공사안내판·공사장 밖 신호수는 산안비 사용이 불가하고, TMA·PLCS는 통행안전관리대책비 또는 공사비로 정산합니다. 어떤 비목에 넣어야 감리단 삭감을 피하는지 1장으로 정리해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신호수(도로안전통제원)도 배치해 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 신호수 1인 1일 20만 원(VAT 별도)이며, 안전모·반사조끼·신호봉을 착용하고 배치합니다. 공사간판까지 함께 보여야 사진대지로 인정되는 등 현장 기준에 맞춰 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "야간·주말·긴급 배차와 전국 배차가 가능한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "24시간 연중무휴로 전국 9개 권역에 대응합니다. 야간 배차 시 야간 벌룬 조명은 기본 1~2기를 무료로 지원합니다(협의). 당일·긴급 배차는 카카오톡 채널이나 전화 010-4189-0001로 확인해 주세요."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style id="viewmode-css">
