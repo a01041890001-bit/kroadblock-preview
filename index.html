@@ -7444,7 +7444,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     var tmaN = eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3");
     var plcsN = eqQty("PLCS");
     var sigN = eqQty("신호수");
-    var m1 = kmRaw() ? kmRaw().replace(/[0-9]/g, "■") : "■■.■k";
+    /* 상단 위성 위치도 라벨용 — 좌표 괄호는 떼고 길면 줄인다(마커 라벨이 겁치지 않게) */
+    var m1 = kmRaw().replace(/[0-9]/g, "■").replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, " ").trim();
+    if (m1.length > 20) { m1 = m1.slice(0, 20) + "…"; }
+    if (!m1) { m1 = "■■.■k"; }
     if (kind === "hw") {
       return {
         h: MAPH2, ic: true, icT: 0.90, w1: 30, w2: 23,
