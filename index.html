@@ -3957,6 +3957,40 @@ body.docs-modal-open #docs-helper .dh-hub{margin-top:6px}
 /* 문서 도우미 창 머리글 : 배치도 · 서류 둘 다 있다는 걸 한 줄로 */
 body.docs-modal-open .docsm-bar strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:380px){.dh-hub-h{font-size:18px}.dh-hub-cta{font-size:14.5px;min-height:50px}}
+
+/* =========================================================================
+   📑 서류 폼은 처음엔 접어 둡니다 (2026-12-05)
+   · 첫 화면은 카드 2개(경찰서 차단 배치도 · 공무팀 무료 서류)만.
+   · 「서류 만들기」를 누르면 #dhBody(제목 · 안내 · 1~4단계 · 출력)가 펼쳐지고,
+     「접기」를 누르거나 창을 닫으면 다시 카드 2개 상태로 돌아갑니다.
+   · PC 전용 창(pcv-dbp)에서는 배치도 영역이 보여야 하므로 강제로 폅니다.
+   ========================================================================= */
+#docs-helper .dh-body[hidden]{display:none!important}
+body.pcv-active.pcv-dbp #docs-helper .dh-body{display:block!important}
+/* 단계로 이동할 때 고정 머리글(docsm-bar · 상단 메뉴)에 제목이 가리지 않게 */
+#docs-helper .chap,#docs-helper #dhOutPanel{scroll-margin-top:70px}
+body.docs-modal-open #docs-helper .chap,body.docs-modal-open #docs-helper #dhOutPanel{scroll-margin-top:58px}
+.dh-form-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:2px 0 14px;padding:10px 12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(135deg,rgba(255,210,30,.10),rgba(255,255,255,.03))
+}
+:where(html[data-theme="light"]) .dh-form-top{border:1px solid rgba(15,23,42,0.102);background:linear-gradient(135deg,rgba(217,119,6,0.085),rgba(15,23,42,0.02))}
+.dh-form-top-t{flex:1 1 auto;font-size:12px;font-weight:700;line-height:1.5;color:#c3cfdf;letter-spacing:-.02em;word-break:keep-all}
+:where(html[data-theme="light"]) .dh-form-top-t{color:#334155}
+.dh-form-top-t b{color:#ffe066;font-weight:900}
+:where(html[data-theme="light"]) .dh-form-top-t b{color:#b45309}
+.dh-form-collapse{
+  flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+  color:#dbe6f4;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.02em;line-height:1;
+  padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap
+}
+.dh-form-collapse:hover{background:rgba(255,210,30,.16);border-color:rgba(255,210,30,.55);color:#fff}
+:where(html[data-theme="light"]) .dh-form-collapse{border:1px solid rgba(15,23,42,0.15);background:#fff;color:#334155}
+:where(html[data-theme="light"]) .dh-form-collapse:hover{border-color:#ea580c;color:#b45309;background:#fff7ed}
+/* 서류 만들기 카드 : 폼이 펼쳐진 동안 CTA를 한 톤 밝게 (지금 열려 있다는 표시) */
+body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ffa04d,#f2620c)}
 </style>
 </head>
 <body>
@@ -4737,6 +4771,13 @@ body.docs-modal-open .docsm-bar strong{white-space:nowrap;overflow:hidden;text-o
           <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
         </a>
       </div>
+
+      <!-- 📑 서류 폼은 처음엔 접어 둡니다 — 「서류 만들기」를 눌렀을 때만 펼쳐집니다 (2026-12-05) -->
+      <div class="dh-body" id="dhBody" hidden>
+      <div class="dh-form-top">
+        <span class="dh-form-top-t">📑 <b>공무팀 무료 서류</b> · 아래 <b>1~2단계</b>만 채우면 신고서 · 견적서 · 배치도가 함께 만들어집니다</span>
+        <button type="button" class="dh-form-collapse" id="dhFormCollapse" aria-controls="dhBody" aria-expanded="true">접기 ▲</button>
+      </div>
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
         <h2>📑 비목 판정 · 견적서 · 신고서<br>한 화면에서</h2>
@@ -4961,6 +5002,7 @@ body.docs-modal-open .docsm-bar strong{white-space:nowrap;overflow:hidden;text-o
           <span id="dbpToggleLabel">🗺️ 경찰서 제출용 표준 차단 배치도 열기</span>
         </button>
       </div>
+      </div><!-- /#dhBody : 서류 폼 접기 끝 -->
     </div>
   </section>
 
@@ -5389,6 +5431,94 @@ body.docs-modal-open .docsm-bar strong{white-space:nowrap;overflow:hidden;text-o
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && document.body.classList.contains("docs-modal-open")) { close(); }
   });
+})();
+</script>
+
+<script>
+/* ===================== 📑 서류 폼 접기 / 펼치기 (2026-12-05) =====================
+   · 첫 화면 : 카드 2개만 (① 경찰서 차단 배치도 · ② 공무팀 무료 서류)
+   · 「서류 만들기 →」 → #dhBody(제목·안내·1~4단계 입력·출력)를 펼치고 1단계(#chapSite)로
+   · 「접기 ▲」 → 다시 카드 2개
+   · 서류 도우미 창을 새로 열 때도 항상 접힌 상태로 시작 (닫고 돌아오면 카드 2개) */
+(function () {
+  "use strict";
+  var sec = document.getElementById("docs-helper");
+  var body = document.getElementById("dhBody");
+  if (!sec || !body) { return; }
+  var hub = sec.querySelector(".dh-hub");
+  var card = sec.querySelector(".dh-hub-docs");
+  var colBtn = document.getElementById("dhFormCollapse");
+
+  function step1() { return document.getElementById("chapSite"); }
+
+  function paint() {
+    var open = !body.hidden;
+    document.body.classList.toggle("dh-form-open", open);
+    if (colBtn) { colBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  }
+
+  function expand(goStep1) {
+    body.hidden = false;
+    paint();
+    var st = step1();
+    if (st && st.tagName === "DETAILS") { st.open = true; }
+    if (goStep1 && st) {
+      window.requestAnimationFrame(function () {
+        try { st.scrollIntoView({ block: "start" }); } catch (e) { try { st.scrollIntoView(); } catch (e2) {} }
+      });
+    }
+  }
+
+  function collapse(backToHub) {
+    body.hidden = true;
+    paint();
+    if (!backToHub) { return; }
+    if (document.body.classList.contains("docs-modal-open")) { sec.scrollTop = 0; }
+    if (hub) { try { hub.scrollIntoView({ block: "start" }); } catch (e) {} }
+  }
+
+  paint();
+  window.__DH_FORM_EXPAND = function () { expand(false); };
+  window.__DH_FORM_COLLAPSE = function () { collapse(true); };
+
+  /* 「서류 만들기 →」 카드 : 폼을 펼치고 바로 1단계로 */
+  if (card) {
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      expand(true);
+    });
+  }
+  /* 「접기 ▲」 : 다시 카드 2개 */
+  if (colBtn) {
+    colBtn.addEventListener("click", function (e) { e.preventDefault(); collapse(true); });
+  }
+
+  /* 서류 도우미 창을 새로 열면 항상 카드 2개(접힌) 상태로 */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    if (!t.closest('a[href="#docs-helper"], #docsHelperLink, #docsHelperLinkPc')) { return; }
+    collapse(false);
+  }, true);
+  var prevOpen = window.__DOCS_OPEN;
+  if (typeof prevOpen === "function") {
+    window.__DOCS_OPEN = function () {
+      collapse(false);
+      return prevOpen.apply(this, arguments);
+    };
+  }
+  /* 어떤 경로로 창이 열려도(해시 · 메뉴 · 다른 스크립트) 이전에 펼쳤던 폼은 접습니다 */
+  var wasOpen = document.body.classList.contains("docs-modal-open");
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      var isOpen = document.body.classList.contains("docs-modal-open");
+      if (isOpen && !wasOpen) { collapse(false); }
+      wasOpen = isOpen;
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* 외부에서 #chapSite 해시로 들어온 공유 링크 : 펼친 뒤 1단계로 */
+  if (location.hash === "#chapSite") { expand(true); }
 })();
 </script>
 
@@ -10727,7 +10857,7 @@ body.docs-modal-open .docsm-bar strong{white-space:nowrap;overflow:hidden;text-o
   function extClicks() {
     on('a[href="#dbp"]', "kroadblock_ext_click_dbp");
     on("#dbpToggle, #dbpPrintBtn, #dbpPngBtn, #pfrPrintBtn", "kroadblock_ext_click_dbp");
-    on('a[href="#docs-helper"], #docsHelperLink, #docsHelperLinkPc, #dhA4Open, #dhCalcOpen, .cta-free-docs [data-cta-form]', "kroadblock_ext_click_docs");
+    on('a[href="#docs-helper"], #docsHelperLink, #docsHelperLinkPc, .dh-hub-docs, #dhA4Open, #dhCalcOpen, .cta-free-docs [data-cta-form]', "kroadblock_ext_click_docs");
   }
 
   /* ---------- 제외 등록 안내(짧게) ---------- */
