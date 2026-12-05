@@ -675,7 +675,7 @@ ul{margin:0;padding:0;list-style:none}
 .lb-prev{left:10px;transform:translateY(-50%) rotate(180deg)}
 .lb-next{right:10px}
 body.lb-open{overflow:hidden}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:300;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:rgba(18,30,46,.97);border:1px solid rgba(255,210,30,.4);color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:420;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:rgba(18,30,46,.97);border:1px solid rgba(255,210,30,.4);color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;text-align:center}
 :where(html[data-theme="light"]) .toast{background:rgba(255,255,255,0.97);border:1px solid rgba(217,119,6,0.54);color:#0f172a;box-shadow:0 18px 40px rgba(15,23,42,0.11)}
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 
@@ -1837,9 +1837,20 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 :where(html[data-theme="light"]) .dbp-lead{color:#475569}
 .dbp-lead b{color:#ffe066;font-weight:800}
 :where(html[data-theme="light"]) .dbp-lead b{color:#b45309}
-.dbp-stage{background:#fff;border-radius:12px;padding:3px;border:1px solid rgba(255,255,255,.16);overflow:hidden}
+.dbp-stage{position:relative;background:#fff;border-radius:12px;padding:3px;border:1px solid rgba(255,255,255,.16);overflow:hidden}
 :where(html[data-theme="light"]) .dbp-stage{border:1px solid rgba(15,23,42,0.136)}
 .dbp-stage svg{display:block;width:100%;height:auto}
+/* 🛰️ 배치도 상단 「① 현장 위성 위치도」 자리에 실제 위성영상을 덮는 패널 (화면 미리보기 전용 · PNG/인쇄는 SVG만 사용) */
+.dbp-sat{position:absolute;left:3px;top:3px;width:calc(100% - 6px);z-index:7;display:flex;flex-direction:column;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.22);background:#0a1320;box-shadow:0 12px 28px -14px rgba(3,6,11,.7)}
+.dbp-sat[hidden]{display:none}
+.dbp-sat.is-min{width:auto;max-width:calc(100% - 6px)}
+.dbp-sat-map{position:absolute;inset:0;z-index:1;background:#0a1320}
+.dbp-sat.is-min .dbp-sat-map{display:none}
+.dbp-sat-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:5px;padding:5px 6px;background:linear-gradient(180deg,rgba(3,6,11,.8) 0%,rgba(3,6,11,.45) 62%,rgba(3,6,11,0) 100%)}
+.dbp-sat.is-min .dbp-sat-bar{position:static;background:#0c1624;padding:3px 6px}
+.dbp-sat-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:rgba(3,6,11,.72);border:1px solid rgba(125,211,252,.55);font-size:9.5px;font-weight:900;letter-spacing:-.02em;color:#7dd3fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.dbp-sat-btn{flex:0 0 auto;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(3,6,11,.66);color:#fff;font:inherit;font-size:9.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.dbp-sat-btn:hover{background:rgba(3,6,11,.86)}
 .dbp-meta{display:grid;gap:3px}
 .dbp-meta p{margin:0;font-size:11.5px;font-weight:700;line-height:1.6;color:#a9b8ca;letter-spacing:-.02em;word-break:keep-all}
 :where(html[data-theme="light"]) .dbp-meta p{color:#475569}
@@ -2036,7 +2047,17 @@ body.qsheet-open{overflow:hidden}
 :where(html[data-theme="light"]) .btn-map{border:1px solid rgba(217,119,6,0.567);background:rgba(217,119,6,0.085);color:#b45309}
 .btn-map:hover{background:rgba(255,210,30,.18)}
 :where(html[data-theme="light"]) .btn-map:hover{background:rgba(217,119,6,0.153)}
-.mapm{position:fixed;inset:0;z-index:330;display:flex;align-items:center;justify-content:center;padding:8px;background:rgba(3,6,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* 🛰️ 위성지도 버튼 — 이정칸·공사구간 위치칸 옆 (주간·야간 모두 눈에 띄게) */
+.btn-map-sat{border:1px solid rgba(56,189,248,.58);background:rgba(56,189,248,.16);color:#7dd3fc}
+:where(html[data-theme="light"]) .btn-map-sat{border:1px solid rgba(2,132,199,.5);background:rgba(2,132,199,.1);color:#0369a1}
+.btn-map-sat:hover{background:rgba(56,189,248,.28)}
+:where(html[data-theme="light"]) .btn-map-sat:hover{background:rgba(2,132,199,.18)}
+.field-row.field-row-map{flex-wrap:wrap}
+.field-row.field-row-map input{flex:1 1 128px;min-width:0}
+.dbc-km-row{display:flex;gap:6px;align-items:stretch}
+.dbc-km-row .dbc-km{flex:1 1 auto;min-width:0}
+.dbc-km-row .btn-map{min-height:38px;padding:0 12px}
+.mapm{position:fixed;inset:0;z-index:385;display:flex;align-items:center;justify-content:center;padding:8px;background:rgba(3,6,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 :where(html[data-theme="light"]) .mapm{background:rgba(255,255,255,0.94)}
 .mapm[hidden]{display:none}
 .mapm-panel{display:flex;flex-direction:column;width:100%;max-width:900px;max-height:100%;margin:0 auto;background:#0c1524;border:1px solid var(--line-strong);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
@@ -4620,9 +4641,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
           <div class="dh-two">
             <div class="field">
               <label for="dhPlace">5. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
-              <div class="field-row">
+              <div class="field-row field-row-map">
                 <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
-                <button type="button" class="btn-map" id="dhMapBtn" aria-label="지도에서 현장 위치 찾기">📍 지도에서 찾기</button>
+                <button type="button" class="btn-map" id="dhMapBtn" aria-label="지도에서 현장 위치 찾기">📍 지도</button>
+                <button type="button" class="btn-map btn-map-sat" id="dhSatBtn" aria-label="위성지도에서 현장 위치 찾기">🛰️ 위성</button>
               </div>
               <input type="hidden" id="dhCoord" value="">
             </div>
@@ -4998,7 +5020,10 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
               <div class="chap-body" style="background:none;border:0;padding:10px 0 0">
             <div class="dbc-row" id="dbcRowKm">
               <span class="dbc-lbl">이정(K지점) <em class="dbc-em">(선택 · 실제 제출용 도면에는 그대로 표기 · 웹 그림은 가림)</em></span>
-              <input type="text" class="dbc-km" id="dbpKm" placeholder="예) 호남선 하행 84.7k ~ 88.9k (분향육교 천안방면)" maxlength="44" autocomplete="off" enterkeyhint="done">
+              <div class="dbc-km-row">
+                <input type="text" class="dbc-km" id="dbpKm" placeholder="예) 호남선 하행 84.7k ~ 88.9k (분향육교 천안방면)" maxlength="44" autocomplete="off" enterkeyhint="done">
+                <button type="button" class="btn-map btn-map-sat" id="dbpSatBtn" aria-label="위성지도에서 현장 위치 찾기">🛰️ 위성지도</button>
+              </div>
             </div>
             <div class="dbc-row" id="dbcRowLane">
               <span class="dbc-lbl">차단 형태 <em class="dbc-em">(1~6차로 · 갓길 · 전면통제 · 교량 작업 중복 선택 · 도로 위쪽이 1차로)</em></span>
@@ -5074,7 +5099,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
             </details>
           </div>
           <div class="step-head" id="dbcStep3"><span class="n">4</span><span class="t">배치도 미리보기 · 저장/출력</span></div>
-          <div class="dbp-stage" id="dbpStage" role="img" aria-label="도로 구분과 작업 형태에 맞춘 표준 차단 배치도"></div>
+          <div class="dbp-stage" id="dbpStage" role="group" aria-label="도로 구분과 작업 형태에 맞춘 표준 차단 배치도"></div>
           <div class="dbp-meta" id="dbpMeta"></div>
           <p class="dbp-legend" id="dbpLegend"></p>
           <div class="dbp-printline"><button type="button" class="dbp-printlink" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 · PDF 저장</button></div>
@@ -8674,6 +8699,8 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     if (legendEl) { legendEl.textContent = (crossState.on ? "도면 표기 — " : "번호 안내 — ") + legendText(drawnCount(stage)); }
     /* 도면이 계산한 값을 1·2단계 상태 문구에 한 줄로 돌린다 */
     if (window.__DBP_STATE_TEXT) { window.__DBP_STATE_TEXT(); }
+    /* 좌표가 있으면 상단 「위성 위치도」를 실제 위성지도 패널로 다시 붙인다 */
+    if (window.__DBP_SAT_SYNC) { window.__DBP_SAT_SYNC(); }
   }
 
   window.__DBP_RENDER = render;
@@ -8703,6 +8730,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     document.body.classList.add("modal-open");
     toggle.setAttribute("aria-expanded", "true");
     render();
+    if (window.__DBP_SAT_RESIZE) { window.setTimeout(window.__DBP_SAT_RESIZE, 120); }
     if (bodyEl) { bodyEl.scrollTop = 0; }
   }
   function closeDbpModal() {
@@ -8728,7 +8756,11 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     });
   }
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "Escape" || e.key === "Esc") && dbpModal && !dbpModal.hidden) { closeDbpModal(); }
+    if ((e.key === "Escape" || e.key === "Esc") && dbpModal && !dbpModal.hidden) {
+      var mm = document.getElementById("mapModal");
+      if (mm && !mm.hidden) { return; }   /* 위에 지도 창이 떠 있으면 지도만 닫힌다 */
+      closeDbpModal();
+    }
   });
   /* 모달 안 상단 단계 바로가기 — 페이지가 아니라 창 안에서만 움직인다 */
   Array.prototype.forEach.call(document.querySelectorAll("#dbpModal .step-rail [data-step]"), function (btn) {
@@ -10389,15 +10421,21 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   var modal = document.getElementById("mapModal");
   if (!modal) { return; }
   var btn = document.getElementById("dhMapBtn");
+  var btnSat = document.getElementById("dhSatBtn");
+  var dbpBtn = document.getElementById("dbpSatBtn");
+  var kmEl = document.getElementById("dbpKm");
   var placeEl = document.getElementById("dhPlace");
   var coordEl = document.getElementById("dhCoord");
   var searchEl = document.getElementById("mapSearch");
+  var titleEl = document.getElementById("mapmTitle");
   var listEl = document.getElementById("mapList");
   var infoEl = document.getElementById("mapInfo");
   var naverEl = document.getElementById("mapNaver");
   var boxEl = document.getElementById("mapBox");
   var layerMapBtn = document.getElementById("mapLayerMap");
   var layerSatBtn = document.getElementById("mapLayerSat");
+  var openMode = "dh";   /* 어느 버튼으로 열었는지 : "dh"(공무팀 위치칸) · "dbp"(배치도 이정칸) */
+  var wantBase = false;   /* 열자마자 위성지도 레이어로 시작할지 */
 
   var map = null, marker = null, satLayer = null, baseLayer = null;
   var pick = null;
@@ -10431,6 +10469,15 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     var head = a.road || a.highway || a.pedestrian || a.bridge || a.suburb || a.village || a.town || a.hamlet || a.neighbourhood || a.district || a.city_district || a.amenity || a.tourism || "";
     if (!head) { head = String(j.display_name || "").split(",")[0].trim(); }
     var num = a.house_number || "";
+    /* 역지오코딩 결과가 “77, 백야대교, …” 처럼 번지 숫자로 시작하면 다음 지명을 이름으로 쓴다 */
+    if (head && /^[0-9-]+$/.test(head)) {
+      var pp = String(j.display_name || "").split(","), alt = "";
+      for (var pi = 0; pi < pp.length; pi++) {
+        var seg = String(pp[pi] || "").trim();
+        if (seg && !/^[0-9-]+$/.test(seg)) { alt = seg; break; }
+      }
+      if (alt) { head = alt; num = ""; }
+    }
     var mid = a.city || a.county || a.town || a.village || a.province || a.state || "";
     if (head) {
       var s1 = head + (num ? " " + num : "");
@@ -10530,16 +10577,28 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       });
   }
 
-  function openModal() {
+  function openModal(mode, sat) {
+    openMode = (mode === "dbp") ? "dbp" : "dh";
+    wantBase = !!sat;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     if (listEl) { listEl.innerHTML = ""; }
     var la0 = 36.35, ln0 = 127.85;
     var cur = coordEl ? String(coordEl.value || "") : "";
     var m = cur.match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+    if (!m) {
+      /* 좌표 항목이 비어 있으면 현장 위치·이정에 붙은 “(35.9398, 126.9644)”에서 읽는다 */
+      var alt = (openMode === "dbp" && kmEl ? String(kmEl.value || "") : "") + " " + (placeEl ? String(placeEl.value || "") : "");
+      m = alt.match(/(-?\d{2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})/);
+    }
     if (m) { la0 = parseFloat(m[1]); ln0 = parseFloat(m[2]); }
-    if (searchEl && placeEl && !searchEl.value) { searchEl.value = String(placeEl.value || "").replace(/\s*\(-?\d[\d.]*,\s*-?\d[\d.]*\)\s*$/, ""); }
-    setInfo("지도를 눌러 현장 위치를 잡으세요. 지명으로 검색해도 됩니다.");
+    if (titleEl) { titleEl.textContent = wantBase ? "🛰️ 위성지도에서 현장 위치 찾기" : "📍 지도에서 현장 위치 찾기"; }
+    if (searchEl) {
+      var src = (openMode === "dbp" && kmEl) ? String(kmEl.value || "") : (placeEl ? String(placeEl.value || "") : "");
+      if (!src.trim() && placeEl) { src = String(placeEl.value || ""); }
+      searchEl.value = String(src || "").replace(/\s*\(-?\d[\d.]*,\s*-?\d[\d.]*\)\s*$/, "").trim();
+    }
+    setInfo(wantBase ? "🛰️ 위성지도입니다. 지명을 검색하거나 지도를 눌러 위치를 잡으세요." : "지도를 눌러 현장 위치를 잡으세요. 지명으로 검색해도 됩니다.");
     loadLeaflet().then(function (ok) {
       if (!ok) {
         if (boxEl) {
@@ -10553,6 +10612,7 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
         return;
       }
       initMap(la0, ln0);
+      useLayer(wantBase);
     });
   }
 
@@ -10572,10 +10632,31 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
       placeEl.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (coordEl) { coordEl.value = pick.lat.toFixed(6) + "," + pick.lng.toFixed(6); }
+    /* 배치도 이정칸에서 열었으면 : 비어 있거나 예전에 자동으로 넣은 좌표면 갱신, 직접 쓴 이정은 그대로 둔다 */
+    var kmDone = "";
+    if (openMode === "dbp" && kmEl) {
+      var curKm = String(kmEl.value || "").replace(/\s+/g, " ").trim();
+      var ours = !curKm || /\(\s*-?\d[\d.]*\s*,\s*-?\d[\d.]*\s*\)\s*$/.test(curKm);
+      if (ours) {
+        kmEl.value = txt.slice(0, 44);
+        kmEl.dispatchEvent(new Event("input", { bubbles: true }));
+        kmEl.dispatchEvent(new Event("change", { bubbles: true }));
+        kmDone = "fill";
+      } else { kmDone = "keep"; }
+    }
     closeModal();
+    /* 배치도 상단 「① 현장 위성 위치도」를 실제 위성영상으로 즉시 전환 */
+    if (window.__DBP_SAT_SHOW) { window.__DBP_SAT_SHOW(pick.lat, pick.lng, nm || "현장"); }
+    if (openMode === "dbp") {
+      toastMsg(kmDone === "fill"
+        ? "🛰️ 위성지도 위치를 「이정」·「현장 위치」에 넣고, 배치도 위성 위치도를 실제 영상으로 바꿨습니다."
+        : "📍 「현장 위치」에 넣고, 배치도 위성 위치도를 실제 영상으로 바꿨습니다. 직접 쓴 이정은 그대로 뒀습니다.");
+    }
   }
 
-  if (btn) { btn.addEventListener("click", function (e) { e.preventDefault(); openModal(); }); }
+  if (btn) { btn.addEventListener("click", function (e) { e.preventDefault(); openModal("dh", false); }); }
+  if (btnSat) { btnSat.addEventListener("click", function (e) { e.preventDefault(); openModal("dh", true); }); }
+  if (dbpBtn) { dbpBtn.addEventListener("click", function (e) { e.preventDefault(); openModal("dbp", true); }); }
   var sb = document.getElementById("mapSearchBtn");
   if (sb) { sb.addEventListener("click", function (e) { e.preventDefault(); doSearch(); }); }
   if (searchEl) {
@@ -10595,6 +10676,162 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) { closeModal(); }
   });
+
+  /* ===================== 🛰️ 배치도 「① 현장 위성 위치도」 → 실제 위성지도 =====================
+     SVG가 그린 예시 시안은 그대로 두고 그 자리를 실제 위성영상(Leaflet + ArcGIS World_Imagery)으로 덮는다.
+     · 좌표가 들어오면(✅ 이 위치로 적용 · 이정에 좌표 입력) 바로 실제 위성지도로 바뀐다.
+     · 화면 미리보기 전용 HTML 패널이므로 PNG 저장 · A4 인쇄(순수 SVG 경로)에는 관여하지 않는다(CORS 무관). */
+  var stageEl = document.getElementById("dbpStage");
+  var satPane = null, satMapEl = null, satTagEl = null, satToggleEl = null;
+  var miniMap = null, miniMarker = null, miniCircle = null;
+  var satPos = null, satMin = false, satFitTimer = null;
+
+  function toastMsg(msg) {
+    var t = document.getElementById("toast");
+    if (!t) { return; }
+    t.textContent = msg;
+    t.classList.add("is-show");
+    window.clearTimeout(toastMsg._t);
+    toastMsg._t = window.setTimeout(function () { t.classList.remove("is-show"); }, 3600);
+  }
+
+  function coordsFromFields() {
+    var km = kmEl ? String(kmEl.value || "") : "";
+    var rest = (coordEl ? String(coordEl.value || "") : "") + " " + (placeEl ? String(placeEl.value || "") : "");
+    var m = km.match(/(-?\d{2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})/) || rest.match(/(-?\d{2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})/);
+    return m ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) } : null;
+  }
+
+  function satBuild() {
+    if (satPane || !stageEl) { return; }
+    satPane = document.createElement("div");
+    satPane.className = "dbp-sat";
+    satPane.id = "dbpSatPane";
+    satPane.hidden = true;
+    satPane.innerHTML = '<div class="dbp-sat-map" id="dbpSatMap"></div>'
+      + '<div class="dbp-sat-bar">'
+      + '<span class="dbp-sat-tag" id="dbpSatTag">🛰️ 실제 위성지도</span>'
+      + '<span style="flex:1 1 auto"></span>'
+      + '<button type="button" class="dbp-sat-btn" id="dbpSatMin">예시 도면</button>'
+      + '<button type="button" class="dbp-sat-btn" id="dbpSatBig">크게</button>'
+      + '</div>';
+    satMapEl = satPane.querySelector("#dbpSatMap");
+    satTagEl = satPane.querySelector("#dbpSatTag");
+    satToggleEl = satPane.querySelector("#dbpSatMin");
+    if (satToggleEl) {
+      satToggleEl.addEventListener("click", function () {
+        satMin = !satMin;
+        satApply();
+        if (!satMin && miniMap) { window.setTimeout(function () { miniMap.invalidateSize(); }, 80); }
+      });
+    }
+    var big = satPane.querySelector("#dbpSatBig");
+    if (big) {
+      big.addEventListener("click", function () {
+        if (!satPos) { return; }
+        openModal("dbp", true);
+        window.setTimeout(function () {
+          if (!satPos) { return; }
+          if (map) { map.setView([satPos.lat, satPos.lng], 17); }
+          setPick(satPos.lat, satPos.lng);
+        }, 240);
+      });
+    }
+  }
+
+  function satSize() {
+    if (!satPane || satPane.hidden) { return; }
+    var svg = stageEl ? stageEl.querySelector("svg") : null;
+    var inner = svg ? svg.getBoundingClientRect().width : 0;
+    if (!inner) {
+      /* 배치도 창을 아직 열지 않았을 때 — 열리고 나서 한 번 더 맞춘다 */
+      if (!satSize._retry) {
+        satSize._retry = true;
+        window.setTimeout(function () { satSize._retry = false; satSize(); }, 150);
+      }
+      return;
+    }
+    var h = Math.round(inner * (430 / 1200));   /* SVG 상단 위성 패널과 같은 높이 */
+    if (h < 150) { h = 150; }
+    satPane.style.height = satMin ? "27px" : h + "px";
+    if (miniMap) {
+      window.clearTimeout(satFitTimer);
+      satFitTimer = window.setTimeout(function () { if (miniMap) { miniMap.invalidateSize(); } }, 80);
+    }
+  }
+
+  function satApply() {
+    if (!satPane || !stageEl) { return; }
+    satPane.hidden = !satPos;
+    if (!satPos) { return; }
+    if (satPane.parentNode !== stageEl) { stageEl.appendChild(satPane); }
+    satPane.classList.toggle("is-min", satMin);
+    if (satToggleEl) { satToggleEl.textContent = satMin ? "🛰️ 실제 위성 보기" : "예시 도면"; }
+    satSize();
+  }
+
+  function showSat(lat, lng, name) {
+    satPos = { lat: lat, lng: lng, name: String(name || "") };
+    satMin = false;
+    satBuild();
+    if (!stageEl || !satPane) { return; }
+    satApply();
+    if (satTagEl) {
+      var nm = String(name || "").replace(/\s*\(-?\d[\d.]*,\s*-?\d[\d.]*\)\s*$/, "").trim();
+      satTagEl.textContent = "🛰️ 실제 위성지도" + (nm ? " · " + nm.slice(0, 14) : "");
+    }
+    loadLeaflet().then(function (ok) {
+      if (!ok) {
+        if (satMapEl) {
+          satMapEl.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:11px;font-weight:800;line-height:1.6;color:#cbd5e1">위성영상을 불러오지 못했습니다.<br>「크게」에서 네이버지도로 확인하세요.</div>';
+        }
+        return;
+      }
+      if (!miniMap) {
+        miniMap = window.L.map(satMapEl, {
+          zoomControl: false, attributionControl: false, scrollWheelZoom: false,
+          dragging: true, tap: true, keyboard: false, doubleClickZoom: false
+        }).setView([lat, lng], 16);
+        window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 19, attribution: "© Esri · Maxar"
+        }).addTo(miniMap);
+      }
+      if (!miniMarker) { miniMarker = window.L.marker([lat, lng], { draggable: false, keyboard: false }).addTo(miniMap); }
+      else { miniMarker.setLatLng([lat, lng]); }
+      if (!miniCircle) {
+        miniCircle = window.L.circle([lat, lng], { radius: 45, color: "#facc15", weight: 2, fillColor: "#facc15", fillOpacity: 0.16 }).addTo(miniMap);
+      } else { miniCircle.setLatLng([lat, lng]); }
+      miniMap.setView([lat, lng], Math.max(miniMap.getZoom() || 16, 16));
+      window.setTimeout(function () { if (miniMap) { miniMap.invalidateSize(); } }, 80);
+    });
+  }
+
+  function satSync() {
+    if (!satPane) {
+      var c = coordsFromFields();
+      if (c) { showSat(c.lat, c.lng, ""); }
+      return;
+    }
+    if (satPos) { satApply(); }
+  }
+  window.__DBP_SAT_SHOW = showSat;
+  window.__DBP_SAT_SYNC = satSync;
+  window.__DBP_SAT_RESIZE = satSize;
+
+  /* 이정칸에 좌표를 직접 써도 그 자리에서 실제 위성지도로 바뀌게 */
+  if (kmEl) {
+    var kmT = null;
+    kmEl.addEventListener("input", function () {
+      window.clearTimeout(kmT);
+      kmT = window.setTimeout(function () {
+        var c = coordsFromFields();
+        if (!c) { return; }
+        if (satPos && Math.abs(satPos.lat - c.lat) < 1e-4 && Math.abs(satPos.lng - c.lng) < 1e-4) { return; }
+        showSat(c.lat, c.lng, "");
+      }, 500);
+    });
+  }
+  window.addEventListener("resize", function () { window.setTimeout(satSize, 140); });
 })();
 
 /* ===================== 상단 검색창 (#kbSearchBox) ===================== */
