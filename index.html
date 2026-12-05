@@ -3865,6 +3865,99 @@ html[data-theme="light"] .footer-bottom .theme-btn{border-color:#cbd5e1;backgrou
 html[data-theme="light"] .footer-bottom .theme-btn:hover,
 html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;border-color:#f59e0b;background:#fffbeb}
 </style>
+<style>
+/* =========================================================================
+   🚀 무료 도구 선택 카드 (2026-12-05)
+   · free.html(공무팀 오픈채팅 공유 링크)로 들어오면 서류 도우미 창이 바로 열리는데,
+     첫 화면에서 「경찰서 차단 배치도(1순위) → 공무팀 서류(2순위)」 순서로
+     색채를 확 살려 눈에 띄게 보여 줍니다.
+   · 배치도 = 블루·시안 / 서류 = 앰버·오렌지. 주간(화이트)·야간(다크) 톤 모두 대응.
+   · PC 전용 창에서도 그대로 보이고, 누르면 각 전용 창(#dbp / 서류 폼)으로 넘어갑니다.
+   ========================================================================= */
+.dh-hub{display:grid;grid-template-columns:1fr;gap:12px;margin:2px 0 22px}
+@media (min-width:900px){.dh-hub{grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 28px}}
+body.docs-modal-open #docs-helper .dh-hub{margin-top:6px}
+
+.dh-hub-card{
+  position:relative;display:flex;flex-direction:column;gap:9px;
+  padding:18px 18px 15px;border-radius:18px;border:1px solid transparent;
+  text-decoration:none;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s,box-shadow .2s,border-color .2s
+}
+.dh-hub-card:hover{transform:translateY(-2px)}
+.dh-hub-card:active{transform:translateY(0)}
+.dh-hub-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:4px;
+  padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:900;
+  letter-spacing:-.02em;line-height:1.25;white-space:nowrap
+}
+.dh-hub-top{display:flex;align-items:center;gap:11px}
+.dh-hub-ico{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:14px;font-size:24px;line-height:1
+}
+.dh-hub-h{font-size:19.5px;font-weight:900;letter-spacing:-.04em;line-height:1.28;word-break:keep-all}
+.dh-hub-d{font-size:12.8px;font-weight:600;line-height:1.62;letter-spacing:-.02em;word-break:keep-all}
+.dh-hub-cta{
+  margin-top:3px;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:52px;border-radius:13px;font-size:15.5px;font-weight:900;letter-spacing:-.03em
+}
+.dh-hub-cta b{font-weight:900}
+.dh-hub-free{font-size:11px;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.45}
+
+/* ── 1순위 : 경찰서 차단 배치도 (블루 · 시안 + 안전 옐로 포인트) ── */
+.dh-hub-dbp{
+  background:radial-gradient(120% 140% at 0% 0%,rgba(56,189,248,.34),transparent 62%),linear-gradient(158deg,#0b3f8f 0%,#0a6ba8 58%,#0a88a8 100%);
+  border-color:rgba(103,232,249,.55);
+  box-shadow:0 22px 46px -28px rgba(8,145,178,.95),inset 0 1px 0 rgba(255,255,255,.16)
+}
+.dh-hub-dbp .dh-hub-badge{background:linear-gradient(180deg,#ffe14a,#ffb400);color:#1b1405;box-shadow:0 8px 18px -12px rgba(255,210,30,.95)}
+.dh-hub-dbp .dh-hub-ico{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.32)}
+.dh-hub-dbp .dh-hub-h{color:#fff}
+.dh-hub-dbp .dh-hub-d{color:#d5efff}
+.dh-hub-dbp .dh-hub-cta{background:linear-gradient(180deg,#ffe14a,#ffb400);color:#20180a;box-shadow:0 14px 26px -16px rgba(255,180,0,.95)}
+.dh-hub-dbp .dh-hub-free{color:#c3ebff}
+
+/* ── 2순위 : 공무팀 무료 서류 (앰버 · 오렌지) ── */
+.dh-hub-docs{
+  background:radial-gradient(120% 140% at 0% 0%,rgba(255,122,24,.26),transparent 64%),linear-gradient(158deg,#2b1b07 0%,#4b2b07 60%,#5d3508 100%);
+  border-color:rgba(255,180,0,.5);
+  box-shadow:0 22px 46px -30px rgba(255,122,24,.85),inset 0 1px 0 rgba(255,255,255,.1)
+}
+.dh-hub-docs .dh-hub-badge{background:rgba(255,210,30,.18);border:1px solid rgba(255,210,30,.6);color:#ffdb63}
+.dh-hub-docs .dh-hub-ico{background:rgba(255,180,0,.17);border:1px solid rgba(255,180,0,.42)}
+.dh-hub-docs .dh-hub-h{color:#fff4e3}
+.dh-hub-docs .dh-hub-d{color:#f6dcbb}
+.dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff8a2b,#f2620c);color:#fff;box-shadow:0 14px 26px -16px rgba(242,98,12,.9)}
+.dh-hub-docs .dh-hub-free{color:#f4d2a4}
+
+/* ── 주간(화이트) : 같은 색 계열을 밝게, 글씨는 진하게 ── */
+:where(html[data-theme="light"]) .dh-hub-dbp{
+  background:radial-gradient(120% 140% at 0% 0%,rgba(2,132,199,.16),transparent 62%),linear-gradient(158deg,#eaf6ff,#def2fb 58%,#d4f2f8);
+  border-color:#0284c7;box-shadow:0 18px 38px -30px rgba(2,132,199,.55),inset 0 1px 0 #fff
+}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-badge{background:#0369a1;color:#fff;box-shadow:none}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-ico{background:#fff;border:1px solid #7dd3fc}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-h{color:#0b3f66}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-d{color:#155e83}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-cta{background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;box-shadow:0 14px 26px -18px rgba(3,105,161,.8)}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-free{color:#0369a1}
+
+:where(html[data-theme="light"]) .dh-hub-docs{
+  background:radial-gradient(120% 140% at 0% 0%,rgba(234,88,12,.1),transparent 62%),linear-gradient(158deg,#fff8ef,#fff1e0 58%,#ffead2);
+  border-color:#f59e0b;box-shadow:0 18px 38px -30px rgba(180,83,9,.45),inset 0 1px 0 #fff
+}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-badge{background:#c2410c;border:1px solid #c2410c;color:#fff}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-ico{background:#fff;border:1px solid #fdba74}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-h{color:#7c2d12}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-d{color:#9a3412}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#f97316,#c2410c);color:#fff;box-shadow:0 14px 26px -18px rgba(194,65,12,.75)}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-free{color:#b45309}
+
+/* 문서 도우미 창 머리글 : 배치도 · 서류 둘 다 있다는 걸 한 줄로 */
+body.docs-modal-open .docsm-bar strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.dh-hub-h{font-size:18px}.dh-hub-cta{font-size:14.5px;min-height:50px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4617,13 +4710,36 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
   <!-- ================= 공무팀 무료 서류 도우미 ================= -->
   <section class="section" id="docs-helper">
     <div class="docsm-bar" id="docsModalBar">
-      <strong>📑 공무팀 무료 서류 도우미</strong>
+      <strong>🗺️ 배치도 · 📑 공무팀 서류</strong>
       <button type="button" class="modal2-x" id="docsModalClose" aria-label="닫기">✕</button>
     </div>
     <div class="wrap">
+      <!-- 🚀 첫 화면 무료 도구 선택 : 경찰서 차단 배치도(1순위) → 공무팀 서류(2순위) -->
+      <div class="dh-hub" aria-label="무료 도구 고르기">
+        <a class="dh-hub-card dh-hub-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
+          <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
+          <span class="dh-hub-top">
+            <span class="dh-hub-ico" aria-hidden="true">🗺️</span>
+            <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
+          </span>
+          <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다.</span>
+          <span class="dh-hub-cta">배치도 바로 만들기 <b aria-hidden="true">→</b></span>
+          <span class="dh-hub-free">가입 · 결제 없이 무료 · A4 인쇄 / PDF 저장</span>
+        </a>
+        <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
+          <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
+          <span class="dh-hub-top">
+            <span class="dh-hub-ico" aria-hidden="true">📑</span>
+            <span class="dh-hub-h">공무팀 무료 서류</span>
+          </span>
+          <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
+          <span class="dh-hub-cta">서류 만들기 <b aria-hidden="true">→</b></span>
+          <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
+        </a>
+      </div>
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
-        <h2>📑 비목 판정 · 견적서 · 배치도<br>한 화면에서</h2>
+        <h2>📑 비목 판정 · 견적서 · 신고서<br>한 화면에서</h2>
         <p>도로 구분과 작업 형태만 고르면 <strong>정산 비목(건진법 안전관리비 / 산안비 / 공사비)</strong>을 먼저 판정하고, <strong>경찰서 도로공사 신고서(별지 제22호)</strong>·<strong>품목별 견적서</strong>·배치도까지 이어서 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 수정 가능한 원본 양식(엑셀·한글·PDF)을 무료로 보내드립니다.</p>
       </div>
 
