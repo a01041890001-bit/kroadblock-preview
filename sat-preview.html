@@ -8756,7 +8756,11 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     });
   }
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "Escape" || e.key === "Esc") && dbpModal && !dbpModal.hidden) { closeDbpModal(); }
+    if ((e.key === "Escape" || e.key === "Esc") && dbpModal && !dbpModal.hidden) {
+      var mm = document.getElementById("mapModal");
+      if (mm && !mm.hidden) { return; }   /* 위에 지도 창이 떠 있으면 지도만 닫힌다 */
+      closeDbpModal();
+    }
   });
   /* 모달 안 상단 단계 바로가기 — 페이지가 아니라 창 안에서만 움직인다 */
   Array.prototype.forEach.call(document.querySelectorAll("#dbpModal .step-rail [data-step]"), function (btn) {
@@ -10465,6 +10469,15 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
     var head = a.road || a.highway || a.pedestrian || a.bridge || a.suburb || a.village || a.town || a.hamlet || a.neighbourhood || a.district || a.city_district || a.amenity || a.tourism || "";
     if (!head) { head = String(j.display_name || "").split(",")[0].trim(); }
     var num = a.house_number || "";
+    /* 역지오코딩 결과가 “77, 백야대교, …” 처럼 번지 숫자로 시작하면 다음 지명을 이름으로 쓴다 */
+    if (head && /^[0-9-]+$/.test(head)) {
+      var pp = String(j.display_name || "").split(","), alt = "";
+      for (var pi = 0; pi < pp.length; pi++) {
+        var seg = String(pp[pi] || "").trim();
+        if (seg && !/^[0-9-]+$/.test(seg)) { alt = seg; break; }
+      }
+      if (alt) { head = alt; num = ""; }
+    }
     var mid = a.city || a.county || a.town || a.village || a.province || a.state || "";
     if (head) {
       var s1 = head + (num ? " " + num : "");
