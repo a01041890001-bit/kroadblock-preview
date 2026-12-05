@@ -4,22 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" id="chadanViewport" content="width=device-width, initial-scale=1">
 <script>
-/* 2026-12-04 테마 : 한국 시간(Asia/Seoul) 기준 06:00~17:59 = 주간(화이트), 18:00~05:59 = 야간(다크).
+/* 2026-12-05 테마 : 모바일은 기본 야간(다크) 모드, PC(또는 PC 화면 보기)는 한국 시간 06:00~17:59 주간 · 18:00~05:59 야간 자동.
    · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임(흰 화면 번쩍임)을 막습니다.
-   · ?theme=light · ?theme=dark 를 붙이면 그 모드로 미리 볼 수 있습니다(첫 화면 상단·푸터 버튼도 같은 역할). */
+   · ?theme=light · ?theme=dark 를 붙이거나 상단·푸터 전환 버튼을 누르면 해당 모드로 바뀝니다. */
 (function () {
-  var root = document.documentElement, th = "", q = "", saved = "";
+  var root = document.documentElement, th = "", q = "", saved = "", viewMode = "";
   try { var m = /[?&]theme=(light|dark)/.exec(location.search || ""); if (m) { q = m[1]; } } catch (e) {}
   try { saved = sessionStorage.getItem("chadan_theme") || ""; } catch (e) {}
+  try { viewMode = localStorage.getItem("chadan_view") || ""; } catch (e) {}
   if (q === "light" || q === "dark") { th = q; }
   else if (saved === "light" || saved === "dark") { th = saved; }
   else {
-    var h = NaN;
-    try {
-      h = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
-    } catch (e) { h = NaN; }
-    if (isNaN(h)) { h = (new Date().getUTCHours() + 9) % 24; }
-    th = (h >= 6 && h < 18) ? "light" : "dark";
+    var isMobile = false;
+    if (viewMode !== "pc") {
+      try {
+        var ua = navigator.userAgent || "";
+        var vw = window.innerWidth || (window.screen && window.screen.width) || 0;
+        var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+        if (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (vw > 0 && vw <= 900) || coarse) {
+          isMobile = true;
+        }
+      } catch (e) {}
+    }
+    if (isMobile) {
+      th = "dark";
+    } else {
+      var h = NaN;
+      try {
+        h = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+      } catch (e) { h = NaN; }
+      if (isNaN(h)) { h = (new Date().getUTCHours() + 9) % 24; }
+      th = (h >= 6 && h < 18) ? "light" : "dark";
+    }
   }
   root.setAttribute("data-theme", th);
 })();
@@ -12036,7 +12052,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       if (txt) { txt.textContent = light ? "야간 화면" : "주간 화면"; }
       btn.setAttribute("aria-pressed", light ? "true" : "false");
       btn.setAttribute("aria-label", light ? "야간(다크) 화면으로 바꾸기" : "주간(화이트) 화면으로 바꾸기");
-      btn.setAttribute("title", light ? "누르면 야간(다크) 화면으로 바뀝니다 · 기본은 시간대 자동" : "누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동");
+      btn.setAttribute("title", light ? "누르면 야간(다크) 화면으로 바뀝니다" : "누르면 주간(화이트) 화면으로 바뀝니다");
     });
     if (meta) { meta.setAttribute("content", light ? "#ffffff" : "#070c14"); }
   }
