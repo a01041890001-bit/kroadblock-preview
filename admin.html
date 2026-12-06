@@ -117,6 +117,37 @@
     opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center}
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .toast.err{border-color:rgba(240,82,82,.6);color:#ffb4b4}
+
+  /* ── 🔔 배민식 실시간 새 접수 알림 (2026-12-06) ── */
+  .al-bar{display:flex;align-items:center;gap:7px;padding:8px 0 0;flex-wrap:wrap}
+  .al-pill{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;
+    border:1px solid rgba(34,196,106,.45);background:rgba(34,196,106,.14);color:#86efac;font-size:11.5px;font-weight:900}
+  .al-pill.muted{border-color:rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:#94a3b8}
+  .al-pill.wait{border-color:rgba(255,207,58,.5);background:rgba(255,207,58,.14);color:#ffe27a}
+  .al-test{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(15,23,42,.85);color:#cbd5e1;font-size:11.5px;font-weight:800}
+  .al-test:active{transform:translateY(1px)}
+  .al-back{position:fixed;inset:0;z-index:110;background:rgba(3,7,13,.82);-webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .al-card{width:100%;max-width:420px;background:linear-gradient(180deg,#1a1118,#101726);
+    border:2px solid #f05252;border-radius:20px;box-shadow:0 24px 70px rgba(240,82,82,.38);overflow:hidden;
+    animation:alPop .22s ease-out}
+  @keyframes alPop{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+  .al-head{display:flex;align-items:center;gap:8px;padding:14px 16px;
+    background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff}
+  .al-head b{font-size:16px;font-weight:900;letter-spacing:-.03em}
+  .al-head span{margin-left:auto;font-size:11.5px;font-weight:800;background:rgba(0,0,0,.25);padding:3px 8px;border-radius:999px}
+  .al-body{padding:16px;display:grid;gap:10px}
+  .al-addr{font-size:18px;font-weight:900;line-height:1.35;color:#fff;word-break:keep-all}
+  .al-meta{font-size:13px;font-weight:700;color:#cbd5e1;line-height:1.5;white-space:pre-wrap}
+  .al-tel{font-size:17px;font-weight:900;color:#ffe27a;font-variant-numeric:tabular-nums}
+  .al-foot{display:flex;gap:8px;padding:0 16px 16px}
+  .al-ok{flex:0 0 100px;height:48px;border:0;border-radius:12px;background:rgba(148,163,184,.2);
+    color:#e2e8f0;font-size:14px;font-weight:900}
+  .al-call{flex:1;height:48px;border:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(180deg,#22c46a,#16a34a);color:#fff;font-size:15px;font-weight:900;
+    box-shadow:0 8px 22px rgba(34,196,106,.34)}
+  .al-ok:active,.al-call:active{transform:translateY(1px)}
   /* ── 유입 카운터 칩 (관리자 전용) ── */
   .flow-bar{position:sticky;top:56px;z-index:24;padding:10px 0 2px;
     background:linear-gradient(180deg,rgba(7,12,20,.97),rgba(7,12,20,.9) 72%,rgba(7,12,20,0))}
@@ -346,6 +377,10 @@
         <span class="fc-go">유입경로 ›</span>
       </button>
     </div>
+    <div class="al-bar">
+      <button class="al-pill wait" id="btnSound" type="button">🔊 알림음 준비중</button>
+      <button class="al-test" id="btnTestAlert" type="button">🔔 알림 테스트</button>
+    </div>
     <div class="bar">
       <div class="chips" id="chips" role="tablist" aria-label="상태 필터"></div>
       <button class="toggle" id="tglClick" type="button" aria-pressed="true">전화클릭 숨김</button>
@@ -505,6 +540,25 @@
   </div>
 </div>
 
+<!-- 🔔 배민식 새 접수 알림 팝업 -->
+<div class="al-back" id="alertModal" hidden>
+  <div class="al-card" role="alertdialog" aria-modal="true" aria-labelledby="alTitle">
+    <div class="al-head">
+      <b id="alTitle">🔔 새 배차 상담 접수!</b>
+      <span id="alTime">방금</span>
+    </div>
+    <div class="al-body">
+      <div class="al-addr" id="alAddr">현장주소</div>
+      <div class="al-tel" id="alTel">010-0000-0000</div>
+      <div class="al-meta" id="alMemo" hidden></div>
+    </div>
+    <div class="al-foot">
+      <button class="al-ok" id="alClose" type="button">확인</button>
+      <a class="al-call" id="alCall" href="tel:">📞 바로 전화</a>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -514,7 +568,8 @@
   var SS = "krb_admin_pin";              // sessionStorage 키 (창 닫으면 사라짐)
   var STATES = ["신규", "통화완료", "배차확정", "보류", "완료"];
   var $ = function (id) { return document.getElementById(id); };
-  var state = { pin: "", items: [], filter: "전체", hideClick: true, busy: false, timer: null, tab: "dispatch" };
+  var state = { pin: "", items: [], filter: "전체", hideClick: true, busy: false, timer: null, pollTimer: null, tab: "dispatch", alertInit: false, knownRows: {} };
+  var alState = { soundOn: true, ctx: null, unlocked: false, ringTimer: null, ringCount: 0 };
   var dbState = { items: [], loaded: false, busy: false, pending: false, editRow: 0 };
   var salesState = { items: [], loaded: false, busy: false, pending: false, q: "", tier: "전체", status: "전체", show: 40, editRow: 0, pick: "" };
 
@@ -577,23 +632,34 @@
   }
   function unlock(pin) {
     state.pin = pin;
+    state.alertInit = false;
+    state.knownRows = {};
     lastAct = Date.now();
     try { sessionStorage.setItem(SS, pin); } catch (e) {}
     $("gate").hidden = true;
     $("app").hidden = false;
     $("btnReload").hidden = false;
     $("btnLock").hidden = false;
+    updateSoundPill();
     refreshTab(true);
     clearInterval(state.timer);
     state.timer = setInterval(function () {
       if (document.hidden) { return; }
       refreshTab(false);
     }, 60000);
+    clearInterval(state.pollTimer);
+    state.pollTimer = setInterval(function () {
+      if (document.hidden || !state.pin || state.busy) { return; }
+      pollDispatch();
+    }, 15000);
   }
   function lock(msg) {
-    state.pin = ""; state.items = [];
+    state.pin = ""; state.items = []; state.alertInit = false; state.knownRows = {};
     try { sessionStorage.removeItem(SS); } catch (e) {}
     clearInterval(state.timer); state.timer = null;
+    clearInterval(state.pollTimer); state.pollTimer = null;
+    stopRing();
+    try { if (!$("alertModal").hidden) { closeAlertModal(); } } catch (e) {}
     try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
     dbState.items = []; dbState.loaded = false;
     salesState.items = []; salesState.loaded = false; salesState.show = 40;
@@ -608,9 +674,12 @@
   }
   /* 비밀번호 오류·잠금으로 세션을 끊을 때 */
   function hardLock(msg) {
-    state.pin = ""; state.items = [];
+    state.pin = ""; state.items = []; state.alertInit = false; state.knownRows = {};
     try { sessionStorage.removeItem(SS); } catch (e) {}
     clearInterval(state.timer); state.timer = null;
+    clearInterval(state.pollTimer); state.pollTimer = null;
+    stopRing();
+    try { if (!$("alertModal").hidden) { closeAlertModal(); } } catch (e) {}
     try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
     try { if (!$("slModal").hidden) { closeSlModal(); } } catch (e) {}
     try { if (!$("slStatModal").hidden) { closeSlStat(); } } catch (e) {}
@@ -642,7 +711,144 @@
       }
       if (res.statuses && res.statuses.length) { STATES = res.statuses; }
       state.items = res.items || [];
+      checkNewDispatches(state.items);
       render(res);
+    });
+  }
+
+  /* ───────── 🔔 배민식 실시간 새 접수 알림 ───────── */
+  function updateSoundPill() {
+    var b = $("btnSound");
+    if (!b) { return; }
+    if (!alState.soundOn) {
+      b.className = "al-pill muted";
+      b.textContent = "🔇 알림음 꺼짐";
+    } else if (!alState.unlocked) {
+      b.className = "al-pill wait";
+      b.textContent = "🔊 알림음 대기 (화면 터치 시 켜짐)";
+    } else {
+      b.className = "al-pill";
+      b.textContent = "🔊 배민식 알림 ON (15초 감시)";
+    }
+  }
+  function unlockAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return; }
+      if (!alState.ctx) { alState.ctx = new AC(); }
+      if (alState.ctx.state === "suspended") { alState.ctx.resume(); }
+      var o = alState.ctx.createOscillator();
+      var g = alState.ctx.createGain();
+      g.gain.value = 0.0001;
+      o.connect(g); g.connect(alState.ctx.destination);
+      o.start(0); o.stop(alState.ctx.currentTime + 0.02);
+      alState.unlocked = true;
+    } catch (e) {}
+    updateSoundPill();
+  }
+  function playChime() {
+    try { if (navigator.vibrate) { navigator.vibrate([250, 100, 250, 100, 350]); } } catch (e) {}
+    if (!alState.soundOn) { return; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return; }
+      if (!alState.ctx) { alState.ctx = new AC(); }
+      if (alState.ctx.state === "suspended") { alState.ctx.resume(); }
+      var notes = [880, 1046.5, 1318.5];
+      var now = alState.ctx.currentTime;
+      for (var i = 0; i < notes.length; i++) {
+        var t0 = now + i * 0.16;
+        var o = alState.ctx.createOscillator();
+        var g = alState.ctx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(notes[i], t0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.exponentialRampToValueAtTime(0.32, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
+        o.connect(g); g.connect(alState.ctx.destination);
+        o.start(t0); o.stop(t0 + 0.36);
+      }
+      alState.unlocked = true;
+      updateSoundPill();
+    } catch (e) {}
+  }
+  function stopRing() {
+    clearInterval(alState.ringTimer);
+    alState.ringTimer = null;
+    alState.ringCount = 0;
+  }
+  function startRing() {
+    stopRing();
+    playChime();
+    alState.ringCount = 1;
+    alState.ringTimer = setInterval(function () {
+      if (alState.ringCount >= 5 || $("alertModal").hidden) { stopRing(); return; }
+      alState.ringCount++;
+      playChime();
+    }, 4000);
+  }
+  function showAlertModal(it) {
+    $("alTime").textContent = (it && it.time) ? it.time : "방금";
+    $("alAddr").textContent = (it && it.address) ? it.address : "현장주소 미기재";
+    var tel = (it && it.phone) ? telOf(it.phone) : "전화번호 미기재";
+    $("alTel").textContent = tel;
+    var extra = [];
+    if (it && it.source) { extra.push("유입: " + it.source); }
+    if (it && it.ref) { extra.push("추천: " + it.ref); }
+    if (it && it.memo) { extra.push(it.memo); }
+    if (extra.length) {
+      $("alMemo").textContent = extra.join("\n");
+      $("alMemo").hidden = false;
+    } else {
+      $("alMemo").hidden = true;
+    }
+    var d = (it && it.phone) ? digits(it.phone) : "";
+    if (d) {
+      $("alCall").href = "tel:" + d;
+      $("alCall").hidden = false;
+    } else {
+      $("alCall").hidden = true;
+    }
+    $("alertModal").hidden = false;
+    startRing();
+  }
+  function closeAlertModal() {
+    stopRing();
+    $("alertModal").hidden = true;
+  }
+  function checkNewDispatches(items) {
+    if (!items || !items.length) { state.alertInit = true; return; }
+    if (!state.alertInit) {
+      for (var i = 0; i < items.length; i++) { state.knownRows[items[i].row] = true; }
+      state.alertInit = true;
+      return;
+    }
+    var newest = null;
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j];
+      if (!state.knownRows[it.row]) {
+        state.knownRows[it.row] = true;
+        if (String(it.source || "").indexOf("전화클릭") < 0 && (!newest || it.row > newest.row)) {
+          newest = it;
+        }
+      }
+    }
+    if (newest) { showAlertModal(newest); }
+  }
+  function pollDispatch() {
+    if (!state.pin || state.busy) { return; }
+    api({ action: "admin_list", pin: state.pin, hideClick: "1" }, function (res) {
+      if (!res || !res.ok) {
+        if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        return;
+      }
+      var list = res.items || [];
+      checkNewDispatches(list);
+      if (state.tab === "dispatch" && state.hideClick && !state.busy) {
+        state.items = list;
+        render(res);
+      }
     });
   }
 
@@ -1257,6 +1463,30 @@
   });
 
   /* ───────── 이벤트 ───────── */
+  document.addEventListener("pointerdown", function () { if (!alState.unlocked) { unlockAudio(); } }, { passive: true });
+  $("btnSound").addEventListener("click", function () {
+    unlockAudio();
+    alState.soundOn = !alState.soundOn;
+    if (!alState.soundOn) { stopRing(); }
+    updateSoundPill();
+    toast(alState.soundOn ? "배민식 알림음이 켜졌습니다" : "알림음이 꺼졌습니다");
+  });
+  $("btnTestAlert").addEventListener("click", function () {
+    unlockAudio();
+    showAlertModal({
+      time: "테스트 방금",
+      address: "전북 익산시 마동 도로차단 테스트",
+      phone: "010-4189-0001",
+      source: "알림 테스트",
+      memo: "새 접수가 들어오면 이렇게 소리·진동·팝업이 뜹니다."
+    });
+  });
+  $("alClose").addEventListener("click", closeAlertModal);
+  $("alCall").addEventListener("click", stopRing);
+  $("alertModal").addEventListener("click", function (e) { if (e.target === this) { closeAlertModal(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("alertModal").hidden) { e.preventDefault(); closeAlertModal(); }
+  });
   $("pinBtn").addEventListener("click", submitPin);
   $("pin").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); submitPin(); }
@@ -1266,6 +1496,7 @@
     this.value = this.value.replace(/[^0-9]/g, "");
   });
   function submitPin() {
+    unlockAudio();
     var pin = digits($("pin").value);
     if (pin.length < 4) { $("pinErr").textContent = "비밀번호를 입력해 주세요."; return; }
     $("pinBtn").disabled = true;
