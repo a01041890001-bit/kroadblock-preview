@@ -2971,8 +2971,16 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
   /* ── 뷰별 표시 / 숨김 ── */
   body.pcv-active:not(.pcv-quote) #hs .qcalc{display:none!important}
   body.pcv-active:not(.pcv-home):not(.pcv-quote) #hs{display:none!important}
-  body.pcv-active.pcv-quote #hs .hg-grid,
+  /* 견적 계산기 전용 창 : 계산기 섹션(#qcalc)이 상담 폼 안으로 들어왔으므로(2026-12-06)
+     hg-grid를 통째로 숨기지 않고, 계산기만 남기고 폼의 다른 칸을 숨깁니다. */
   body.pcv-active.pcv-quote #hs .partners{display:none!important}
+  body.pcv-active.pcv-quote #hs .hg-grid{display:block!important}
+  body.pcv-active.pcv-quote #hs .hg-copy,
+  body.pcv-active.pcv-quote #hs .hg-side>figure,
+  body.pcv-active.pcv-quote #hs .hg-side>.done,
+  body.pcv-active.pcv-quote #hs .hg-side>.ref-note{display:none!important}
+  body.pcv-active.pcv-quote #hs #simpleForm{display:block!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  body.pcv-active.pcv-quote #hs #simpleForm>*:not(.qcalc){display:none!important}
   body.pcv-active:not(.pcv-cases) #casesFull,
   body.pcv-active:not(.pcv-pricing) #pricing,
   body.pcv-active:not(.pcv-certs) #docs,
@@ -4024,6 +4032,100 @@ body.docs-modal-open #docs-helper .chap,body.docs-modal-open #docs-helper #dhOut
 /* 서류 만들기 카드 : 폼이 펼쳐진 동안 CTA를 한 톤 밝게 (지금 열려 있다는 표시) */
 body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ffa04d,#f2620c)}
 </style>
+<style id="cta-boost-20261206">
+/* =========================================================================
+   2026-12-06 첫 화면 상담 카드 — 전화 · 카톡 · 견적 계산기를 "눌러야 하는 버튼"으로
+   · 순서: ① 무료 배차 상담 신청 ② 📋 직접 견적 계산기 ③ 배치도 카드 ④ 서류 카드 ⑤ 전화·카톡
+   · 주간(화이트)·야간(다크) 모두 배경이 채워진 선명한 버튼, 글씨 대비 4.5:1 이상
+   ========================================================================= */
+
+/* ---------- ① 전화 · 카카오톡 : 글자 링크 → 한 줄 2열 컬러 버튼 ---------- */
+#hs .quick{
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch;
+  margin:12px 0 0;font-size:13.5px;font-weight:900;letter-spacing:-.03em;
+}
+#hs .quick a{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:58px;padding:8px;border-radius:14px;border:1.5px solid transparent;
+  text-decoration:none;line-height:1.15;text-align:left;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,filter .15s ease,box-shadow .15s ease;
+}
+#hs .quick a .q-ico{font-size:19px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+#hs .quick a .q-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+#hs .quick a .q-tx b{font-size:14px;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
+#hs .quick a .q-tx small{font-size:11px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;opacity:.92}
+#hs .quick a:active{transform:translateY(1px);filter:brightness(.97)}
+#hs .quick a:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
+#hs .quick .bar{display:none!important}
+/* 전화 — 선명한 그린/에메랄드, 진한 글씨로 대비 확보 */
+#hs .quick a.tel-q{
+  background:linear-gradient(180deg,#3ee691 0%,#15bb68 52%,#0a9c53 100%);
+  border-color:#7cf5b8;color:#04281a;
+  box-shadow:0 10px 22px -12px rgba(21,187,104,.9),inset 0 1px 0 rgba(255,255,255,.5);
+}
+/* 카카오톡 — 카카오 옐로우 + 진한 글씨 */
+#hs .quick a.kakao-q{
+  background:linear-gradient(180deg,#ffed52 0%,#fee500 58%,#f6d800 100%);
+  border-color:#ffe94d;color:#3b1e1e;
+  box-shadow:0 10px 22px -12px rgba(254,229,0,.85),inset 0 1px 0 rgba(255,255,255,.55);
+}
+:where(html[data-theme="light"]) #hs .quick a.tel-q{
+  background:linear-gradient(180deg,#2fdb7f 0%,#13ab61 52%,#0a8a4a 100%);
+  border-color:#12b56a;color:#04251a;
+  box-shadow:0 8px 18px -12px rgba(16,140,80,.85),inset 0 1px 0 rgba(255,255,255,.42);
+}
+:where(html[data-theme="light"]) #hs .quick a.kakao-q{
+  background:linear-gradient(180deg,#ffe93a 0%,#fedb00 58%,#f0cf00 100%);
+  border-color:#e9ca00;color:#3b1e1e;
+  box-shadow:0 8px 18px -12px rgba(214,186,0,.85),inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* ---------- ② 직접 견적 계산기 : 얇은 테두리 → 배경 채운 선명한 버튼 ---------- */
+#hs .qcalc{margin:12px 0 0}
+/* 라이트 테마에서는 계산기 전체가 흰 카드로 잡혀 있어, 상담 카드 안에서는 카드 겹침을 없앱니다 */
+#hs #simpleForm .qcalc{background:none!important;border:0!important;box-shadow:none!important}
+#hs #simpleForm .qcalc-toggle{
+  --qt-a:#7f5bfa;--qt-b:#5a37f0;--qt-line:#b9a8ff;--qt-ink:#ffffff;
+  --qt-shadow:0 12px 26px -12px rgba(96,60,255,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;width:100%;
+  min-height:56px;margin:0;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(180deg,var(--qt-a),var(--qt-b));
+  border:1.5px solid var(--qt-line);color:var(--qt-ink);
+  font-size:14.5px;font-weight:900;letter-spacing:-.045em;line-height:1.3;text-align:center;
+  box-shadow:var(--qt-shadow);
+}
+#hs #simpleForm .qcalc-toggle:hover{filter:brightness(1.06)}
+#hs #simpleForm .qcalc-toggle:active{filter:brightness(.95);transform:translateY(1px)}
+#hs #simpleForm .qcalc-toggle:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
+:where(html[data-theme="light"]) #hs #simpleForm .qcalc-toggle{
+  --qt-a:#7c5cff;--qt-b:#4b2be0;--qt-line:#5b3cea;--qt-ink:#ffffff;
+  --qt-shadow:0 10px 22px -12px rgba(76,43,224,.7),inset 0 1px 0 rgba(255,255,255,.3);
+}
+/* PC 메인 화면에서도 상담 폼 안 같은 자리에 같은 버튼을 보여 줍니다
+   (기존엔 PC에서 #hs .qcalc를 통째로 숨겼는데, 2026-12-06 순서 변경으로 폼 안으로 들어와 이 규칙이 필요해졌습니다) */
+@media (min-width:960px){
+  body.pcv-active.pcv-home #hs #simpleForm .qcalc{display:block!important}
+}
+
+/* ---------- ③ 좁은 폰(390px 이하)에서도 두 버튼이 깨지지 않게 ---------- */
+@media (max-width:400px){
+  #hs .quick a{gap:6px;padding:8px 6px;min-height:56px}
+  #hs .quick a .q-ico{font-size:17px}
+  #hs .quick a .q-tx b{font-size:13.5px}
+  #hs .quick a .q-tx small{font-size:10.5px}
+  #hs #simpleForm .qcalc-toggle{font-size:13.5px;padding:11px 12px}
+}
+@media (max-width:339px){
+  #hs .quick{grid-template-columns:1fr}
+}
+/* ---------- ④ PC 넓은 화면 : 폼 안에서도 같은 버튼 언어 유지 ---------- */
+@media (min-width:960px){
+  #hs .quick{display:grid;margin:12px 0 0}
+  #hs #simpleForm .qcalc{margin:12px 0 0}
+  #hs #simpleForm .qcalc-toggle{max-width:none;margin:0;min-height:56px;font-size:14.5px;padding:12px 16px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4216,6 +4318,164 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
         <button type="submit" class="submit" id="submitBtn"><span class="s-ico" aria-hidden="true">🚨</span>무료 배차 상담 신청하기</button>
 
+        <section class="qcalc" id="qcalc" aria-label="직접 견적 계산기">
+          <div class="pcv-head">
+            <span class="eyebrow">견적 계산기</span>
+            <h2>3초면 대략 예산이 나옵니다</h2>
+            <p>고속도로 <b>기본 1세트(TMA3 1대 · PLCS 1대 · 신호수 2명)</b> 기준 예상가를 바로 확인하세요. 연장 구간·차선 수에 따라 달라지니, 숫자만 보고 전화 주시면 저희가 현장에 맞춰 확정해 드립니다.</p>
+          </div>
+          <button type="button" class="qcalc-toggle" id="qcalcToggle" aria-expanded="false" aria-controls="qcalcBody">
+            <span id="qcalcToggleLabel">📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾</span>
+          </button>
+
+          <div class="qcalc-body" id="qcalcBody" hidden>
+            <p class="qc-lbl">시간대 <em>야간은 단가가 다릅니다</em></p>
+            <div class="qc-seg" role="group" aria-label="시간대 선택">
+              <button type="button" data-mode="day" aria-pressed="true">주간</button>
+              <button type="button" data-mode="night" aria-pressed="false">야간</button>
+            </div>
+
+            <p class="qc-free-note">🌙 야간 배차 시 <b>야간 벌룬 조명 기본 1~2기 무료 지원</b> (현장 협의)</p>
+
+            <div class="qc-set">
+              <button type="button" class="qc-set-btn" id="qcSetBtn">⚡ 기본 1세트로 3초 확인<em>고속도로 TMA3 · PLCS · 신호수 2명</em></button>
+              <p class="qc-set-note" id="qcSetNote"></p>
+            </div>
+
+            <div class="qc-dayrow">
+              <span class="t">작업 일수</span>
+              <div class="qc-step">
+                <button type="button" class="qc-btn" id="qcDayMinus" aria-label="작업 일수 줄이기">−</button>
+                <input class="qc-num" id="qcDays" type="number" inputmode="numeric" min="1" max="30" step="1" value="1" aria-label="작업 일수">
+                <span class="qc-unit">일</span>
+                <button type="button" class="qc-btn" id="qcDayPlus" aria-label="작업 일수 늘리기">+</button>
+              </div>
+            </div>
+
+            <div class="qc-items" role="group" aria-label="장비·인력 수량">
+              <div class="qc-item" data-name="TMA1" data-unit-label="대" data-day="500000" data-night="600000">
+                <div class="qc-item-main">
+                  <span class="qc-item-name">TMA1 <span>소형</span></span>
+                  <span class="qc-item-price" data-price>1일 50만 원</span>
+                </div>
+                <div class="qc-step">
+                  <button type="button" class="qc-btn" data-step="-1" aria-label="TMA1 수량 줄이기">−</button>
+                  <span class="qc-qty" data-qty>0</span>
+                  <button type="button" class="qc-btn" data-step="1" aria-label="TMA1 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qc-item" data-name="TMA2" data-unit-label="대" data-day="700000" data-night="800000">
+                <div class="qc-item-main">
+                  <span class="qc-item-name">TMA2 <span>중형</span></span>
+                  <span class="qc-item-price" data-price>1일 70만 원</span>
+                </div>
+                <div class="qc-step">
+                  <button type="button" class="qc-btn" data-step="-1" aria-label="TMA2 수량 줄이기">−</button>
+                  <span class="qc-qty" data-qty>0</span>
+                  <button type="button" class="qc-btn" data-step="1" aria-label="TMA2 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qc-item" data-name="PLCS" data-unit-label="대" data-day="800000" data-night="900000">
+                <div class="qc-item-main">
+                  <span class="qc-item-name">PLCS <span>유도차</span></span>
+                  <span class="qc-item-price" data-price>1일 80만 원</span>
+                </div>
+                <div class="qc-step">
+                  <button type="button" class="qc-btn" data-step="-1" aria-label="PLCS 수량 줄이기">−</button>
+                  <span class="qc-qty" data-qty>0</span>
+                  <button type="button" class="qc-btn" data-step="1" aria-label="PLCS 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="1000000" data-night="1100000">
+                <div class="qc-item-main">
+                  <span class="qc-item-name">TMA3 <span>고속도로 대형</span></span>
+                  <span class="qc-item-price" data-price>1일 100만 원</span>
+                </div>
+                <div class="qc-step">
+                  <button type="button" class="qc-btn" data-step="-1" aria-label="TMA3 수량 줄이기">−</button>
+                  <span class="qc-qty" data-qty>0</span>
+                  <button type="button" class="qc-btn" data-step="1" aria-label="TMA3 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qc-item" data-name="신호수" data-unit-label="명" data-day="200000" data-night="200000">
+                <div class="qc-item-main">
+                  <span class="qc-item-name">신호수 <span>1인</span></span>
+                  <span class="qc-item-price" data-price>1일 20만 원</span>
+                </div>
+                <div class="qc-step">
+                  <button type="button" class="qc-btn" data-step="-1" aria-label="신호수 수량 줄이기">−</button>
+                  <span class="qc-qty" data-qty>0</span>
+                  <button type="button" class="qc-btn" data-step="1" aria-label="신호수 수량 늘리기">+</button>
+                </div>
+              </div>
+              <div class="qc-item is-off is-free" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="0" data-night-only="1" data-free="1">
+                <div class="qc-item-main">
+                  <span class="qc-item-name">야간 벌룬 <span>조명</span><span class="qc-free-badge">무료 지원</span></span>
+                  <span class="qc-item-price" data-price>야간 배차 시 기본 1~2기 무료 지원</span>
+                </div>
+                <div class="qc-step">
+                  <button type="button" class="qc-btn" data-step="-1" aria-label="야간 벌룬 수량 줄이기" disabled>−</button>
+                  <span class="qc-qty" data-qty>0</span>
+                  <button type="button" class="qc-btn" data-step="1" aria-label="야간 벌룬 수량 늘리기" disabled>+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="qc-sanbi">
+              <p class="qc-sanbi-lbl">💰 정산 금액 입력 <span class="opt2">(둘 중 하나만 · 선택)</span></p>
+              <div class="qc-sanbi-pair">
+                <div class="qc-sanbi-f" id="qcNetBox">
+                  <label class="qc-sanbi-lb" for="qcNet"><span>산안비·안전관리비 계상액</span><em>VAT 별도</em></label>
+                  <div class="qc-sanbi-row">
+                    <input id="qcNet" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 10000000" aria-label="계상액, 부가세 별도 원 단위">
+                    <span class="u">원</span>
+                    <button type="button" class="qc-sanbi-clear" id="qcNetClear" hidden>✕</button>
+                  </div>
+                  <span class="qc-sanbi-sub">공급가액 = 입력값 · 세금계산서는 ×1.1(VAT 포함)로 발행</span>
+                  <div class="qc-sanbi-quick" data-quick="net" role="group" aria-label="계상액 빠른 입력">
+                    <button type="button" data-amt="3000000">300만</button>
+                    <button type="button" data-amt="5000000">500만</button>
+                    <button type="button" data-amt="10000000">1,000만</button>
+                    <button type="button" data-amt="20000000">2,000만</button>
+                  </div>
+                </div>
+                <div class="qc-sanbi-f" id="qcGrossBox">
+                  <label class="qc-sanbi-lb" for="qcSanbi"><span>지급 총액(예산)</span><em>VAT 포함</em></label>
+                  <div class="qc-sanbi-row">
+                    <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5500000" aria-label="지급 총액, 부가세 포함 원 단위">
+                    <span class="u">원</span>
+                    <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕</button>
+                  </div>
+                  <span class="qc-sanbi-sub">공급가액 = 총액 ÷ 1.1 · 부가세 = 총액 − 공급가액</span>
+                  <div class="qc-sanbi-quick" id="qcSanbiQuick" data-quick="gross" role="group" aria-label="지급 총액 빠른 입력">
+                    <button type="button" data-amt="1000000">100만</button>
+                    <button type="button" data-amt="3000000">300만</button>
+                    <button type="button" data-amt="5000000">500만</button>
+                    <button type="button" data-amt="11000000">1,100만</button>
+                  </div>
+                </div>
+              </div>
+              <p class="qc-sanbi-note">계상액은 <b>부가세 별도</b> 금액입니다. 계상액 1,000만 원이면 세금계산서는 <b>1,100만 원(VAT 포함)</b>으로 발행해야 전액 정산됩니다. 비우면 장비·인력 수량으로 계산합니다.</p>
+            </div>
+
+            <div class="qc-out" id="qcOut" aria-live="polite">
+              <p class="qc-mode-tag" id="qcModeTag">🔎 예산(총액) 기준으로 역산했습니다 (부가세 포함 · 장비 수량 합계는 사용하지 않습니다)</p>
+              <div class="qc-line"><span id="qcSupplyLbl">공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
+              <div class="qc-line"><span id="qcVatLbl">부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
+              <div class="qc-line total"><span id="qcTotalLbl">합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
+            </div>
+
+            <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
+            <div class="qc-sheetfoot" id="qcSheetFoot">
+              <button type="button" class="qc-confirm" id="qcConfirm" aria-label="계산 결과를 3단계 요약과 4단계 서류·배치도에 저장"><span aria-hidden="true">💾</span> 저장 · 서류·배치도에 반영</button>
+              <button type="button" class="qc-sheetclose" id="qcClose">닫기</button>
+            </div>
+            <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 상담 메모에 넣기</button>
+            <p class="qc-inq-mini">전화 상담 <a href="tel:01041890001">010-4189-0001</a></p>
+            <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
+          </div>
+        </section>
+
         <!-- 🚀 무료 도구 카드 2개 (모바일) : 상담 신청 버튼 바로 아래 — 아래쪽의 같은 카드 섹션은 제거 (2026-12-06) -->
         <div class="dh-hub hub-mob" aria-label="무료 도구 고르기">
           <a class="dh-hub-card dh-hub-dbp hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
@@ -4237,6 +4497,17 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
             <span class="dh-hub-cta">서류 만들기 <b aria-hidden="true">→</b></span>
             <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
+          </a>
+        </div>
+        <!-- ☎️ 전화 · 💬 카카오톡 : 글자 링크 → 컬러 버튼 (2026-12-06) -->
+        <div class="quick" role="group" aria-label="전화 · 카카오톡 바로 상담">
+          <a class="tel-q" href="tel:01041890001" aria-label="전화 바로 걸기 010-4189-0001">
+            <span class="q-ico" aria-hidden="true">📞</span>
+            <span class="q-tx"><b>전화 바로 걸기</b><small>010-4189-0001</small></span>
+          </a>
+          <a class="kakao-q" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담">
+            <span class="q-ico" aria-hidden="true">💬</span>
+            <span class="q-tx"><b>카카오톡 바로 상담</b><small>1:1 채팅 열기</small></span>
           </a>
         </div>
         <p class="privacy">이름·사업자번호는 받지 않습니다. <b>주소와 연락처만</b> 남기시면 저희가 필요한 TMA·신호수를 산정해 바로 전화드립니다.</p>
@@ -4261,172 +4532,9 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
       <p class="ref-note" id="refNote" hidden role="status" aria-live="polite"></p>
 
-      <div class="quick">
-        <a class="tel-q" href="tel:01041890001">전화 바로 걸기 (010-4189-0001)</a>
-        <span class="bar" aria-hidden="true"></span>
-        <a class="kakao-q" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">카카오톡으로 바로 상담</a>
-      </div>
-
       </div>
       </div>
 
-      <section class="qcalc" id="qcalc" aria-label="직접 견적 계산기">
-        <div class="pcv-head">
-          <span class="eyebrow">견적 계산기</span>
-          <h2>3초면 대략 예산이 나옵니다</h2>
-          <p>고속도로 <b>기본 1세트(TMA3 1대 · PLCS 1대 · 신호수 2명)</b> 기준 예상가를 바로 확인하세요. 연장 구간·차선 수에 따라 달라지니, 숫자만 보고 전화 주시면 저희가 현장에 맞춰 확정해 드립니다.</p>
-        </div>
-        <button type="button" class="qcalc-toggle" id="qcalcToggle" aria-expanded="false" aria-controls="qcalcBody">
-          <span id="qcalcToggleLabel">📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾</span>
-        </button>
-
-        <div class="qcalc-body" id="qcalcBody" hidden>
-          <p class="qc-lbl">시간대 <em>야간은 단가가 다릅니다</em></p>
-          <div class="qc-seg" role="group" aria-label="시간대 선택">
-            <button type="button" data-mode="day" aria-pressed="true">주간</button>
-            <button type="button" data-mode="night" aria-pressed="false">야간</button>
-          </div>
-
-          <p class="qc-free-note">🌙 야간 배차 시 <b>야간 벌룬 조명 기본 1~2기 무료 지원</b> (현장 협의)</p>
-
-          <div class="qc-set">
-            <button type="button" class="qc-set-btn" id="qcSetBtn">⚡ 기본 1세트로 3초 확인<em>고속도로 TMA3 · PLCS · 신호수 2명</em></button>
-            <p class="qc-set-note" id="qcSetNote"></p>
-          </div>
-
-          <div class="qc-dayrow">
-            <span class="t">작업 일수</span>
-            <div class="qc-step">
-              <button type="button" class="qc-btn" id="qcDayMinus" aria-label="작업 일수 줄이기">−</button>
-              <input class="qc-num" id="qcDays" type="number" inputmode="numeric" min="1" max="30" step="1" value="1" aria-label="작업 일수">
-              <span class="qc-unit">일</span>
-              <button type="button" class="qc-btn" id="qcDayPlus" aria-label="작업 일수 늘리기">+</button>
-            </div>
-          </div>
-
-          <div class="qc-items" role="group" aria-label="장비·인력 수량">
-            <div class="qc-item" data-name="TMA1" data-unit-label="대" data-day="500000" data-night="600000">
-              <div class="qc-item-main">
-                <span class="qc-item-name">TMA1 <span>소형</span></span>
-                <span class="qc-item-price" data-price>1일 50만 원</span>
-              </div>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" data-step="-1" aria-label="TMA1 수량 줄이기">−</button>
-                <span class="qc-qty" data-qty>0</span>
-                <button type="button" class="qc-btn" data-step="1" aria-label="TMA1 수량 늘리기">+</button>
-              </div>
-            </div>
-            <div class="qc-item" data-name="TMA2" data-unit-label="대" data-day="700000" data-night="800000">
-              <div class="qc-item-main">
-                <span class="qc-item-name">TMA2 <span>중형</span></span>
-                <span class="qc-item-price" data-price>1일 70만 원</span>
-              </div>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" data-step="-1" aria-label="TMA2 수량 줄이기">−</button>
-                <span class="qc-qty" data-qty>0</span>
-                <button type="button" class="qc-btn" data-step="1" aria-label="TMA2 수량 늘리기">+</button>
-              </div>
-            </div>
-            <div class="qc-item" data-name="PLCS" data-unit-label="대" data-day="800000" data-night="900000">
-              <div class="qc-item-main">
-                <span class="qc-item-name">PLCS <span>유도차</span></span>
-                <span class="qc-item-price" data-price>1일 80만 원</span>
-              </div>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" data-step="-1" aria-label="PLCS 수량 줄이기">−</button>
-                <span class="qc-qty" data-qty>0</span>
-                <button type="button" class="qc-btn" data-step="1" aria-label="PLCS 수량 늘리기">+</button>
-              </div>
-            </div>
-            <div class="qc-item" data-name="TMA3" data-unit-label="대" data-day="1000000" data-night="1100000">
-              <div class="qc-item-main">
-                <span class="qc-item-name">TMA3 <span>고속도로 대형</span></span>
-                <span class="qc-item-price" data-price>1일 100만 원</span>
-              </div>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" data-step="-1" aria-label="TMA3 수량 줄이기">−</button>
-                <span class="qc-qty" data-qty>0</span>
-                <button type="button" class="qc-btn" data-step="1" aria-label="TMA3 수량 늘리기">+</button>
-              </div>
-            </div>
-            <div class="qc-item" data-name="신호수" data-unit-label="명" data-day="200000" data-night="200000">
-              <div class="qc-item-main">
-                <span class="qc-item-name">신호수 <span>1인</span></span>
-                <span class="qc-item-price" data-price>1일 20만 원</span>
-              </div>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" data-step="-1" aria-label="신호수 수량 줄이기">−</button>
-                <span class="qc-qty" data-qty>0</span>
-                <button type="button" class="qc-btn" data-step="1" aria-label="신호수 수량 늘리기">+</button>
-              </div>
-            </div>
-            <div class="qc-item is-off is-free" data-name="야간 벌룬" data-unit-label="개" data-day="0" data-night="0" data-night-only="1" data-free="1">
-              <div class="qc-item-main">
-                <span class="qc-item-name">야간 벌룬 <span>조명</span><span class="qc-free-badge">무료 지원</span></span>
-                <span class="qc-item-price" data-price>야간 배차 시 기본 1~2기 무료 지원</span>
-              </div>
-              <div class="qc-step">
-                <button type="button" class="qc-btn" data-step="-1" aria-label="야간 벌룬 수량 줄이기" disabled>−</button>
-                <span class="qc-qty" data-qty>0</span>
-                <button type="button" class="qc-btn" data-step="1" aria-label="야간 벌룬 수량 늘리기" disabled>+</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="qc-sanbi">
-            <p class="qc-sanbi-lbl">💰 정산 금액 입력 <span class="opt2">(둘 중 하나만 · 선택)</span></p>
-            <div class="qc-sanbi-pair">
-              <div class="qc-sanbi-f" id="qcNetBox">
-                <label class="qc-sanbi-lb" for="qcNet"><span>산안비·안전관리비 계상액</span><em>VAT 별도</em></label>
-                <div class="qc-sanbi-row">
-                  <input id="qcNet" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 10000000" aria-label="계상액, 부가세 별도 원 단위">
-                  <span class="u">원</span>
-                  <button type="button" class="qc-sanbi-clear" id="qcNetClear" hidden>✕</button>
-                </div>
-                <span class="qc-sanbi-sub">공급가액 = 입력값 · 세금계산서는 ×1.1(VAT 포함)로 발행</span>
-                <div class="qc-sanbi-quick" data-quick="net" role="group" aria-label="계상액 빠른 입력">
-                  <button type="button" data-amt="3000000">300만</button>
-                  <button type="button" data-amt="5000000">500만</button>
-                  <button type="button" data-amt="10000000">1,000만</button>
-                  <button type="button" data-amt="20000000">2,000만</button>
-                </div>
-              </div>
-              <div class="qc-sanbi-f" id="qcGrossBox">
-                <label class="qc-sanbi-lb" for="qcSanbi"><span>지급 총액(예산)</span><em>VAT 포함</em></label>
-                <div class="qc-sanbi-row">
-                  <input id="qcSanbi" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="14" placeholder="예) 5500000" aria-label="지급 총액, 부가세 포함 원 단위">
-                  <span class="u">원</span>
-                  <button type="button" class="qc-sanbi-clear" id="qcSanbiClear" hidden>✕</button>
-                </div>
-                <span class="qc-sanbi-sub">공급가액 = 총액 ÷ 1.1 · 부가세 = 총액 − 공급가액</span>
-                <div class="qc-sanbi-quick" id="qcSanbiQuick" data-quick="gross" role="group" aria-label="지급 총액 빠른 입력">
-                  <button type="button" data-amt="1000000">100만</button>
-                  <button type="button" data-amt="3000000">300만</button>
-                  <button type="button" data-amt="5000000">500만</button>
-                  <button type="button" data-amt="11000000">1,100만</button>
-                </div>
-              </div>
-            </div>
-            <p class="qc-sanbi-note">계상액은 <b>부가세 별도</b> 금액입니다. 계상액 1,000만 원이면 세금계산서는 <b>1,100만 원(VAT 포함)</b>으로 발행해야 전액 정산됩니다. 비우면 장비·인력 수량으로 계산합니다.</p>
-          </div>
-
-          <div class="qc-out" id="qcOut" aria-live="polite">
-            <p class="qc-mode-tag" id="qcModeTag">🔎 예산(총액) 기준으로 역산했습니다 (부가세 포함 · 장비 수량 합계는 사용하지 않습니다)</p>
-            <div class="qc-line"><span id="qcSupplyLbl">공급가액 <em>(VAT 별도)</em></span><b id="qcSupply">0원</b></div>
-            <div class="qc-line"><span id="qcVatLbl">부가세 <em>(10%)</em></span><b id="qcVat">0원</b></div>
-            <div class="qc-line total"><span id="qcTotalLbl">합계 <em>(VAT 포함)</em></span><b id="qcTotal">0원</b></div>
-          </div>
-
-          <p class="qc-hint" id="qcHint" role="status" aria-live="polite"></p>
-          <div class="qc-sheetfoot" id="qcSheetFoot">
-            <button type="button" class="qc-confirm" id="qcConfirm" aria-label="계산 결과를 3단계 요약과 4단계 서류·배치도에 저장"><span aria-hidden="true">💾</span> 저장 · 서류·배치도에 반영</button>
-            <button type="button" class="qc-sheetclose" id="qcClose">닫기</button>
-          </div>
-          <button type="button" class="qc-memo" id="qcMemoBtn">⬆ 이 견적 내용 상담 메모에 넣기</button>
-          <p class="qc-inq-mini">전화 상담 <a href="tel:01041890001">010-4189-0001</a></p>
-          <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
-        </div>
-      </section>
 
       <span id="cases" class="cases-anchor" aria-hidden="true"></span>
       <section class="hero-cases" id="heroCasesStrip" aria-label="실제 현장 시공 사례 — 좌우로 넘겨 보세요">
@@ -6003,6 +6111,12 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   var bodyEl = document.getElementById("qcalcBody");
   var labelEl = document.getElementById("qcalcToggleLabel");
   if (!toggle || !bodyEl || !labelEl) { return; }
+
+  /* 계산기가 상담 폼(#simpleForm) 안으로 들어왔으므로(2026-12-06), 계산기 숫자 칸에서 엔터를 눌러도
+     상담 신청이 제출되지 않게 막습니다. */
+  bodyEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); }
+  });
 
   var LBL_CLOSED = "📋 필요 장비 아시는 분 · 직접 견적 계산기 열기 ▾";
   var LBL_OPEN = "▴ 닫기";
