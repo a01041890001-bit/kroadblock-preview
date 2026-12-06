@@ -159,6 +159,7 @@
     display:inline-flex;align-items:center;justify-content:center;gap:5px}
   .vtab b{min-width:20px;height:19px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
     font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;background:rgba(148,163,184,.2);color:#cbd5e1}
+  .vtab i{font-style:normal;font-size:14px;line-height:1}
   .vtab:active{transform:translateY(1px)}
   .vtab.v-new.on{background:linear-gradient(180deg,rgba(255,207,58,.22),rgba(255,207,58,.06));
     border-color:rgba(255,207,58,.66);color:#ffe27a}
@@ -350,6 +351,10 @@
     .vtab{font-size:11.5px;gap:3px;padding:0 2px}
     .vtab b{font-size:10px;padding:0 4px}
   }
+  @media (max-width:380px){
+    .vtab{font-size:11px;gap:2px}
+    .vtab i{display:none}
+  }
 
   [hidden]{display:none!important}
 </style>
@@ -397,13 +402,13 @@
   <div id="paneDispatch">
     <div class="vtabs" role="tablist" aria-label="접수 분류">
       <button class="vtab v-new on" id="vtabNew" type="button" role="tab" data-v="신규" aria-selected="true" aria-controls="list">
-        <span>📥 신규</span><b id="vtNewN">0</b>
+        <span><i aria-hidden="true">📥</i>신규</span><b id="vtNewN">0</b>
       </button>
       <button class="vtab v-wait" id="vtabWait" type="button" role="tab" data-v="대기" aria-selected="false" aria-controls="list">
-        <span>⏳ 대기</span><b id="vtWaitN">0</b>
+        <span><i aria-hidden="true">⏳</i>대기</span><b id="vtWaitN">0</b>
       </button>
       <button class="vtab v-done" id="vtabConfirm" type="button" role="tab" data-v="배차확정" aria-selected="false" aria-controls="list">
-        <span>🚚 배차 확정</span><b id="vtDoneN">0</b>
+        <span><i aria-hidden="true">🚚</i>배차 확정</span><b id="vtDoneN">0</b>
       </button>
     </div>
     <div class="flow-bar">
