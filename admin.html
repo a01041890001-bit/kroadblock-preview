@@ -97,10 +97,8 @@
     color:#a8b6c8;font-size:11.5px;font-weight:800;white-space:nowrap}
   .st.on{color:#0b1220;font-weight:900}
   .st.on[data-s="신규"]{background:#ffcf3a;border-color:#ffcf3a}
-  .st.on[data-s="통화완료"]{background:#60a5fa;border-color:#60a5fa}
+  .st.on[data-s="대기"]{background:#60a5fa;border-color:#60a5fa;color:#04142c}
   .st.on[data-s="배차확정"]{background:#22c46a;border-color:#22c46a;color:#04220f}
-  .st.on[data-s="보류"]{background:#f59e0b;border-color:#f59e0b;color:#2a1700}
-  .st.on[data-s="완료"]{background:#94a3b8;border-color:#94a3b8}
   .callbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 15px;
     border-radius:11px;background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-size:13px;font-weight:900;
     box-shadow:0 6px 16px rgba(37,99,235,.32)}
@@ -109,13 +107,6 @@
 
   /* ── 완료 보관 카드 ── */
   .card.is-done{border-color:rgba(34,196,106,.22);opacity:.95}
-  .c-done-flag{font-size:10.5px;font-weight:900;color:#a7f3d0;background:rgba(34,196,106,.16);
-    border-radius:6px;padding:2px 7px;white-space:nowrap}
-  .undo{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 13px;
-    border-radius:11px;border:1px solid rgba(34,196,106,.55);background:rgba(34,196,106,.13);
-    color:#a7f3d0;font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
-  .undo:active{transform:translateY(1px)}
-  .undo:disabled{opacity:.5}
 
   .empty{text-align:center;padding:52px 16px;color:var(--muted)}
   .empty b{display:block;font-size:34px;margin-bottom:10px}
@@ -158,23 +149,28 @@
     background:linear-gradient(180deg,#22c46a,#16a34a);color:#fff;font-size:15px;font-weight:900;
     box-shadow:0 8px 22px rgba(34,196,106,.34)}
   .al-ok:active,.al-call:active{transform:translateY(1px)}
-  /* ── ⏳ 대기 / ✅ 완료 탭 (2026-12-06) ── */
-  .vtabs{position:sticky;top:56px;z-index:25;display:flex;gap:6px;margin:10px 0 0;padding:5px;
+  /* ── 신규 / 대기 / 배차 확정 3분류 탭 (2026-12-06 확정) ── */
+  .vtabs{position:sticky;top:56px;z-index:25;display:flex;gap:5px;margin:10px 0 0;padding:5px;
     border-radius:14px;border:1px solid var(--line);background:rgba(9,15,26,.97);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     box-shadow:0 8px 18px rgba(0,0,0,.28)}
-  .vtab{flex:1 1 0;height:42px;border-radius:10px;border:1px solid transparent;background:transparent;
-    color:#9db0c6;font-size:14px;font-weight:900;letter-spacing:-.03em;
-    display:inline-flex;align-items:center;justify-content:center;gap:6px}
-  .vtab b{min-width:22px;height:20px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  .vtab{flex:1 1 0;min-width:0;height:42px;border-radius:10px;border:1px solid transparent;background:transparent;
+    color:#9db0c6;font-size:13px;font-weight:900;letter-spacing:-.04em;padding:0 4px;white-space:nowrap;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .vtab b{min-width:20px;height:19px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
     font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;background:rgba(148,163,184,.2);color:#cbd5e1}
   .vtab:active{transform:translateY(1px)}
-  .vtab.v-wait.on{background:linear-gradient(180deg,rgba(255,207,58,.22),rgba(255,207,58,.06));
+  .vtab.v-new.on{background:linear-gradient(180deg,rgba(255,207,58,.22),rgba(255,207,58,.06));
     border-color:rgba(255,207,58,.66);color:#ffe27a}
-  .vtab.v-wait.on b{background:var(--yellow);color:#1a1300}
+  .vtab.v-new.on b{background:var(--yellow);color:#1a1300}
+  .vtab.v-wait.on{background:linear-gradient(180deg,rgba(96,165,250,.22),rgba(96,165,250,.06));
+    border-color:rgba(96,165,250,.62);color:#bfdbfe}
+  .vtab.v-wait.on b{background:var(--blue);color:#fff}
   .vtab.v-done.on{background:linear-gradient(180deg,rgba(34,196,106,.22),rgba(34,196,106,.06));
     border-color:rgba(34,196,106,.6);color:#8bf0b4}
   .vtab.v-done.on b{background:var(--green);color:#04220f}
+  .vtab.v-new.has b{background:rgba(255,207,58,.26);color:#ffe27a}
+  .vtab.v-wait.has b{background:rgba(96,165,250,.26);color:#bfdbfe}
   .vtab.v-done.has b{background:rgba(34,196,106,.26);color:#a7f3d0}
 
   /* ── 유입 카운터 칩 (관리자 전용) ── */
@@ -351,6 +347,8 @@
   @media (max-width:430px){
     .tab{font-size:11.5px;height:40px;gap:4px;padding:0 4px;letter-spacing:-.04em}
     .tab b{font-size:10px;padding:1px 5px}
+    .vtab{font-size:11.5px;gap:3px;padding:0 2px}
+    .vtab b{font-size:10px;padding:0 4px}
   }
 
   [hidden]{display:none!important}
@@ -391,18 +389,21 @@
 <!-- 접수 목록 / 고객 DB -->
 <section class="wrap" id="app" hidden>
   <div class="tabs" role="tablist" aria-label="관리자 탭">
-    <button class="tab on" id="tabDispatch" type="button" role="tab" aria-selected="true" aria-controls="paneDispatch">📋 배차 접수</button>
+    <button class="tab on" id="tabDispatch" type="button" role="tab" aria-selected="true" aria-controls="paneDispatch">📋 배차 접수 <b id="tabDispatchCount">0</b></button>
     <button class="tab" id="tabDb" type="button" role="tab" aria-selected="false" aria-controls="paneDb">👥 고객 DB <b id="tabDbCount">0</b></button>
     <button class="tab" id="tabSales" type="button" role="tab" aria-selected="false" aria-controls="paneSales">📋 영업 DB <b id="tabSalesCount">0</b></button>
   </div>
 
   <div id="paneDispatch">
-    <div class="vtabs" role="tablist" aria-label="접수 구분">
-      <button class="vtab v-wait on" id="vtabWait" type="button" role="tab" data-v="wait" aria-selected="true" aria-controls="list">
+    <div class="vtabs" role="tablist" aria-label="접수 분류">
+      <button class="vtab v-new on" id="vtabNew" type="button" role="tab" data-v="신규" aria-selected="true" aria-controls="list">
+        <span>📥 신규</span><b id="vtNewN">0</b>
+      </button>
+      <button class="vtab v-wait" id="vtabWait" type="button" role="tab" data-v="대기" aria-selected="false" aria-controls="list">
         <span>⏳ 대기</span><b id="vtWaitN">0</b>
       </button>
-      <button class="vtab v-done" id="vtabDone" type="button" role="tab" data-v="done" aria-selected="false" aria-controls="list">
-        <span>✅ 완료</span><b id="vtDoneN">0</b>
+      <button class="vtab v-done" id="vtabConfirm" type="button" role="tab" data-v="배차확정" aria-selected="false" aria-controls="list">
+        <span>🚚 배차 확정</span><b id="vtDoneN">0</b>
       </button>
     </div>
     <div class="flow-bar">
@@ -418,7 +419,6 @@
       <button class="al-test" id="btnTestAlert" type="button">🔔 알림 테스트</button>
     </div>
     <div class="bar" id="barFilter">
-      <div class="chips" id="chips" role="tablist" aria-label="상태 필터"></div>
       <button class="toggle" id="tglClick" type="button" aria-pressed="true">전화클릭 숨김</button>
     </div>
     <div class="status-line">
@@ -602,9 +602,10 @@
      이 파일에는 비밀번호도, 고객 데이터도 들어 있지 않습니다. */
   var API = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec";
   var SS = "krb_admin_pin";              // sessionStorage 키 (창 닫으면 사라짐)
-  var STATES = ["신규", "통화완료", "배차확정", "보류", "완료"];
+  /* 상태값은 서버(Apps Script)가 정한 것만 저장됩니다: 신규 / 통화완료 / 배차확정 / 보류 / 완료
+     관리자 창은 이 중 3가지(신규 / 대기 / 배차확정)로만 묶어 보여 줍니다. */
   var $ = function (id) { return document.getElementById(id); };
-  var state = { pin: "", items: [], filter: "전체", view: "wait", prevStatus: {}, hideClick: true, busy: false, timer: null, pollTimer: null, tab: "dispatch", alertInit: false, knownRows: {} };
+  var state = { pin: "", items: [], filter: "전체", view: "신규", hideClick: true, busy: false, timer: null, pollTimer: null, tab: "dispatch", alertInit: false, knownRows: {} };
   var alState = { soundOn: true, ctx: null, unlocked: false, ringTimer: null, ringCount: 0 };
   var dbState = { items: [], loaded: false, busy: false, pending: false, editRow: 0 };
   var salesState = { items: [], loaded: false, busy: false, pending: false, q: "", tier: "전체", status: "전체", show: 40, editRow: 0, pick: "" };
@@ -670,8 +671,7 @@
     state.pin = pin;
     state.alertInit = false;
     state.knownRows = {};
-    state.view = "wait";
-    state.prevStatus = {};
+    state.view = "신규";
     lastAct = Date.now();
     try { sessionStorage.setItem(SS, pin); } catch (e) {}
     $("gate").hidden = true;
@@ -693,7 +693,7 @@
   }
   function lock(msg) {
     state.pin = ""; state.items = []; state.alertInit = false; state.knownRows = {};
-    state.view = "wait"; state.prevStatus = {}; state.filter = "전체";
+    state.view = "신규"; state.filter = "전체";
     try { sessionStorage.removeItem(SS); } catch (e) {}
     clearInterval(state.timer); state.timer = null;
     clearInterval(state.pollTimer); state.pollTimer = null;
@@ -714,7 +714,7 @@
   /* 비밀번호 오류·잠금으로 세션을 끊을 때 */
   function hardLock(msg) {
     state.pin = ""; state.items = []; state.alertInit = false; state.knownRows = {};
-    state.view = "wait"; state.prevStatus = {}; state.filter = "전체";
+    state.view = "신규"; state.filter = "전체";
     try { sessionStorage.removeItem(SS); } catch (e) {}
     clearInterval(state.timer); state.timer = null;
     clearInterval(state.pollTimer); state.pollTimer = null;
@@ -749,7 +749,6 @@
         $("countLine").textContent = state.items.length ? "저장된 목록 표시 중 · 연결 재시도" : "—";
         return;
       }
-      if (res.statuses && res.statuses.length) { STATES = res.statuses; }
       state.items = res.items || [];
       checkNewDispatches(state.items);
       render(res);
@@ -892,110 +891,92 @@
     });
   }
 
-  function counts() {
-    var c = { "전체": state.items.length };
-    for (var i = 0; i < STATES.length; i++) { c[STATES[i]] = 0; }
-    for (var j = 0; j < state.items.length; j++) {
-      var s = state.items[j].status || "신규";
-      c[s] = (c[s] || 0) + 1;
-    }
-    return c;
+  /* ═══ 신규 / 대기 / 배차 확정 — 3분류 확정 (2026-12-06) ═══
+     · 관리자 창의 분류는 딱 이 3가지입니다. 기본 화면은 ‘신규’.
+     · 상태 버튼으로 다른 분류를 누르면 그 탭으로 바로 옮겨집니다(되돌리기 포함).
+     · 저장은 기존 Apps Script/시트 구조를 그대로 쓴다.
+       시트 상태값: 신규 → ‘신규’, 대기 → ‘통화완료’, 배차확정 → ‘배차확정’.
+       (서버가 받는 값이 정해져 있어 ‘대기’는 ‘통화완료’로 저장하고 창에서는 ‘대기’로 보여 줍니다.)
+     · 예전 값 묶음: 통화완료·보류 → 대기 탭, 완료 → 배차 확정 탭. */
+  var VIEWS = ["신규", "대기", "배차확정"];
+  var VIEW_LABEL = { "신규": "신규", "대기": "대기", "배차확정": "배차 확정" };
+  function tabOf(it) {
+    var s = String((it && it.status) || "신규").replace(/\s+/g, "");
+    if (s === "대기" || s === "통화완료" || s === "보류") { return "대기"; }
+    if (s === "배차확정" || s === "완료") { return "배차확정"; }
+    return "신규";
   }
-  /* ⏳ 대기 / ✅ 완료 — 2026-12-06
-     완료로 바꾼 건은 대기 목록에서 빠지고 완료 창에 보관됩니다. */
-  function isDone(it) { return (it.status || "신규") === "완료"; }
-  function waitStates() {
-    return STATES.filter(function (s) { return s !== "완료"; });
+  function wireOf(tab) {
+    if (tab === "대기") { return "통화완료"; }
+    if (tab === "배차확정") { return "배차확정"; }
+    return "신규";
   }
   function viewCounts() {
-    var c = { wait: 0, done: 0 };
-    for (var i = 0; i < state.items.length; i++) {
-      if (isDone(state.items[i])) { c.done++; } else { c.wait++; }
-    }
+    var c = { "신규": 0, "대기": 0, "배차확정": 0 };
+    for (var i = 0; i < state.items.length; i++) { c[tabOf(state.items[i])]++; }
     return c;
   }
   function updRes() {
     return { updatedAt: String($("updLine").textContent || "").replace(/^기준 /, "") };
   }
+  function viewEl(tab) {
+    return tab === "대기" ? $("vtabWait") : (tab === "배차확정" ? $("vtabConfirm") : $("vtabNew"));
+  }
   function renderViewTabs() {
-    var vc = viewCounts();
-    var isW = state.view !== "done";
-    $("vtWaitN").textContent = String(vc.wait);
-    $("vtDoneN").textContent = String(vc.done);
-    $("vtabWait").classList.toggle("on", isW);
-    $("vtabDone").classList.toggle("on", !isW);
-    $("vtabWait").setAttribute("aria-selected", isW ? "true" : "false");
-    $("vtabDone").setAttribute("aria-selected", isW ? "false" : "true");
-    $("vtabDone").classList.toggle("has", vc.done > 0);
-    if ($("barFilter")) { $("barFilter").hidden = !isW; }
+    var c = viewCounts();
+    $("vtNewN").textContent = String(c["신규"]);
+    $("vtWaitN").textContent = String(c["대기"]);
+    $("vtDoneN").textContent = String(c["배차확정"]);
+    for (var i = 0; i < VIEWS.length; i++) {
+      var v = VIEWS[i], e = viewEl(v), on = (state.view === v);
+      e.classList.toggle("on", on);
+      e.classList.toggle("has", !on && c[v] > 0);
+      e.setAttribute("aria-selected", on ? "true" : "false");
+    }
+    if ($("tabDispatchCount")) { $("tabDispatchCount").textContent = String(c["신규"]); }
   }
   function setView(v) {
-    var nv = (v === "done") ? "done" : "wait";
-    if (state.view === nv) { return; }
-    state.view = nv;
-    if (nv === "wait" && state.filter === "완료") { state.filter = "전체"; }
+    if (VIEWS.indexOf(v) < 0 || state.view === v) { return; }
+    state.view = v;
     render(updRes());
   }
-  function renderChips() {
-    var c = counts();
-    var html = "";
-    var keys = ["전체"].concat(waitStates());
-    if (keys.indexOf(state.filter) < 0) { state.filter = "전체"; }
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      html += '<button class="chip' + (state.filter === k ? " on" : "") + '" type="button" role="tab" data-f="' + esc(k) + '">'
-        + esc(k) + "<b>" + (c[k] || 0) + "</b></button>";
-    }
-    $("chips").innerHTML = html;
-  }
   function render(res) {
-    if (state.filter === "완료") { state.filter = "전체"; }
-    renderChips();
     renderViewTabs();
-    var done = state.view === "done";
-    var pool = state.items.filter(function (it) { return done ? isDone(it) : !isDone(it); });
-    var shown = done ? pool : pool.filter(function (it) {
-      return state.filter === "전체" || (it.status || "신규") === state.filter;
-    });
-    $("countLine").innerHTML = (done ? "완료 <b>" : "대기 <b>") + pool.length + "</b>건 · 표시 <b>" + shown.length + "</b>건";
+    var v = state.view, label = VIEW_LABEL[v] || "신규";
+    var shown = state.items.filter(function (it) { return tabOf(it) === v; });
+    $("countLine").innerHTML = esc(label) + " <b>" + shown.length + "</b>건 · 전체 " + state.items.length + "건";
     $("updLine").textContent = res.updatedAt ? "기준 " + res.updatedAt : "";
     if (!shown.length) {
-      var ico = done ? "✅" : "⏳";
-      var msg;
-      if (done) {
-        msg = "완료로 보관된 접수가 없습니다.<br>대기 창에서 <b>완료</b>를 누르면 이곳으로 옮겨집니다.";
-      } else if (pool.length) {
-        msg = "이 상태의 대기 접수가 없습니다.";
-      } else {
-        msg = "대기 중인 접수가 없습니다.<br>새 접수가 들어오면 바로 알려 드립니다.";
-      }
+      var ico = v === "신규" ? "📥" : (v === "대기" ? "⏳" : "🚚");
+      var msg = v === "신규"
+        ? "새로 들어온 접수가 없습니다.<br>새 접수가 들어오면 바로 알려 드립니다."
+        : (v === "대기"
+            ? "대기 중인 접수가 없습니다.<br>‘신규’에서 <b>대기</b>를 누르면 이곳으로 옮겨집니다."
+            : "배차 확정된 접수가 없습니다.<br>접수에서 <b>배차 확정</b>을 누르면 이곳으로 옮겨집니다.");
       $("list").innerHTML = '<div class="empty"><b>' + ico + "</b><p>" + msg + "</p></div>";
       return;
     }
     var html = "";
     for (var i = 0; i < shown.length; i++) {
       var it = shown[i];
-      var st = it.status || "신규";
+      var tab = tabOf(it);
       var tel = telOf(it.phone);
-      html += '<article class="card' + (st === "신규" ? " is-new" : "") + (done ? " is-done" : "") + '" data-row="' + it.row + '">'
+      html += '<article class="card' + (tab === "신규" ? " is-new" : (tab === "배차확정" ? " is-done" : "")) + '" data-row="' + it.row + '">'
         + '<div class="c-top">'
         + '<span class="c-time">' + esc(it.time) + "</span>"
         + (it.source ? '<span class="c-src">' + esc(it.source) + "</span>" : "")
         + (it.ref ? '<span class="c-ref">추천 ' + esc(it.ref) + "</span>" : "")
-        + (done ? '<span class="c-done-flag">✅ 완료</span>' : "")
         + '<span class="c-sp"></span>'
         + (it.phone ? '<a class="c-tel" href="tel:' + esc(digits(it.phone)) + '">' + esc(tel) + "</a>" : "")
         + "</div>"
         + '<div class="c-addr"><p>' + (esc(it.address) || "현장주소 미기재") + "</p></div>"
         + (it.memo ? '<p class="c-memo">' + esc(it.memo) + "</p>" : "")
         + '<div class="c-bot">'
-        + (done
-            ? '<button class="undo" type="button" data-undo="' + it.row + '">↩ 대기로 되돌리기</button>'
-            : '<div class="c-states">'
-              + STATES.map(function (s) {
-                  return '<button class="st' + (s === st ? " on" : "") + '" type="button" data-s="' + esc(s) + '">' + esc(s) + "</button>";
-                }).join("")
-              + "</div>")
+        + '<div class="c-states">'
+        + VIEWS.map(function (s) {
+            return '<button class="st' + (s === tab ? " on" : "") + '" type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === tab ? "true" : "false") + '">' + esc(VIEW_LABEL[s]) + "</button>";
+          }).join("")
+        + "</div>"
         + (it.phone
             ? '<a class="callbtn" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
               + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
@@ -1006,54 +987,25 @@
   }
 
   /* ───────── 상태 저장 ───────── */
-  function setStatus(row, status, btn) {
+  function setStatus(row, tab) {
     if (!state.pin || state.busy) { return; }
+    if (VIEWS.indexOf(tab) < 0) { return; }
     var it = null;
     for (var i = 0; i < state.items.length; i++) { if (state.items[i].row === row) { it = state.items[i]; } }
-    if (!it) { return; }
-    var before = it.status;
-    if (before === status) { return; }
-    if (status === "완료") { state.prevStatus[row] = before || "신규"; }
-    else { delete state.prevStatus[row]; }
-    it.status = status;
+    if (!it || tabOf(it) === tab) { return; }
+    var wire = wireOf(tab), before = it.status;
+    it.status = wire;
     render(updRes());
-    if (btn) { btn.classList.add("on"); }
     state.busy = true;
-    api({ action: "admin_status", pin: state.pin, row: row, status: status }, function (res) {
+    api({ action: "admin_status", pin: state.pin, row: row, status: wire }, function (res) {
       state.busy = false;
       if (!res || !res.ok) {
         it.status = before;
-        render({ updatedAt: "" });
+        render(updRes());
         toast("상태 저장에 실패했어요. 다시 눌러 주세요.", true);
         return;
       }
-      toast(status === "완료" ? "완료로 저장 · ✅ 완료 탭에 보관했습니다" : status + "로 저장했습니다");
-    });
-  }
-
-  /* ↩ 완료 창에서 실수로 완료한 것을 대기로 되돌리기 (2026-12-06)
-     완료 직전 상태(같은 창에서 처리한 경우)로 돌리고, 모르면 배차확정으로 둔다. */
-  function restoreRow(row) {
-    if (!state.pin || state.busy) { return; }
-    var it = null;
-    for (var i = 0; i < state.items.length; i++) { if (state.items[i].row === row) { it = state.items[i]; } }
-    if (!it || !isDone(it)) { return; }
-    var back = state.prevStatus[row] || "배차확정";
-    if (back === "완료" || STATES.indexOf(back) < 0) { back = "배차확정"; }
-    var before = it.status;
-    it.status = back;
-    delete state.prevStatus[row];
-    render(updRes());
-    state.busy = true;
-    api({ action: "admin_status", pin: state.pin, row: row, status: back }, function (res) {
-      state.busy = false;
-      if (!res || !res.ok) {
-        it.status = before;
-        render({ updatedAt: "" });
-        toast("되돌리지 못했어요. 다시 눌러 주세요.", true);
-        return;
-      }
-      toast("⏳ 대기로 되돌렸습니다 · " + back);
+      toast(tab === "대기" ? "⏳ 대기로 옮겼습니다" : (tab === "배차확정" ? "🚚 배차 확정으로 옮겼습니다" : "📥 신규로 되돌렸습니다"));
     });
   }
 
@@ -1644,22 +1596,15 @@
     this.setAttribute("aria-pressed", state.hideClick ? "true" : "false");
     load(true);
   });
-  $("chips").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-f]");
-    if (!b) { return; }
-    state.filter = b.getAttribute("data-f");
-    render(updRes());
-  });
-  $("vtabWait").addEventListener("click", function () { setView("wait"); });
-  $("vtabDone").addEventListener("click", function () { setView("done"); });
+  $("vtabNew").addEventListener("click", function () { setView("신규"); });
+  $("vtabWait").addEventListener("click", function () { setView("대기"); });
+  $("vtabConfirm").addEventListener("click", function () { setView("배차확정"); });
   $("list").addEventListener("click", function (e) {
-    var u = e.target.closest("[data-undo]");
-    if (u) { e.preventDefault(); restoreRow(Number(u.getAttribute("data-undo"))); return; }
     var b = e.target.closest("[data-s]");
     if (!b) { return; }
     var card = b.closest("[data-row]");
     if (!card) { return; }
-    setStatus(Number(card.getAttribute("data-row")), b.getAttribute("data-s"), b);
+    setStatus(Number(card.getAttribute("data-row")), b.getAttribute("data-s"));
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { return; }
