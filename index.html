@@ -3294,7 +3294,7 @@ input,textarea,select,option,label,[contenteditable="true"]{
       },
       "areaServed": { "@type": "Country", "name": "대한민국" },
       "sameAs": [
-        "https://blog.naver.com/kroadblock",
+        "https://blog.naver.com/qkdcjfdnjs",
         "https://pf.kakao.com/_VYTeX",
         "https://www.instagram.com/kroadblock_official/"
       ],
@@ -3894,6 +3894,20 @@ html[data-theme="light"] .footer-bottom .theme-btn:focus-visible{color:#8a5306;b
 @media (min-width:900px){.dh-hub{grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 28px}}
 body.docs-modal-open #docs-helper .dh-hub{margin-top:6px}
 
+/* ── 히어로 안 배치 (2026-12-06) : 모바일은 상담 신청 버튼 바로 아래, PC는 히어로 도구 자리 ── */
+.hub-pc{display:none}
+#hs .card .dh-hub{margin:16px 0 4px;gap:12px;grid-template-columns:1fr}
+#hs .card .dh-hub-card{padding:16px 16px 14px}
+#hs .card .dh-hub-h{font-size:18.5px}
+@media (min-width:900px){#hs .card .dh-hub{grid-template-columns:1fr}}
+#hs .hero-tools .dh-hub{margin:12px 0 2px}
+@media (min-width:960px){
+  #hs .hero-tools .hub-pc{display:grid}
+  #hs .card .hub-mob{display:none!important}
+}
+/* 서류 창은 카드가 히어로로 올라가 본문 흐름에서 비었습니다 — 모바일에서는 닫혀 있을 때 자리도 차지하지 않게 (2026-12-06) */
+@media (max-width:959px){ body:not(.docs-modal-open) #docs-helper{display:none} }
+
 .dh-hub-card{
   position:relative;display:flex;flex-direction:column;gap:9px;
   padding:18px 18px 15px;border-radius:18px;border:1px solid transparent;
@@ -4112,8 +4126,29 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
           <span class="dp-badge">100% 무료</span>
           <span class="dp-txt">공무팀 정산 서류 · 도로공사·경찰서 <b>차단 배치도</b> 완벽 무료 배포</span>
         </div>
-        <a class="docs-link docs-link-green" id="docsHelperLinkPc" href="#docs-helper" data-view="docs" aria-label="공무팀 무료 서류 도우미 — 비목 판정·견적서 PDF·배치도 바로가기"><span>📑 공무팀 무료 서류 도우미 <span class="d-arrow" aria-hidden="true">→</span></span></a>
-        <a class="docs-link dbp-link" id="dbpJumpLinkPc" href="#dbp" data-view="dbp" aria-label="도로공사·경찰서 표준 차단 배치도 — 배치도 그림 바로 보기"><span>🗺️ 도로공사·경찰서 표준 차단 배치도 <span class="d-arrow" aria-hidden="true">→</span></span></a>
+        <!-- 🚀 무료 도구 카드 2개 (PC) : 작은 알약 버튼 대신 큰 카드로 바로 보이게 (2026-12-06) -->
+        <div class="dh-hub hub-pc" aria-label="무료 도구 고르기">
+          <a class="dh-hub-card dh-hub-dbp hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
+            <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
+            <span class="dh-hub-top">
+              <span class="dh-hub-ico" aria-hidden="true">🗺️</span>
+              <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
+            </span>
+            <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다.</span>
+            <span class="dh-hub-cta">배치도 바로 만들기 <b aria-hidden="true">→</b></span>
+            <span class="dh-hub-free">가입 · 결제 없이 무료 · A4 인쇄 / PDF 저장</span>
+          </a>
+          <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
+            <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
+            <span class="dh-hub-top">
+              <span class="dh-hub-ico" aria-hidden="true">📑</span>
+              <span class="dh-hub-h">공무팀 무료 서류</span>
+            </span>
+            <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
+            <span class="dh-hub-cta">서류 만들기 <b aria-hidden="true">→</b></span>
+            <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
+          </a>
+        </div>
         <a class="docs-link qc-link" id="qcJumpLinkPc" href="#qcalc" data-view="quote" aria-label="직접 견적 계산기 — 장비·일수로 예상 견적 바로 계산"><span>🧮 직접 견적 계산기 <span class="d-arrow" aria-hidden="true">→</span></span></a>
       </div>
 
@@ -4179,14 +4214,28 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
         <button type="submit" class="submit" id="submitBtn"><span class="s-ico" aria-hidden="true">🚨</span>무료 배차 상담 신청하기</button>
 
-        <div class="mob-tools">
-          <div class="docs-promo pc-only" role="note">
-            <span class="dp-badge">100% 무료</span>
-            <span class="dp-txt">공무팀 정산 서류 · 도로공사·경찰서 <b>차단 배치도</b> 완벽 무료 배포</span>
-          </div>
-          <a class="docs-link docs-link-green" id="docsHelperLink" href="#docs-helper" data-view="docs" aria-label="공무팀 무료 서류 도우미 — 비목 판정·견적서 PDF·배치도 바로가기"><span>📑 공무팀 무료 서류 도우미 <span class="d-arrow" aria-hidden="true">→</span></span></a>
-          <a class="docs-link dbp-link" id="dbpJumpLink" href="#dbp" data-view="dbp" aria-label="도로공사·경찰서 표준 차단 배치도 — 배치도 그림 바로 보기"><span>🗺️ 도로공사·경찰서 표준 차단 배치도 <span class="d-arrow" aria-hidden="true">→</span></span></a>
-          <a class="docs-link qc-link pc-only" id="qcJumpLink" href="#qcalc" data-view="quote" aria-label="직접 견적 계산기 — 장비·일수로 예상 견적 바로 계산"><span>🧮 직접 견적 계산기 <span class="d-arrow" aria-hidden="true">→</span></span></a>
+        <!-- 🚀 무료 도구 카드 2개 (모바일) : 상담 신청 버튼 바로 아래 — 아래쪽의 같은 카드 섹션은 제거 (2026-12-06) -->
+        <div class="dh-hub hub-mob" aria-label="무료 도구 고르기">
+          <a class="dh-hub-card dh-hub-dbp hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
+            <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
+            <span class="dh-hub-top">
+              <span class="dh-hub-ico" aria-hidden="true">🗺️</span>
+              <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
+            </span>
+            <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다.</span>
+            <span class="dh-hub-cta">배치도 바로 만들기 <b aria-hidden="true">→</b></span>
+            <span class="dh-hub-free">가입 · 결제 없이 무료 · A4 인쇄 / PDF 저장</span>
+          </a>
+          <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
+            <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
+            <span class="dh-hub-top">
+              <span class="dh-hub-ico" aria-hidden="true">📑</span>
+              <span class="dh-hub-h">공무팀 무료 서류</span>
+            </span>
+            <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
+            <span class="dh-hub-cta">서류 만들기 <b aria-hidden="true">→</b></span>
+            <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
+          </a>
         </div>
         <p class="privacy">이름·사업자번호는 받지 않습니다. <b>주소와 연락처만</b> 남기시면 저희가 필요한 TMA·신호수를 산정해 바로 전화드립니다.</p>
       </form>
@@ -4383,7 +4432,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
           <p>📸 실제 현장 시공 사례 <span>고속도로 · 국도 · 교량 · 야간전면통제</span></p>
           <div class="hc-more">
             <a class="hc-full" href="#casesFull" data-view="cases">전체 시공 사례 →</a>
-            <a href="https://blog.naver.com/kroadblock" target="_blank" rel="noopener">네이버 블로그 →</a>
+            <a href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그 →</a>
           </div>
         </div>
         <div class="hc-slider">
@@ -4417,7 +4466,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       </div>
 
       <div class="case-grid" id="caseGrid">
-        <figure class="case-card" data-cat="busan" data-blog="https://blog.naver.com/kroadblock/224501306006">
+        <figure class="case-card" data-cat="busan" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="부산 을숙도대교 야간 전면통제 시공 사진 크게 보기">
             <img src="img/cases/busan-eulsukdo-night.jpg" width="1000" height="1000" alt="부산 을숙도대교 야간 전면통제 현장의 TMA X자 사인보드와 라바콘 테이퍼" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -4428,7 +4477,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <p>천마터널·녹산산단 방면 대형 행사. 경찰 순찰차와 공조해 TMA X자 사인보드와 라바콘 테이퍼로 전면 통제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="metro" data-blog="https://blog.naver.com/kroadblock/224502718022">
+        <figure class="case-card" data-cat="metro" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="과천대로 지하차도 야간 2차로 시공 사진 크게 보기">
             <img src="img/cases/gwacheon-underpass-night.jpg" width="1000" height="1000" alt="경기 과천대로 지하차도 진입부 야간 2차로 차단 현장" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -4450,7 +4499,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <p>목포대교 주탑 구간. 500m·300m·100m 순차 예고와 로봇신호수, 817다 1220 사인카, 해제 표지까지 표준 배치.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/kroadblock/224499802245">
+        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="해남 국도13호선 완도방면 시공 사진 크게 보기">
             <img src="img/cases/haenam-gukdo13.jpg" width="1000" height="1000" alt="전남 해남 국도13호선 완도·화산 방면 TMA와 단계별 안전표지판 차선규제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -4461,7 +4510,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <p>1km부터 해제까지 7단계 안전표지판과 TMA 2대, 로봇신호수·전담 신호수를 투입한 국도 차선규제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/kroadblock/224498327126">
+        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="담양 대곡터널 굴삭기 작업 시공 사진 크게 보기">
             <img src="img/cases/damyang-daegok-tunnel.jpg" width="1000" height="1000" alt="전남 담양 국도24호선 대곡터널 진입부 굴삭기 작업 지원 차선규제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -4596,7 +4645,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       </div>
 
       <div class="cases-foot">
-        <a class="btn btn-ghost" href="https://blog.naver.com/kroadblock" target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>네이버 블로그 전체 시공 사례 보기
         </a>
       </div>
@@ -4764,29 +4813,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       <button type="button" class="modal2-x" id="docsModalClose" aria-label="닫기">✕</button>
     </div>
     <div class="wrap">
-      <!-- 🚀 첫 화면 무료 도구 선택 : 경찰서 차단 배치도(1순위) → 공무팀 서류(2순위) -->
-      <div class="dh-hub" aria-label="무료 도구 고르기">
-        <a class="dh-hub-card dh-hub-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
-          <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
-          <span class="dh-hub-top">
-            <span class="dh-hub-ico" aria-hidden="true">🗺️</span>
-            <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
-          </span>
-          <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다.</span>
-          <span class="dh-hub-cta">배치도 바로 만들기 <b aria-hidden="true">→</b></span>
-          <span class="dh-hub-free">가입 · 결제 없이 무료 · A4 인쇄 / PDF 저장</span>
-        </a>
-        <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
-          <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
-          <span class="dh-hub-top">
-            <span class="dh-hub-ico" aria-hidden="true">📑</span>
-            <span class="dh-hub-h">공무팀 무료 서류</span>
-          </span>
-          <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
-          <span class="dh-hub-cta">서류 만들기 <b aria-hidden="true">→</b></span>
-          <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
-        </a>
-      </div>
+      <!-- 🚀 무료 도구 카드 2개는 상담 폼의 「무료 배차 상담 신청하기」 바로 아래로 올렸습니다 (2026-12-06 · 여기 중복 섹션 제거) -->
 
       <!-- 📑 서류 폼은 처음엔 접어 둡니다 — 「서류 만들기」를 눌렀을 때만 펼쳐집니다 (2026-12-05) -->
       <div class="dh-body" id="dhBody" hidden>
@@ -5090,7 +5117,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       <p>고속도로 · 국도 · 지방도 · 도심 24시간 전국 통합 배차.<br>현장 주소만 남기면 필요한 TMA · 신호수를 저희가 산정해 바로 전화드립니다.</p>
       <p><a class="footer-tel" href="tel:01041890001" aria-label="전국 통합 배차 직통전화 010-4189-0001 바로 통화"><svg class="ico ph-e" aria-hidden="true"><use href="#i-phone"/></svg>직통전화 · 010-4189-0001</a></p>
       <div class="footer-links">
-        <a class="btn btn-ghost btn-sm" href="https://blog.naver.com/kroadblock" target="_blank" rel="noopener">네이버 블로그</a>
+        <a class="btn btn-ghost btn-sm" href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그</a>
       </div>
       <p class="footer-partners">협력 <b>5개사 + 자사</b> 통합배차 · 자사 일등도로안전 · 바로안전 · 케이안전 · 디비 안전차단 · 상도안전 · 대성안전</p>
       <div class="biz-info">
@@ -5111,7 +5138,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       <h4>문의 · 접수</h4>
       <a href="tel:01041890001">직통 010-4189-0001</a>
       <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널</a>
-      <a href="https://blog.naver.com/kroadblock" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그</a>
       <a href="#top" data-view="home">무료 배차 상담 신청</a>
     </div>
   </div>
@@ -5429,6 +5456,8 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     if (isPC() && window.pcvGo) { if (window.pcvGo("docs") !== false) { return; } }
     document.body.classList.add("docs-modal-open");
     sec.scrollTop = 0;
+    /* 카드 2개가 히어로로 올라갔으므로(2026-12-06) 창을 열면 입력 폼을 펼쳐 바로 보여 줍니다 */
+    window.setTimeout(function () { if (window.__DH_FORM_EXPAND) { window.__DH_FORM_EXPAND(); } }, 60);
   }
   function close() { document.body.classList.remove("docs-modal-open"); }
   window.__DOCS_OPEN = open;
@@ -5462,7 +5491,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   var body = document.getElementById("dhBody");
   if (!sec || !body) { return; }
   var hub = sec.querySelector(".dh-hub");
-  var card = sec.querySelector(".dh-hub-docs");
+  var cards = document.querySelectorAll(".dh-hub-docs");
   var colBtn = document.getElementById("dhFormCollapse");
 
   function step1() { return document.getElementById("chapSite"); }
@@ -5489,21 +5518,34 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     body.hidden = true;
     paint();
     if (!backToHub) { return; }
-    if (document.body.classList.contains("docs-modal-open")) { sec.scrollTop = 0; }
-    if (hub) { try { hub.scrollIntoView({ block: "start" }); } catch (e) {} }
+    if (hub) {
+      if (document.body.classList.contains("docs-modal-open")) { sec.scrollTop = 0; }
+      try { hub.scrollIntoView({ block: "start" }); } catch (e) {}
+      return;
+    }
+    /* 카드 2개가 히어로로 올라갔으므로(2026-12-06) 접었을 때 빈 창에 남지 않게 창을 답습니다 */
+    document.body.classList.remove("docs-modal-open");
+    if (window.pcvGo && document.body.classList.contains("pcv-active")) { window.pcvGo("home"); }
   }
 
   paint();
   window.__DH_FORM_EXPAND = function () { expand(false); };
   window.__DH_FORM_COLLAPSE = function () { collapse(true); };
 
-  /* 「서류 만들기 →」 카드 : 폼을 펼치고 바로 1단계로 */
-  if (card) {
-    card.addEventListener("click", function (e) {
+  /* 「서류 만들기 →」 카드(히어로) : 서류 창을 열고 폼을 펼진 뒤 바로 1단계로 */
+  Array.prototype.forEach.call(cards, function (c) {
+    c.addEventListener("click", function (e) {
       e.preventDefault();
-      expand(true);
+      if (window.pcvGo) { window.pcvGo("docs"); }
+      if (window.__DOCS_OPEN) { window.__DOCS_OPEN(); }
+      /* 창이 열리면서 폼을 접는 처리(관찰자)보다 뒤에 펼치도록 한 박자 미룹니다 */
+      window.setTimeout(function () {
+        expand(false);
+        var st = step1();
+        if (st) { try { st.scrollIntoView({ block: "start" }); } catch (e2) { try { st.scrollIntoView(); } catch (e3) {} } }
+      }, 160);
     });
-  }
+  });
   /* 「접기 ▲」 : 다시 카드 2개 */
   if (colBtn) {
     colBtn.addEventListener("click", function (e) { e.preventDefault(); collapse(true); });
@@ -9547,7 +9589,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   });
 
   /* 히어로 '도로공사·경찰서 표준 차단 배치도' 버튼 → 배치도 전용 창으로 전환 (PC) / 펼치고 이동 (모바일) */
-  Array.prototype.forEach.call(document.querySelectorAll(".dbp-link"), function (jumpLink) {
+  Array.prototype.forEach.call(document.querySelectorAll(".dbp-link, .hub-jump-dbp"), function (jumpLink) {
     jumpLink.addEventListener("click", function (e) {
       if (e) { e.preventDefault(); }
       if (window.__DBP_OPEN) { window.__DBP_OPEN(); }
@@ -10541,6 +10583,10 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       t = document.getElementById("qcalcToggle");
       b = document.getElementById("qcalcBody");
       if (t && b && b.hidden) { t.click(); }
+    } else if (view === "docs") {
+      /* 서류 카드가 히어로로 올라가 서류 창 첫 화면이 비므로, 들어오면 폼을 펼칩니다 (2026-12-06)
+         · 같은 클릭에서 다른 스크립트가 폼을 접는 처리를 먼저 끝내도록 한 박자 뒤에 펼칩니다 */
+      window.setTimeout(function () { if (window.__DH_FORM_EXPAND) { window.__DH_FORM_EXPAND(); } }, 0);
     }
   }
 
