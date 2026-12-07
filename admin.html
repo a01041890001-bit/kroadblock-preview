@@ -108,6 +108,16 @@
   /* ── 완료 보관 카드 ── */
   .card.is-done{border-color:rgba(34,196,106,.22);opacity:.95}
 
+  /* ── 🗑️ 삭제(휴지통 이동) 버튼 · 휴지통 카드 (2026-12-07 v8) ── */
+  .card.is-trash{border-color:rgba(240,82,82,.3);background:linear-gradient(180deg,#1a1218,#0e1728)}
+  .c-trash{font-size:10.5px;font-weight:900;color:#ffb4b4;background:rgba(240,82,82,.16);border-radius:6px;padding:2px 7px}
+  .cdel{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 9px;
+    border-radius:9px;border:1px solid rgba(240,82,82,.42);background:rgba(240,82,82,.09);color:#ffb4b4;
+    font-size:11px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+  .cdel:active{transform:translateY(1px);background:rgba(240,82,82,.2)}
+  .st.rst{color:#a7f3d0;border-color:rgba(34,196,106,.5);background:rgba(34,196,106,.12)}
+  .st.rst:active{transform:translateY(1px)}
+
   .empty{text-align:center;padding:52px 16px;color:var(--muted)}
   .empty b{display:block;font-size:34px;margin-bottom:10px}
   .empty p{margin:0;font-size:13.5px;font-weight:700}
@@ -173,6 +183,11 @@
   .vtab.v-new.has b{background:rgba(255,207,58,.26);color:#ffe27a}
   .vtab.v-wait.has b{background:rgba(96,165,250,.26);color:#bfdbfe}
   .vtab.v-done.has b{background:rgba(34,196,106,.26);color:#a7f3d0}
+  /* 🗑️ 휴지통 모드 (2026-12-07 v8) */
+  .vtab.v-trash.on{background:linear-gradient(180deg,rgba(240,82,82,.22),rgba(240,82,82,.05));
+    border-color:rgba(240,82,82,.62);color:#ffb4b4}
+  .vtab.v-trash.on b{background:#f05252;color:#fff}
+  .vtab.v-trash.has b{background:rgba(240,82,82,.26);color:#ffb4b4}
 
   /* ── 유입 카운터 칩 (관리자 전용) ── */
   .flow-bar{padding:10px 0 2px}
@@ -398,6 +413,9 @@
   @media (max-width:380px){
     .vtab{font-size:11px;gap:2px}
     .vtab i{display:none}
+    /* 360px 에서는 카드 하단 버튼이 한 줄에 들어가도록 삭제 버튼을 아이콘만 */
+    .cdel{padding:0 8px}
+    .cdel .cdel-t{display:none}
   }
 
   [hidden]{display:none!important}
@@ -454,6 +472,9 @@
       </button>
       <button class="vtab v-done" id="vtabConfirm" type="button" role="tab" data-v="배차확정" aria-selected="false" aria-controls="list">
         <span><i aria-hidden="true">🚚</i>배차 확정</span><b id="vtDoneN">0</b>
+      </button>
+      <button class="vtab v-trash" id="vtabTrash" type="button" role="tab" data-v="휴지통" aria-selected="false" aria-controls="list" aria-label="휴지통 (삭제된 접수)">
+        <span><i aria-hidden="true">🗑️</i>휴지통</span><b id="vtTrashN">0</b>
       </button>
     </div>
     <div class="flow-bar">
@@ -672,8 +693,8 @@
      이 파일에는 비밀번호도, 고객 데이터도 들어 있지 않습니다. */
   var API = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec";
   var SS = "krb_admin_pin";              // sessionStorage 키 (창 닫으면 사라짐)
-  /* 상태값은 서버(Apps Script)가 정한 것만 저장됩니다: 신규 / 통화완료 / 배차확정 / 보류 / 완료
-     관리자 창은 이 중 3가지(신규 / 대기 / 배차확정)로만 묶어 보여 줍니다. */
+  /* 상태값은 서버(Apps Script)가 정한 것만 저장됩니다: 신규 / 통화완료 / 배차확정 / 보류 / 완료 / 휴지통(v8)
+     관리자 창은 이 중 3가지(신규 / 대기 / 배차확정) + 휴지통 모드로 묶어 보여 줍니다. */
   var $ = function (id) { return document.getElementById(id); };
   var state = { pin: "", items: [], filter: "전체", view: "신규", hideClick: true, busy: false, timer: null, pollTimer: null, tab: "dispatch", alertInit: false, knownRows: {} };
   var alState = { soundOn: true, ctx: null, unlocked: false, ringTimer: null, ringCount: 0 };
@@ -955,7 +976,7 @@
       var it = items[j];
       if (!state.knownRows[it.row]) {
         state.knownRows[it.row] = true;
-        if (String(it.source || "").indexOf("전화클릭") < 0 && (!newest || it.row > newest.row)) {
+        if (String(it.source || "").indexOf("전화클릭") < 0 && tabOf(it) !== TRASH_VIEW && (!newest || it.row > newest.row)) {
           newest = it;
         }
       }
@@ -987,9 +1008,12 @@
        (서버가 받는 값이 정해져 있어 ‘대기’는 ‘통화완료’로 저장하고 창에서는 ‘대기’로 보여 줍니다.)
      · 예전 값 묶음: 통화완료·보류 → 대기 탭, 완료 → 배차 확정 탭. */
   var VIEWS = ["신규", "대기", "배차확정"];
-  var VIEW_LABEL = { "신규": "신규", "대기": "대기", "배차확정": "배차 확정" };
+  var TRASH_VIEW = "휴지통";            /* v8 — 삭제 = 휴지통 이동(행 삭제 아님) */
+  var VIEWS_ALL = ["신규", "대기", "배차확정", "휴지통"];
+  var VIEW_LABEL = { "신규": "신규", "대기": "대기", "배차확정": "배차 확정", "휴지통": "휴지통" };
   function tabOf(it) {
     var s = String((it && it.status) || "신규").replace(/\s+/g, "");
+    if (s === "휴지통") { return TRASH_VIEW; }
     if (s === "대기" || s === "통화완료" || s === "보류") { return "대기"; }
     if (s === "배차확정" || s === "완료") { return "배차확정"; }
     return "신규";
@@ -1000,7 +1024,7 @@
     return "신규";
   }
   function viewCounts() {
-    var c = { "신규": 0, "대기": 0, "배차확정": 0 };
+    var c = { "신규": 0, "대기": 0, "배차확정": 0, "휴지통": 0 };
     for (var i = 0; i < state.items.length; i++) { c[tabOf(state.items[i])]++; }
     return c;
   }
@@ -1008,39 +1032,54 @@
     return { updatedAt: String($("updLine").textContent || "").replace(/^기준 /, "") };
   }
   function viewEl(tab) {
-    return tab === "대기" ? $("vtabWait") : (tab === "배차확정" ? $("vtabConfirm") : $("vtabNew"));
+    if (tab === "대기") { return $("vtabWait"); }
+    if (tab === "배차확정") { return $("vtabConfirm"); }
+    if (tab === TRASH_VIEW) { return $("vtabTrash"); }
+    return $("vtabNew");
   }
   function renderViewTabs() {
     var c = viewCounts();
     $("vtNewN").textContent = String(c["신규"]);
     $("vtWaitN").textContent = String(c["대기"]);
     $("vtDoneN").textContent = String(c["배차확정"]);
-    for (var i = 0; i < VIEWS.length; i++) {
-      var v = VIEWS[i], e = viewEl(v), on = (state.view === v);
+    if ($("vtTrashN")) { $("vtTrashN").textContent = String(c[TRASH_VIEW]); }
+    for (var i = 0; i < VIEWS_ALL.length; i++) {
+      var v = VIEWS_ALL[i], e = viewEl(v), on = (state.view === v);
       e.classList.toggle("on", on);
       e.classList.toggle("has", !on && c[v] > 0);
       e.setAttribute("aria-selected", on ? "true" : "false");
     }
+    /* 배차 접수 배지는 실제 활성 접수(신규)만 — 휴지통은 제외 */
     if ($("tabDispatchCount")) { $("tabDispatchCount").textContent = String(c["신규"]); }
   }
   function setView(v) {
-    if (VIEWS.indexOf(v) < 0 || state.view === v) { return; }
+    if (VIEWS_ALL.indexOf(v) < 0 || state.view === v) { return; }
     state.view = v;
     render(updRes());
   }
   function render(res) {
     renderViewTabs();
     var v = state.view, label = VIEW_LABEL[v] || "신규";
+    var trashN = 0;
+    for (var t = 0; t < state.items.length; t++) {
+      if (tabOf(state.items[t]) === TRASH_VIEW) { trashN++; }
+    }
     var shown = state.items.filter(function (it) { return tabOf(it) === v; });
-    $("countLine").innerHTML = esc(label) + " <b>" + shown.length + "</b>건 · 전체 " + state.items.length + "건";
+    if (v === TRASH_VIEW) {
+      $("countLine").innerHTML = "🗑️ 휴지통 <b>" + shown.length + "</b>건 · 기록은 지워지지 않습니다";
+    } else {
+      $("countLine").innerHTML = esc(label) + " <b>" + shown.length + "</b>건 · 전체 " + Math.max(state.items.length - trashN, 0) + "건";
+    }
     $("updLine").textContent = res.updatedAt ? "기준 " + res.updatedAt : "";
     if (!shown.length) {
-      var ico = v === "신규" ? "📥" : (v === "대기" ? "⏳" : "🚚");
+      var ico = v === "신규" ? "📥" : (v === "대기" ? "⏳" : (v === TRASH_VIEW ? "🗑️" : "🚚"));
       var msg = v === "신규"
         ? "새로 들어온 접수가 없습니다.<br>새 접수가 들어오면 바로 알려 드립니다."
         : (v === "대기"
             ? "대기 중인 접수가 없습니다.<br>‘신규’에서 <b>대기</b>를 누르면 이곳으로 옮겨집니다."
-            : "배차 확정된 접수가 없습니다.<br>접수에서 <b>배차 확정</b>을 누르면 이곳으로 옮겨집니다.");
+            : (v === TRASH_VIEW
+                ? "휴지통이 비어 있습니다.<br>접수 카드의 <b>🗑 삭제</b>를 누른 건이 이곳에 모입니다."
+                : "배차 확정된 접수가 없습니다.<br>접수에서 <b>배차 확정</b>을 누르면 이곳으로 옮겨집니다."));
       $("list").innerHTML = '<div class="empty"><b>' + ico + "</b><p>" + msg + "</p></div>";
       return;
     }
@@ -1055,28 +1094,40 @@
       var badge = (hit && hit.ref && refKeyOf_(hit.ref) !== refKeyOf_(ownRef))
         ? '<span class="c-lnk" title="같은 번호에 먼저 붙은 추천인">🔗 기존 귀속: ' + esc(refNameOf_(hit.ref)) + "</span>"
         : "";
-      html += '<article class="card' + (tab === "신규" ? " is-new" : (tab === "배차확정" ? " is-done" : "")) + '" data-row="' + it.row + '">'
+      var cls = tab === "신규" ? " is-new" : (tab === "배차확정" ? " is-done" : (tab === TRASH_VIEW ? " is-trash" : ""));
+      html += '<article class="card' + cls + '" data-row="' + it.row + '">'
         + '<div class="c-top">'
         + '<span class="c-time">' + esc(it.time) + "</span>"
         + (it.source ? '<span class="c-src">' + esc(it.source) + "</span>" : "")
         + (it.ref ? '<span class="c-ref">추천 ' + esc(it.ref) + "</span>" : "")
+        + (tab === TRASH_VIEW ? '<span class="c-trash">🗑️ 휴지통</span>' : "")
         + badge
         + '<span class="c-sp"></span>'
         + (it.phone ? '<a class="c-tel" href="tel:' + esc(digits(it.phone)) + '">' + esc(tel) + "</a>" : "")
         + "</div>"
         + '<div class="c-addr"><p>' + (esc(it.address) || "현장주소 미기재") + "</p></div>"
-        + (it.memo ? '<p class="c-memo">' + esc(it.memo) + "</p>" : "")
-        + '<div class="c-bot">'
-        + '<div class="c-states">'
-        + VIEWS.map(function (s) {
-            return '<button class="st' + (s === tab ? " on" : "") + '" type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === tab ? "true" : "false") + '">' + esc(VIEW_LABEL[s]) + "</button>";
-          }).join("")
-        + "</div>"
-        + (it.phone
-            ? '<a class="callbtn" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
-              + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
-            : "")
-        + "</div></article>";
+        + (it.memo ? '<p class="c-memo">' + esc(it.memo) + "</p>" : "");
+      if (tab === TRASH_VIEW) {
+        /* 휴지통 카드 — 되돌릴 분류를 골라 바로 복원 (기본은 신규 복원) */
+        html += '<div class="c-bot"><div class="c-states">'
+          + '<button class="st rst" type="button" data-s="신규" aria-label="신규로 복원">↩️ 복원(신규)</button>'
+          + '<button class="st" type="button" data-s="대기" aria-label="대기로 복원">대기</button>'
+          + '<button class="st" type="button" data-s="배차확정" aria-label="배차 확정으로 복원">배차 확정</button>'
+          + "</div></div></article>";
+      } else {
+        html += '<div class="c-bot">'
+          + '<div class="c-states">'
+          + VIEWS.map(function (s) {
+              return '<button class="st' + (s === tab ? " on" : "") + '" type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === tab ? "true" : "false") + '">' + esc(VIEW_LABEL[s]) + "</button>";
+            }).join("")
+          + "</div>"
+          + (it.phone
+              ? '<a class="callbtn" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
+                + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
+              : "")
+          + '<button class="cdel" type="button" data-del="' + it.row + '" aria-label="이 접수를 휴지통으로 옮기기" title="휴지통으로 옮기기">🗑<span class="cdel-t">삭제</span></button>'
+          + "</div></article>";
+      }
     }
     $("list").innerHTML = html;
   }
@@ -1097,10 +1148,46 @@
       if (!res || !res.ok) {
         it.status = before;
         render(updRes());
+        if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        if (res && res.error === "bad_status") { toast("구글 스크립트 v8 배포 후 저장됩니다", true); return; }
         toast("상태 저장에 실패했어요. 다시 눌러 주세요.", true);
         return;
       }
+      if (before === TRASH_VIEW) { toast("↩️ 복원했습니다 · " + (VIEW_LABEL[tab] || tab)); return; }
       toast(tab === "대기" ? "⏳ 대기로 옮겼습니다" : (tab === "배차확정" ? "🚚 배차 확정으로 옮겼습니다" : "📥 신규로 되돌렸습니다"));
+    });
+  }
+
+  /* ───────── 🗑️ 삭제 = 휴지통으로 옮기기 (2026-12-07 v8) ─────────
+     · 행을 지우지는 않습니다. 서버 상태만 '휴지통'으로 바뀌고, 휴지통 모드에서 복원합니다.
+     · v8 배포 전(구 서버)이면 bad_status 가 오므로 친절한 안내만 띄우고 되돌립니다. */
+  function trashItem(row) {
+    if (!state.pin || state.busy) { return; }
+    var it = null;
+    for (var i = 0; i < state.items.length; i++) { if (state.items[i].row === row) { it = state.items[i]; } }
+    if (!it || tabOf(it) === TRASH_VIEW) { return; }
+    var ok = true;
+    try {
+      ok = window.confirm("이 접수를 휴지통으로 옮길까요?\n\n잘못 지웠다면 휴지통 모드에서 되살릴 수 있습니다.");
+    } catch (e) { ok = true; }
+    if (!ok) { return; }
+    var before = it.status;
+    it.status = TRASH_VIEW;
+    render(updRes());
+    state.busy = true;
+    api({ action: "admin_status", pin: state.pin, row: row, status: TRASH_VIEW }, function (res) {
+      state.busy = false;
+      if (!res || !res.ok) {
+        it.status = before;
+        render(updRes());
+        if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        if (res && res.error === "bad_status") { toast("구글 스크립트 v8 배포 후 저장됩니다", true); return; }
+        toast("삭제하지 못했어요. 다시 눌러 주세요.", true);
+        return;
+      }
+      toast("🗑️ 휴지통으로 옮겼습니다");
     });
   }
 
@@ -2053,7 +2140,13 @@
   $("vtabNew").addEventListener("click", function () { setView("신규"); });
   $("vtabWait").addEventListener("click", function () { setView("대기"); });
   $("vtabConfirm").addEventListener("click", function () { setView("배차확정"); });
+  $("vtabTrash").addEventListener("click", function () { setView(TRASH_VIEW); });
   $("list").addEventListener("click", function (e) {
+    var del = e.target.closest("[data-del]");
+    if (del) {
+      trashItem(Number(del.getAttribute("data-del")));
+      return;
+    }
     var b = e.target.closest("[data-s]");
     if (!b) { return; }
     var card = b.closest("[data-row]");
