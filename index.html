@@ -4191,6 +4191,443 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   #hs #simpleForm .qcalc-toggle{max-width:none;margin:0;min-height:56px;font-size:14.5px;padding:12px 16px}
 }
 </style>
+<style id="dh-clean-form-20261207">
+/* =========================================================================
+   2026-12-07 공무팀 서류 입력 서식 — 흰 종이 서식(앱) 스타일
+   · 참고: 도로공사 「작업계획 상세 조회」 앱 화면 (흰 바탕 · 왼쪽 굵은 항목명 · 둥근 흰 입력칸)
+   · 범위: #docs-helper .dh-card 내부(1·2·3단계 입력) 스타일만 — 구조·기능·ID 그대로
+   ========================================================================= */
+#docs-helper .dh-card{
+  background:#ffffff!important;border:1px solid #e2e8f0!important;border-radius:16px!important;
+  padding:12px!important;gap:10px!important;color:#0f172a;
+  box-shadow:0 8px 24px rgba(2,12,27,.18);
+}
+#docs-helper .dh-card details.chap{
+  background:#ffffff!important;border:1px solid #e5e9f0!important;border-radius:12px!important;
+}
+#docs-helper .dh-card .chap>summary{
+  background:#ffffff;color:#0f172a;min-height:54px;padding:13px 14px;gap:10px;
+  font-size:15px;font-weight:800;letter-spacing:-.03em;
+}
+#docs-helper .dh-card .chap[open]>summary{background:#f8fafc;border-bottom:1px solid #e5e9f0}
+#docs-helper .dh-card .chap>summary .cn{
+  width:24px;height:24px;border-radius:8px;background:#1e293b;color:#ffffff;font-size:12px;font-weight:800;
+}
+#docs-helper .dh-card .chap>summary .cs{display:none}
+#docs-helper .dh-card .chap>summary .cv{color:#94a3b8;font-size:11px;margin-left:auto}
+#docs-helper .dh-card .chap-body{
+  display:block!important;background:#ffffff!important;padding:4px 14px 14px!important;gap:0!important;
+}
+
+/* ---------- 1행 : 왼쪽 항목명 + 오른쪽 흰 입력칸 ---------- */
+#docs-helper .dh-card .dh-two{display:block!important;gap:0!important;margin:0}
+#docs-helper .dh-card .field{
+  display:grid!important;grid-template-columns:104px minmax(0,1fr);align-items:center;
+  column-gap:10px;row-gap:6px;margin:0!important;padding:6px 0;min-width:0;
+}
+#docs-helper .dh-card .field>label,
+#docs-helper .dh-card .field>.label{
+  margin:0!important;padding:0;font-size:14px!important;font-weight:800!important;color:#0f172a!important;
+  letter-spacing:-.04em;line-height:1.3;word-break:keep-all;
+}
+#docs-helper .dh-card .field>label .opt{display:none}
+#docs-helper .dh-card .field>label .req{color:#dc2626!important;font-weight:900;font-size:14px;margin-left:1px}
+#docs-helper .dh-card .field.field-wide{
+  grid-template-columns:minmax(0,1fr);align-items:stretch;row-gap:6px;padding:10px 0 6px;
+}
+#docs-helper .dh-card .field.field-wide>label{display:block}
+
+/* ---------- 입력칸 : 종이 서식처럼 둥근 흰 박스 ---------- */
+#docs-helper .dh-card .field input[type=text],
+#docs-helper .dh-card .field input[type=tel],
+#docs-helper .dh-card .field input[type=date],
+#docs-helper .dh-card .field select,
+#docs-helper .dh-card .field textarea{
+  width:100%!important;min-height:46px;padding:10px 12px!important;
+  border:1.5px solid #cbd5e1!important;border-radius:10px!important;
+  background:#ffffff!important;color:#0f172a!important;color-scheme:light;
+  font-size:16px!important;font-weight:600;line-height:1.35;box-shadow:none;
+}
+#docs-helper .dh-card .field input::placeholder,
+#docs-helper .dh-card .field textarea::placeholder{color:#94a3b8!important;font-weight:500;font-size:15px}
+#docs-helper .dh-card .field input:focus,
+#docs-helper .dh-card .field select:focus,
+#docs-helper .dh-card .field textarea:focus{
+  background:#ffffff!important;border-color:#1d4ed8!important;box-shadow:0 0 0 3px rgba(29,78,216,.14)!important;outline:none;
+}
+#docs-helper .dh-card .field-row{gap:8px}
+#docs-helper .dh-card .field-row input{min-width:0}
+#docs-helper .dh-card .btn-map{
+  min-height:46px;min-width:66px;padding:0 12px;border-radius:10px!important;
+  border:1.5px solid #cbd5e1!important;background:#ffffff!important;color:#1e293b!important;
+  font-size:14px;font-weight:800;letter-spacing:-.03em;
+}
+#docs-helper .dh-card .btn-map-sat{color:#1d4ed8!important;border-color:#bfdbfe!important;background:#f0f7ff!important}
+
+/* ---------- 주 · 야간 토글 ---------- */
+#docs-helper .dh-card .dhc-mode{gap:8px;margin-top:0}
+#docs-helper .dh-card .dhc-mode button{
+  min-height:46px;border-radius:10px!important;border:1.5px solid #cbd5e1!important;
+  background:#ffffff!important;color:#334155!important;font-size:14px!important;font-weight:800;letter-spacing:-.03em;
+}
+#docs-helper .dh-card .dhc-mode button[aria-pressed="true"]{
+  background:#1e293b!important;border-color:#1e293b!important;color:#ffffff!important;
+}
+
+/* ---------- 2단계 : 현재 값 한 줄 + 칩 ---------- */
+#docs-helper .dh-card .dh-sync{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;
+  margin:10px 0 0;padding:0 0 12px;border:0;border-bottom:1px solid #eef1f6;background:none;
+  font-size:13px;font-weight:700;color:#475569;line-height:1.4;
+}
+#docs-helper .dh-card .dh-sync-k{
+  grid-column:1 / -1;font-size:11.5px;font-weight:800;color:#94a3b8;letter-spacing:-.01em;
+}
+#docs-helper .dh-card .dh-sync-now{margin:0;font-size:15px;font-weight:800;color:#0f172a!important;letter-spacing:-.04em;line-height:1.4}
+#docs-helper .dh-card .dh-sync .dh-goto{
+  width:auto;justify-self:end;margin:0;min-height:36px;padding:0 11px;border-radius:9px;border:1.5px solid #cbd5e1;
+  background:#ffffff;color:#1e293b;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;
+  cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+}
+#docs-helper .dh-card .dh-sync .dh-goto:active{background:#f1f5f9;border-color:#94a3b8}
+#docs-helper .dh-card .dh-extra{margin:10px 0 0;border:1px solid #e5e9f0!important;border-radius:12px!important;background:#ffffff!important;overflow:hidden}
+#docs-helper .dh-card .dh-extra>summary{
+  padding:12px;font-size:13.5px;font-weight:800;color:#334155!important;letter-spacing:-.03em;background:#ffffff;
+}
+#docs-helper .dh-card .dh-extra[open]>summary{border-bottom:1px solid #eef1f6;background:#f8fafc}
+#docs-helper .dh-card .dh-extra>summary .opt{display:none}
+#docs-helper .dh-card .dh-extra .dh-chips{padding:12px}
+#docs-helper .dh-card .dh-extra .dh-type-custom{margin:0 12px 12px;padding:10px 12px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+#docs-helper .dh-card .dh-type-custom label{color:#0f172a!important;font-size:12.5px}
+
+/* ---------- 칩(작업 형태 · 정산 비목) ---------- */
+#docs-helper .dh-card .dh-chip{
+  min-height:42px;padding:9px 13px;border-radius:10px!important;border:1.5px solid #cbd5e1!important;
+  background:#ffffff!important;color:#334155!important;font-size:13.5px;font-weight:800;letter-spacing:-.03em;
+}
+#docs-helper .dh-card .dh-chip.is-on{
+  background:#1e293b!important;border-color:#1e293b!important;color:#ffffff!important;
+}
+#docs-helper .dh-card .dh-chip-write{border-style:dashed!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
+#docs-helper .dh-card .dh-chip-write.is-on{border-style:solid!important;color:#ffffff!important;border-color:#1e293b!important}
+#docs-helper .dh-card .dh-chips{gap:8px;margin-top:2px}
+
+/* ---------- 정산 비목 블록 ---------- */
+#docs-helper .dh-card .bimok{
+  margin:12px 0 0;padding:12px;border:1px solid #e5e9f0!important;border-radius:12px!important;background:#f8fafc!important;
+}
+#docs-helper .dh-card .bimok-cap{margin:0 0 9px;font-size:13px;font-weight:800;color:#0f172a!important;letter-spacing:-.03em}
+#docs-helper .dh-card .bimok-cap em{display:none}
+#docs-helper .dh-card .bimok .dh-chip{background:#ffffff!important}
+#docs-helper .dh-card .bimok .dh-chip.is-on{background:#1e293b!important;color:#ffffff!important}
+#docs-helper .dh-card .bimok-out{color:#475569!important;font-size:12px;line-height:1.6;gap:5px}
+#docs-helper .dh-card .bimok-out .bo-head{color:#0f172a!important;font-size:12.5px}
+#docs-helper .dh-card .bimok-out .bo-list li{color:#475569!important;font-size:11.5px}
+#docs-helper .dh-card .bimok-out .bo-tag{color:#1d4ed8!important;border-color:#bfdbfe!important;background:#eff6ff!important}
+#docs-helper .dh-card .bimok-out .bo-warn{background:#fff1f2!important;border:1px solid #fecdd3!important;color:#b91c1c!important}
+#docs-helper .dh-card .bimok-out .bo-tip{display:none}
+#docs-helper .dh-card .bimok-out .bo-tag{white-space:normal}
+#docs-helper .dh-card #bimokBadge{margin:4px 0 10px!important;font-size:12.5px}
+#docs-helper .dh-card #bimokBadge .bo-head{font-size:13px}
+
+/* ---------- 기준 표기 ---------- */
+#docs-helper .dh-card .dh-basis{
+  display:block;margin:10px 0 0;padding:0;border:0;background:none;
+  font-size:11.5px;font-weight:700;color:#64748b!important;letter-spacing:-.02em;line-height:1.5;
+}
+
+/* ---------- 3단계 : 장비 · 견적 ---------- */
+#docs-helper .dh-card .dhc-sum{
+  padding:12px;border:1px solid #e5e9f0!important;border-radius:12px!important;background:#f8fafc!important;gap:8px;
+}
+#docs-helper .dh-card .dhc-sum-items{font-size:13px;font-weight:700;color:#475569!important;letter-spacing:-.03em}
+#docs-helper .dh-card .dhc-sum-total{font-size:12.5px;color:#64748b!important}
+#docs-helper .dh-card .dhc-sum-total b{font-size:17px;font-weight:900;color:#0f172a!important;letter-spacing:-.04em}
+#docs-helper .dh-card .dh-mode-badge{display:none}
+#docs-helper .dh-card .dhc-btns{margin-top:10px}
+#docs-helper .dh-card .dhc-btns .btn-calc{
+  width:100%;min-height:50px;border-radius:12px!important;border:0!important;
+  background:#1d4ed8!important;color:#ffffff!important;font-size:15px;font-weight:900;letter-spacing:-.03em;
+  box-shadow:none!important;
+}
+#docs-helper .dh-card .dhc-btns .btn-calc:hover{background:#1e40af!important;color:#ffffff!important;transform:none}
+#docs-helper .dh-card .dhc-hint{display:none}
+#docs-helper .dh-card th,#docs-helper .dh-card td{color:#0f172a}
+
+@media (min-width:900px){
+  #docs-helper .dh-card{padding:18px!important}
+  #docs-helper .dh-card .chap-body{padding:6px 18px 18px!important}
+  #docs-helper .dh-card .dh-two{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+}
+</style>
+<style id="sheet-clean-20261207">
+/* =========================================================================
+   2026-12-07 「흰 서식(앱) 톤」 통일 — 공무팀 서류 도우미 + 경찰서 차단 배치도
+   · 기준 화면: 도로공사 「작업계획 상세 조회」 앱 (흰 바탕 · 둥근 회색 입력칸 · 남색 번호)
+   · 두 모듈 밖(메인·다른 섹션)은 건드리지 않습니다. 구조·ID·기능 그대로.
+   ========================================================================= */
+:root{
+  --sheet-bg:#f1f5f9; --sheet-card:#ffffff; --sheet-line:#e2e8f0; --sheet-line2:#cbd5e1;
+  --sheet-ink:#0f172a; --sheet-ink2:#475569; --sheet-ink3:#94a3b8;
+  --sheet-navy:#1e293b; --sheet-blue:#1d4ed8;
+}
+
+/* ---------- A. 서류 도우미 창 전체 바탕 (모바일 창 · PC 전용 창 모두) ---------- */
+body.docs-modal-open #docs-helper{background:var(--sheet-bg)!important}
+body.pcv-active.pcv-docs{background:#e8edf3!important}
+body.pcv-active.pcv-docs #docs-helper{background:var(--sheet-bg)!important}
+body.docs-modal-open .docsm-bar{background:#ffffff!important;border-bottom:1px solid var(--sheet-line)!important}
+body.docs-modal-open .docsm-bar strong{color:var(--sheet-ink)!important}
+body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
+
+/* ---------- B. 머리글 ---------- */
+#docs-helper .section-head{margin:4px 0 14px!important;text-align:left;max-width:none}
+#docs-helper .section-head h2{
+  margin:4px 0 0;font-size:clamp(19px,4.6vw,26px);line-height:1.32;letter-spacing:-.045em;
+  color:var(--sheet-ink)!important;font-weight:900;
+}
+#docs-helper .eyebrow{color:var(--sheet-blue)!important;font-size:11px;letter-spacing:.06em;text-transform:none;font-weight:800}
+#docs-helper .section-head p{display:none!important}
+
+/* ---------- C. 상단 안내 배너 ---------- */
+#docs-helper .dh-form-top{
+  border:1px solid var(--sheet-line)!important;background:#ffffff!important;border-radius:12px!important;
+  margin:0 0 12px!important;padding:11px 12px!important;
+}
+#docs-helper .dh-form-top-t{color:var(--sheet-ink2)!important;font-size:12.5px;line-height:1.55}
+#docs-helper .dh-form-top-t b{color:var(--sheet-ink)!important}
+#docs-helper .dh-form-collapse{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;
+  border-radius:9px!important;padding:9px 12px!important;font-size:12px!important;
+}
+
+/* ---------- D. 「직접 작성이 어려우신가요?」 ---------- */
+#docs-helper .dh-hand{
+  border:1px solid var(--sheet-line)!important;background:#ffffff!important;border-radius:12px!important;
+  padding:12px!important;margin:0 0 12px!important;
+}
+#docs-helper .dh-hand-t{color:var(--sheet-ink2)!important;font-size:12.5px;line-height:1.55}
+#docs-helper .dh-hand-t b{color:var(--sheet-ink)!important}
+#docs-helper .dh-hand-b{gap:6px}
+#docs-helper .dh-hand-b a{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;
+  border-radius:9px!important;padding:8px 12px!important;font-size:12px!important;
+}
+#docs-helper .dh-hand-b a+a{border-color:#fcd34d!important;background:#fffbeb!important;color:#92400e!important}
+
+/* ---------- E. 1~4단계 알약 ---------- */
+#docs-helper .step-rail{gap:6px;margin:0 0 12px!important;padding:2px 1px 4px}
+#docs-helper .step-rail a{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:#334155!important;
+  border-radius:999px!important;padding:7px 13px 7px 8px!important;min-height:38px;font-size:12px!important;
+}
+#docs-helper .step-rail a b{
+  width:20px;height:20px;border-radius:6px!important;background:var(--sheet-navy)!important;color:#ffffff!important;
+  font-size:11px!important;
+}
+#docs-helper .step-rail a:active{background:#eef2f7!important;border-color:#94a3b8!important}
+
+/* ---------- F. 「4 서류 미리보기 · 저장/출력」 패널 ---------- */
+#docs-helper .dh-out{
+  background:#ffffff!important;border:1px solid var(--sheet-line)!important;border-radius:16px!important;
+  padding:14px!important;box-shadow:0 8px 24px rgba(2,12,27,.10)!important;
+}
+#docs-helper .dh-out .step-head{margin:0 0 12px!important;gap:8px}
+#docs-helper .dh-out .step-head .n{
+  background:var(--sheet-navy)!important;color:#ffffff!important;border-radius:8px!important;
+  height:24px;padding:0 9px;font-size:12px!important;
+}
+#docs-helper .dh-out .step-head .t{color:var(--sheet-ink)!important;font-size:15px!important;font-weight:800}
+#docs-helper .dh-sum-card{
+  background:#f8fafc!important;border:1px solid #e5e9f0!important;border-radius:12px!important;padding:12px!important;
+}
+#docs-helper .dh-sum-cap{color:#64748b!important;font-size:11.5px!important;font-weight:800;margin:0 0 6px}
+#docs-helper .dh-a4-sum{color:var(--sheet-ink)!important;font-size:13.5px!important;font-weight:800;line-height:1.55}
+#docs-helper .dh-actions{gap:8px;margin-top:12px}
+#docs-helper .dh-actions .btn{
+  border-radius:12px!important;min-height:50px!important;font-size:14px!important;box-shadow:none!important;transform:none!important;
+}
+#docs-helper .dh-actions .btn-primary{background:var(--sheet-blue)!important;border:1px solid var(--sheet-blue)!important;color:#ffffff!important}
+#docs-helper .dh-actions .btn-primary:hover{background:#1e40af!important;border-color:#1e40af!important;color:#ffffff!important}
+#docs-helper .dh-actions .btn-calc{background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:var(--sheet-navy)!important}
+#docs-helper .dh-actions .btn-calc:hover{background:#f8fafc!important;border-color:#94a3b8!important;color:var(--sheet-navy)!important}
+#docs-helper .dh-more{gap:7px}
+#docs-helper .dh-more-btn{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:#334155!important;
+  border-radius:10px!important;font-size:12.5px!important;min-height:44px;
+}
+#docs-helper .dh-more-btn:hover{background:#f8fafc!important;border-color:#94a3b8!important;color:var(--sheet-ink)!important}
+#docs-helper .dh-more-cap{color:var(--sheet-ink3)!important;font-size:10.5px!important;margin:10px 0 0}
+
+/* ---------- G. 아래 안내 · 협력사 · 배치도 열기 ---------- */
+#docs-helper .cta-lite{border:1px solid var(--sheet-line)!important;background:#ffffff!important;border-radius:12px!important}
+#docs-helper .cta-lite p{color:var(--sheet-ink2)!important}
+#docs-helper .cta-lite p b{color:var(--sheet-ink)!important}
+#docs-helper .cta-lite-btns a,#docs-helper .cta-lite-btns button{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;border-radius:9px!important;
+}
+#docs-helper .p-title{color:var(--sheet-ink2)!important}
+#docs-helper .p-title span{color:var(--sheet-ink3)!important}
+#docs-helper .p-btn{background:#ffffff!important;border:1px solid var(--sheet-line2)!important;color:#334155!important;border-radius:10px!important}
+#docs-helper .p-btn svg{stroke:var(--sheet-blue)!important}
+#docs-helper .p-btn:hover{background:#f8fafc!important;border-color:#94a3b8!important;color:var(--sheet-ink)!important}
+#docs-helper .dbp-toggle{
+  background:var(--sheet-navy)!important;border:1px solid var(--sheet-navy)!important;color:#ffffff!important;
+  box-shadow:none!important;border-radius:12px!important;
+}
+#docs-helper .dh-legal-note{color:#64748b!important}
+
+/* =========================================================================
+   H. 경찰서 차단 배치도 창 — 같은 흰 서식 톤
+   ========================================================================= */
+#dbpModal .modal2-panel{background:var(--sheet-bg)!important;border:1px solid var(--sheet-line)!important;border-radius:16px!important}
+#dbpModal .modal2-bar{background:#ffffff!important;border-bottom:1px solid var(--sheet-line)!important}
+#dbpModal .modal2-bar strong{color:var(--sheet-ink)!important;font-size:14px!important}
+#dbpModal .modal2-x{color:var(--sheet-ink)!important}
+#dbpModal .modal2-body{background:var(--sheet-bg)!important}
+#dbpModal .modal2-foot{background:#ffffff!important;border-top:1px solid var(--sheet-line)!important}
+#dbpModal .modal2-foot .btn{border-radius:11px!important;box-shadow:none!important;transform:none!important}
+#dbpModal #dbpPreviewBtn{background:var(--sheet-blue)!important;border:1px solid var(--sheet-blue)!important;color:#ffffff!important}
+#dbpModal #dbpModalClose{background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:var(--sheet-navy)!important}
+
+/* 안내문 · 단계 알약 */
+#dbpModal .dbp-lead{color:var(--sheet-ink2)!important;font-size:12px!important;line-height:1.55;margin:0 0 10px!important}
+#dbpModal .dbp-lead b{color:var(--sheet-ink)!important}
+#dbpModal .step-rail{gap:6px;margin:0 0 12px!important;padding:2px 1px 4px}
+#dbpModal .step-rail button{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:#334155!important;
+  border-radius:999px!important;padding:7px 13px 7px 8px!important;min-height:38px;font-size:12px!important;
+}
+#dbpModal .step-rail button b{
+  width:20px;height:20px;border-radius:6px!important;background:var(--sheet-navy)!important;color:#ffffff!important;font-size:11px!important;
+}
+#dbpModal .step-rail button:active{background:#eef2f7!important;border-color:#94a3b8!important}
+
+/* 도로공사 승인 순서 보기 */
+#dbpModal .dbp-help{border:1px solid var(--sheet-line)!important;background:#ffffff!important;border-radius:12px!important;padding:0 12px}
+#dbpModal .dbp-help>summary{color:var(--sheet-ink2)!important;font-size:12.5px!important;font-weight:800}
+#dbpModal .dbm-t{color:var(--sheet-ink)!important}
+#dbpModal .dbm-t span{color:var(--sheet-ink3)!important}
+#dbpModal .dbm-flow li{background:#f8fafc!important;border:1px solid #e5e9f0!important;color:#334155!important}
+#dbpModal .dbm-flow li b{color:var(--sheet-ink)!important}
+#dbpModal .dbm-flow li.is-key{background:#eff6ff!important;border-color:#bfdbfe!important}
+#dbpModal .dbm-flow li.is-key b{color:var(--sheet-blue)!important}
+#dbpModal .dbm-n{color:var(--sheet-ink3)!important}
+#dbpModal .dbm-n b{color:var(--sheet-ink2)!important}
+
+/* 컨트롤 카드 */
+#dbpModal .dbc{
+  background:#ffffff!important;border:1px solid var(--sheet-line)!important;border-radius:16px!important;
+  padding:12px!important;gap:10px!important;box-shadow:0 8px 24px rgba(2,12,27,.10)!important;
+}
+#dbpModal .dbc-head{gap:2px;margin-bottom:2px}
+#dbpModal .dbc-head strong{color:var(--sheet-ink)!important;font-size:13px!important;font-weight:800}
+#dbpModal .dbc-head span{display:none!important}
+
+/* 1·2·3단계 아코디언 */
+#dbpModal .chap{background:#ffffff!important;border:1px solid #e5e9f0!important;border-radius:12px!important}
+#dbpModal .chap>summary{
+  background:#ffffff!important;color:var(--sheet-ink)!important;min-height:54px;padding:12px 14px;gap:10px;
+  font-size:15px!important;font-weight:800!important;letter-spacing:-.03em;
+}
+#dbpModal .chap[open]>summary{background:#f8fafc!important;border-bottom:1px solid #e5e9f0!important}
+#dbpModal .chap>summary .cn{
+  width:24px;height:24px;border-radius:8px!important;background:var(--sheet-navy)!important;color:#ffffff!important;
+  font-size:12px!important;font-weight:800!important;
+}
+#dbpModal .chap>summary .cs{color:var(--sheet-ink3)!important;font-size:11.5px!important;font-weight:700;max-width:52%}
+#dbpModal .chap>summary .cv{color:var(--sheet-ink3)!important}
+#dbpModal .chap-body{display:block!important;background:transparent!important;border:0!important;padding:4px 14px 14px!important;gap:0!important}
+
+/* 입력 행 · 라벨 */
+#dbpModal .dbc-row{gap:7px;margin:0 0 2px}
+#dbpModal .dbc-row+.dbc-row{margin-top:12px!important}
+#dbpModal .dbc-lbl{
+  display:block;color:var(--sheet-ink)!important;font-size:14px!important;font-weight:800!important;
+  letter-spacing:-.04em;line-height:1.35;word-break:keep-all;
+}
+#dbpModal .dbc-lbl em,#dbpModal .dbc-em{
+  display:block;margin-top:3px;color:var(--sheet-ink3)!important;font-size:11px!important;font-weight:600!important;
+  letter-spacing:-.02em;line-height:1.4;font-style:normal;
+}
+#dbpModal .dbc-lbl em[style]{color:#94a3b8!important;font-size:11px!important}
+
+/* 선택 칩 */
+#dbpModal .dbc-chips{gap:6px}
+#dbpModal .dbc-chip{
+  background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:#334155!important;
+  border-radius:10px!important;min-height:42px;font-size:13px!important;font-weight:800!important;
+}
+#dbpModal .dbc-chip.dbc-chip-sm{min-height:38px;font-size:12.5px!important}
+#dbpModal .dbc-chip.is-on{background:var(--sheet-navy)!important;border-color:var(--sheet-navy)!important;color:#ffffff!important}
+#dbpModal .dbc-chip:active{transform:none;background:#eef2f7!important}
+#dbpModal .dbc-chip.is-on:active{background:#0f172a!important;border-color:#0f172a!important}
+
+/* 장비 수량 스텝퍼 */
+#dbpModal .dbc-steps{gap:6px}
+#dbpModal .dbc-step{background:#ffffff!important;border:1px solid #e5e9f0!important;border-radius:10px!important}
+#dbpModal .dbc-step.is-on{border-color:var(--sheet-navy)!important;background:#f8fafc!important}
+#dbpModal .dbc-n{color:var(--sheet-ink)!important;font-size:12px!important}
+#dbpModal .dbc-step.is-on .dbc-n{color:var(--sheet-blue)!important}
+#dbpModal .dbc-st button{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;border-radius:9px!important;
+}
+#dbpModal .dbc-st button:active{background:#eef2f7!important}
+#dbpModal .dbc-st b{color:var(--sheet-navy)!important;font-size:15px!important}
+#dbpModal .dbc-step.is-on .dbc-st b{color:var(--sheet-blue)!important}
+
+/* 세부 설정 · 직접 선택 */
+#dbpModal .dbc-sub{border:1px solid var(--sheet-line)!important;background:#f8fafc!important;border-radius:12px!important}
+#dbpModal .dbc-sub>summary{color:var(--sheet-ink2)!important;font-size:12px!important}
+#dbpModal .dbc-sub>summary b{color:var(--sheet-ink)!important}
+#dbpModal .dbc-sub>summary::before{color:var(--sheet-ink3)!important}
+#dbpModal .dbc-sign-custom{border:1px solid var(--sheet-line)!important;background:#ffffff!important;border-radius:11px!important}
+#dbpModal .dbc-sign-add input{
+  border:1.5px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-ink)!important;border-radius:9px!important;
+}
+#dbpModal .dbc-sign-add span{color:var(--sheet-ink3)!important}
+#dbpModal .dbc-lane-state,#dbpModal .dbc-signstate{color:var(--sheet-blue)!important;font-size:11px!important}
+#dbpModal .dbc-km{
+  border:1.5px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-ink)!important;
+  border-radius:10px!important;min-height:46px;font-size:15px!important;font-weight:600!important;padding:10px 12px!important;
+}
+#dbpModal .dbc-km::placeholder{color:var(--sheet-ink3)!important}
+#dbpModal .btn-map{
+  border:1.5px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;
+  border-radius:10px!important;font-size:12px!important;font-weight:800!important;min-height:46px;
+}
+#dbpModal .btn-map-sat{color:var(--sheet-blue)!important;border-color:#bfdbfe!important;background:#f0f7ff!important}
+
+/* 4 배치도 미리보기 · 저장/출력 */
+#dbpModal .step-head{margin:4px 0 4px;gap:8px}
+#dbpModal .step-head .n{
+  background:var(--sheet-navy)!important;color:#ffffff!important;border-radius:8px!important;height:24px;padding:0 9px;font-size:12px!important;
+}
+#dbpModal .step-head .t{color:var(--sheet-ink)!important;font-size:15px!important;font-weight:800}
+#dbpModal .dbp-meta p{color:var(--sheet-ink2)!important}
+#dbpModal .dbp-meta p b{color:var(--sheet-blue)!important}
+#dbpModal .dbp-legend{color:#64748b!important}
+#dbpModal .dbp-printlink{
+  border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;border-radius:10px!important;
+}
+#dbpModal .pfr-toggle{
+  background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:var(--sheet-navy)!important;border-radius:12px!important;
+}
+#dbpModal .pfr-lead{color:var(--sheet-ink2)!important}
+#dbpModal .pfr-lead b{color:var(--sheet-ink)!important}
+#dbpModal .pfr-tools .btn{border-radius:10px!important}
+#dbpModal .pfr-tools #pfrPrintBtn{background:var(--sheet-blue)!important;border:1px solid var(--sheet-blue)!important;color:#ffffff!important}
+#dbpModal .pfr-tools #pfrRefillBtn{background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:var(--sheet-navy)!important}
+#dbpModal .pfr-warn{color:#64748b!important}
+#dbpModal .pfr-warn b{color:var(--sheet-ink2)!important}
+#dbpModal .dbp-note{color:#64748b!important}
+#dbpModal .dbp-note b{color:var(--sheet-ink2)!important}
+
+@media (min-width:900px){
+  #dbpModal .dbc{padding:16px!important}
+  #dbpModal .chap-body{padding:6px 18px 18px!important}
+}
+</style>
 <script src="ref-track.js"></script>  <!-- 추천인(?ref=) 영구 저장 · 카톡 코드 복사 -->
 </head>
 <body>
@@ -5032,28 +5469,28 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <summary><span class="cn">1</span>현장 정보<span class="cs" id="csSite">주소 · 공사명 · 일시</span><span class="cv" aria-hidden="true"></span></summary>
             <div class="chap-body">
           <div class="dh-two">
-            <div class="field">
-              <label for="dhClient">1. 수신처 (회사명) <span class="opt">(발주처 · 선택)</span></label>
+            <div class="field field-wide">
+              <label for="dhClient">수신처</label>
               <input type="text" id="dhClient" placeholder="예) ○○건설(주)" autocomplete="organization" maxlength="40">
             </div>
-            <div class="field">
-              <label for="dhWork">2. 공사명 <span class="opt">(선택)</span></label>
+            <div class="field field-wide">
+              <label for="dhWork">공사명</label>
               <input type="text" id="dhWork" placeholder="예) 국도 21호선 포장 보수" autocomplete="off" maxlength="60">
             </div>
           </div>
           <div class="dh-two">
             <div class="field">
-              <label for="dhManager">3. 발주처 담당자 <span class="opt">(성명 · 직책)</span></label>
+              <label for="dhManager">발주처 담당자</label>
               <input type="text" id="dhManager" placeholder="예) 홍길동 주무관" autocomplete="name" maxlength="30" enterkeyhint="next">
             </div>
             <div class="field">
-              <label for="dhManagerTel">4. 발주처 담당자 연락처 <span class="opt">(선택)</span></label>
+              <label for="dhManagerTel">담당자 연락처</label>
               <input type="tel" id="dhManagerTel" placeholder="예) 063-000-0000" inputmode="tel" autocomplete="tel" maxlength="20">
             </div>
           </div>
           <div class="dh-two">
-            <div class="field">
-              <label for="dhPlace">5. 공사 구간 · 위치 <span class="opt">(선택)</span></label>
+            <div class="field field-wide">
+              <label for="dhPlace">공사 위치</label>
               <div class="field-row field-row-map">
                 <input type="text" id="dhPlace" placeholder="예) 국도 21호선 익산~군산" autocomplete="off">
                 <button type="button" class="btn-map" id="dhMapBtn" aria-label="지도에서 현장 위치 찾기">📍 지도</button>
@@ -5061,28 +5498,28 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
               </div>
               <input type="hidden" id="dhCoord" value="">
             </div>
-            <div class="field">
-              <label for="dhTime">6. 작업 일정 · 시간 <span class="opt">(선택)</span></label>
+            <div class="field field-wide">
+              <label for="dhTime">작업 일정</label>
               <input type="text" id="dhTime" placeholder="예) 2026.12.05 · 09:00 ~ 17:00" autocomplete="off">
             </div>
           </div>
           <div class="dh-two">
             <div class="field">
-              <label for="dhSiteMgr">7. 시공사 현장 담당자 <span class="opt">(우리 쪽 · 신고서 시공사 칸)</span></label>
+              <label for="dhSiteMgr">시공사 담당자 <span class="req">*</span></label>
               <input type="text" id="dhSiteMgr" placeholder="방철원" value="방철원" autocomplete="off" maxlength="30" enterkeyhint="next">
             </div>
             <div class="field">
-              <label for="dhSiteTel">8. 현장 담당자 연락처</label>
+              <label for="dhSiteTel">현장 연락처 <span class="req">*</span></label>
               <input type="tel" id="dhSiteTel" placeholder="010-4189-0001" value="010-4189-0001" inputmode="tel" autocomplete="off" maxlength="20">
             </div>
           </div>
           <div class="dh-two">
             <div class="field">
-              <label for="dhEndDate">9. 공사 종료일 <span class="opt">(선택 · 비우면 일수로 자동 계산)</span></label>
+              <label for="dhEndDate">공사 종료일</label>
               <input type="date" id="dhEndDate" autocomplete="off">
             </div>
-            <div class="field">
-              <label>10. 주 · 야간 단가 <span class="opt">(계산기 · 견적서 · 신고서가 함께 바뀝니다)</span></label>
+            <div class="field field-wide">
+              <label>주 · 야간 단가</label>
               <div class="dhc-mode" role="group" aria-label="주간·야간 단가 선택">
                 <button type="button" data-pmode="day" aria-pressed="true">☀️ 주간</button>
                 <button type="button" data-pmode="night" aria-pressed="false">🌙 야간</button>
@@ -5095,11 +5532,14 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <summary><span class="cn">2</span>도로 · 작업 형태<span class="cs" id="csRoad">고속도로 · 1차로</span><span class="cv" aria-hidden="true"></span></summary>
             <div class="chap-body">
 
-          <p class="dh-sync">🎛️ 도로 유형과 차단 형태(차로 · 갓길 · 전면통제 · 교량)는 아래 <b>배치도 1·2단계</b>에서 한 번만 고릅니다. 고른 값이 서류 · 견적에 그대로 들어갑니다.<br><span class="dh-sync-now" id="dhSelNow">고속도로 · 1차로 통제</span></p>
-          <button type="button" class="btn btn-ghost dh-goto" data-goto="dbp">🎛️ 배치도에서 고르기</button>
+          <div class="dh-sync" role="group" aria-label="현재 선택된 도로 · 차단 형태">
+            <span class="dh-sync-k">도로 · 차단 형태</span>
+            <span class="dh-sync-now" id="dhSelNow">고속도로 · 1차로 통제</span>
+            <button type="button" class="dh-goto" data-goto="dbp">배치도에서 고르기 →</button>
+          </div>
 
           <details class="dh-extra" id="dhTypeExtra">
-            <summary>그 밖의 작업 형태 — 야간 · TMA · 직접 입력 <span class="opt">(필요할 때만)</span></summary>
+            <summary>그 밖의 작업 형태</summary>
             <div class="dh-chips" id="dhTypeGroup" role="group" aria-label="그 밖의 작업 형태 선택">
               <button type="button" class="dh-chip is-on" data-type="lane1" aria-pressed="true" hidden>1차로 통제</button>
               <button type="button" class="dh-chip" data-type="lanes" aria-pressed="false" hidden>2차로·다차로 통제</button>
@@ -5653,7 +6093,15 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     /* 카드 2개가 히어로로 올라갔으므로(2026-12-06) 창을 열면 입력 폼을 펼쳐 바로 보여 줍니다 */
     window.setTimeout(function () { if (window.__DH_FORM_EXPAND) { window.__DH_FORM_EXPAND(); } }, 60);
   }
-  function close() { document.body.classList.remove("docs-modal-open"); }
+  function close() {
+    document.body.classList.remove("docs-modal-open");
+    /* 2026-12-07 : 단계 앵커 해시(#chapSite 등)가 주소에 남아 있으면 창을 닫은 뒤 페이지가
+       엉뚱한 곳으로 밀리므로, 주소만 조용히 되돌린다 (뒤로가기 기록은 그대로) */
+    var h = String(location.hash || "");
+    if (h === "#chapSite" || h === "#chapRoad" || h === "#dhStep3" || h === "#dhOutPanel") {
+      try { history.replaceState(history.state, "", "#docs-helper"); } catch (e) {}
+    }
+  }
   window.__DOCS_OPEN = open;
   window.__DOCS_CLOSE = close;
   var c = document.getElementById("docsModalClose");
@@ -5769,12 +6217,20 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
-  /* 1~4단계 바로가기 : 눌렀을 때 그 단계 아코디언도 함께 펴집니다 (전부 접힌 채로 시작하므로) */
+  /* 1~4단계 바로가기 : 눌렀을 때 그 단계 아코디언도 함께 펴집니다 (전부 접힌 채로 시작하므로)
+     · 2026-12-07 수정 : <a href="#chapSite"> 앵커가 주소 해시를 바꿔(#chapSite·#chapRoad·#dhStep3·#dhOutPanel)
+       PC 전용 창이 「메인」으로 튕기고, 모바일에서는 페이지가 앵커 위치로 밀리던 문제.
+       → 기본 앵커 이동을 막고(preventDefault) 지금 보고 있는 창 안에서만 스크롤합니다. */
   Array.prototype.forEach.call(sec.querySelectorAll('.step-rail a[href^="#"]'), function (a) {
-    a.addEventListener("click", function () {
+    a.addEventListener("click", function (e) {
+      if (e) { e.preventDefault(); }
       var id = String(a.getAttribute("href") || "").slice(1);
       var d = id ? document.getElementById(id) : null;
-      if (d && d.tagName === "DETAILS") { d.open = true; }
+      if (!d) { return; }
+      if (d.tagName === "DETAILS") { d.open = true; }
+      window.requestAnimationFrame(function () {
+        try { d.scrollIntoView({ block: "start" }); } catch (err) { try { d.scrollIntoView(); } catch (e3) {} }
+      });
     });
   });
 
@@ -11288,7 +11744,11 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   /* 브라우저 뒤로가기 · 앞으로가기 · 주소 해시 */
   function syncFromURL() {
     if (!pc()) { return; }
-    var v = viewOfHash(location.hash);
+    /* 2026-12-07 : 메뉴에 없는 앵커 해시(#chapSite·#chapRoad·#dhStep3·#dhOutPanel 등)는
+       창을 바꾸지 않는다 — 서류 단계 알약을 누르면 「메인」으로 튕기던 원인 */
+    var raw = String(location.hash || "");
+    if (raw && raw !== "#" && !HASH2VIEW[raw]) { return; }
+    var v = viewOfHash(raw);
     if (v === cur && body.classList.contains("pcv-" + v)) { return; }
     render(v);
     toTop();
