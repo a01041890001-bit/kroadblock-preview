@@ -1648,6 +1648,19 @@ a.dh-more-btn{text-decoration:none}
 .kakao-direct .kd-tx small{font-size:11px;font-weight:800;opacity:.7;margin-top:2px}
 .kakao-direct .kd-go{margin-left:auto;font-size:12.5px;font-weight:900;opacity:.8;white-space:nowrap}
 .kakao-direct:active{opacity:.85}
+/* ---------- 📇 담당자 연락처 폰에 바로 저장 (.vcf) — 카톡 바로상담 아래 한 줄 ---------- */
+.vcard-save{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;text-align:left;cursor:pointer;font:inherit;letter-spacing:-.02em;border:1px solid rgba(148,163,184,.4);background:linear-gradient(180deg,rgba(148,163,184,.16),rgba(148,163,184,.06));color:#eaf1fa;-webkit-tap-highlight-color:transparent}
+.vcard-save .vs-ico{flex:0 0 auto;font-size:19px;line-height:1}
+.vcard-save .vs-tx{display:flex;flex-direction:column;line-height:1.28;min-width:0}
+.vcard-save .vs-tx b{font-size:14px;font-weight:900;letter-spacing:-.03em}
+.vcard-save .vs-tx small{font-size:11.5px;font-weight:800;opacity:.74;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcard-save .vs-go{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;white-space:nowrap;background:rgba(255,210,30,.16);border:1px solid rgba(255,210,30,.45);color:#ffe066}
+.vcard-save:hover{border-color:rgba(255,210,30,.6)}
+.vcard-save:active{opacity:.85}
+.vcard-save.is-done .vs-go{background:rgba(34,197,94,.2);border-color:rgba(34,197,94,.55);color:#8bf3b3}
+:where(html[data-theme="light"]) .vcard-save{border:1px solid rgba(15,23,42,.16);background:linear-gradient(180deg,rgba(15,23,42,.055),rgba(15,23,42,.02));color:#0f172a}
+:where(html[data-theme="light"]) .vcard-save .vs-go{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.45);color:#b45309}
+:where(html[data-theme="light"]) .vcard-save.is-done .vs-go{background:rgba(22,163,74,.14);border-color:rgba(22,163,74,.5);color:#15803d}
 @media (max-width:359px){
 #hs .field-row{grid-template-columns:48fr 52fr;gap:6px}
 #hs .field-row input[type="date"]{font-size:14.5px;padding:0 5px 0 9px}
@@ -4286,6 +4299,13 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
           <span class="kd-tx"><b>카카오톡으로 바로 상담</b><small>채널 1:1 채팅 · 사진·현장 위치 그대로 보내기</small></span>
           <span class="kd-go" aria-hidden="true">열기 →</span>
         </a>
+
+        <!-- 📇 담당자 연락처를 휴대폰 주소록에 바로 저장 (.vcf · 추천인별 담당자 매핑) -->
+        <button type="button" class="vcard-save" id="vcardSave" aria-label="담당자 연락처를 휴대폰 주소록에 저장 (.vcf 파일)">
+          <span class="vs-ico" aria-hidden="true">📇</span>
+          <span class="vs-tx"><b>담당자 연락처 폰에 바로 저장</b><small id="vcardSub">전국 도로차단 서비스 대표 방철원 · 010-4189-0001</small></span>
+          <span class="vs-go" aria-hidden="true">저장 ↓</span>
+        </button>
 
         <div class="field">
           <label for="siteAddr">현장 주소 <span class="req" aria-hidden="true">*</span><span class="opt">(또는 도로명)</span></label>
@@ -12259,6 +12279,193 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     });
   });
   paint();
+})();
+</script>
+
+<script>
+/* =========================================================================
+   📇 담당자 연락처 폰에 바로 저장 (.vcf vCard 3.0)
+   · 추천인(?ref= / localStorage / 쿠키)별 담당자 매핑 — ref-track.js 의 window.KRB 와 연동
+   · 김웅_6000 → 영업이사 김웅 / 010-9420-6000 · 구현철_5875 → 영업이사 구현철 / 010-5800-5875
+   · 그 밖의 이름_코드 → 영업이사 {이름} / 010-4189-0001 (NOTE 에 추천코드)
+   · 추천인 없음(일반 유입) → 대표 방철원 / 010-4189-0001
+   · 저장되는 상호명은 모두 「전국 도로차단 서비스」(ORG · FN) 로 통일
+   ========================================================================= */
+(function () {
+  "use strict";
+  var btn = document.getElementById("vcardSave");
+  if (!btn) { return; }
+  var subEl = document.getElementById("vcardSub");
+  var DEFAULT_TEL = "010-4189-0001";
+  var MAP = {
+    "김웅_6000": { name: "김웅", tel: "010-9420-6000" },
+    "구현철_5875": { name: "구현철", tel: "010-5800-5875" }
+  };
+
+  function norm(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 40); }
+
+  function currentRef() {
+    var v = "";
+    try { if (window.KRB && typeof window.KRB.get === "function") { v = window.KRB.get(); } } catch (e) {}
+    if (!v) { try { v = new URLSearchParams(location.search || "").get("ref") || ""; } catch (e) {} }
+    if (!v) { try { v = localStorage.getItem("kroadblock_ref") || ""; } catch (e) {} }
+    return norm(v);
+  }
+
+  /* 이름_코드 → 이름 / 코드 없이 한글 이름만 와도 이름으로 인정 */
+  function refName(c) {
+    var v = norm(c);
+    if (!v) { return ""; }
+    var m = /^(.+?)_[0-9]{3,}(?:_[0-9]+)?$/.exec(v);
+    if (m) { return norm(m[1]); }
+    if (/^[가-힣]{2,4}$/.test(v)) { return v; }
+    return "";
+  }
+
+  function person() {
+    var ref = currentRef();
+    var hit = ref ? MAP[ref] : null;
+    if (hit) {
+      return {
+        ref: ref, name: hit.name, tel: hit.tel, role: "영업이사",
+        fn: "전국 도로차단 서비스 영업이사 " + hit.name,
+        file: "전국도로차단서비스_영업이사_" + hit.name + ".vcf"
+      };
+    }
+    var nm = ref ? refName(ref) : "";
+    if (nm) {
+      return {
+        ref: ref, name: nm, tel: DEFAULT_TEL, role: "영업이사",
+        fn: "전국 도로차단 서비스 영업이사 " + nm,
+        file: "전국도로차단서비스_영업이사_" + nm + ".vcf"
+      };
+    }
+    /* 추천인 없음(네이버·카카오맵·구글 등 일반 유입) → 대표 방철원 */
+    return {
+      ref: ref, name: "방철원", tel: DEFAULT_TEL, role: "대표",
+      fn: "전국 도로차단 서비스 대표 방철원",
+      file: "전국도로차단서비스_대표_방철원.vcf"
+    };
+  }
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+
+  var enc = null;
+  try { if (window.TextEncoder) { enc = new TextEncoder(); } } catch (e) {}
+  function bytes(s) {
+    if (enc) { return enc.encode(s).length; }
+    return unescape(encodeURIComponent(s)).length;
+  }
+
+  /* vCard 3.0 줄바꿈(75 octet) — 한글 멀티바이트 문자가 중간에 잘리지 않게 */
+  function fold(line) {
+    if (bytes(line) <= 75) { return line; }
+    var out = [], cur = "", curB = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      var b = bytes(ch);
+      if (curB + b > 75) { out.push(cur); cur = " "; curB = 1; }
+      cur += ch;
+      curB += b;
+    }
+    out.push(cur);
+    return out.join("\r\n");
+  }
+
+  function nameField(name) {
+    if (!name) { return "N:일등도로안전;;;;"; }
+    if (/^[가-힣]{2,4}$/.test(name)) { return "N:" + esc(name.charAt(0)) + ";" + esc(name.slice(1)) + ";;;"; }
+    return "N:" + esc(name) + ";;;;";
+  }
+
+  function buildVcard(p) {
+    var url = "https://chadan.co.kr/" + (p.ref ? "?ref=" + encodeURIComponent(p.ref) : "");
+    var note = "24시 전국 도로차단 · TMA 싸인카 · 경찰서 배치도 및 공무서류 무료 지원";
+    if (p.ref) { note = "추천코드 " + p.ref + " · 전국 도로차단 서비스 · " + note; }
+    var lines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      nameField(p.name),
+      "FN:" + esc(p.fn),
+      "ORG:전국 도로차단 서비스",
+      "TITLE:" + esc(p.role),
+      "TEL;TYPE=CELL:" + esc(p.tel),
+      "URL:" + esc(url),
+      "ADR;TYPE=WORK:;;전북 익산시 선화1로 76;;;;",
+      "NOTE:" + esc(note),
+      "END:VCARD"
+    ];
+    var out = [];
+    for (var i = 0; i < lines.length; i++) { out.push(fold(lines[i])); }
+    return out.join("\r\n") + "\r\n";
+  }
+
+  function fileName(p) { return p.file; }
+
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) { return; }
+    t.textContent = msg;
+    t.classList.add("is-show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { t.classList.remove("is-show"); }, 3800);
+  }
+
+  function paint() {
+    var p = person();
+    if (subEl) { subEl.textContent = p.fn + " · " + p.tel; }
+    btn.setAttribute("aria-label", p.fn + " " + p.tel + " 연락처를 휴대폰 주소록에 저장 (.vcf 파일)");
+  }
+
+  btn.addEventListener("click", function () {
+    var p = person();
+    var text = buildVcard(p);
+    var name = fileName(p);
+    var blob = new Blob([text], { type: "text/vcard;charset=utf-8" });
+    var href = "";
+    var a = document.createElement("a");
+    a.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    try {
+      href = URL.createObjectURL(blob);
+      a.href = href;
+      a.download = name;
+      a.setAttribute("download", name);
+      document.body.appendChild(a);
+      a.click();
+      /* 저장된 vcf 내용을 관리자·현장에서 바로 확인할 수 있게 (모바일 미리보기 앱 대응) */
+      try { window.__krbLastVcard = { name: name, text: text, ref: p.ref, tel: p.tel }; } catch (e) {}
+      toast("연락처 파일(" + name + ")을 저장했어요 · 내려받은 파일을 열면 주소록에 추가됩니다");
+      btn.classList.add("is-done");
+      var go = btn.querySelector(".vs-go");
+      if (go) { go.textContent = "저장됨 ✓"; }
+    } catch (e) {
+      /* Blob 다운로드가 막히는 브라우저는 data URI 로 한 번 더 시도 */
+      try {
+        a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(text);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        toast("연락처 파일을 열었어요 · 주소록에 추가해 주세요");
+      } catch (e2) {
+        toast("연락처 저장을 열지 못했어요 · 010-4189-0001 로 전화 주시면 바로 안내드립니다");
+      }
+    } finally {
+      window.setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        if (href) { try { URL.revokeObjectURL(href); } catch (e) {} }
+      }, 1500);
+    }
+  });
+
+  paint();
+  /* ref-track.js 가 늦게 값을 정리하는 경우 대비 */
+  window.setTimeout(paint, 900);
 })();
 </script>
 </body>
