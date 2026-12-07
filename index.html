@@ -3651,6 +3651,17 @@ html:where([data-theme="light"])[data-view="pc"] .footer-bottom .viewmode-btn{bo
   .kb-brand-t{font-size:13px}
   .kb-search{max-width:130px}
 }
+/* 2026-12-07 상단 자물쇠(관리자) 복원 : 389px 이하에서 검색창을 조금 줄여 로고 이름이 「...」로 잘리지 않게 */
+@media (max-width:389px){
+  .kb-search{max-width:136px}
+}
+@media (max-width:339px){
+  .kb-brand img{width:26px;height:26px}
+  .kb-brand-t{font-size:12.5px}
+  .kb-brand-t em{font-size:9px}
+  .kb-search{max-width:116px}
+  .kb-admin{width:26px;height:26px}
+}
 /* ----- 협력 5개사 + 자사 지명원 PDF 버튼 ----- */
 .p-btn svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :where(html[data-theme="light"]) .p-btn svg{stroke:var(--amber-ink)}
