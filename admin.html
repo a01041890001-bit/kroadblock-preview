@@ -300,6 +300,7 @@
   .db-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .db-name{font-size:15.5px;font-weight:900;letter-spacing:-.03em}
   .db-src{font-size:10.5px;font-weight:800;color:#a7f3d0;background:rgba(34,196,106,.14);border-radius:6px;padding:2px 7px}
+  .db-ref{font-size:10.5px;font-weight:800;color:#bfdbfe;background:rgba(59,130,246,.18);border-radius:6px;padding:2px 7px}
   .db-sp{flex:1}
   .db-at{font-size:11px;font-weight:800;color:#7f90a5;font-variant-numeric:tabular-nums}
   .db-memo{margin:6px 0 0;font-size:12.8px;font-weight:600;color:#b9c6d6;white-space:pre-wrap;word-break:break-word}
@@ -323,6 +324,7 @@
   .mo-field{display:grid;gap:6px}
   .mo-field span{font-size:11.5px;font-weight:900;color:#9db0c6}
   .mo-field span i{font-style:normal;color:#ffcf3a}
+  .mo-field span i.opt{color:#7f90a5;font-weight:800}
   .mo-field input,.mo-field textarea{width:100%;border-radius:11px;border:1px solid var(--line);background:rgba(7,12,20,.9);
     color:var(--txt);font-family:inherit;font-size:15px;font-weight:800;padding:11px 12px;outline:none;letter-spacing:-.02em}
   .mo-field textarea{min-height:84px;resize:vertical;font-size:14px;font-weight:700;line-height:1.5}
@@ -553,7 +555,11 @@
       <label class="mo-field"><span>비고 (업체명/현장)</span>
         <textarea id="dbmMemo" rows="3" maxlength="300" placeholder="예) 대성건설 · 익산 성당면 국도 3호선 TMA 1대"></textarea>
       </label>
-      <p class="mo-hint" id="dbmHint" hidden>이름·전화번호는 삭제·변경 사고를 막기 위해 수정할 수 없습니다. 비고만 고칠 수 있어요.</p>
+      <label class="mo-field" id="dbmRefWrap"><span>추천인코드 <i class="opt">(선택)</i></span>
+        <input id="dbmRef" type="text" maxlength="40" placeholder="예) 구현철_5875 — 모르면 비워 두세요" autocomplete="off" enterkeyhint="done">
+      </label>
+      <p class="mo-hint" id="dbmRefHint">추천 링크(?ref=)로 들어온 상담은 자동으로 붙습니다. 전화로 소개받았을 때만 적어 주세요.</p>
+      <p class="mo-hint" id="dbmHint" hidden>이름·전화번호·추천인은 삭제·변경 사고를 막기 위해 수정할 수 없습니다. 비고만 고칠 수 있어요.</p>
       <p class="mo-err" id="dbmErr" role="alert"></p>
     </div>
     <div class="mo-foot">
@@ -1175,6 +1181,7 @@
       html += '<article class="db-card" data-crow="' + it.row + '" role="button" tabindex="0" aria-label="' + esc(it.name) + ' 비고 수정">'
         + '<div class="db-top"><b class="db-name">' + esc(it.name) + "</b>"
         + (it.source ? '<span class="db-src">' + esc(it.source) + "</span>" : "")
+        + (it.ref ? '<span class="db-ref">🤝 ' + esc(refNameOf_(it.ref)) + "</span>" : "")
         + '<span class="db-sp"></span><span class="db-at">' + esc(it.at) + "</span></div>"
         + (it.memo ? '<p class="db-memo">' + esc(it.memo) + "</p>" : '<p class="db-memo is-empty">비고 없음 · 똑러서 입력</p>')
         + '<div class="db-bot">'
@@ -1534,10 +1541,15 @@
     $("dbmName").value = it ? it.name : "";
     $("dbmPhone").value = it ? it.phone : "";
     $("dbmMemo").value = it ? it.memo : "";
+    $("dbmRef").value = it ? (it.ref || "") : "";
+    $("dbmRef").placeholder = it ? "귀속된 추천인 없음" : "예) 구현철_5875 — 모르면 비워 두세요";
     $("dbmName").readOnly = !!it;
     $("dbmPhone").readOnly = !!it;
+    $("dbmRef").readOnly = !!it;
     $("dbmName").classList.toggle("ro", !!it);
     $("dbmPhone").classList.toggle("ro", !!it);
+    $("dbmRef").classList.toggle("ro", !!it);
+    $("dbmRefHint").hidden = !!it;
     $("dbmHint").hidden = !it;
     $("dbmErr").textContent = "";
     $("dbmSave").disabled = false;
@@ -1563,7 +1575,8 @@
     }
     var params = editing
       ? { action: "update_customer", pin: state.pin, row: editing, memo: memo }
-      : { action: "add_customer", pin: state.pin, name: name, phone: phone, memo: memo, source: "전화" };
+      : { action: "add_customer", pin: state.pin, name: name, phone: phone, memo: memo, source: "전화",
+          ref: String($("dbmRef").value || "").trim() };
     $("dbmSave").disabled = true;
     $("dbmSave").textContent = "저장 중…";
     api(params, function (res) {
@@ -1572,7 +1585,8 @@
       if (!res || !res.ok) {
         if (res && res.error === "locked") { closeDbModal(); handleLocked(res); return; }
         if (res && res.error === "duplicate") {
-          $("dbmErr").textContent = "이미 등록된 번호입니다" + (res.name ? "(" + res.name + ")" : "") + ". 그 고객을 눌러 비고를 수정해 주세요.";
+          $("dbmErr").textContent = "이미 등록된 번호입니다" + (res.name ? "(" + res.name + ")" : "")
+            + (res.ref ? " · 최초 추천인 " + res.ref : "") + ". 그 고객을 눌러 비고를 수정해 주세요.";
           return;
         }
         if (res && res.error === "bad_phone") { $("dbmErr").textContent = "전화번호를 정확히 입력해 주세요."; return; }
@@ -1603,9 +1617,9 @@
         return;
       }
       var items = (res.items || []).slice().reverse();
-      var rows = [["등록일시", "이름", "전화번호", "비고(업체명/현장)", "유입구분", "최종수정"]];
+      var rows = [["등록일시", "이름", "전화번호", "비고(업체명/현장)", "유입구분", "최종수정", "추천인코드"]];
       for (var i = 0; i < items.length; i++) {
-        rows.push([items[i].atFull || items[i].at, items[i].name, items[i].phone, items[i].memo, items[i].source, items[i].editedFull || items[i].edited]);
+        rows.push([items[i].atFull || items[i].at, items[i].name, items[i].phone, items[i].memo, items[i].source, items[i].editedFull || items[i].edited, items[i].ref || ""]);
       }
       var csv = rows.map(function (r) {
         return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(",");
