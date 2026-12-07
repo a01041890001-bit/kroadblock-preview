@@ -234,6 +234,47 @@
   .tab.on{background:linear-gradient(180deg,rgba(255,207,58,.18),rgba(255,207,58,.05));border-color:rgba(255,207,58,.62);color:#ffe27a}
   .tab.on b{color:#1a1300;background:var(--yellow)}
   .tab:active{transform:translateY(1px)}
+  .tp-short{display:none}
+
+  /* ── 🤝 파트너 고객 (2026-12-07) ── */
+  .pt-tools{display:flex;gap:7px;padding:12px 0 8px}
+  .pt-sel{flex:1 1 auto;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(7,12,20,.9);
+    color:var(--txt);font-size:13.5px;font-weight:800;padding:0 11px;outline:none;letter-spacing:-.02em}
+  .pt-sel:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,207,58,.14)}
+  .pt-note{margin:0 0 9px;font-size:11.5px;font-weight:700;color:#7f90a5;line-height:1.55}
+  .pt-note b{color:#a9b8cb}
+  .pt-sum{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 9px}
+  .pt-chip{flex:0 0 auto;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(15,23,42,.82);
+    font-size:11px;font-weight:800;color:#a9b8cb;font-variant-numeric:tabular-nums}
+  .pt-chip b{color:#ffe27a;font-size:12.5px;margin-left:3px}
+  .pt-list{display:grid;gap:10px}
+  .pt-card{background:linear-gradient(180deg,#111c31,#0e1728);border:1px solid var(--line);border-radius:16px;padding:12px 13px;
+    box-shadow:0 8px 22px rgba(0,0,0,.26)}
+  .pt-card.none{border-color:rgba(148,163,184,.28);opacity:.94}
+  .pt-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pt-name{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .pt-code{font-size:10.5px;font-weight:800;color:#a7f3d0;background:rgba(34,196,106,.14);border-radius:6px;padding:2px 7px}
+  .pt-code.none{color:#cbd5e1;background:rgba(148,163,184,.18)}
+  .pt-sp{flex:1}
+  .pt-num{font-size:11.5px;font-weight:800;color:#8fa1b8;font-variant-numeric:tabular-nums;line-height:1.5}
+  .pt-num b{color:#eef2f8;font-size:12px}
+  .pt-line{margin:6px 0 0;font-size:11.5px;font-weight:800;color:#8fa1b8;line-height:1.55}
+  .pt-line b{color:#ffe27a;font-variant-numeric:tabular-nums}
+  .pt-cust{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(148,163,184,.18);display:grid;gap:7px}
+  .pt-row{display:grid;gap:3px;padding:8px 10px;border-radius:11px;background:rgba(7,12,20,.55);border:1px solid rgba(148,163,184,.12)}
+  .pt-r1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pt-who{font-size:13px;font-weight:900;letter-spacing:-.02em;min-width:0;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pt-tel{font-size:12.5px;font-weight:900;color:#bfdbfe;font-variant-numeric:tabular-nums;text-decoration:none}
+  .pt-r2{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:#8fa1b8}
+  .pt-amt{color:#ffe27a;font-weight:900;font-variant-numeric:tabular-nums}
+  .pt-none{font-size:11.5px;font-weight:700;color:#7f90a5;padding:2px 1px}
+  .c-lnk{font-size:10.5px;font-weight:800;color:#bfdbfe;background:rgba(59,130,246,.18);border-radius:6px;padding:2px 7px}
+  @media (max-width:430px){
+    .tp-full{display:none}
+    .tp-short{display:inline}
+    .tab{padding:0 3px}
+    .pt-who{max-width:56%}
+  }
 
   .db-tools{display:flex;gap:7px;padding:12px 0 8px}
   .db-q{flex:1 1 auto;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(7,12,20,.9);
@@ -397,6 +438,7 @@
     <button class="tab on" id="tabDispatch" type="button" role="tab" aria-selected="true" aria-controls="paneDispatch">📋 배차 접수 <b id="tabDispatchCount">0</b></button>
     <button class="tab" id="tabDb" type="button" role="tab" aria-selected="false" aria-controls="paneDb">👥 고객 DB <b id="tabDbCount">0</b></button>
     <button class="tab" id="tabSales" type="button" role="tab" aria-selected="false" aria-controls="paneSales">📋 영업 DB <b id="tabSalesCount">0</b></button>
+    <button class="tab" id="tabPartner" type="button" role="tab" aria-selected="false" aria-controls="panePartner" aria-label="파트너 고객">🤝 <span class="tp-full">파트너 고객</span><span class="tp-short">파트너</span> <b id="tabPartnerCount">0</b></button>
   </div>
 
   <div id="paneDispatch">
@@ -458,6 +500,22 @@
     </div>
     <div class="sl-list" id="slList"></div>
     <button class="sl-more" id="slMore" type="button" hidden>더 보기</button>
+  </div>
+
+  <div id="panePartner" hidden>
+    <div class="pt-tools">
+      <select class="pt-sel" id="ptSel" aria-label="파트너 선택">
+        <option value="">전체 파트너</option>
+      </select>
+    </div>
+    <p class="pt-note">추천 링크(<b>?ref=</b>)로 들어온 상담을 전화번호로 묶어 <b>가장 먼저 붙은 추천인</b>에게 영구 귀속합니다. 같은 번호로 다시 상담해도 처음 추천인에 남고, 나중 추천인으로 바뀌지 않습니다.</p>
+    <div class="pt-sum" id="ptSum"></div>
+    <div class="db-line">
+      <span id="ptCount">—</span>
+      <button class="db-backup" id="ptCopy" type="button">📋 텍스트 복사</button>
+      <button class="db-backup" id="ptCsv" type="button">📥 CSV</button>
+    </div>
+    <div class="pt-list" id="ptList"></div>
   </div>
 </section>
 
@@ -614,6 +672,7 @@
   var alState = { soundOn: true, ctx: null, unlocked: false, ringTimer: null, ringCount: 0 };
   var dbState = { items: [], loaded: false, busy: false, pending: false, editRow: 0 };
   var salesState = { items: [], loaded: false, busy: false, pending: false, q: "", tier: "전체", status: "전체", show: 40, editRow: 0, pick: "" };
+  var ptState = { loaded: false, busy: false, pending: false, pick: "", model: null };
 
   /* ───────── 전송 (JSONP: 정적 호스팅에서도 CORS 없이 동작) ───────── */
   var seq = 0;
@@ -685,6 +744,8 @@
     $("btnLock").hidden = false;
     updateSoundPill();
     refreshTab(true);
+    /* 고객DB를 미리 한 번 읽어 둔다 — 접수 카드의 '🔗 기존 귀속' 배지와 파트너 탭이 바로 뜨다 */
+    if (!dbState.loaded && !dbState.busy) { dbLoad(false); }
     clearInterval(state.timer);
     state.timer = setInterval(function () {
       if (document.hidden) { return; }
@@ -713,6 +774,12 @@
     $("slList").innerHTML = "";
     $("slCount").textContent = "—";
     $("tabSalesCount").textContent = "0";
+    ptState.loaded = false; ptState.model = null; ptState.pick = "";
+    ptState.busy = false; ptState.pending = false;
+    $("ptList").innerHTML = "";
+    $("ptCount").textContent = "—";
+    $("ptSum").innerHTML = "";
+    $("tabPartnerCount").textContent = "0";
     showGate(msg || "");
     toast(msg || "잠갔습니다");
   }
@@ -728,6 +795,15 @@
     try { if (!$("dbModal").hidden) { closeDbModal(); } } catch (e) {}
     try { if (!$("slModal").hidden) { closeSlModal(); } } catch (e) {}
     try { if (!$("slStatModal").hidden) { closeSlStat(); } } catch (e) {}
+    dbState.items = []; dbState.loaded = false;
+    salesState.items = []; salesState.loaded = false;
+    ptState.loaded = false; ptState.model = null; ptState.pick = "";
+    ptState.busy = false; ptState.pending = false;
+    try {
+      $("ptList").innerHTML = "";
+      $("ptCount").textContent = "—";
+      $("tabPartnerCount").textContent = "0";
+    } catch (e0) {}
     showGate(msg || "");
   }
   function handleLocked(res) {
@@ -962,15 +1038,22 @@
       return;
     }
     var html = "";
+    var rmap = firstRefMap_();
     for (var i = 0; i < shown.length; i++) {
       var it = shown[i];
       var tab = tabOf(it);
       var tel = telOf(it.phone);
+      var ownRef = String(it.ref || "").trim();
+      var hit = rmap[digits(it.phone)];
+      var badge = (hit && hit.ref && refKeyOf_(hit.ref) !== refKeyOf_(ownRef))
+        ? '<span class="c-lnk" title="같은 번호에 먼저 붙은 추천인">🔗 기존 귀속: ' + esc(refNameOf_(hit.ref)) + "</span>"
+        : "";
       html += '<article class="card' + (tab === "신규" ? " is-new" : (tab === "배차확정" ? " is-done" : "")) + '" data-row="' + it.row + '">'
         + '<div class="c-top">'
         + '<span class="c-time">' + esc(it.time) + "</span>"
         + (it.source ? '<span class="c-src">' + esc(it.source) + "</span>" : "")
         + (it.ref ? '<span class="c-ref">추천 ' + esc(it.ref) + "</span>" : "")
+        + badge
         + '<span class="c-sp"></span>'
         + (it.phone ? '<a class="c-tel" href="tel:' + esc(digits(it.phone)) + '">' + esc(tel) + "</a>" : "")
         + "</div>"
@@ -1016,25 +1099,31 @@
 
   /* ───────── 👥 고객 DB (2026-12-04) / 📋 영업 DB (2026-12-05) ───────── */
   function setTab(t) {
-    state.tab = (t === "db" || t === "sales") ? t : "dispatch";
+    state.tab = (t === "db" || t === "sales" || t === "partner") ? t : "dispatch";
     var isD = state.tab === "dispatch";
     var isDb = state.tab === "db";
     var isS = state.tab === "sales";
+    var isP = state.tab === "partner";
     $("paneDispatch").hidden = !isD;
     $("paneDb").hidden = !isDb;
     $("paneSales").hidden = !isS;
+    $("panePartner").hidden = !isP;
     $("tabDispatch").classList.toggle("on", isD);
     $("tabDb").classList.toggle("on", isDb);
     $("tabSales").classList.toggle("on", isS);
+    $("tabPartner").classList.toggle("on", isP);
     $("tabDispatch").setAttribute("aria-selected", isD ? "true" : "false");
     $("tabDb").setAttribute("aria-selected", isDb ? "true" : "false");
     $("tabSales").setAttribute("aria-selected", isS ? "true" : "false");
+    $("tabPartner").setAttribute("aria-selected", isP ? "true" : "false");
     if (isDb) { dbLoad(true); }
     if (isS) { salesLoad(true); }
+    if (isP) { ptLoad(true); }
   }
   function refreshTab(show) {
     if (state.tab === "db") { dbLoad(show); return; }
     if (state.tab === "sales") { salesLoad(show); return; }
+    if (state.tab === "partner") { ptLoad(show); return; }
     load(show);
   }
 
@@ -1056,6 +1145,7 @@
       dbState.items = res.items || [];
       dbState.loaded = true;
       dbRender();
+      if (state.tab === "dispatch" && state.items.length) { render(updRes()); }
       if (again) { dbLoad(false); }
     });
   }
@@ -1093,6 +1183,341 @@
         + "</div></article>";
     }
     $("dbList").innerHTML = html;
+  }
+
+  /* ═════════ 🤝 파트너 고객 (2026-12-07) ═════════
+     · 새 Admin.gs(partner_customers) 를 배포하기 전에도 바로 동작하도록
+       admin_list + list_customers 응답을 전화번호 기준으로 클라이언트에서 합친다.
+     · 전화번호 1개 = 고객 1명. 가장 먼저 붙은 추천인에게 영구 귀속.
+     · 추천인코드 규칙: 이름_전화뒤4자리 (예: 구현철_5875) — 화면에는 앞이름만 크게. */
+  function won_(n) {
+    return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function refNameOf_(c) {
+    var s = String(c == null ? "" : c).replace(/\s+/g, " ").trim();
+    return s ? s.replace(/_[0-9]{4}(_[0-9]+)?$/, "") : "미귀속";
+  }
+  function refKeyOf_(c) { return String(c == null ? "" : c).replace(/\s+/g, "").toUpperCase(); }
+  function atMs_(s) {
+    var str = String(s == null ? "" : s).trim();
+    if (!str) { return 0; }
+    var m = str.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/);
+    if (m) { return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime(); }
+    m = str.match(/^(\d{1,2})\/(\d{1,2})[ T](\d{1,2}):(\d{2})/);
+    if (m) {
+      var now = new Date();
+      var d = new Date(now.getFullYear(), +m[1] - 1, +m[2], +m[3], +m[4]);
+      if (d.getTime() > now.getTime() + 86400000) { d.setFullYear(d.getFullYear() - 1); }
+      return d.getTime();
+    }
+    return 0;
+  }
+  function isConfirmed_(s) {
+    var x = String(s == null ? "" : s).replace(/\s+/g, "");
+    if (!x) { return false; }
+    if (x === "배차확정" || x === "완료") { return true; }
+    return /계약완료/.test(x);
+  }
+
+  /* 전화번호별 최초 추천인 — 상담 기록 + 고객DB */
+  function firstRefMap_() {
+    var map = {};
+    function put(phone, ref, at) {
+      var k = digits(phone);
+      var r = String(ref == null ? "" : ref).trim();
+      if (k.length < 7 || !r) { return; }
+      var cur = map[k];
+      if (!cur || (at && (!cur.at || at < cur.at))) { map[k] = { ref: r, at: at || 0 }; }
+    }
+    var i, it;
+    for (i = 0; i < state.items.length; i++) {
+      it = state.items[i];
+      put(it.phone, it.ref || it.firstRef || "", atMs_(it.time));
+    }
+    for (i = 0; i < dbState.items.length; i++) {
+      it = dbState.items[i];
+      put(it.phone, it.ref || "", atMs_(it.atFull));
+    }
+    return map;
+  }
+
+  function ptModel_() {
+    var rows = [];
+    var i, it;
+    for (i = 0; i < state.items.length; i++) {
+      it = state.items[i];
+      rows.push({ kind: "c", phone: digits(it.phone), ref: String(it.ref || "").trim(),
+        at: atMs_(it.time), atText: it.time || "", source: it.source || "",
+        status: it.status || "", amount: Number(it.amount) || 0, name: "", memo: it.address || "" });
+    }
+    for (i = 0; i < dbState.items.length; i++) {
+      it = dbState.items[i];
+      rows.push({ kind: "d", phone: digits(it.phone), ref: String(it.ref || "").trim(),
+        at: atMs_(it.atFull), atText: it.at || "", source: it.source || "고객등록",
+        status: "", amount: 0, name: it.name || "", memo: it.memo || "" });
+    }
+    var byPhone = {};
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r.phone.length < 7) { continue; }
+      var g = byPhone[r.phone];
+      if (!g) { g = byPhone[r.phone] = { phone: r.phone, calls: 0, confirmed: 0, amount: 0, name: "", memo: "", first: null }; }
+      if (r.name && !g.name) { g.name = r.name; }
+      if (r.memo && !g.memo) { g.memo = r.memo; }
+      if (r.kind === "c") {
+        g.calls++;
+        if (isConfirmed_(r.status)) { g.confirmed++; }
+        g.amount += r.amount;
+      }
+      if (r.ref) {
+        if (!g.first) { g.first = { ref: r.ref, at: r.at, atText: r.atText, source: r.source }; }
+        else if (r.at && (!g.first.at || r.at < g.first.at)) { g.first = { ref: r.ref, at: r.at, atText: r.atText, source: r.source }; }
+      }
+    }
+    var items = [];
+    for (var k in byPhone) {
+      if (!Object.prototype.hasOwnProperty.call(byPhone, k)) { continue; }
+      var c = byPhone[k];
+      var code = c.first ? c.first.ref : "";
+      items.push({
+        code: code,
+        name: refNameOf_(code),
+        phone: telOf(c.phone),
+        tel: c.phone,
+        firstName: c.name || "",
+        memo: c.memo || "",
+        firstAt: c.first ? (c.first.atText || "") : "",
+        firstSource: c.first ? String(c.first.source || "") : "",
+        calls: c.calls,
+        confirmed: c.confirmed,
+        amount: c.amount,
+        commission: Math.round(c.amount * 0.05)
+      });
+    }
+    items.sort(function (x, y) {
+      if (y.amount !== x.amount) { return y.amount - x.amount; }
+      return String(y.firstAt || "").localeCompare(String(x.firstAt || ""));
+    });
+    var groups = {}, order = [];
+    for (i = 0; i < items.length; i++) {
+      var it2 = items[i];
+      var gk = refKeyOf_(it2.code) || "__none__";
+      if (!groups[gk]) {
+        groups[gk] = { code: it2.code, name: it2.code ? refNameOf_(it2.code) : "미귀속", customers: 0, calls: 0, confirmed: 0, amount: 0, commission: 0 };
+        order.push(gk);
+      }
+      var gr = groups[gk];
+      gr.customers++;
+      gr.calls += it2.calls;
+      gr.confirmed += it2.confirmed;
+      gr.amount += it2.amount;
+      gr.commission += it2.commission;
+    }
+    order.sort(function (a, b) {
+      var x = groups[a], y = groups[b];
+      if (!x.code !== !y.code) { return x.code ? -1 : 1; }
+      if (y.amount !== x.amount) { return y.amount - x.amount; }
+      return y.customers - x.customers;
+    });
+    var gs = [];
+    for (i = 0; i < order.length; i++) { gs.push(groups[order[i]]); }
+    return { items: items, groups: gs };
+  }
+
+  function ptLoad(showMsg) {
+    if (!state.pin) { return; }
+    if (ptState.busy) { ptState.pending = true; return; }
+    ptState.busy = true;
+    var failed = false;
+    if (showMsg || !ptState.loaded) { $("ptCount").textContent = "불러오는 중…"; }
+    function done() {
+      var again = ptState.pending;
+      ptState.pending = false;
+      ptState.busy = false;
+      if (!failed) {
+        ptState.loaded = true;
+        ptState.model = ptModel_();
+        ptRender();
+      }
+      if (again) { ptLoad(false); }
+    }
+    function getDb(next) {
+      if (dbState.loaded) { next(); return; }
+      api({ action: "list_customers", pin: state.pin }, function (res) {
+        if (!res || !res.ok) {
+          if (res && res.error === "locked") { failed = true; handleLocked(res); return; }
+          if (res && res.error === "invalid_pin") { failed = true; hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+          failed = true;
+          $("ptCount").textContent = dbState.items.length ? "저장된 목록 표시 중 · 연결 재시도" : "—";
+          if (showMsg) { toast("파트너 고객을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); }
+          done();
+          return;
+        }
+        dbState.items = res.items || [];
+        dbState.loaded = true;
+        $("tabDbCount").textContent = String(dbState.items.length);
+        next();
+      });
+    }
+    getDb(function () {
+      api({ action: "admin_list", pin: state.pin, hideClick: state.hideClick ? "1" : "0", withRef: "1" }, function (res) {
+        if (!res || !res.ok) {
+          if (res && res.error === "locked") { failed = true; handleLocked(res); return; }
+          if (res && res.error === "invalid_pin") { failed = true; hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+          failed = true;
+          if (showMsg) { toast("파트너 고객을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", true); }
+          done();
+          return;
+        }
+        state.items = res.items || [];
+        renderViewTabs();
+        done();
+      });
+    });
+  }
+
+  function ptView() {
+    var m = ptState.model || { items: [], groups: [] };
+    var pick = ptState.pick || "";
+    if (!pick) { return m; }
+    var gs = [], its = [];
+    for (var i = 0; i < m.groups.length; i++) { if (m.groups[i].code === pick) { gs.push(m.groups[i]); } }
+    for (var j = 0; j < m.items.length; j++) { if (m.items[j].code === pick) { its.push(m.items[j]); } }
+    return { items: its, groups: gs };
+  }
+
+  function ptRender() {
+    var m = ptState.model || { items: [], groups: [] };
+    var sel = $("ptSel");
+    var keep = ptState.pick || "";
+    var html = '<option value="">전체 파트너 (' + m.groups.length + ')</option>';
+    for (var i = 0; i < m.groups.length; i++) {
+      var g = m.groups[i];
+      html += '<option value="' + esc(g.code) + '">' + esc(g.name)
+        + (g.code ? " · 고객 " + g.customers + "명" : " (추천인 없음) · " + g.customers + "명")
+        + "</option>";
+    }
+    sel.innerHTML = html;
+    if (keep) { sel.value = keep; }
+    ptState.pick = sel.value || "";
+
+    var v = ptView();
+    var n = 0, calls = 0, conf = 0, amt = 0, com = 0;
+    for (var j = 0; j < v.groups.length; j++) {
+      n += v.groups[j].customers; calls += v.groups[j].calls;
+      conf += v.groups[j].confirmed; amt += v.groups[j].amount; com += v.groups[j].commission;
+    }
+    var partnersN = 0;
+    for (var k = 0; k < m.groups.length; k++) { if (m.groups[k].code) { partnersN++; } }
+    $("tabPartnerCount").textContent = String(m.groups.length);
+    $("ptSum").innerHTML =
+      '<span class="pt-chip">파트너<b>' + partnersN + '</b>명</span>'
+      + '<span class="pt-chip">귀속 고객<b>' + n + '</b>명</span>'
+      + '<span class="pt-chip">상담<b>' + calls + '</b>건</span>'
+      + '<span class="pt-chip">확정<b>' + conf + '</b>건</span>'
+      + '<span class="pt-chip">계약<b>' + won_(amt) + '</b>원</span>'
+      + '<span class="pt-chip">5% 수당<b>' + won_(com) + '</b>원</span>';
+    $("ptCount").innerHTML = (ptState.pick ? esc(refNameOf_(ptState.pick)) + " · " : "") + "고객 <b>" + n + "</b>명 · 합계 <b>" + won_(amt) + "</b>원";
+
+    if (!v.groups.length) {
+      $("ptList").innerHTML = '<div class="empty"><b>🤝</b><p>'
+        + (m.items.length ? "이 파트너에 귀속된 고객이 없습니다." : "아직 추천인으로 들어온 상담이 없습니다.<br>파트너에게 <b>?ref=이름_전화뒤4자리</b> 링크를 나눠 주세요.")
+        + "</p></div>";
+      return;
+    }
+    var out = "";
+    for (var a = 0; a < v.groups.length; a++) {
+      var gr = v.groups[a];
+      out += '<article class="pt-card' + (gr.code ? "" : " none") + '">'
+        + '<div class="pt-head"><b class="pt-name">' + esc(gr.name) + "</b>"
+        + (gr.code ? '<span class="pt-code">' + esc(gr.code) + "</span>" : '<span class="pt-code none">추천인 없음</span>')
+        + '<span class="pt-sp"></span>'
+        + '<span class="pt-num">고객 <b>' + gr.customers + "</b>명</span></div>"
+        + '<p class="pt-line">상담 <b>' + gr.calls + "</b>건 · 확정 <b>" + gr.confirmed + "</b>건 · 계약 <b>" + won_(gr.amount) + "</b>원 · 수당 5% <b>" + won_(gr.commission) + "</b>원</p>"
+        + '<div class="pt-cust">';
+      var cnt = 0;
+      for (var b = 0; b < v.items.length; b++) {
+        var it = v.items[b];
+        if ((refKeyOf_(it.code) || "__none__") !== (refKeyOf_(gr.code) || "__none__")) { continue; }
+        cnt++;
+        var who = it.firstName || (it.memo ? it.memo.slice(0, 24) : "이름 미기재");
+        out += '<div class="pt-row">'
+          + '<div class="pt-r1"><span class="pt-who" title="' + esc(it.memo || "") + '">' + esc(who) + "</span>"
+          + '<a class="pt-tel" href="tel:' + esc(it.tel) + '">' + esc(it.phone) + "</a></div>"
+          + '<div class="pt-r2">'
+          + (it.firstAt ? "최초 " + esc(it.firstAt) : "최초 기록 없음")
+          + (it.firstSource ? " · " + esc(it.firstSource) : "")
+          + '<span class="pt-sp"></span>'
+          + "상담 " + it.calls + " · 확정 " + it.confirmed + " · <span class=\"pt-amt\">" + won_(it.amount) + "원</span>"
+          + "</div></div>";
+      }
+      if (!cnt) { out += '<p class="pt-none">아직 이 파트너로 들어온 고객이 없습니다.</p>'; }
+      out += "</div></article>";
+    }
+    $("ptList").innerHTML = out;
+  }
+
+  function ptCsv() {
+    var v = ptView();
+    if (!v.items.length) { toast("내려받을 고객이 없습니다", true); return; }
+    function q(s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; }
+    var lines = ["추천인코드,파트너,고객명,전화번호,최초유입일,유입경로,상담건수,확정건수,계약금액,수당5%"];
+    for (var i = 0; i < v.items.length; i++) {
+      var it = v.items[i];
+      lines.push([q(it.code), q(refNameOf_(it.code)), q(it.firstName || it.memo), q(it.phone), q(it.firstAt), q(it.firstSource), it.calls, it.confirmed, it.amount, it.commission].join(","));
+    }
+    var stamp = new Date();
+    var name = "파트너고객_" + stamp.getFullYear() + ("0" + (stamp.getMonth() + 1)).slice(-2) + ("0" + stamp.getDate()).slice(-2) + ".csv";
+    try {
+      var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 500);
+      toast("CSV 저장 · " + v.items.length + "명");
+    } catch (e) { toast("이 브라우저에서는 CSV 저장이 안 됩니다", true); }
+  }
+
+  function ptCopy() {
+    var v = ptView();
+    if (!v.items.length) { toast("복사할 고객이 없습니다", true); return; }
+    var lines = [];
+    for (var g = 0; g < v.groups.length; g++) {
+      var gr = v.groups[g];
+      lines.push("[" + (gr.code || "미귀속") + "] " + gr.name + " · 고객 " + gr.customers + "명 · 상담 " + gr.calls
+        + "건 · 확정 " + gr.confirmed + "건 · 계약 " + won_(gr.amount) + "원 · 수당 " + won_(gr.commission) + "원");
+      for (var i = 0; i < v.items.length; i++) {
+        var it = v.items[i];
+        if ((refKeyOf_(it.code) || "__none__") !== (refKeyOf_(gr.code) || "__none__")) { continue; }
+        lines.push("  - " + (it.firstName || it.memo || "이름 미기재") + " / " + it.phone
+          + " / 최초 " + (it.firstAt || "-") + (it.firstSource ? " (" + it.firstSource + ")" : "")
+          + " / 상담 " + it.calls + " 확정 " + it.confirmed + " / " + won_(it.amount) + "원");
+      }
+    }
+    var txt = lines.join("\n");
+    function ok() { toast("복사됐어요 · 카톡·문자에 붙여넣기"); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok)["catch"](function () { legacyCopy_(); });
+        return;
+      }
+    } catch (e) {}
+    legacyCopy_();
+    function legacyCopy_() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        var done = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (done) { ok(); } else { toast("복사가 안 됐어요. 길게 눌러 복사해 주세요", true); }
+      } catch (e) { toast("복사가 안 됐어요", true); }
+    }
   }
 
   function openDbModal(row) {
@@ -1468,6 +1893,10 @@
   $("tabDispatch").addEventListener("click", function () { setTab("dispatch"); });
   $("tabDb").addEventListener("click", function () { setTab("db"); });
   $("tabSales").addEventListener("click", function () { setTab("sales"); });
+  $("tabPartner").addEventListener("click", function () { setTab("partner"); });
+  $("ptSel").addEventListener("change", function () { ptState.pick = this.value || ""; ptRender(); });
+  $("ptCopy").addEventListener("click", ptCopy);
+  $("ptCsv").addEventListener("click", ptCsv);
   $("slQ").addEventListener("input", function () { salesState.show = 40; salesRender(); });
   $("slAdd").addEventListener("click", openSlModal);
   $("slBackup").addEventListener("click", slCsv);
