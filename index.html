@@ -8153,8 +8153,9 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   function briefData() {
     var place = inVal("dhPlace") || inVal("siteAddr");
     var from = "", to = "";
-    var mm = place.match(/^(.{1,20}?)\s*[~∼]\s*(.{1,16})$/);
-    if (mm) { from = mm[1].trim(); to = mm[2].trim(); }
+    /* 「A ~ B」 구간 표기만 방향 이름으로 쓴다 — 「방음터널#1~2」 같은 번호 범위는 제외 */
+    var mm = place.match(/^(.{2,20}?)\s*[~∼]\s*([^\s~∼]{2,16})$/);
+    if (mm && !/^[0-9#()\s]+$/.test(mm[2])) { from = mm[1].trim(); to = mm[2].trim(); }
     /* 날짜 — 「12.07 (월)」 짧은 형식 (표에 들어가게) */
     var dl = dateLabel();
     var md = dl.match(/(\d{4})\.\s*(\d{2})\.\s*(\d{2})\.?\s*(\(.\))?/);
@@ -8163,7 +8164,10 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     /* 시간 — 「작업 일정 · 시간」에서 읽고, 없으면 신고서 기본값(09:00~17:00)과 같게 */
     var t1 = "09:00", t2 = "17:00";
     var mt = String(inVal("dhTime")).match(/(\d{1,2})(?::|시)\s*(\d{0,2})\s*[~\-–∼]\s*(\d{1,2})(?::|시)\s*(\d{0,2})/);
-    if (mt) { t1 = pad2(mt[1]) + ":" + (mt[2] || "00"); t2 = pad2(mt[3]) + ":" + (mt[4] || "00"); }
+    if (mt) {
+      t1 = pad2(Number(mt[1])) + ":" + pad2(Number(mt[2] || 0));
+      t2 = pad2(Number(mt[3])) + ":" + pad2(Number(mt[4] || 0));
+    }
     var cross = !!crossState.on;
     var LN = window.__DBP_LANES;
     var laneT = LN ? (LN.title() + (LN.detail() ? " " + LN.detail() : "")) : "차로 통제";
@@ -8175,6 +8179,14 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     activeSigns().forEach(function (s) { if (s.kind === "dist" || s.kind === "speed") { dists.push(s.label + (s.kind === "speed" ? "(제한)" : "")); } });
     var distTxt = dists.length ? dists.join(" · ") : "500 · 300 · 100m";
     var eq = equipInfo();
+    /* 참고 박스 제목은 한눈에 읽히게 — 장비 종류별 대수만 짧게 */
+    var tmaN2 = eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3");
+    var plcsN2 = eqQty("PLCS"), sigN2 = eqQty("신호수");
+    var eqBits = [];
+    if (tmaN2) { eqBits.push("TMA " + tmaN2 + "대"); }
+    if (plcsN2) { eqBits.push("PLCS " + plcsN2 + "대"); }
+    if (sigN2) { eqBits.push("신호수 " + sigN2 + "명"); }
+    var eqTxt = eqBits.length ? eqBits.join(" · ") : "장비 미선택";
     var eqLines = (cfg.box && cfg.box.lines) ? cfg.box.lines : [];
     var name = place.replace(/\s*\(-?\d[\d.]*\s*,\s*-?\d[\d.]*\)\s*$/, "").replace(/\s+/g, " ").trim();
     if (!name) { name = "현장 위치 미입력"; }
@@ -8190,7 +8202,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       dirTxt: cross ? ((to || "B") + "방향") : ((to ? to + "방향" : "진행 방향")),
       laneTxt: cross ? "1차로 차단 · 양방향 교대 통행" : (laneT || (R.label + " 차로 통제")),
       distTxt: distTxt,
-      equip: eq.text,
+      equip: eqTxt,
       sub: (cfg.box && cfg.box.sub) ? cfg.box.sub : "",
       eqLines: eqLines,
       cone: R.cone
@@ -8337,13 +8349,25 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     P('<text x="' + fx(TX + c0 + 7) + '" y="' + fx(zy + 30) + '" font-size="' + fit("전방 예고 " + B.distTxt, zw - 14, 9.3, 7.6) + '" font-weight="800" fill="#3f2d10" letter-spacing="-.35">' + esc("전방 예고 " + B.distTxt) + '</text>');
 
     /* ---------- ② 상단 중앙 흰 현장명 박스 ---------- */
-    var nfs = 20;
-    while (btw(B.name, nfs) > 296 && nfs > 11) { nfs = Math.round((nfs - 0.5) * 10) / 10; }
-    var nw = Math.min(330, btw(B.name, nfs) + 34);
+    var nmL = [B.name];
+    if (B.name.length > 15 && B.name.indexOf(" / ") > 0) { nmL = B.name.split(" / "); }
+    var nfs = nmL.length > 1 ? 17.5 : 20;
+    function fitName() {
+      for (var q2 = 0; q2 < nmL.length; q2++) { if (btw(nmL[q2], nfs) > 296) { return false; } }
+      return true;
+    }
+    while (!fitName() && nfs > 10.5) { nfs = Math.round((nfs - 0.5) * 10) / 10; }
+    var nwMax = 0;
+    nmL.forEach(function (ln) { var w2 = btw(ln, nfs); if (w2 > nwMax) { nwMax = w2; } });
+    var nw = Math.min(336, nwMax + 34);
     var nx = (W - nw) / 2;
-    var ny = 52, nh = 54;
+    var ny = 52, nh = nmL.length > 1 ? 62 : 54;
     P('<rect x="' + fx(nx) + '" y="' + ny + '" width="' + fx(nw) + '" height="' + nh + '" fill="#ffffff" stroke="#111827" stroke-width="3.4"/>');
-    P('<text x="' + fx(nx + nw / 2) + '" y="' + fx(ny + nh / 2 + nfs * 0.36) + '" text-anchor="middle" font-size="' + nfs + '" font-weight="900" fill="#0b1220" letter-spacing="-.8">' + esc(B.name) + '</text>');
+    var nLh = nfs * 1.2;
+    var ny0 = ny + nh / 2 - (nmL.length - 1) * nLh / 2 + nfs * 0.36;
+    nmL.forEach(function (ln, li) {
+      P('<text x="' + fx(nx + nw / 2) + '" y="' + fx(ny0 + li * nLh) + '" text-anchor="middle" font-size="' + nfs + '" font-weight="900" fill="#0b1220" letter-spacing="-.8">' + esc(ln) + '</text>');
+    });
 
     /* ---------- ③ 우상단 흰 참고 박스 (장비 / 차단팀 참고 · 대기시간 · 주차위치) ---------- */
     var lines = B.eqLines || [];
