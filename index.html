@@ -5577,7 +5577,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
               </div>
               <p class="pfr-miss" id="pfrMiss" hidden role="status" aria-live="polite"></p>
               <div class="pfr-sheet" id="pfrSheet" aria-live="polite"></div>
-              <p class="pfr-warn">※ 공사 시행 <b>3일 전</b>까지 관할 경찰서장에게 신고해야 합니다(긴급 시공은 안전조치 후 지체 없이). 첨부서류 4종 — ① 교통관리·교통안전시설 설치계획 ② 공사 현장 위치도 및 세부 도면(2쪽 배치도) ③ 도로점용 허가증 등 시행 근거 서류 ④ 위임장·대리인 신분증 사본(대리 신고 시). 수수료 없음.</p>
+              <p class="pfr-warn">※ 공사 시행 <b>3일 전</b>까지 관할 경찰서장에게 신고해야 합니다(긴급 시공은 안전조치 후 지체 없이). 첨부서류 4종 — ① 교통관리·교통안전시설 설치계획 ② 공사 현장 위치도 및 세부 도면(3쪽 배치도) ③ 도로점용 허가증 등 시행 근거 서류 ④ 위임장·대리인 신분증 사본(대리 신고 시). 수수료 없음.</p>
             </div>
           </div>
 
@@ -10635,8 +10635,9 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     /* 일부통제/전체통제 — 전체 차로를 다 막으면 「양방향 전체」, 나머지는 「일부」 */
     var fullClose = (lanesAll > 0 && lanesClose >= lanesAll);
     var from = "", to = "";
-    var mm = place.match(/^(.{1,24}?)\s*[~∼]\s*(.{1,18})$/);
-    if (mm) { from = mm[1].trim(); to = mm[2].trim(); }
+    /* 「A ~ B」 구간만 기점·종점으로 — 「방음터널#1~2」 같은 번호 범위는 넣지 않는다 */
+    var mm = place.match(/^(.{2,24}?)\s*[~∼]\s*([^\s~∼]{2,18})$/);
+    if (mm && !/^[0-9#()\s]+$/.test(mm[2])) { from = mm[1].trim(); to = mm[2].trim(); }
     var veh = [];
     ["TMA3", "TMA2", "TMA1", "PLCS"].forEach(function (k) { var n = qty(k); if (n > 0) { veh.push(k + " " + n + "대"); } });
     var etc = [];
