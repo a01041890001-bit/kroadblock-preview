@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" id="chadanViewport" content="width=device-width, initial-scale=1">
 <script>
+/* 진단용 오류 기록 — 화면에는 아무것도 하지 않고 window.__QA_LOG 에만 쌓는다 (자체 점검·QA 확인용) */
+window.__QA_LOG = [];
+window.addEventListener("error", function (e) { try { window.__QA_LOG.push(String((e && e.message) || e)); } catch (x) {} });
+window.addEventListener("unhandledrejection", function (e) { try { window.__QA_LOG.push("promise: " + String((e && e.reason) || e)); } catch (x) {} });
+</script>
+<script>
 /* 2026-12-05 테마 : 모바일은 기본 야간(다크) 모드, PC(또는 PC 화면 보기)는 한국 시간 06:00~17:59 주간 · 18:00~05:59 야간 자동.
    · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임(흰 화면 번쩍임)을 막습니다.
    · ?theme=light · ?theme=dark 를 붙이거나 상단·푸터 전환 버튼을 누르면 해당 모드로 바뀝니다. */
@@ -1903,11 +1909,17 @@ a.dh-more-btn{text-decoration:none}
 .dbp-sat.is-min{width:auto;max-width:calc(100% - 6px)}
 .dbp-sat-map{position:absolute;inset:0;z-index:1;background:#0a1320}
 .dbp-sat.is-min .dbp-sat-map{display:none}
+/* 🧾 현장 요약 오버레이 (요약표 · 현장명 · 참고 박스 · 작업구간 화살표) — 지도는 그대로 움직이고 안내판만 덮는다 */
+.dbp-sat-ov{position:absolute;inset:0;z-index:6;pointer-events:none}
+.dbp-sat-ov[hidden]{display:none}
+.dbp-sat.is-min .dbp-sat-ov{display:none}
+.dbp-sat-ov svg{display:block;width:100%;height:100%}
 .dbp-sat-bar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:5px;padding:5px 6px;background:linear-gradient(180deg,rgba(3,6,11,.8) 0%,rgba(3,6,11,.45) 62%,rgba(3,6,11,0) 100%)}
 .dbp-sat.is-min .dbp-sat-bar{position:static;background:#0c1624;padding:3px 6px}
 .dbp-sat-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:rgba(3,6,11,.72);border:1px solid rgba(125,211,252,.55);font-size:9.5px;font-weight:900;letter-spacing:-.02em;color:#7dd3fc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
 .dbp-sat-btn{flex:0 0 auto;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(3,6,11,.66);color:#fff;font:inherit;font-size:9.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .dbp-sat-btn:hover{background:rgba(3,6,11,.86)}
+.dbp-sat-btn.is-on{background:#facc15;border-color:#facc15;color:#191307}
 .dbp-meta{display:grid;gap:3px}
 .dbp-meta p{margin:0;font-size:11.5px;font-weight:700;line-height:1.6;color:#a9b8ca;letter-spacing:-.02em;word-break:keep-all}
 :where(html[data-theme="light"]) .dbp-meta p{color:#475569}
@@ -2198,6 +2210,23 @@ table.pfs th{background:#eef2f7;color:#0f172a;font-weight:800;text-align:center}
 .pfs-decl .pfs-sign{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center}
 .pfs-to{text-align:center;font-size:12px;font-weight:900;letter-spacing:.02em}
 .pfs-attach{font-size:8.5px;line-height:1.6}
+/* ---------- □ 주요 안전시설물 설치 및 보유량 (신고서 첨부 ①) ---------- */
+.pfs-safe{margin:12px 0 0;padding-top:10px;border-top:2px solid #0f172a;max-width:900px}
+.pfs-safe .psafe-title{font-size:13px;font-weight:900;color:#0f172a;margin:0 0 3px;letter-spacing:-.02em}
+.pfs-safe .psafe-sub{font-size:9px;color:#475569;margin:0 0 6px;line-height:1.5}
+table.pfsafe{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+table.pfsafe th{background:#e5e7eb;border:1px solid #334155;color:#0f172a;font-size:10px;font-weight:900;padding:5px 3px;text-align:center}
+table.pfsafe td{border:1px solid #94a3b8;padding:6px 5px;text-align:center;vertical-align:middle;color:#111}
+table.pfsafe td.pfsafe-ea{font-size:11.5px;font-weight:900;white-space:nowrap}
+table.pfsafe td.pfsafe-pos{text-align:left;font-size:10px;font-weight:700;line-height:1.45;padding-left:8px}
+.pfsafe-ico{display:block;margin:0 auto 3px;height:46px;width:auto}
+.pfsafe-cap{display:block;font-size:9.5px;font-weight:800;color:#1f2937;line-height:1.3}
+.pfs-safe .psafe-note{font-size:8.6px;color:#475569;margin:5px 0 0;line-height:1.5}
+@media (max-width:560px){
+  table.pfsafe td{padding:5px 3px}
+  table.pfsafe td.pfsafe-pos{font-size:9px}
+  .pfsafe-ico{height:38px}
+}
 @media (max-width:560px){
   .pfr-sheet{padding:8px 7px 10px}
   .pfr-sheet table.pfs,.pfr-sheet table.pfs tbody,.pfr-sheet table.pfs tr,.pfr-sheet table.pfs th,.pfr-sheet table.pfs td{display:block;width:auto}
@@ -2257,6 +2286,18 @@ table.pfs th{background:#eef2f7;color:#0f172a;font-weight:800;text-align:center}
   #policePrint .ps-meta p{margin:0}
   #policePrint .ps-foot{margin-top:3mm;padding-top:1.5mm;border-top:1px solid #94a3b8;font-size:7.2pt;font-weight:800}
   #policePrint .ps-cap{font-size:7.4pt;color:#333;margin:2mm 0 0;line-height:1.5}
+  /* □ 주요 안전시설물 설치 및 보유량 — A4 한 장 */
+  #policePrint .ps-safe{page-break-before:auto;break-before:auto}
+  #policePrint .ps-safe .psafe-title{font-size:15pt;font-weight:900;margin:0 0 2mm;color:#000}
+  #policePrint .ps-safe .psafe-sub{font-size:8pt;color:#222;margin:0 0 4mm;line-height:1.5}
+  #policePrint table.pfsafe{font-size:9.4pt}
+  #policePrint table.pfsafe th{font-size:8.8pt;padding:2.4mm 1.4mm;background:#e5e7eb;border:1px solid #111}
+  #policePrint table.pfsafe td{padding:3mm 2mm;border:1px solid #444}
+  #policePrint table.pfsafe td.pfsafe-ea{font-size:11pt}
+  #policePrint table.pfsafe td.pfsafe-pos{font-size:9.2pt;line-height:1.5}
+  #policePrint .pfsafe-ico{height:16mm}
+  #policePrint .pfsafe-cap{font-size:8.4pt}
+  #policePrint .pfs-safe .psafe-note{font-size:7.8pt;margin-top:3mm}
 }
 
 /* A4 인쇄용 배치도 전용 (화면에서는 숨김) */
@@ -5529,7 +5570,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
               <span id="pfrToggleLabel">📄 경찰서 도로공사신고서 (별지 제22호) 보기 ▾</span>
             </button>
             <div class="pfr-body" id="pfrBody" hidden>
-              <p class="pfr-lead">「도로교통법」 제69조 · 같은 법 시행규칙 제42조 <b>별지 제22호서식</b>(개정 2024.1.31) 도로공사 신고서입니다. 위에서 고른 <b>도로·차단형태·현장·공사일자·장비</b>가 자동으로 채워지고, 신고서 안에서 직접 고쳐도 됩니다. <b>1쪽 신고서 + 2쪽 배치도</b>가 A4 한 세트로 인쇄됩니다.</p>
+              <p class="pfr-lead">「도로교통법」 제69조 · 같은 법 시행규칙 제42조 <b>별지 제22호서식</b>(개정 2024.1.31) 도로공사 신고서입니다. 위에서 고른 <b>도로·차단형태·현장·공사일자·장비</b>가 자동으로 채워지고, 신고서 안에서 직접 고쳐도 됩니다. <b>1쪽 신고서 + 2쪽 주요 안전시설물 설치·보유량 + 3쪽 배치도</b>가 A4 한 세트로 인쇄됩니다.</p>
               <div class="pfr-tools">
                 <button type="button" class="btn btn-primary" id="pfrPrintBtn">🖨️ 신고서 + 배치도 한 세트 A4 인쇄</button>
                 <button type="button" class="btn btn-ghost" id="pfrRefillBtn">🔄 현장 정보로 다시 채우기</button>
@@ -5782,6 +5823,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
 <div id="policePrint" class="police-print" aria-hidden="true">
   <section class="ps-page ps-form" id="psFormPage"></section>
+  <section class="ps-page ps-safe" id="psSafePage"></section>
   <section class="ps-page ps-dbp" id="psDbpPage">
     <h1 class="ps-dbp-title" id="psDbpTitle">표준 차단 배치도</h1>
     <p class="ps-sub" id="psDbpSub"></p>
@@ -8081,6 +8123,245 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
      K지점·이정 수치는 ■ 가림하고 워터마크를 겹쳐 캡처 도용을 막는다.
      주요 포인트(진입 예고 · 테이퍼 · TMA/작업구간 · 대기선 · 해제)를 지도 위 마커로 찍는다. */
   var MAPH2 = 430;
+
+  /* ===================== 🧾 현장 요약 오버레이 (실무 승인본 샘플 구조) =====================
+     위례지하차도 · 탄천교 승인본과 같은 구성을 위성 위치도 위에 그대로 얹는다.
+       ① 좌상단 노란 요약표 (구분 · 날짜 · 시간 · 작업구간)
+       ② 상단 중앙 흰 현장명 박스 (굵은 테두리)
+       ③ 우상단 흰 참고 박스 (장비 / 차단팀 참고 · 대기시간 · 주차위치에서 대기)
+       ④ 지도 위: 노란 반투명 작업구간 · 연두 진행 화살표 · 빨강 양방향 작업구간 + 라벨 · 주황 대기 마커
+     같은 함수 하나로 ① 화면 SVG(인쇄 · PNG 저장) ② 실제 위성 패널(HTML) 을 함께 그린다. */
+  function btw(txt, size) {
+    var w = 0, s = String(txt == null ? "" : txt);
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      w += /[가-힣]/.test(c) ? 10.6 : (/[A-Z0-9]/.test(c) ? 6.8 : 5.4);
+    }
+    return w * (size || 10.2) / 10.2;
+  }
+  function briefHm(t) {
+    var m = String(t || "").match(/(\d{1,2}):(\d{2})/);
+    return m ? (Number(m[1]) * 60 + Number(m[2])) : null;
+  }
+  function briefBefore(t, minus) {
+    var v = briefHm(t);
+    if (v == null) { return ""; }
+    v -= minus;
+    if (v < 0) { v = 0; }
+    return pad2(Math.floor(v / 60)) + ":" + pad2(v % 60);
+  }
+  function briefData() {
+    var place = inVal("dhPlace") || inVal("siteAddr");
+    var from = "", to = "";
+    var mm = place.match(/^(.{1,20}?)\s*[~∼]\s*(.{1,16})$/);
+    if (mm) { from = mm[1].trim(); to = mm[2].trim(); }
+    /* 날짜 — 「12.07 (월)」 짧은 형식 (표에 들어가게) */
+    var dl = dateLabel();
+    var md = dl.match(/(\d{4})\.\s*(\d{2})\.\s*(\d{2})\.?\s*(\(.\))?/);
+    var dateShort = md ? (md[2] + "." + md[3] + (md[4] ? " " + md[4] : "")) : dl.replace(/\s+/g, " ").slice(0, 14);
+    if (!dateShort) { dateShort = "미정"; }
+    /* 시간 — 「작업 일정 · 시간」에서 읽고, 없으면 신고서 기본값(09:00~17:00)과 같게 */
+    var t1 = "09:00", t2 = "17:00";
+    var mt = String(inVal("dhTime")).match(/(\d{1,2})(?::|시)\s*(\d{0,2})\s*[~\-–∼]\s*(\d{1,2})(?::|시)\s*(\d{0,2})/);
+    if (mt) { t1 = pad2(mt[1]) + ":" + (mt[2] || "00"); t2 = pad2(mt[3]) + ":" + (mt[4] || "00"); }
+    var cross = !!crossState.on;
+    var LN = window.__DBP_LANES;
+    var laneT = LN ? (LN.title() + (LN.detail() ? " " + LN.detail() : "")) : "차로 통제";
+    var road = cross ? "cross" : curRoad();
+    var cfg = mapCfg(road);
+    var R = ROADP[cross ? "nat" : curRoad()] || ROADP.hw;
+    /* 전방 예고 간판 거리 — 도면에 그려진 그대로 */
+    var dists = [];
+    activeSigns().forEach(function (s) { if (s.kind === "dist" || s.kind === "speed") { dists.push(s.label + (s.kind === "speed" ? "(제한)" : "")); } });
+    var distTxt = dists.length ? dists.join(" · ") : "500 · 300 · 100m";
+    var eq = equipInfo();
+    var eqLines = (cfg.box && cfg.box.lines) ? cfg.box.lines : [];
+    var name = place.replace(/\s*\(-?\d[\d.]*\s*,\s*-?\d[\d.]*\)\s*$/, "").replace(/\s+/g, " ").trim();
+    if (!name) { name = "현장 위치 미입력"; }
+    if (name.length > 30) { name = name.slice(0, 30) + "…"; }
+    return {
+      name: name,
+      date: dateShort,
+      time: t1 + "~" + t2,
+      wait: briefBefore(t1, 30) || "09:00",
+      twoDir: cross,
+      dirA: (from || "A") + "방향",
+      dirB: (to || "B") + "방향",
+      dirTxt: cross ? ((to || "B") + "방향") : ((to ? to + "방향" : "진행 방향")),
+      laneTxt: cross ? "1차로 차단 · 양방향 교대 통행" : (laneT || (R.label + " 차로 통제")),
+      distTxt: distTxt,
+      equip: eq.text,
+      sub: (cfg.box && cfg.box.sub) ? cfg.box.sub : "",
+      eqLines: eqLines,
+      cone: R.cone
+    };
+  }
+  function bezPtOn(RT, t) {
+    var u = 1 - t;
+    return [u * u * u * RT[0][0] + 3 * u * u * t * RT[1][0] + 3 * u * t * t * RT[2][0] + t * t * t * RT[3][0],
+            u * u * u * RT[0][1] + 3 * u * u * t * RT[1][1] + 3 * u * t * t * RT[2][1] + t * t * t * RT[3][1]];
+  }
+  function bezTanOn(RT, t) {
+    var u = 1 - t;
+    var x = 3 * u * u * (RT[1][0] - RT[0][0]) + 6 * u * t * (RT[2][0] - RT[1][0]) + 3 * t * t * (RT[3][0] - RT[2][0]);
+    var y = 3 * u * u * (RT[1][1] - RT[0][1]) + 6 * u * t * (RT[2][1] - RT[1][1]) + 3 * t * t * (RT[3][1] - RT[2][1]);
+    var l = Math.sqrt(x * x + y * y) || 1;
+    return [x / l, y / l];
+  }
+  function bezOffOn(RT, t, d) {
+    var p = bezPtOn(RT, t), v = bezTanOn(RT, t);
+    return [p[0] - v[1] * d, p[1] + v[0] * d];
+  }
+  function briefOverlay(clipId, opt, W, MH) {
+    opt = opt || {};
+    var B = briefData();
+    var RT = opt.route || [[20, 164], [430, 214], [880, 282], [1180, 330]];
+    var z0 = (opt.zoneA != null) ? opt.zoneA : 0.44;
+    var z1 = (opt.zoneB != null) ? opt.zoneB : 0.72;
+    var arrows = opt.arrowT || [0.36, 0.62];
+    var o = [];
+    function P(s) { o.push(s); }
+    function fit(txt, maxW, size, min) {
+      var s = size;
+      while (btw(txt, s) > maxW && s > (min || 7.4)) { s = Math.round((s - 0.3) * 10) / 10; }
+      return s;
+    }
+
+    /* ---------- ④ 지도 위 요소 (지도 영역 안으로 자름) ---------- */
+    P('<g clip-path="url(#' + clipId + ')" pointer-events="none">');
+    /* 노란 반투명 작업구간 하이라이트 — 도로를 따라 */
+    var band = "";
+    for (var t = z0; t <= z1 + 0.0001; t += 0.015) {
+      var q = bezPtOn(RT, Math.min(z1, t));
+      band += (band ? " L" : "M") + fx(q[0]) + " " + fx(q[1]);
+    }
+    P('<path d="' + band + '" fill="none" stroke="#fde047" stroke-opacity=".30" stroke-width="' + ((opt.w1 || 26) + 17) + '" stroke-linecap="round"/>');
+    P('<path d="' + band + '" fill="none" stroke="#b45309" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="10 8"/>');
+    /* 연두 진행 화살표 + 연두 라벨 */
+    arrows.forEach(function (at) {
+      var p = bezOffOn(RT, at, -30), v = bezTanOn(RT, at);
+      var ang = Math.atan2(v[1], v[0]) * 180 / Math.PI;
+      P('<g transform="translate(' + fx(p[0]) + ',' + fx(p[1]) + ') rotate(' + fx(ang) + ')">' +
+        '<path d="M-21 -10 H5 V-18 L24 0 L5 18 V10 H-21 Z" fill="#a3e635" stroke="#3f6212" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '</g>');
+      var lb = B.dirTxt;
+      var lw = btw(lb, 9.8) + 15;
+      var lx = p[0] - lw / 2, ly = p[1] - 42;
+      P('<rect x="' + fx(lx) + '" y="' + fx(ly) + '" width="' + fx(lw) + '" height="19" rx="2.5" fill="#bef264" stroke="#3f6212" stroke-width="1.2"/>');
+      P('<text x="' + fx(lx + lw / 2) + '" y="' + fx(ly + 13.8) + '" text-anchor="middle" font-size="9.8" font-weight="900" fill="#14532d" letter-spacing="-.2">' + esc(lb) + '</text>');
+    });
+    /* 빨강 양방향 작업구간 화살표 + 빨강 라벨 박스
+       (교행 도면은 자체 대기선·진행 표시가 이미 있어 겹치므로 opt.plain 이면 생략) */
+    if (!opt.plain) {
+    var a0 = bezOffOn(RT, z0 + 0.012, 54), a1 = bezOffOn(RT, z1 - 0.012, 54);
+    var dx = a1[0] - a0[0], dy = a1[1] - a0[1];
+    var ln = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / ln, uy = dy / ln;
+    var angR = Math.atan2(dy, dx) * 180 / Math.PI;
+    P('<path d="M' + fx(a0[0]) + ' ' + fx(a0[1]) + ' L' + fx(a1[0]) + ' ' + fx(a1[1]) + '" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>');
+    P('<g transform="translate(' + fx(a0[0]) + ',' + fx(a0[1]) + ') rotate(' + fx(angR) + ')"><path d="M0 -9 V9" stroke="#dc2626" stroke-width="2"/><path d="M11 0 L24 -6.4 L24 6.4 Z" fill="#dc2626"/></g>');
+    P('<g transform="translate(' + fx(a1[0]) + ',' + fx(a1[1]) + ') rotate(' + fx(angR + 180) + ')"><path d="M0 -9 V9" stroke="#dc2626" stroke-width="2"/><path d="M11 0 L24 -6.4 L24 6.4 Z" fill="#dc2626"/></g>');
+    var rl = B.laneTxt.length > 22 ? ("작업구간 · " + B.laneTxt.slice(0, 20) + "…") : ("작업구간 · " + B.laneTxt);
+    var rfs = fit(rl, 226, 10.6, 8.2);
+    var rw = btw(rl, rfs) + 20, rh = 23;
+    /* 화살표 아래쪽(수직)에 라벨 박스 — 사선 화살표와 겹치지 않게 */
+    var nxn = -uy, nyn = ux;
+    if (nyn < 0) { nxn = -nxn; nyn = -nyn; }
+    var rmx = (a0[0] + a1[0]) / 2 + nxn * (rh / 2 + 10), rmy = (a0[1] + a1[1]) / 2 + nyn * (rh / 2 + 10);
+    var rx = rmx - rw / 2, ry = rmy - rh / 2;
+    if (rx < 24) { rx = 24; }
+    if (rx + rw > W - 24) { rx = W - 24 - rw; }
+    if (ry + rh > MH - 28) { ry = MH - 28 - rh; }
+    P('<path d="M' + fx(a0[0] + ux * 14 + nxn * 4) + ' ' + fx(a0[1] + uy * 14 + nyn * 4) + ' L' + fx(rx + rw / 2) + ' ' + fx(ry) + '" stroke="#dc2626" stroke-width="1.4"/>');
+    P('<rect x="' + fx(rx) + '" y="' + fx(ry) + '" width="' + fx(rw) + '" height="' + rh + '" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>');
+    P('<text x="' + fx(rx + rw / 2) + '" y="' + fx(ry + rh / 2 + 3.7) + '" text-anchor="middle" font-size="' + rfs + '" font-weight="900" fill="#ffffff" letter-spacing="-.3">' + esc(rl) + '</text>');
+    }
+    /* 주황 대기위치 마커 + 주황 안내 박스 */
+    if (!opt.plain) [{ t: z0 + 0.004, side: -1 }, { t: z1 - 0.004, side: 1 }].forEach(function (mk) {
+      var p = bezOffOn(RT, mk.t, 0);
+      P('<circle cx="' + fx(p[0]) + '" cy="' + fx(p[1]) + '" r="7.6" fill="#f97316" stroke="#ffffff" stroke-width="2.2"/>');
+      P('<circle cx="' + fx(p[0]) + '" cy="' + fx(p[1]) + '" r="2.6" fill="#fff7ed"/>');
+      var l1 = "주차위치", l2 = "(필요시 대기)";
+      var bw2 = Math.max(btw(l1, 10.4), btw(l2, 9.2)) + 18, bh2 = 34;
+      /* 마커 높이에 맞춰 옆으로 — 위쪽은 연두 화살표 자리라 비워 둔다 (샘플과 같은 배치) */
+      var bx2 = p[0] + (mk.side > 0 ? 13 : -bw2 - 13), by2 = p[1] - bh2 / 2;
+      if (bx2 < 24) { bx2 = 24; }
+      if (bx2 + bw2 > W - 24) { bx2 = W - 24 - bw2; }
+      if (by2 < 60) { by2 = 60; }
+      if (by2 + bh2 > MH - 30) { by2 = MH - 30 - bh2; }
+      P('<path d="M' + fx(p[0]) + ' ' + fx(p[1]) + ' L' + fx(bx2 + (mk.side > 0 ? 2 : bw2 - 2)) + ' ' + fx(by2 + bh2 / 2) + '" stroke="#c2410c" stroke-width="1.2"/>');
+      P('<rect x="' + fx(bx2) + '" y="' + fx(by2) + '" width="' + fx(bw2) + '" height="' + bh2 + '" rx="2" fill="#f97316" stroke="#9a3412" stroke-width="1.2"/>');
+      P('<text x="' + fx(bx2 + bw2 / 2) + '" y="' + fx(by2 + 15) + '" text-anchor="middle" font-size="10.4" font-weight="900" fill="#ffffff">' + esc(l1) + '</text>');
+      P('<text x="' + fx(bx2 + bw2 / 2) + '" y="' + fx(by2 + 28) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#fff7ed">' + esc(l2) + '</text>');
+    });
+    P('</g>');
+
+    /* ---------- ① 좌상단 노란 요약표 ---------- */
+    var two = !!B.twoDir;
+    var TX = 16, TY = 52, c0 = two ? 46 : 54, cwd = two ? 148 : 246;
+    var tw0 = c0 + cwd * (two ? 2 : 1);
+    var hh = 20, rh = 20, zh = 32;
+    var th = hh + rh * 2 + zh;
+    var ink = "#111827";
+    P('<rect x="' + TX + '" y="' + TY + '" width="' + tw0 + '" height="' + th + '" fill="#fff200" stroke="' + ink + '" stroke-width="1.4"/>');
+    P('<line x1="' + TX + '" y1="' + (TY + hh) + '" x2="' + (TX + tw0) + '" y2="' + (TY + hh) + '" stroke="' + ink + '" stroke-width=".9"/>');
+    P('<line x1="' + TX + '" y1="' + (TY + hh + rh) + '" x2="' + (TX + tw0) + '" y2="' + (TY + hh + rh) + '" stroke="' + ink + '" stroke-width=".9"/>');
+    P('<line x1="' + TX + '" y1="' + (TY + hh + rh * 2) + '" x2="' + (TX + tw0) + '" y2="' + (TY + hh + rh * 2) + '" stroke="' + ink + '" stroke-width=".9"/>');
+    P('<line x1="' + (TX + c0) + '" y1="' + TY + '" x2="' + (TX + c0) + '" y2="' + (TY + th) + '" stroke="' + ink + '" stroke-width=".9"/>');
+    if (two) {
+      P('<line x1="' + (TX + c0 + cwd) + '" y1="' + TY + '" x2="' + (TX + c0 + cwd) + '" y2="' + (TY + hh + rh * 2) + '" stroke="' + ink + '" stroke-width=".9"/>');
+    }
+    function cellTxt(x, y, w, h, txt, size, anchor) {
+      return '<text x="' + fx(x + w / 2) + '" y="' + fx(y + h / 2 + (size || 10.2) * 0.36) + '" text-anchor="middle" font-size="' + size + '" font-weight="900" fill="' + ink + '" letter-spacing="-.3">' + esc(txt) + '</text>';
+    }
+    P(cellTxt(TX, TY, c0, hh, "구분", 10.2));
+    if (two) {
+      P(cellTxt(TX + c0, TY, cwd, hh, B.dirA, fit(B.dirA, cwd - 10, 10.2)));
+      P(cellTxt(TX + c0 + cwd, TY, cwd, hh, B.dirB, fit(B.dirB, cwd - 10, 10.2)));
+    } else {
+      P(cellTxt(TX + c0, TY, cwd, hh, B.dirTxt, fit(B.dirTxt, cwd - 10, 10.2)));
+    }
+    P(cellTxt(TX, TY + hh, c0, rh, "날짜", 10.2));
+    P(cellTxt(TX, TY + hh + rh, c0, rh, "시간", 10.2));
+    P('<text x="' + fx(TX + c0 / 2) + '" y="' + fx(TY + hh + rh * 2 + zh / 2 + 3.6) + '" text-anchor="middle" font-size="10.2" font-weight="900" fill="' + ink + '" letter-spacing="-.3">작업구간</text>');
+    if (two) {
+      P(cellTxt(TX + c0, TY + hh, cwd, rh, B.date, fit(B.date, cwd - 8, 10.2)));
+      P(cellTxt(TX + c0 + cwd, TY + hh, cwd, rh, B.date, fit(B.date, cwd - 8, 10.2)));
+      P(cellTxt(TX + c0, TY + hh + rh, cwd, rh, B.time, fit(B.time, cwd - 8, 10.2)));
+      P(cellTxt(TX + c0 + cwd, TY + hh + rh, cwd, rh, B.time, fit(B.time, cwd - 8, 10.2)));
+    } else {
+      P(cellTxt(TX + c0, TY + hh, cwd, rh, B.date, fit(B.date, cwd - 8, 10.2)));
+      P(cellTxt(TX + c0, TY + hh + rh, cwd, rh, B.time, fit(B.time, cwd - 8, 10.2)));
+    }
+    var zw = tw0 - c0, zy = TY + hh + rh * 2;
+    P('<text x="' + fx(TX + c0 + 7) + '" y="' + fx(zy + 15) + '" font-size="' + fit(B.laneTxt, zw - 14, 10.2, 8) + '" font-weight="900" fill="' + ink + '" letter-spacing="-.35">' + esc(B.laneTxt) + '</text>');
+    P('<text x="' + fx(TX + c0 + 7) + '" y="' + fx(zy + 30) + '" font-size="' + fit("전방 예고 " + B.distTxt, zw - 14, 9.3, 7.6) + '" font-weight="800" fill="#3f2d10" letter-spacing="-.35">' + esc("전방 예고 " + B.distTxt) + '</text>');
+
+    /* ---------- ② 상단 중앙 흰 현장명 박스 ---------- */
+    var nfs = 20;
+    while (btw(B.name, nfs) > 296 && nfs > 11) { nfs = Math.round((nfs - 0.5) * 10) / 10; }
+    var nw = Math.min(330, btw(B.name, nfs) + 34);
+    var nx = (W - nw) / 2;
+    var ny = 52, nh = 54;
+    P('<rect x="' + fx(nx) + '" y="' + ny + '" width="' + fx(nw) + '" height="' + nh + '" fill="#ffffff" stroke="#111827" stroke-width="3.4"/>');
+    P('<text x="' + fx(nx + nw / 2) + '" y="' + fx(ny + nh / 2 + nfs * 0.36) + '" text-anchor="middle" font-size="' + nfs + '" font-weight="900" fill="#0b1220" letter-spacing="-.8">' + esc(B.name) + '</text>');
+
+    /* ---------- ③ 우상단 흰 참고 박스 (장비 / 차단팀 참고 · 대기시간 · 주차위치) ---------- */
+    var lines = B.eqLines || [];
+    var bw3 = 320, bx3 = W - 16 - bw3, by3 = 52;
+    var bh3 = 62 + lines.length * 14;
+    P('<rect x="' + bx3 + '" y="' + by3 + '" width="' + bw3 + '" height="' + bh3 + '" fill="#ffffff" fill-opacity=".97" stroke="#111827" stroke-width="2.4"/>');
+    P('<text x="' + (bx3 + 12) + '" y="' + (by3 + 19) + '" font-size="' + fit(B.equip + " / 차단팀 참고", bw3 - 24, 12.6, 9) + '" font-weight="900" fill="#0b1220" letter-spacing="-.55">' + esc(B.equip + " / 차단팀 참고") + '</text>');
+    if (B.sub) {
+      P('<text x="' + (bx3 + 12) + '" y="' + (by3 + 34) + '" font-size="' + fit(B.sub, bw3 - 24, 9.6, 7.6) + '" font-weight="800" fill="#334155" letter-spacing="-.3">' + esc(B.sub) + '</text>');
+    }
+    P('<line x1="' + (bx3 + 12) + '" y1="' + (by3 + 41) + '" x2="' + (bx3 + bw3 - 12) + '" y2="' + (by3 + 41) + '" stroke="#cbd5e1" stroke-width="1"/>');
+    P('<text x="' + (bx3 + 12) + '" y="' + (by3 + 56) + '" font-size="' + fit("안전점검팀 " + B.wait + " · 주차위치에서 대기", bw3 - 24, 11.6, 8.6) + '" font-weight="900" fill="#b91c1c" letter-spacing="-.5">' + esc("안전점검팀 " + B.wait + " · 주차위치에서 대기") + '</text>');
+    lines.forEach(function (ln, ix) {
+      P('<text x="' + (bx3 + 12) + '" y="' + (by3 + 72 + ix * 14) + '" font-size="' + fit(ln, bw3 - 24, 10.2, 7.6) + '" font-weight="800" fill="#111827" letter-spacing="-.3">' + esc(ln) + '</text>');
+    });
+    return o.join("");
+  }
+
   function mapPanelById(idp, opt) {
     var W = 1200, MH = opt.h || MAPH2;
     var seed = 20261202;
@@ -8219,19 +8500,12 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       P('<text x="' + fx(wg[0] + opt.placard.dx + 6) + '" y="' + fx(wg[1] + opt.placard.dy + 28) + '" font-size="10.2" font-weight="900" fill="#ffffff">' + esc(opt.placard.l2) + '</text>');
     }
     P('</g>');
-    /* 투입현황 박스 */
-    var box = opt.box || { sub: "", lines: [] };
-    var boxH = 62 + box.lines.length * 18;
-    P('<rect x="' + (W - 372) + '" y="62" width="348" height="' + boxH + '" rx="6" fill="#ffffff" fill-opacity=".94" stroke="#64748b" stroke-width="1.2"/>');
-    P('<text x="' + (W - 356) + '" y="84" font-size="12.5" font-weight="900" fill="#0f172a">교통차단 시설물 투입현황</text>');
-    P('<text x="' + (W - 356) + '" y="101" font-size="10" font-weight="700" fill="#475569">' + esc(box.sub || "") + '</text>');
-    box.lines.forEach(function (ln, ix) {
-      P('<text x="' + (W - 356) + '" y="' + (121 + ix * 18) + '" font-size="10.5" font-weight="800" fill="#111827">' + esc(ln) + '</text>');
-    });
-    /* 테두리 · 시인성 완화 · 워터마크 */
+    /* 테두리 · 시인성 완화 */
     P('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="#ffffff" opacity=".1" rx="6"/>');
     P('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="none" stroke="#94a3b8" stroke-width="1.2" rx="6"/>');
     P(wm(70, MH - 20));
+    /* 🧾 실무 승인본 샘플 구성 — 요약표 · 현장명 · 참고 박스 · 작업구간 표시 (인쇄·PNG에도 그대로) */
+    P(briefOverlay(idp + "MapClip", opt, W, MH));
     P('<text x="24" y="' + (MH - 7) + '" font-size="9.6" font-weight="700" fill="#475569">' + esc(opt.foot || "※ 위성 위치도는 승인 양식 예시(시안)이며 실제 지형 · 이정과 다릅니다. 현장 주소를 주시면 K지점 위성배치도 원본을 무료로 그려 드립니다.") + '</text>');
     return o.join("");
   }
@@ -8255,6 +8529,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
            아래 선형 배치도와 좌우 진행 방향이 그대로 이어진다. */
         route: [[20, 128], [420, 182], [880, 268], [1180, 326]],
         flow: [0.12, 0.34, 0.56, 0.78],
+        zoneA: 0.46, zoneB: 0.72, arrowT: [0.40, 0.66],
         places: [["○○마을", 80, 86], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎육교", 880, 392], ["○○천", 300, 228], ["▶ △△방면", 1088, 368]],
         markers: [
           { t: 0.228, end: -12, dy: 26, text: "1.5km VMS " + m1 },
@@ -8275,6 +8550,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
         h: MAPH2, w1: 22, w2: 17,
         title: "① 교행 구간 위성 위치도 · A/B방향 예고",
         route: [[1086, 356], [880, 336], [500, 248], [168, 182]],
+        zoneA: 0.36, zoneB: 0.64, arrowT: [0.26, 0.70], plain: true,
         places: [["○○마을", 320, 118], ["△△리", 160, 300], ["□□마을", 780, 340], ["◎◎삼거리", 950, 300], ["○○천", 620, 300], ["△△방면", 1050, 170]],
         markers: [
           { t: 0.05, dx: -196, dy: -46, text: "B방향 예고 500·300·100m", tone: "b" },
@@ -8297,6 +8573,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
          아래 선형 배치도와 좌우 진행 방향이 그대로 이어진다. */
       route: [[20, 164], [430, 214], [880, 282], [1180, 330]],
       flow: [0.10, 0.33, 0.55, 0.78],
+      zoneA: 0.44, zoneB: 0.72, arrowT: [0.38, 0.64],
       places: [["○○마을", 90, 104], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎교차로", 880, 392], ["○○천", 752, 164], ["▶ △△방면", 1088, 366]],
       markers: [
         { t: 0.185, end: -12, dy: 26, text: "500m 예고 " + m1 },
@@ -9507,6 +9784,15 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
   window.__DBP_RENDER = render;
 
+  /* 🧾 실무 샘플 오버레이를 화면(실제 위성 패널)에서도 같은 좌표계로 그리게 열어 준다 */
+  window.__DBP_BRIEF = function () { return briefData(); };
+  window.__DBP_BRIEF_OVERLAY = function (uid) {
+    var cfg = mapCfg(crossState.on ? "cross" : curRoad());
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" preserveAspectRatio="none" aria-hidden="true">' +
+      '<defs><clipPath id="' + uid + 'Clip"><rect x="0" y="0" width="1200" height="430"/></clipPath></defs>' +
+      briefOverlay(uid + 'Clip', cfg, 1200, 430) + '</svg>';
+  };
+
   function doPrint() {
     var R = ROADP[curRoad()];
     if (pTitle) { pTitle.textContent = "표준 차단 배치도 · " + R.label + " · " + typeTitle() + (inVal("dhPlace") || inVal("siteAddr") ? " · " + siteName() : ""); }
@@ -10412,6 +10698,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       }
     });
     paintMiss();
+    paintSafe();
   }
 
   /* 인쇄 전에 비었거나 어긋나는 칸 — 반려 1순위를 인쇄 전에 잡아 준다 */
@@ -10536,16 +10823,142 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       ' <b style="font-size:8.5px;font-weight:800">(서명 또는 인)</b></span><span style="color:#64748b">대리인 ____________ (서명 또는 인)</span></div></td></tr>');
     h.push('<tr><th>수신</th><td class="pfs-to"><div class="pfc-row" style="justify-content:center">' +
       txt("station", "관할 경찰서 — 예) 익산경찰서", "flex:0 1 150px;text-align:center") + '<span style="white-space:nowrap">장 귀하</span></div></td></tr>');
-    h.push('<tr><th>첨부서류</th><td class="pfs-attach">1. 공사구간의 교통관리 및 교통안전시설의 설치 계획(필요한 경우에만 첨부) 2. 공사 현장 위치도 및 세부 도면 <b>(2쪽 배치도)</b> 3. 도로점용 허가증 등 도로공사 시행의 근거가 되는 서류 4. 위임장 및 대리인의 신분증 사본(대리인이 신고하는 경우만 해당) · <b>수수료 없음</b></td></tr>');
+    h.push('<tr><th>첨부서류</th><td class="pfs-attach">1. 공사구간의 교통관리 및 교통안전시설의 설치 계획(필요한 경우에만 첨부) 2. 공사 현장 위치도 및 세부 도면 <b>(3쪽 배치도)</b> 3. 도로점용 허가증 등 도로공사 시행의 근거가 되는 서류 4. 위임장 및 대리인의 신분증 사본(대리인이 신고하는 경우만 해당) · <b>수수료 없음</b></td></tr>');
     h.push('</table>');
     return h.join("");
   }
 
+  /* ============================================================
+     □ 주요 안전시설물 설치 및 보유량
+     현장 승인본(위례지하차도 · 탄천교)과 같은 3열 표 — 명칭(아이콘) / 보유량 EA / 설치위치.
+     아이콘은 배치도에서 쓰는 표지 그림과 같은 모양 · 색으로 벡터로 그려 A4에서도 선명하다.
+     ============================================================ */
+  function safeIco(kind) {
+    if (kind === "work") {
+      return '<svg class="pfsafe-ico" viewBox="0 0 62 58" role="img" aria-label="공사중 표지">' +
+        '<path d="M31 4 L59 55 H3 Z" fill="#ffe100" stroke="#d81f26" stroke-width="4.2" stroke-linejoin="round"/>' +
+        '<g stroke="#111827" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M28.6 25 L31.4 33" stroke-width="3.6"/>' +
+        '<path d="M31.4 33 L25.4 44" stroke-width="2.6"/>' +
+        '<path d="M31.4 33 L37.4 44" stroke-width="2.6"/>' +
+        '<path d="M29.6 27 L37.8 31" stroke-width="2.4"/>' +
+        '<path d="M33 24 L41.6 39.6" stroke-width="2"/>' +
+        '</g>' +
+        '<circle cx="28.6" cy="21.4" r="3.4" fill="#111827"/>' +
+        '<path d="M40.4 43.6 L47 49 L41 47.4 Z" fill="#111827"/>' +
+        '</svg>';
+    }
+    if (kind === "speed") {
+      return '<svg class="pfsafe-ico" viewBox="0 0 62 58" role="img" aria-label="속도제한 표지">' +
+        '<circle cx="31" cy="29" r="25" fill="#ffffff" stroke="#dc2626" stroke-width="6"/>' +
+        '<circle cx="31" cy="29" r="18.4" fill="none" stroke="#dc2626" stroke-width="1.4"/>' +
+        '<text x="31" y="38.6" text-anchor="middle" font-size="25" font-weight="900" fill="#111827" font-family="Arial,Helvetica,sans-serif">60</text>' +
+        '</svg>';
+    }
+    if (kind === "robot") {
+      return '<svg class="pfsafe-ico" viewBox="0 0 62 58" role="img" aria-label="안전로봇 신호수">' +
+        '<rect x="21" y="50" width="20" height="4.4" rx="1.4" fill="#1f2937"/>' +
+        '<path d="M26 50 L28 38 M36 50 L34 38" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<rect x="24" y="26" width="14" height="14" rx="3" fill="#fde047" stroke="#a16207" stroke-width="1.2"/>' +
+        '<rect x="24" y="29.8" width="14" height="2.2" fill="#ffffff"/>' +
+        '<rect x="24" y="34.4" width="14" height="2.2" fill="#ffffff"/>' +
+        '<path d="M38 29 L46 22" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M24 31 L17 36" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<path d="M46 20.4 L55 23.6 L46.4 27.4 Z" fill="#dc2626"/>' +
+        '<rect x="27" y="19" width="8" height="7" rx="2.4" fill="#334155"/>' +
+        '<circle cx="31" cy="17" r="2.6" fill="#f97316" stroke="#b45309" stroke-width=".9"/>' +
+        '</svg>';
+    }
+    if (kind === "merge") {
+      function mb(x) {
+        return '<g transform="translate(' + x + ',3)">' +
+          '<rect width="23" height="47" rx="1.6" fill="#e8590c" stroke="#8f3708" stroke-width="1.2"/>' +
+          '<rect x="4" y="6" width="4.2" height="22" fill="#111827"/>' +
+          '<path d="M16.4 29 V18 Q16.4 13 10.4 11.6" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M10.4 6.4 L7 12.6 L13.8 12.6 Z" fill="#111827"/>' +
+          '<rect x="2.2" y="35" width="18.6" height="7.6" rx="1" fill="#111827"/>' +
+          '</g>';
+      }
+      return '<svg class="pfsafe-ico" viewBox="0 0 84 56" role="img" aria-label="차선변경(우회) 표지">' + mb(3) + mb(30) + mb(57) + '</svg>';
+    }
+    if (kind === "sain") {
+      return '<svg class="pfsafe-ico" viewBox="0 0 100 58" role="img" aria-label="싸인카(경광등)">' +
+        '<ellipse cx="50" cy="52.4" rx="41" ry="3.4" fill="#0b1220" opacity=".22"/>' +
+        '<rect x="10" y="12" width="58" height="22" rx="2" fill="#0a0f18" stroke="#f59e0b" stroke-width="1.6"/>' +
+        '<g fill="#ef4444"><circle cx="17" cy="18" r="1.5"/><circle cx="23" cy="18" r="1.5"/><circle cx="29" cy="18" r="1.5"/></g>' +
+        '<g fill="#22d3ee"><circle cx="47" cy="18" r="1.5"/><circle cx="53" cy="18" r="1.5"/><circle cx="59" cy="18" r="1.5"/></g>' +
+        '<path d="M14 28 L22 21 M22 28 L30 21 M30 28 L38 21" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<path d="M52 28 L60 21 M60 28 L68 21" stroke="#f97316" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<rect x="10" y="34" width="60" height="15" rx="2" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>' +
+        '<rect x="10" y="36.4" width="60" height="3.8" fill="#ffb020"/>' +
+        '<rect x="10" y="43.4" width="60" height="2.4" fill="#e9ff00"/>' +
+        '<rect x="70" y="27" width="21" height="22" rx="2" fill="#ffd400" stroke="#a16207" stroke-width="1.2"/>' +
+        '<path d="M73 30 H86 L88.6 38 H73 Z" fill="#cfe9ff" stroke="#0369a1" stroke-width=".8"/>' +
+        '<rect x="72" y="23.6" width="15" height="3.2" rx="1.4" fill="#ffb703" stroke="#b45309" stroke-width=".8"/>' +
+        '<circle cx="75.4" cy="25.2" r="1.9" fill="#ff2d2d"/><circle cx="83.4" cy="25.2" r="1.9" fill="#2f7bff"/>' +
+        '<circle cx="18" cy="49" r="4" fill="#111827"/><circle cx="62" cy="49" r="4" fill="#111827"/>' +
+        '</svg>';
+    }
+    if (kind === "cone") {
+      return '<svg class="pfsafe-ico" viewBox="0 0 62 58" role="img" aria-label="라바콘">' +
+        '<rect x="11" y="49" width="40" height="6.4" rx="2" fill="#ea580c" stroke="#9a3412" stroke-width="1.3"/>' +
+        '<path d="M27.4 13 H34.6 L41 49 H21 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<rect x="24.4" y="24" width="13.2" height="6.2" fill="#ffffff"/>' +
+        '<rect x="22" y="36.4" width="18" height="6.2" fill="#ffffff"/>' +
+        '<rect x="25" y="6" width="12" height="6.4" rx="1.4" fill="#fdba74" stroke="#c2410c" stroke-width="1"/>' +
+        '</svg>';
+    }
+    return '<svg class="pfsafe-ico" viewBox="0 0 82 58" role="img" aria-label="화살표 방향지시표지">' +
+      '<rect x="4" y="13" width="74" height="32" rx="3" fill="#111827" stroke="#374151" stroke-width="1.8"/>' +
+      '<path d="M17 26 H45 V17 L68 29 L45 41 V32 H17 Z" fill="#f97316"/>' +
+      '</svg>';
+  }
+  function safetyTableHTML() {
+    var S = signApi();
+    var dists = S ? S.active().filter(function (s) { return s.kind === "dist"; }) : [];
+    var frontFar = dists.length ? dists[0].label : "1.0km";
+    var mergeN = dists.filter(function (s) { return s.merge; }).length;
+    var robotOn = !!(S && S.isOn && S.isOn("로봇신호수"));
+    var speedOn = !!(S && S.isOn && (S.isOn("60") || S.isOn("80")));
+    var tmaN = qty("TMA1") + qty("TMA2") + qty("TMA3");
+    var carN = tmaN + qty("PLCS");
+    var signN = parseInt(String(V.sign1 || "").replace(/[^0-9]/g, ""), 10) || signCount() || 2;
+    var coneN = parseInt(String(V.cone || "").replace(/[^0-9]/g, ""), 10) || 40;
+    var rows = [
+      { ico: "work", cap: "공사중 표지", ea: signN + "EA", pos: "공사구간 전방 " + frontFar + " 지점" },
+      { ico: "speed", cap: "속도제한 표지", ea: (speedOn ? "2EA" : "1EA"), pos: "공사구간 전방 300m 지점" },
+      { ico: "robot", cap: "안전로봇 신호수", ea: robotOn ? "1EA" : "—", pos: robotOn ? "공사구간 시점부 및 주요지점" : "미투입 (현장 여건에 따라 배치)" },
+      { ico: "merge", cap: "차선변경(우회) 표지", ea: (mergeN || 2) + "EA", pos: "공사구간 전방 700m · 400m 지점" },
+      { ico: "sain", cap: "싸인카 (경광등)", ea: (carN || 1) + "EA", pos: "공사구간 시점부 및 주요지점" },
+      { ico: "cone", cap: "라바콘", ea: coneN + "EA", pos: "공사구간 5~10m 간격 · 공사마감구간 10~20m 간격" },
+      { ico: "arrow", cap: "화살표(방향지시표지)", ea: "2EA", pos: "공사구간 시점부" }
+    ];
+    return '<div class="pfs-safe">' +
+      '<h2 class="psafe-title">□ 주요 안전시설물 설치 및 보유량</h2>' +
+      '<p class="psafe-sub">※ 「도로교통법」 제69조에 따른 도로공사 신고 첨부서류 ① — 공사구간의 교통관리 및 교통안전시설 설치 계획</p>' +
+      '<table class="pfsafe"><colgroup><col style="width:34%"><col style="width:16%"><col style="width:50%"></colgroup>' +
+      '<thead><tr><th>명 칭</th><th>보유량</th><th>설치위치</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td>' + safeIco(r.ico) + '<span class="pfsafe-cap">〈' + esc(r.cap) + '〉</span></td>' +
+          '<td class="pfsafe-ea">' + esc(r.ea) + '</td>' +
+          '<td class="pfsafe-pos">' + esc(r.pos) + '</td></tr>';
+      }).join("") +
+      '</tbody></table>' +
+      '<p class="psafe-note">※ 보유량은 견적 계산기 · 배치도에서 고른 장비 · 표지 수량을 그대로 반영합니다. 설치위치는 현장 여건 · 제한속도 · 관할 경찰서 지침에 따라 최종 조정합니다.</p>' +
+      '</div>';
+  }
+
   function renderSheet() {
     if (!pfSheet) { return; }
-    pfSheet.innerHTML = sheetHTML(false);
+    pfSheet.innerHTML = sheetHTML(false) + '<div id="pfrSafe">' + safetyTableHTML() + '</div>';
     built = true;
     paint();
+  }
+  /* 입력이 바뀌면 안전시설물 표도 같이 다시 그린다 (표 전체를 갈아치우지 않고 표만 갱신) */
+  function paintSafe() {
+    var sb = document.getElementById("pfrSafe");
+    if (!sb) { return; }
+    sb.innerHTML = safetyTableHTML();
   }
 
   if (pfToggle && pfBody) {
@@ -10599,6 +11012,12 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   function buildPrint() {
     var formPage = document.getElementById("psFormPage");
     if (formPage) { formPage.innerHTML = sheetHTML(true); }
+
+    var safePage = document.getElementById("psSafePage");
+    if (safePage) {
+      safePage.innerHTML = safetyTableHTML() +
+        '<p class="ps-foot" style="margin-top:6mm">전국 도로차단 서비스 · 010-4189-0001 · 카카오톡 채널 https://pf.kakao.com/_VYTeX</p>';
+    }
 
     var stage = document.getElementById("psDbpStage");
     if (stage) {
@@ -11637,6 +12056,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
      · 화면 미리보기 전용 HTML 패널이므로 PNG 저장 · A4 인쇄(순수 SVG 경로)에는 관여하지 않는다(CORS 무관). */
   var stageEl = document.getElementById("dbpStage");
   var satPane = null, satMapEl = null, satTagEl = null, satToggleEl = null;
+  var satOvEl = null, satOvOn = true;
   var miniMap = null, miniMarker = null, miniCircle = null;
   var satPos = null, satMin = false, satFitTimer = null;
 
@@ -11663,15 +12083,27 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     satPane.id = "dbpSatPane";
     satPane.hidden = true;
     satPane.innerHTML = '<div class="dbp-sat-map" id="dbpSatMap"></div>'
+      + '<div class="dbp-sat-ov" id="dbpSatOv" aria-hidden="true"></div>'
       + '<div class="dbp-sat-bar">'
       + '<span class="dbp-sat-tag" id="dbpSatTag">🛰️ 실제 위성지도</span>'
       + '<span style="flex:1 1 auto"></span>'
+      + '<button type="button" class="dbp-sat-btn is-on" id="dbpSatOvBtn" aria-pressed="true" aria-label="현장 요약 오버레이 보기 전환">안내표</button>'
       + '<button type="button" class="dbp-sat-btn" id="dbpSatMin">예시 도면</button>'
       + '<button type="button" class="dbp-sat-btn" id="dbpSatBig">크게</button>'
       + '</div>';
     satMapEl = satPane.querySelector("#dbpSatMap");
     satTagEl = satPane.querySelector("#dbpSatTag");
+    satOvEl = satPane.querySelector("#dbpSatOv");
     satToggleEl = satPane.querySelector("#dbpSatMin");
+    var ovBtn = satPane.querySelector("#dbpSatOvBtn");
+    if (ovBtn) {
+      ovBtn.addEventListener("click", function () {
+        satOvOn = !satOvOn;
+        ovBtn.classList.toggle("is-on", satOvOn);
+        ovBtn.setAttribute("aria-pressed", satOvOn ? "true" : "false");
+        satOvPaint();
+      });
+    }
     if (satToggleEl) {
       satToggleEl.addEventListener("click", function () {
         satMin = !satMin;
@@ -11721,7 +12153,19 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     if (satPane.parentNode !== stageEl) { stageEl.appendChild(satPane); }
     satPane.classList.toggle("is-min", satMin);
     if (satToggleEl) { satToggleEl.textContent = satMin ? "🛰️ 실제 위성 보기" : "예시 도면"; }
+    satOvPaint();
     satSize();
+  }
+
+  /* 🧾 현장 요약 오버레이 — 배치도 SVG와 같은 함수로 그려 화면 · 인쇄 · PNG가 같은 모양이 된다 */
+  function satOvPaint() {
+    if (!satOvEl) { return; }
+    satOvEl.hidden = !satOvOn;
+    if (!satOvOn) { satOvEl.innerHTML = ""; return; }
+    if (window.__DBP_BRIEF_OVERLAY) {
+      try { satOvEl.innerHTML = window.__DBP_BRIEF_OVERLAY("satOv"); }
+      catch (e) { satOvEl.innerHTML = ""; }
+    }
   }
 
   function showSat(lat, lng, name) {
