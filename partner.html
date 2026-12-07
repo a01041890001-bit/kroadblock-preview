@@ -1421,7 +1421,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------------------------------------------------------------- 저장 */
   function cardFileName(name) {
     var base = String(name == null ? "" : name).replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 20);
-    return "전국도로차단_영업명함_" + (base || "파트너") + ".png";
+    return "전국도로차단_영업명함_" + (base || "영업이사") + ".png";
   }
 
   function saveCanvas(canvas, name) {
