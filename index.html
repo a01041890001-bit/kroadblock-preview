@@ -4416,7 +4416,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 #docs-helper .dh-hand-b a+a{border-color:#fcd34d!important;background:#fffbeb!important;color:#92400e!important}
 
 /* ---------- E. 1~4단계 알약 ---------- */
-#docs-helper .step-rail{gap:6px;margin:0 0 12px!important;padding:2px 1px 4px}
+#docs-helper .step-rail,#dbpModal .step-rail{gap:6px;margin:0 0 12px!important;padding:2px 1px 4px;flex-wrap:wrap!important;overflow:visible!important;min-height:0}
 #docs-helper .step-rail a{
   border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:#334155!important;
   border-radius:999px!important;padding:7px 13px 7px 8px!important;min-height:38px;font-size:12px!important;
@@ -4476,6 +4476,10 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   box-shadow:none!important;border-radius:12px!important;
 }
 #docs-helper .dh-legal-note{color:#64748b!important}
+#docs-helper .dh-basis{
+  background:#ffffff!important;border:1px solid var(--sheet-line)!important;color:#64748b!important;
+  font-size:11px!important;font-weight:700!important;border-radius:999px!important;padding:6px 11px!important;margin:8px 0 0!important;
+}
 
 /* =========================================================================
    H. 경찰서 차단 배치도 창 — 같은 흰 서식 톤
@@ -4493,7 +4497,6 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 /* 안내문 · 단계 알약 */
 #dbpModal .dbp-lead{color:var(--sheet-ink2)!important;font-size:12px!important;line-height:1.55;margin:0 0 10px!important}
 #dbpModal .dbp-lead b{color:var(--sheet-ink)!important}
-#dbpModal .step-rail{gap:6px;margin:0 0 12px!important;padding:2px 1px 4px}
 #dbpModal .step-rail button{
   border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:#334155!important;
   border-radius:999px!important;padding:7px 13px 7px 8px!important;min-height:38px;font-size:12px!important;
