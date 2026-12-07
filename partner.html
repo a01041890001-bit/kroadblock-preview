@@ -297,7 +297,7 @@ dialog.pdn::backdrop{background:rgba(3,6,11,.74)}
 
           <div class="bizcard" id="spCardBox" hidden>
             <div class="bizcard-h">내 영업 명함 <span>카톡 · 문자로 바로 보내기</span></div>
-            <img class="bizcard-img" id="spCardImg" width="1260" height="720" alt="영업 명함 이미지" decoding="async">
+            <img class="bizcard-img" id="spCardImg" width="1260" height="1520" alt="영업 명함 이미지" decoding="async">
             <button type="button" class="bizcard-save" id="spCardSave">📥 내 영업 명함 이미지 저장</button>
             <p class="bizcard-note">이미지를 길게 눌러 저장해도 됩니다. 인쇄하면 명함처럼 쓸 수 있습니다.</p>
           </div>
@@ -842,18 +842,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* =============================================================================
-   partner-card.js — 영업 파트너 등록 완료 시 전용 명함 이미지 즉시 생성·저장
+   partner-card.js — 등록 완료 시 대외용 영업이사 명함 이미지(앞면 + 뒷면) 즉시 생성·저장
    ─────────────────────────────────────────────────────────────────────────────
    · QR 은 qrcode-generator(MIT, 내장) 로 그 자리에서 만든다 — CDN·네트워크 없이 동작
-   · 캔버스 1260×720 (인쇄 명함 90×50mm 와 같은 1.8 비율) 화이트 스타일
+   · 캔버스 1260×1520 — 인쇄 명함(90×50mm) 비율 카드 두 장을 위아래로 (앞면 + 뒷면)
+   · 고객에게 그대로 건넬 수 있게 수당 관련 문구(5%·페이백·정산·파트너)는 넣지 않는다
    · 등록 성함/연락처/추천코드가 확정되면 #spCardBox 안에 <img> 로 바로 표시
    · [내 영업 명함 이미지 저장] → 전국도로차단_영업명함_{성함}.png
    ========================================================================== */
 (function () {
   "use strict";
 
-  var W = 1260, H = 720, P = 56;
+  /* ------------------------------------------------------------------
+     대외용 영업이사 명함 — 앞면 + 뒷면을 한 장에 (1260 × 1520)
+     · 인쇄 명함(90×50mm)과 같은 비율의 카드 두 장을 흰 바탕 위에 얹는다
+     · 고객에게 그대로 보여 줄 수 있도록 수당 관련 문구(5%·페이백·정산·파트너)는 넣지 않는다
+     ------------------------------------------------------------------ */
+  var W = 1260, H = 1520;
+  var CARD_W = 1200, CARD_H = 667, CARD_X = 30;
+  var FRONT_Y = 56, BACK_Y = 806;
+  var P = 72, R = 1114;                 /* 카드 안 좌측 여백 / 우측 기준선(px) */
+  var S = CARD_W / 90;                  /* 90×50mm 기준 1mm = 13.33px */
   var INK = "#0a0b0c", NAVY = "#0b1526", YEL = "#ffd21e", GRAY = "#6b7785", SOFT = "#98a2ae", HAIR = "#e3e8ee";
+  var DARK = "#374151";
   var FONT = '"Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
 
   function $(id) { return document.getElementById(id); }
@@ -929,10 +940,444 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return true;
   }
 
+  /* 안전 사선 띠 (노랑 + 검정) — 사선은 아래로 갈수록 왼쪽으로 흐른다 */
+  function hazard(g, x, y, w, h, period) {
+    g.save();
+    g.beginPath();
+    g.rect(x, y, w, h);
+    g.clip();
+    g.fillStyle = YEL;
+    g.fillRect(x, y, w, h);
+    g.fillStyle = INK;
+    var half = period / 2;
+    var n = Math.ceil((w + h) / period) + 2;
+    for (var k = -n; k <= n; k++) {
+      var x0 = x + k * period + period / 2;
+      g.beginPath();
+      g.moveTo(x0, y);
+      g.lineTo(x0 + half, y);
+      g.lineTo(x0 + half - h, y + h);
+      g.lineTo(x0 - h, y + h);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
+  }
+
+  /* 방패 로고 — 남색 방패 + 주황 사선 3단 + 도로 */
+  function shieldShape(g, x, y, w, h) {
+    var r = w * 0.18;
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h * 0.58);
+    g.quadraticCurveTo(x + w, y + h * 0.84, x + w / 2, y + h);
+    g.quadraticCurveTo(x, y + h * 0.84, x, y + h * 0.58);
+    g.lineTo(x, y + r);
+    g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+
+  function shieldLogo(g, x, y, w, h) {
+    g.save();
+    g.shadowColor = "rgba(15,23,42,.34)";
+    g.shadowBlur = 14;
+    g.shadowOffsetY = 6;
+    shieldShape(g, x, y, w, h);
+    g.fillStyle = NAVY;
+    g.fill();
+    g.restore();
+
+    g.save();
+    shieldShape(g, x, y, w, h);
+    g.clip();
+
+    /* 도로 */
+    g.beginPath();
+    g.moveTo(x + w * 0.40, y + h * 0.60);
+    g.lineTo(x + w * 0.60, y + h * 0.60);
+    g.lineTo(x + w * 0.86, y + h);
+    g.lineTo(x + w * 0.14, y + h);
+    g.closePath();
+    g.fillStyle = "#c9d3df";
+    g.fill();
+
+    /* 중앙선 */
+    g.fillStyle = YEL;
+    g.fillRect(x + w * 0.475, y + h * 0.64, w * 0.05, h * 0.07);
+    g.fillRect(x + w * 0.465, y + h * 0.76, w * 0.07, h * 0.08);
+    g.fillRect(x + w * 0.455, y + h * 0.90, w * 0.09, h * 0.10);
+
+    /* 주황 사선 3단 */
+    g.strokeStyle = "#f0911f";
+    g.lineWidth = Math.max(4, w * 0.085);
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    for (var i = 0; i < 3; i++) {
+      var cy = y + h * (0.20 + i * 0.115);
+      g.beginPath();
+      g.moveTo(x + w * 0.27, cy + h * 0.055);
+      g.lineTo(x + w * 0.50, cy);
+      g.lineTo(x + w * 0.73, cy + h * 0.055);
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  /* 카드 한 장 — 둥근 모서리 + 그림자 + 클리핑 */
+  function cardShell(g, y, draw) {
+    g.save();
+    g.shadowColor = "rgba(15,23,42,.20)";
+    g.shadowBlur = 26;
+    g.shadowOffsetY = 9;
+    roundRect(g, CARD_X, y, CARD_W, CARD_H, 18, "#ffffff");
+    g.restore();
+
+    g.save();
+    roundRect(g, CARD_X, y, CARD_W, CARD_H, 18);
+    g.clip();
+    draw(g, CARD_X, y);
+    g.restore();
+
+    g.save();
+    g.strokeStyle = "rgba(15,23,42,.10)";
+    g.lineWidth = 2;
+    roundRect(g, CARD_X, y, CARD_W, CARD_H, 18);
+    g.stroke();
+    g.restore();
+  }
+
+  /* 직함 + 성함을 폭에 맞춰 함께 줄인다 (긴 이름도 겹치지 않게) */
+  function fitRoleName(g, role, name, maxW) {
+    var size = 94, role_ratio = 0.48, gap = 16, minSize = 22, best = null;
+    for (; size >= minSize; size -= 2) {
+      var rs = Math.max(14, Math.round(size * role_ratio));
+      g.font = "900 " + rs + "px " + FONT;
+      var rw = g.measureText(role).width;
+      g.font = "900 " + size + "px " + FONT;
+      var nw = g.measureText(name).width;
+      best = { size: size, roleSize: rs, roleW: rw, nameW: nw, gap: gap };
+      if (rw + gap + nw <= maxW) { return best; }
+    }
+    return best;
+  }
+
+  /* ---------------------------------------------------------------- 앞면 */
+  function drawFront(g, ox, oy) {
+    var X = function (v) { return ox + v; }, Y = function (v) { return oy + v; };
+
+    var bg = g.createLinearGradient(0, Y(0), 0, Y(CARD_H));
+    bg.addColorStop(0, "#ffffff");
+    bg.addColorStop(1, "#f1f3f4");
+    g.fillStyle = bg;
+    g.fillRect(X(0), Y(0), CARD_W, CARD_H);
+
+    /* 안전 사선 띠 — 상단 + 우측 */
+    hazard(g, X(0), Y(0), CARD_W, 39, 45);
+    hazard(g, X(1155), Y(39), 45, CARD_H - 39, 45);
+    g.fillStyle = "rgba(15,23,42,.25)";
+    g.fillRect(X(1154), Y(39), 1.5, CARD_H - 39);
+
+    /* 로고 */
+    shieldLogo(g, X(72), Y(50), 104, 132);
+
+    g.textBaseline = "alphabetic";
+
+    /* 머리글 */
+    var cx = X(72 + 104 + 38);
+    g.fillStyle = YEL;
+    g.fillRect(cx, Y(58), 10, 22);
+    g.textAlign = "left";
+    g.fillStyle = DARK;
+    g.font = "800 18px " + FONT;
+    if ("letterSpacing" in g) { g.letterSpacing = "1.5px"; }
+    g.fillText("일등도로안전 운영", cx + 22, Y(78));
+    if ("letterSpacing" in g) { g.letterSpacing = "0px"; }
+
+    g.fillStyle = INK;
+    g.font = "900 48px " + FONT;
+    g.fillText("전국 도로차단 서비스", cx, Y(132));
+
+    g.fillStyle = "#5f6b77";
+    g.font = "700 19px " + FONT;
+    g.fillText("도로차단 · 교통안전시설물 설치 · TMA 싸인카 운영", cx, Y(176));
+
+    /* 우측 상단 배지 2개 */
+    var chips = [
+      { t: "공무서류 무료 지원", y: 68, h: 50, size: 20, bg: NAVY, fg: "#ffffff" },
+      { t: "24시간 전국 통합배차", y: 130, h: 48, size: 19, bg: YEL, fg: INK }
+    ];
+    chips.forEach(function (c) {
+      g.font = "900 " + c.size + "px " + FONT;
+      var tw = g.measureText(c.t).width;
+      var bw = tw + 46;
+      var bx = X(R) - bw;
+      g.save();
+      g.shadowColor = "rgba(15,23,42,.22)";
+      g.shadowBlur = 12;
+      g.shadowOffsetY = 5;
+      roundRect(g, bx, Y(c.y), bw, c.h, c.h / 2, c.bg);
+      g.restore();
+      g.fillStyle = c.fg;
+      g.textAlign = "center";
+      g.fillText(c.t, bx + bw / 2, Y(c.y) + c.h / 2 + c.size * 0.36);
+      g.textAlign = "left";
+    });
+
+    /* SALES DIRECTOR */
+    g.fillStyle = YEL;
+    g.fillRect(X(P), Y(196), 9, 32);
+    g.fillStyle = "#8a95a3";
+    g.font = "800 15px " + FONT;
+    if ("letterSpacing" in g) { g.letterSpacing = "2px"; }
+    g.fillText("SALES DIRECTOR", X(P + 20), Y(219));
+    if ("letterSpacing" in g) { g.letterSpacing = "0px"; }
+
+    /* 이름 — 영업이사 {성함} */
+    var fn = fitRoleName(g, "영업이사", optName, 646);
+    var nm = ellipsis2(g, optName, 900, fn.size, 646 - fn.roleW - fn.gap);
+    g.font = "900 " + fn.size + "px " + FONT;
+    var nWidth = g.measureText(nm).width;
+
+    g.fillStyle = DARK;
+    g.font = "900 " + fn.roleSize + "px " + FONT;
+    g.fillText("영업이사", X(P), Y(330));
+
+    var nameX = X(P) + fn.roleW + fn.gap;
+    g.fillStyle = INK;
+    g.font = "900 " + fn.size + "px " + FONT;
+    g.fillText(nm, nameX, Y(330));
+
+    /* 이름 밑 옐로 하이라이트 */
+    roundRect(g, nameX - 6, Y(340), nWidth + 12, 10, 5, YEL);
+
+    /* 우측 중단 강조 배지 — 경찰서 배치도 · 공무팀 자료 / 무료 제공 */
+    var bt1 = "경찰서 배치도 · 공무팀 자료", bt2 = "무료 제공";
+    g.font = "900 21px " + FONT;
+    var bw1 = g.measureText(bt1).width;
+    g.font = "900 25px " + FONT;
+    var bw2 = g.measureText(bt2).width;
+    var pillW = bw2 + 40, pillH = 42;
+    var boxW = Math.max(bw1, pillW) + 46, boxH = 106;
+    var boxX = X(R) - boxW, boxY = Y(230);
+    g.save();
+    g.shadowColor = "rgba(15,23,42,.26)";
+    g.shadowBlur = 18;
+    g.shadowOffsetY = 6;
+    roundRect(g, boxX, boxY, boxW, boxH, 22, NAVY);
+    g.restore();
+    g.textAlign = "center";
+    g.fillStyle = "#ffffff";
+    g.font = "900 21px " + FONT;
+    g.fillText(bt1, boxX + boxW / 2, boxY + 38);
+    roundRect(g, boxX + (boxW - pillW) / 2, boxY + 52, pillW, pillH, pillH / 2, YEL);
+    g.fillStyle = INK;
+    g.font = "900 25px " + FONT;
+    g.fillText(bt2, boxX + boxW / 2, boxY + 52 + 30);
+    g.textAlign = "left";
+
+    /* 메인 태그라인 */
+    var pre = "TMA 싸인카 · PLCS · 신호수 · 공무서류 ";
+    var hl = "원스톱 배차";
+    var preSize = 25, hlSize = 33, avail = R - P;
+    while (preSize > 15) {
+      g.font = "700 " + preSize + "px " + FONT;
+      var pw0 = g.measureText(pre).width;
+      g.font = "900 " + hlSize + "px " + FONT;
+      if (pw0 + g.measureText(hl).width <= avail) { break; }
+      preSize -= 1; hlSize -= 1;
+    }
+    g.font = "700 " + preSize + "px " + FONT;
+    g.fillStyle = DARK;
+    g.fillText(pre, X(P), Y(402));
+    var preW = g.measureText(pre).width;
+    g.font = "900 " + hlSize + "px " + FONT;
+    var hlW = g.measureText(hl).width;
+    roundRect(g, X(P) + preW - 7, Y(402) - hlSize * 0.86, hlW + 14, hlSize * 1.16, 6, YEL);
+    g.fillStyle = INK;
+    g.fillText(hl, X(P) + preW, Y(402));
+
+    /* 연락처 카드 */
+    var cardTop = 427, cardH = 203, cardL = X(P), cardR = X(R);
+    g.save();
+    g.shadowColor = "rgba(15,23,42,.16)";
+    g.shadowBlur = 22;
+    g.shadowOffsetY = 8;
+    roundRect(g, cardL, Y(cardTop), cardR - cardL, cardH, 24, "#ffffff");
+    g.restore();
+    g.save();
+    g.strokeStyle = "#e2e6eb";
+    g.lineWidth = 2;
+    roundRect(g, cardL, Y(cardTop), cardR - cardL, cardH, 24);
+    g.stroke();
+    g.restore();
+    roundRect(g, cardL + 6, Y(cardTop + 34), 11, cardH - 68, 6, YEL);
+
+    var inL = cardL + 45, inR = cardR - 40;
+    g.fillStyle = "#8a95a3";
+    g.font = "800 17px " + FONT;
+    g.fillText("직통 · 24H", inL, Y(cardTop + 42));
+    g.textAlign = "right";
+    g.fillText("간편 견적 · 배차 접수", inR, Y(cardTop + 42));
+    g.textAlign = "left";
+
+    var phone = optPhone || "010-0000-0000";
+    var pf = fitPx(g, phone, "900", 52, 30, 420);
+    g.font = "900 " + pf + "px " + FONT;
+    var pw = g.measureText(phone).width;
+    roundRect(g, inL - 10, Y(cardTop + 57), pw + 26, 60, 8, YEL);
+    g.fillStyle = INK;
+    g.fillText(phone, inL, Y(cardTop + 102));
+
+    var disp = "chadan.co.kr/?ref=" + optCode;
+    var dispMax = inR - (inL + pw + 40);
+    var df = fitPx(g, disp, "900", 33, 18, dispMax);
+    g.font = "900 " + df + "px " + FONT;
+    var dw = g.measureText(disp).width;
+    g.textAlign = "right";
+    g.fillStyle = NAVY;
+    g.fillText(disp, inR, Y(cardTop + 102));
+    g.textAlign = "left";
+    g.fillStyle = YEL;
+    g.fillRect(inR - dw, Y(cardTop + 111), dw, 6);
+
+    g.fillStyle = "#eceff3";
+    g.fillRect(inL, Y(cardTop + 134), inR - inL, 2);
+    g.fillStyle = "#7b8794";
+    g.font = "700 18px " + FONT;
+    g.fillText("전화 한 통이면 현장 확인 후 바로 배차", inL, Y(cardTop + 167));
+    g.textAlign = "right";
+    g.fillStyle = DARK;
+    g.fillText("TMA 싸인카 · PLCS · 신호수 · 라바콘", inR, Y(cardTop + 167));
+    g.textAlign = "left";
+  }
+
+  /* ---------------------------------------------------------------- 뒷면 */
+  function drawBack(g, ox, oy) {
+    var X = function (v) { return ox + v; }, Y = function (v) { return oy + v; };
+
+    var bg = g.createLinearGradient(0, Y(0), 0, Y(CARD_H));
+    bg.addColorStop(0, "#ffffff");
+    bg.addColorStop(1, "#f0f2f3");
+    g.fillStyle = bg;
+    g.fillRect(X(0), Y(0), CARD_W, CARD_H);
+
+    hazard(g, X(0), Y(0), CARD_W, 39, 45);
+
+    g.textBaseline = "alphabetic";
+    g.textAlign = "left";
+    g.fillStyle = INK;
+    g.font = "900 24px " + FONT;
+    g.fillText("전국 도로차단 서비스", X(P), Y(80));
+
+    g.textAlign = "right";
+    g.fillStyle = DARK;
+    g.font = "800 18px " + FONT;
+    if ("letterSpacing" in g) { g.letterSpacing = "1px"; }
+    g.fillText("영업이사 · " + (optName || ""), X(R), Y(82));
+    if ("letterSpacing" in g) { g.letterSpacing = "0px"; }
+
+    g.textAlign = "left";
+    g.fillStyle = INK;
+    g.font = "900 41px " + FONT;
+    g.fillText("QR 스캔 → 10초 만에 현장 접수", X(P), Y(146));
+
+    g.fillStyle = "#5f6b77";
+    g.font = "700 18px " + FONT;
+    g.fillText("현장 주소·연락처만 남기면 담당자가 바로 전화", X(P), Y(180));
+
+    /* 4단계 */
+    var steps = [
+      "QR 스캔으로 간편 접수 페이지 접속",
+      "현장 주소·작업 일정·연락처 입력",
+      "전담 배차팀 즉시 확인 및 상담 전화",
+      "차단 배치도·공무서류 무료 지원 후 현장 출동"
+    ];
+    var cd = 39, ix = X(P) + cd + 40, stepMaxW = (R - 248 - 30) - (P + cd + 40);
+    for (var i = 0; i < steps.length; i++) {
+      var y0 = Y(199 + i * 49), cy = y0 + cd / 2;
+      g.fillStyle = (i === steps.length - 1) ? YEL : INK;
+      g.beginPath();
+      g.arc(X(P) + cd / 2, cy, cd / 2, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = (i === steps.length - 1) ? INK : "#ffffff";
+      g.font = "800 19px " + FONT;
+      g.textAlign = "center";
+      g.fillText(String(i + 1), X(P) + cd / 2, cy + 7);
+      g.textAlign = "left";
+      g.fillStyle = "#2b333c";
+      var sf = fitPx(g, steps[i], "700", 20, 15, stepMaxW);
+      g.font = "700 " + sf + "px " + FONT;
+      g.fillText(steps[i], ix, cy + 7);
+    }
+
+    /* 접수 링크 */
+    var disp = "chadan.co.kr/?ref=" + optCode;
+    var uf = fitPx(g, disp, "900", 28, 16, 520);
+    g.font = "900 " + uf + "px " + FONT;
+    var uw = g.measureText(disp).width;
+    roundRect(g, X(P) - 8, Y(412), uw + 16, 44, 6, YEL);
+    g.fillStyle = INK;
+    g.fillText(disp, X(P), Y(444));
+    g.fillStyle = "#6b7785";
+    g.font = "700 17px " + FONT;
+    g.fillText("카메라로 스캔하면 현장 접수 페이지로 바로 연결", X(P), Y(486));
+
+    /* QR 카드 */
+    var qs = 248, pad = 20, bx = X(R) - qs - pad, by = Y(175);
+    g.save();
+    g.shadowColor = "rgba(15,23,42,.18)";
+    g.shadowBlur = 18;
+    g.shadowOffsetY = 7;
+    roundRect(g, bx, by, qs + pad * 2, qs + pad * 2, 16, "#ffffff");
+    g.restore();
+    g.save();
+    g.strokeStyle = "#e2e6eb";
+    g.lineWidth = 2;
+    roundRect(g, bx, by, qs + pad * 2, qs + pad * 2, 16);
+    g.stroke();
+    g.restore();
+    if (!drawQr(g, qrText, bx + pad, by + pad, qs)) {
+      g.textAlign = "center";
+      g.fillStyle = INK;
+      g.font = "800 16px " + FONT;
+      g.fillText("QR 생성 실패 — 아래 링크로 접속", bx + pad + qs / 2, by + 80);
+      g.fillText("chadan.co.kr", bx + pad + qs / 2, by + 180);
+      g.fillText("?ref=" + optCode, bx + pad + qs / 2, by + 210);
+      g.textAlign = "left";
+    }
+
+    /* 하단 검정 밴드 */
+    hazard(g, X(0), Y(534), CARD_W, 21, 45);
+    g.fillStyle = INK;
+    g.fillRect(X(0), Y(555), CARD_W, CARD_H - 555);
+
+    g.fillStyle = YEL;
+    g.fillRect(X(P), Y(579), 12, 62);
+    g.fillStyle = "#ffffff";
+    g.font = "900 38px " + FONT;
+    g.fillText(phone2(), X(P) + 34, Y(624));
+
+    g.textAlign = "right";
+    g.fillStyle = "#d8dde1";
+    g.font = "700 17px " + FONT;
+    g.fillText("카카오톡 '전국 도로차단 서비스' 검색", X(R), Y(624));
+    g.textAlign = "left";
+  }
+
+  function ellipsis2(g, text, weight, size, maxW) {
+    g.font = weight + " " + size + "px " + FONT;
+    return ellipsis(g, text, maxW);
+  }
+
   /* ---------------------------------------------------------------- 명함 그리기 */
+  var optName = "", optPhone = "", optCode = "";
+  function phone2() { return optPhone || "010-0000-0000"; }
+
   function drawCard(opt) {
     opt = opt || {};
-    var name = String(opt.name == null ? "" : opt.name).replace(/\s+/g, " ").trim() || "영업 파트너";
+    var name = String(opt.name == null ? "" : opt.name).replace(/\s+/g, " ").trim();
     var phone = fmtPhone(opt.phone);
     var code = String(opt.code == null ? "" : opt.code).trim();
     if (!code) {
@@ -941,167 +1386,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var url = String(opt.url || "").trim() || ("https://chadan.co.kr/?ref=" + encodeURIComponent(code));
     var qrText = qrUrl(url, code);
 
+    optName = name;
+    optPhone = phone;
+    optCode = code;
+
     var canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
     var g = canvas.getContext("2d");
     if (!g) { return canvas; }
 
-    /* 바탕 — 흰색 → 아주 옅은 회색 */
-    var bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#ffffff");
-    bg.addColorStop(1, "#eef1f5");
-    g.fillStyle = bg;
+    /* 바탕 — 옅은 회색 (미리보기 시안과 같은 톤) */
+    g.fillStyle = "#edeff3";
     g.fillRect(0, 0, W, H);
 
-    /* 상단 안전 포인트 라인 (옐로우 + 네이비) */
-    g.fillStyle = YEL;
-    g.fillRect(0, 0, W, 10);
-    g.fillStyle = NAVY;
-    g.fillRect(0, 10, W, 4);
-
-    /* QR 뒤 옅은 옐로우 글로우 */
-    var glow = g.createRadialGradient(1044, 336, 24, 1044, 336, 330);
-    glow.addColorStop(0, "rgba(255,210,30,.20)");
-    glow.addColorStop(1, "rgba(255,210,30,0)");
-    g.fillStyle = glow;
-    g.fillRect(660, 0, 600, 660);
-
-    /* 로고 마크 (방패 대신 같은 색조의 사선 3단) */
-    roundRect(g, P, 48, 58, 58, 15, NAVY);
-    g.strokeStyle = YEL;
-    g.lineWidth = 7;
-    g.lineCap = "round";
-    g.lineJoin = "round";
-    [0, 1, 2].forEach(function (i) {
-      var y = 66 + i * 11;
-      g.beginPath();
-      g.moveTo(P + 15, y + 9);
-      g.lineTo(P + 29, y);
-      g.lineTo(P + 43, y + 9);
-      g.stroke();
+    /* 라벨 */
+    g.textBaseline = "alphabetic";
+    g.textAlign = "left";
+    [["앞면", FRONT_Y - 16], ["뒷면", BACK_Y - 16]].forEach(function (lab) {
+      g.fillStyle = YEL;
+      g.fillRect(CARD_X + 2, lab[1] - 14, 12, 12);
+      g.fillStyle = "#7b8794";
+      g.font = "800 20px " + FONT;
+      g.fillText(lab[0], CARD_X + 26, lab[1]);
     });
 
-    /* 머리글 */
-    g.textAlign = "left";
-    g.textBaseline = "alphabetic";
-    g.fillStyle = "#8b96a3";
-    g.font = "800 18px " + FONT;
-    g.fillText("일등도로안전 운영", 132, 78);
-    g.fillStyle = INK;
-    g.font = "900 37px " + FONT;
-    g.fillText("전국 도로차단 서비스", 132, 120);
-    g.textAlign = "right";
-    g.fillStyle = "#9aa4b0";
-    g.font = "800 16px " + FONT;
-    g.fillText("SALES PARTNER · 5% PAYBACK", W - P, 82);
-
-    /* 이름 */
-    g.textAlign = "left";
-    var maxName = 720;
-    var nf = fitPx(g, name, "900", 92, 44, maxName);
-    g.font = "900 " + nf + "px " + FONT;
-    name = ellipsis(g, name, maxName);
-    var nw = g.measureText(name).width;
-    g.fillStyle = INK;
-    g.fillText(name, P, 276);
-
-    /* 이름 밑 옐로우 하이라이트 */
-    roundRect(g, P - 6, 286, Math.min(nw + 12, maxName + 12), 13, 6, YEL);
-
-    /* 직함 배지 */
-    if (nw < 520) {
-      var role = "영업 파트너";
-      g.font = "900 22px " + FONT;
-      var rw = g.measureText(role).width + 44;
-      var rx = P + nw + 26;
-      if (rx + rw < 820) {
-        roundRect(g, rx, 232, rw, 48, 24, NAVY);
-        g.fillStyle = "#ffffff";
-        g.fillText(role, rx + 22, 264);
-      }
-    }
-
-    /* 연락처 */
-    g.fillStyle = "#7b8794";
-    g.font = "800 18px " + FONT;
-    g.fillText("직통 · 24시간 전국 배차", P, 372);
-
-    var pf = fitPx(g, phone, "900", 60, 34, 520);
-    g.font = "900 " + pf + "px " + FONT;
-    var pw = g.measureText(phone).width;
-    roundRect(g, P - 12, 392, pw + 26, 68, 10, YEL);
-    g.fillStyle = INK;
-    g.fillText(phone, P, 446);
-
-    /* 구분선 */
-    g.fillStyle = HAIR;
-    g.fillRect(P, 492, 800, 2);
-
-    /* 핵심 문구 */
-    var line1 = "24시 전국 배차 · 공무서류 무료 · 성사 시 5% 지급";
-    var f1 = fitPx(g, line1, "800", 26, 18, 800);
-    g.font = "800 " + f1 + "px " + FONT;
-    g.fillStyle = NAVY;
-    g.fillText(line1, P, 536);
-
-    var line2 = "현장 소개만 해주셔도 전체 차단 비용의 5% 페이백";
-    var f2 = fitPx(g, line2, "700", 21, 15, 800);
-    g.font = "700 " + f2 + "px " + FONT;
-    g.fillStyle = GRAY;
-    g.fillText(line2, P, 576);
-
-    /* 추천 링크 */
-    var disp = "chadan.co.kr/?ref=" + code;
-    var df = fitPx(g, disp, "800", 21, 15, 800);
-    g.font = "800 " + df + "px " + FONT;
-    var dw = g.measureText(disp).width;
-    g.fillStyle = NAVY;
-    g.fillText(disp, P, 640);
-    g.fillStyle = YEL;
-    g.fillRect(P, 649, dw, 5);
-
-    /* QR 카드 */
-    var boxX = 884, boxY = 176, boxS = 320, pad = 34;
-    g.save();
-    g.shadowColor = "rgba(15,23,42,.20)";
-    g.shadowBlur = 26;
-    g.shadowOffsetY = 9;
-    roundRect(g, boxX, boxY, boxS, boxS, 24, "#ffffff");
-    g.restore();
-    g.strokeStyle = HAIR;
-    g.lineWidth = 2;
-    roundRect(g, boxX, boxY, boxS, boxS, 24);
-    g.stroke();
-
-    var qrSize = boxS - pad * 2;
-    var qrOk = drawQr(g, qrText, boxX + pad, boxY + pad, qrSize);
-    if (!qrOk) {
-      /* 라이브러리를 못 읽은 경우에도 명함은 나오게 — 링크를 크게 적어 둔다 */
-      g.textAlign = "center";
-      g.fillStyle = INK;
-      g.font = "800 16px " + FONT;
-      g.fillText("QR 생성 실패 — 아래 링크로 접속", boxX + boxS / 2, boxY + 70);
-      g.fillText("chadan.co.kr", boxX + boxS / 2, boxY + 150);
-      g.fillText("?ref=" + code, boxX + boxS / 2, boxY + 180);
-      g.textAlign = "left";
-    }
-
-    g.textAlign = "center";
-    g.fillStyle = "#7b8794";
-    g.font = "800 18px " + FONT;
-    g.fillText("휴대폰 카메라로 스캔", boxX + boxS / 2, boxY + boxS + 46);
-    g.fillStyle = NAVY;
-    g.font = "900 19px " + FONT;
-    g.fillText("→ 내 추천 링크로 바로 연결", boxX + boxS / 2, boxY + boxS + 78);
-
-    /* 하단 사업자 정보 */
-    g.textAlign = "left";
-    g.fillStyle = "#9aa4b0";
-    g.font = "700 17px " + FONT;
-    g.fillText("일등도로안전 · 전북 익산시 선화1로 76 · 010-4189-0001", P, 690);
-    g.fillStyle = NAVY;
-    g.fillRect(0, H - 8, W, 8);
+    cardShell(g, FRONT_Y, drawFront);
+    cardShell(g, BACK_Y, drawBack);
 
     return canvas;
   }
@@ -1160,7 +1471,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var data;
     try { data = canvas.toDataURL("image/png"); } catch (e) { return null; }
     img.src = data;
-    img.setAttribute("alt", "전국 도로차단 서비스 영업 파트너 " + last.name + " 명함");
+    img.setAttribute("alt", "전국 도로차단 서비스 영업이사 " + last.name + " 명함 (앞면·뒷면)");
     box.hidden = false;
     if (btn) {
       btn.textContent = "📥 내 영업 명함 이미지 저장";
