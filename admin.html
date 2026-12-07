@@ -120,6 +120,8 @@
 
   .empty{text-align:center;padding:52px 16px;color:var(--muted)}
   .empty b{display:block;font-size:34px;margin-bottom:10px}
+  /* 문장 속 강조(<b>)는 아이콘처럼 커지지 않게 */
+  .empty > p b{display:inline;font-size:inherit;margin:0;color:#cbd5e1}
   .empty p{margin:0;font-size:13.5px;font-weight:700}
 
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:99;
