@@ -1412,7 +1412,7 @@
     for (var k = 0; k < m.groups.length; k++) {
       if (m.groups[k].code) { partnersN++; } else { noneN += m.groups[k].customers; }
     }
-    $("tabPartnerCount").textContent = String(partnersN);
+    $("tabPartnerCount").textContent = String(n);   /* 배지 = 귀속 고객 수(다른 탭과 같은 의미) */
     $("ptSum").innerHTML =
       '<span class="pt-chip">파트너<b>' + partnersN + '</b>명</span>'
       + '<span class="pt-chip">고객<b>' + n + '</b>명</span>'
