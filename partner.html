@@ -1194,7 +1194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var preW = g.measureText(pre).width;
     g.font = "900 " + hlSize + "px " + FONT;
     var hlW = g.measureText(hl).width;
-    roundRect(g, X(P) + preW - 7, Y(402) - hlSize * 0.86, hlW + 14, hlSize * 1.16, 6, YEL);
+    roundRect(g, X(P) + preW + 2, Y(402) - hlSize * 0.86, hlW + 14, hlSize * 1.16, 6, YEL);
     g.fillStyle = INK;
     g.fillText(hl, X(P) + preW, Y(402));
 
