@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#070c14">
-<title>공무팀 무료 서류 · 경찰서 차단 배치도 1초 무료 생성 | 전국 도로차단 서비스</title>
-<meta name="description" content="도로공사 신고서 문구, 교통소통대책, 경찰서 제출용 표준 차단 배치도를 1초 만에 무료로 만들어 PDF 저장·인쇄하세요.">
+<title>공무팀 무료 서류 · 경찰서 차단 배치도 무료 생성 | 전국 도로차단 서비스</title>
+<meta name="description" content="도로공사 신고서 문구, 교통소통대책, 경찰서 제출용 표준 차단 배치도를 무료로 바로 만들어 PDF 저장·인쇄하세요.">
 
-<meta property="og:title" content="공무팀 무료 서류 · 경찰서 차단 배치도 1초 무료 생성">
-<meta property="og:description" content="도로공사 신고서 문구, 교통소통대책, 경찰서 제출용 표준 차단 배치도를 1초 만에 무료로 만들어 PDF 저장·인쇄하세요.">
+<meta property="og:title" content="공무팀 무료 서류 · 경찰서 차단 배치도 무료 생성">
+<meta property="og:description" content="도로공사 신고서 문구, 교통소통대책, 경찰서 제출용 표준 차단 배치도를 무료로 바로 만들어 PDF 저장·인쇄하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chadan.co.kr/free.html">
 <meta property="og:site_name" content="전국 도로차단 서비스">
@@ -17,21 +17,26 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="공무팀 · 현장소장 100% 무료 지원 — 공무팀 서류 · 경찰서 차단 배치도 1초 무료 생성기">
+<meta property="og:image:alt" content="공무팀 · 현장소장 100% 무료 지원 — 공무팀 서류 · 경찰서 차단 배치도 무료 생성기">
 <meta property="og:locale" content="ko_KR">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="공무팀 무료 서류 · 경찰서 차단 배치도 1초 무료 생성">
-<meta name="twitter:description" content="도로공사 신고서 문구, 교통소통대책, 경찰서 제출용 표준 차단 배치도를 1초 만에 무료로 만들어 PDF 저장·인쇄하세요.">
+<meta name="twitter:title" content="공무팀 무료 서류 · 경찰서 차단 배치도 무료 생성">
+<meta name="twitter:description" content="도로공사 신고서 문구, 교통소통대책, 경찰서 제출용 표준 차단 배치도를 무료로 바로 만들어 PDF 저장·인쇄하세요.">
 <meta name="twitter:image" content="https://chadan.co.kr/og-free.jpg">
-<meta name="twitter:image:alt" content="공무팀 · 현장소장 100% 무료 지원 — 공무팀 서류 · 경찰서 차단 배치도 1초 무료 생성기">
+<meta name="twitter:image:alt" content="공무팀 · 현장소장 100% 무료 지원 — 공무팀 서류 · 경찰서 차단 배치도 무료 생성기">
 
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-<script>window.location.replace("https://chadan.co.kr/#docs-helper");</script>
+<script>
+  (function () {
+    /* ?ref= 추천인 파라미터를 유지한 채 메인 서류 도우미로 이동 (2026-12-07) */
+    window.location.replace("https://chadan.co.kr/" + (location.search || "") + "#docs-helper");
+  })();
+</script>
 
 <style>
   :root{--bg:#070c14;--panel:#0e1929;--line:rgba(255,255,255,.10);--txt:#e9eef7;--muted:#9aa9bd;--green:#3ddc84}
@@ -60,10 +65,17 @@
 <div class="wrap">
   <div class="logo"><img src="apple-touch-icon.png" alt="전국 도로차단 서비스"></div>
   <p class="brand">전국 도로차단 서비스</p>
-  <h1>공무팀 무료 서류 · 경찰서 차단 배치도<br>1초 무료 생성</h1>
+  <h1>공무팀 무료 서류 · 경찰서 차단 배치도<br>무료 생성</h1>
   <p>이동 중입니다. 잠시만 기다려 주세요.</p>
-  <a class="btn" href="https://chadan.co.kr/#docs-helper">바로 열기</a>
+  <a class="btn" id="freeGoBtn" href="https://chadan.co.kr/#docs-helper">바로 열기</a>
   <div class="small">자동으로 이동하지 않으면 위 버튼을 눌러 주세요.</div>
 </div>
+<script>
+  (function () {
+    /* 자동 이동이 막힌 환경에서도 ?ref= 추천인 파라미터가 유지되게 버튼 링크 보정 */
+    var a = document.getElementById("freeGoBtn");
+    if (a && location.search) { a.href = "https://chadan.co.kr/" + location.search + "#docs-helper"; }
+  })();
+</script>
 </body>
 </html>

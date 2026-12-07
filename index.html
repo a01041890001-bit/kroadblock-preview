@@ -1182,6 +1182,9 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 :where(html[data-theme="light"]) .dh-basis{background:rgba(22,163,74,0.07);border:1px solid rgba(22,163,74,0.36);color:#15803d}
 .dh-note{margin:10px 0 0;font-size:11.5px;color:#8fa0b6;line-height:1.6}
 :where(html[data-theme="light"]) .dh-note{color:#475569}
+/* 서류 도우미 하단 고지 — 접힘과 무관하게 항상 보이는 법적 고지 (2026-12-07) */
+.dh-legal-note{margin:14px 0 0;font-size:11.5px;line-height:1.65;color:#8fa0b6}
+:where(html[data-theme="light"]) .dh-legal-note{color:#475569}
 /* ===== 4단계 : 계산기 확인 결과 요약 · 서류 바로가기 ===== */
 .dh-sum-card{margin:0;padding:14px 16px;border-radius:14px;border:1px solid rgba(61,220,132,.34);background:linear-gradient(135deg,rgba(61,220,132,.11),rgba(10,19,32,.5))}
 :where(html[data-theme="light"]) .dh-sum-card{border:1px solid rgba(22,163,74,0.408);background:linear-gradient(135deg,rgba(22,163,74,0.077),rgba(255,255,255,0.5))}
@@ -3402,7 +3405,7 @@ input,textarea,select,option,label,[contenteditable="true"]{
           "name": "고속도로 공사 차선통제는 어떻게 배치하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "고속도로는 통행 속도가 높아 장기 공사 기준으로 5대 1세트(TMA 3대 + PLCS 1대, TMA1 중 1대는 전방 1.0km 갓길 VMS, PLCS는 1.5km 전방 유도)로 배치합니다. 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라지며, 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있습니다."
+            "text": "고속도로는 통행 속도가 높아 장기 공사 기준으로 5대 1세트(TMA1 3대 + TMA3 1대 + PLCS 1대, TMA1 중 1대는 전방 1.0km 갓길 VMS, PLCS는 1.5km 전방 유도)로 배치합니다. 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라지며, 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있습니다."
           }
         },
         {
@@ -3427,6 +3430,14 @@ input,textarea,select,option,label,[contenteditable="true"]{
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "24시간 연중무휴로 전국 9개 권역(수도권, 전북, 광주·전남, 대전·세종·충남, 충북, 강원, 대구·경북, 부산·울산·경남, 제주)에 대응합니다. 야간 배차 시 야간 벌룬 조명은 기본 1~2기를 무료로 지원합니다(협의). 당일·긴급 배차는 카카오톡 채널이나 전화 010-4189-0001로 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배차 취소·일정 변경은 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출동 전 배차 취소는 위약금 없이 무료입니다. 다만 차량·인력이 현장에 이미 출동·도착한 뒤 취소되는 경우에는 유류비 등 실비 또는 차단 비용의 약 50% 선에서 현장 상황에 따라 협의해 정산합니다. 일정 변경이나 현장 철수·연장이 필요할 때는 담당자(010-4189-0001)에게 바로 연락 주시면 변경된 일정 기준으로 다시 정산·안내해 드립니다."
           }
         }
       ]
@@ -4172,7 +4183,6 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       </div>
       <div class="kb-search-drop" id="kbSearchDrop" role="listbox" aria-label="검색 결과"></div>
     </div>
-    <a class="kb-admin" href="/admin.html" aria-label="관리자" title="관리자"><span aria-hidden="true">🔒</span></a>
   </div>
 </header>
 
@@ -5156,6 +5166,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
         </button>
       </div>
       </div><!-- /#dhBody : 서류 폼 접기 끝 -->
+      <p class="dh-legal-note">경찰서 도로공사 신고서와 도로점용허가의 <b>신고인·신청인은 시공사(발주처)</b>입니다. 저희는 서류 작성 지원과 절차 안내를 하며, 접수·허가의 주체가 되지 않습니다. 최종 판단은 관할 경찰서·도로관리청 기준을 따릅니다.</p>
     </div>
   </section>
 
@@ -5212,6 +5223,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
             <div style="margin-top:3px;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--box-sub)">예시: 1일 견적 370만 원의 5%<br>5일 92만 5천 원 · 10일 185만 원</div>
           </div>
         </div>
+        <p style="margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--box-sub)">5대 세트 = TMA1 3대 + TMA3 1대 + PLCS 1대 · <b>세트 기준</b> 1일 주간 320만 원 / 야간 370만 원 (단품으로 따로 부를 때는 주간 330만 / 야간 380만) VAT 별도</p>
       </div>
     </div>
   </section>
@@ -5285,7 +5297,15 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
     <ul>
       <li>원칙적으로 외부에 제공하지 않습니다.</li>
       <li>배차를 위해 협력사에 현장 소재지·작업 일정을 전달할 수 있으며, 이때 연락처는 담당자 외에는 전달하지 않습니다.</li>
-      <li>접수·관리: Google Forms/Sheets, 홈페이지 호스팅: Netlify · GitHub Pages</li>
+      <li>접수·관리: Google Forms/Sheets, 홈페이지 호스팅: GitHub Pages</li>
+    </ul>
+    <h4>4-1. 개인정보 처리의 국외 이전</h4>
+    <ul>
+      <li>이전받는 자: Google LLC(접수·관리: Google Forms/Sheets), GitHub, Inc.(홈페이지 호스팅)</li>
+      <li>이전 국가: 미국 / 이전 항목: 연락처, 현장 주소, 희망 일정·메모</li>
+      <li>이전 일시·방법: 접수 시점에 정보통신망을 통해 전송</li>
+      <li>이용 목적: 배차 견적 회신·상담 관리 / 보유 기간: 상담 종료 후 1년</li>
+      <li>동의를 거부할 수 있으며, 이 경우 온라인 접수가 제한되고 전화(010-4189-0001) 상담은 가능합니다.</li>
     </ul>
     <h4>5. 정보주체의 권리</h4>
     <ul>
