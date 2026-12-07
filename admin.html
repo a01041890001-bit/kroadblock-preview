@@ -228,8 +228,9 @@
 
   /* ── 탭 · 고객DB (2026-12-04) ── */
   .tabs{display:flex;gap:7px;padding:11px 0 0}
-  .tab{flex:1 1 0;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(15,23,42,.82);
-    color:#cbd5e1;font-size:13.5px;font-weight:900;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .tab{flex:1 1 0;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(15,23,42,.82);
+    color:#cbd5e1;font-size:13.5px;font-weight:900;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    white-space:nowrap}
   .tab b{font-size:11px;font-weight:900;color:#8fa1b8;background:rgba(148,163,184,.16);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
   .tab.on{background:linear-gradient(180deg,rgba(255,207,58,.18),rgba(255,207,58,.05));border-color:rgba(255,207,58,.62);color:#ffe27a}
   .tab.on b{color:#1a1300;background:var(--yellow)}
@@ -387,8 +388,8 @@
   .sl-opt button:active{transform:translateY(1px)}
 
   @media (max-width:430px){
-    .tab{font-size:11.5px;height:40px;gap:4px;padding:0 4px;letter-spacing:-.04em}
-    .tab b{font-size:10px;padding:1px 5px}
+    .tab{font-size:10.5px;height:40px;gap:3px;padding:0 2px;letter-spacing:-.05em;white-space:nowrap}
+    .tab b{font-size:9.5px;padding:0 4px}
     .vtab{font-size:11.5px;gap:3px;padding:0 2px}
     .vtab b{font-size:10px;padding:0 4px}
   }
