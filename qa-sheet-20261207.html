@@ -11,6 +11,10 @@
 </style>
 </head>
 <body>
-  <iframe id="qa390" src="index.html?qa=sheet-clean-1" title="390px 미리보기"></iframe>
+  <iframe id="qa390" title="390px 미리보기"></iframe>
+  <script>
+    var f = document.getElementById("qa390");
+    f.src = "index.html?qa=" + Date.now();
+  </script>
 </body>
 </html>
