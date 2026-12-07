@@ -1338,7 +1338,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     roundRect(g, bx, by, qs + pad * 2, qs + pad * 2, 16);
     g.stroke();
     g.restore();
-    if (!drawQr(g, qrText, bx + pad, by + pad, qs)) {
+    if (!drawQr(g, optQr, bx + pad, by + pad, qs)) {
       g.textAlign = "center";
       g.fillStyle = INK;
       g.font = "800 16px " + FONT;
@@ -1372,7 +1372,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   /* ---------------------------------------------------------------- 명함 그리기 */
-  var optName = "", optPhone = "", optCode = "";
+  var optName = "", optPhone = "", optCode = "", optQr = "";
   function phone2() { return optPhone || "010-0000-0000"; }
 
   function drawCard(opt) {
@@ -1389,6 +1389,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     optName = name;
     optPhone = phone;
     optCode = code;
+    optQr = qrText;
 
     var canvas = document.createElement("canvas");
     canvas.width = W;
