@@ -1653,7 +1653,7 @@ a.dh-more-btn{text-decoration:none}
 .vcard-save .vs-ico{flex:0 0 auto;font-size:19px;line-height:1}
 .vcard-save .vs-tx{display:flex;flex-direction:column;line-height:1.28;min-width:0}
 .vcard-save .vs-tx b{font-size:14px;font-weight:900;letter-spacing:-.03em}
-.vcard-save .vs-tx small{font-size:11.5px;font-weight:800;opacity:.74;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcard-save .vs-tx small{font-size:11.5px;font-weight:800;opacity:.74;margin-top:3px;line-height:1.35;word-break:keep-all}
 .vcard-save .vs-go{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;white-space:nowrap;background:rgba(255,210,30,.16);border:1px solid rgba(255,210,30,.45);color:#ffe066}
 .vcard-save:hover{border-color:rgba(255,210,30,.6)}
 .vcard-save:active{opacity:.85}
@@ -4303,7 +4303,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
         <!-- 📇 담당자 연락처를 휴대폰 주소록에 바로 저장 (.vcf · 추천인별 담당자 매핑) -->
         <button type="button" class="vcard-save" id="vcardSave" aria-label="담당자 연락처를 휴대폰 주소록에 저장 (.vcf 파일)">
           <span class="vs-ico" aria-hidden="true">📇</span>
-          <span class="vs-tx"><b>담당자 연락처 폰에 바로 저장</b><small id="vcardSub">전국 도로차단 서비스 대표 방철원 · 010-4189-0001</small></span>
+          <span class="vs-tx"><b>담당자 연락처 폰에 바로 저장</b><small id="vcardSub">대표 방철원 · 010-4189-0001</small></span>
           <span class="vs-go" aria-hidden="true">저장 ↓</span>
         </button>
 
@@ -12419,7 +12419,8 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
   function paint() {
     var p = person();
-    if (subEl) { subEl.textContent = p.fn + " · " + p.tel; }
+    /* 좁은 화면에서 번호가 잘리지 않게 직함·이름·번호만 짧게 */
+    if (subEl) { subEl.textContent = (p.name ? p.role + " " + p.name + " · " : "") + p.tel; }
     btn.setAttribute("aria-label", p.fn + " " + p.tel + " 연락처를 휴대폰 주소록에 저장 (.vcf 파일)");
   }
 
