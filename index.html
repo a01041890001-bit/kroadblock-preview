@@ -4967,7 +4967,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 
       <div class="dh-wrap">
         <div class="dh-card">
-          <details class="chap" id="chapSite" open>
+          <details class="chap" id="chapSite">
             <summary><span class="cn">1</span>현장 정보<span class="cs" id="csSite">주소 · 공사명 · 일시</span><span class="cv" aria-hidden="true"></span></summary>
             <div class="chap-body">
           <div class="dh-two">
@@ -5394,7 +5394,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
               <strong>🎛️ 실시간 배치도 컨트롤</strong>
               <span id="dbcState">눌러만 주세요 — 그림 · 견적 계산기 · 서류가 바로 바뀝니다</span>
             </div>
-            <details class="chap" id="chapDbp1" open>
+            <details class="chap" id="chapDbp1">
               <summary><span class="cn">1</span>도로 유형<span class="cs" id="csDbp1">고속도로</span><span class="cv" aria-hidden="true"></span></summary>
               <div class="chap-body" style="background:none;border:0;padding:10px 0 0">
             <div class="dbc-row">
@@ -5638,8 +5638,8 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   function expand(goStep1) {
     body.hidden = false;
     paint();
+    /* 2026-12-07 : 1~4단계 아코디언은 모두 접힌 채로 시작 — 필요한 단계만 눌러 펼칩니다 */
     var st = step1();
-    if (st && st.tagName === "DETAILS") { st.open = true; }
     if (goStep1 && st) {
       window.requestAnimationFrame(function () {
         try { st.scrollIntoView({ block: "start" }); } catch (e) { try { st.scrollIntoView(); } catch (e2) {} }
@@ -5707,6 +5707,15 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
       wasOpen = isOpen;
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
+
+  /* 1~4단계 바로가기 : 눌렀을 때 그 단계 아코디언도 함께 펴집니다 (전부 접힌 채로 시작하므로) */
+  Array.prototype.forEach.call(sec.querySelectorAll('.step-rail a[href^="#"]'), function (a) {
+    a.addEventListener("click", function () {
+      var id = String(a.getAttribute("href") || "").slice(1);
+      var d = id ? document.getElementById(id) : null;
+      if (d && d.tagName === "DETAILS") { d.open = true; }
+    });
+  });
 
   /* 외부에서 #chapSite 해시로 들어온 공유 링크 : 펼친 뒤 1단계로 */
   if (location.hash === "#chapSite") { expand(true); }
