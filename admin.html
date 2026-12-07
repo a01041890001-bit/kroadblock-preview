@@ -1380,9 +1380,10 @@
     var m = ptState.model || { items: [], groups: [] };
     var pick = ptState.pick || "";
     if (!pick) { return m; }
+    var want = pick === "__none__" ? "" : pick;
     var gs = [], its = [];
-    for (var i = 0; i < m.groups.length; i++) { if (m.groups[i].code === pick) { gs.push(m.groups[i]); } }
-    for (var j = 0; j < m.items.length; j++) { if (m.items[j].code === pick) { its.push(m.items[j]); } }
+    for (var i = 0; i < m.groups.length; i++) { if ((m.groups[i].code || "") === want) { gs.push(m.groups[i]); } }
+    for (var j = 0; j < m.items.length; j++) { if ((m.items[j].code || "") === want) { its.push(m.items[j]); } }
     return { items: its, groups: gs };
   }
 
@@ -1393,7 +1394,7 @@
     var html = '<option value="">전체 파트너 (' + m.groups.length + ')</option>';
     for (var i = 0; i < m.groups.length; i++) {
       var g = m.groups[i];
-      html += '<option value="' + esc(g.code) + '">' + esc(g.name)
+      html += '<option value="' + esc(g.code || "__none__") + '">' + esc(g.name)
         + (g.code ? " · 고객 " + g.customers + "명" : " (추천인 없음) · " + g.customers + "명")
         + "</option>";
     }
@@ -1407,17 +1408,21 @@
       n += v.groups[j].customers; calls += v.groups[j].calls;
       conf += v.groups[j].confirmed; amt += v.groups[j].amount; com += v.groups[j].commission;
     }
-    var partnersN = 0;
-    for (var k = 0; k < m.groups.length; k++) { if (m.groups[k].code) { partnersN++; } }
-    $("tabPartnerCount").textContent = String(m.groups.length);
+    var partnersN = 0, noneN = 0;
+    for (var k = 0; k < m.groups.length; k++) {
+      if (m.groups[k].code) { partnersN++; } else { noneN += m.groups[k].customers; }
+    }
+    $("tabPartnerCount").textContent = String(partnersN);
     $("ptSum").innerHTML =
       '<span class="pt-chip">파트너<b>' + partnersN + '</b>명</span>'
-      + '<span class="pt-chip">귀속 고객<b>' + n + '</b>명</span>'
+      + '<span class="pt-chip">고객<b>' + n + '</b>명</span>'
+      + (noneN > 0 ? '<span class="pt-chip">미귀속<b>' + noneN + '</b>명</span>' : '')
       + '<span class="pt-chip">상담<b>' + calls + '</b>건</span>'
       + '<span class="pt-chip">확정<b>' + conf + '</b>건</span>'
       + '<span class="pt-chip">계약<b>' + won_(amt) + '</b>원</span>'
       + '<span class="pt-chip">5% 수당<b>' + won_(com) + '</b>원</span>';
-    $("ptCount").innerHTML = (ptState.pick ? esc(refNameOf_(ptState.pick)) + " · " : "") + "고객 <b>" + n + "</b>명 · 합계 <b>" + won_(amt) + "</b>원";
+    var ptLabel = !ptState.pick ? "" : (ptState.pick === "__none__" ? "미귀속 · " : esc(refNameOf_(ptState.pick)) + " · ");
+    $("ptCount").innerHTML = ptLabel + "고객 <b>" + n + "</b>명 · 합계 <b>" + won_(amt) + "</b>원";
 
     if (!v.groups.length) {
       $("ptList").innerHTML = '<div class="empty"><b>🤝</b><p>'
