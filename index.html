@@ -12630,7 +12630,8 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     var city = a.city || a.county || a.municipality || a.province || a.state || "";
     var nm = j.name || "";
     var br = a.bridge || "";
-    var pois = (nm && !/^[0-9-]+$/.test(nm) && nm !== road && (!road || nm.indexOf(road) < 0)) ? nm : "";
+    var pois = (nm && !(hint && hint.num) && !/^[0-9-]+$/.test(nm) && nm !== road && (!road || nm.indexOf(road) < 0)) ? nm : "";
+    /* 번지까지 넣은 주소 검색은 주소(도로명 번지)를 앞세우고, 지명 검색만 지명을 앞세운다 */
     var head = "";
     if (pois) { head = pois; }                      /* 경찰서·주유소 같은 지명 검색은 지명을 앞세운다 */
     else if (road) { head = road + (num ? " " + num : ""); }
