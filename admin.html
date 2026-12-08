@@ -2330,7 +2330,8 @@
       + '<div class="fl-sub"><h4 class="fl-h4">오늘 어디서 들어왔나요? <span>' + dd.slice(5).replace("-", "/") + " 00:00 ~ 지금</span></h4>"
       + '<div class="fl-src">' + td.html + "</div>"
       + '<div class="fl-sum">오늘 유입경로 합계 <b>' + (td.fail ? "—" : fmt(td.sum)) + "</b>명</div>"
-      + ((!td.fail && td.sum === 0) ? '<p class="fl-zero">오늘은 아직 외부 유입 기록이 없습니다 · 0시에 0부터 다시 셉니다.</p>' : "")
+      + ((!td.fail && td.sum === 0 && o.today) ? '<p class="fl-zero">오늘 방문은 있지만 유입경로 기록이 아직 없습니다 — 유입경로별 오늘 집계는 지금부터 쌓입니다(그 전 방문은 누적에만).</p>'
+        : ((!td.fail && td.sum === 0) ? '<p class="fl-zero">오늘은 아직 외부 유입 기록이 없습니다 · 0시에 0부터 다시 셉니다.</p>' : ""))
       + "</div>"
       + '<div class="fl-sub"><h4 class="fl-h4">오늘 사이트 내 주요 클릭</h4><div class="fl-nums">'
       + num("차단 배치도", o.t_dbp, "회", "#60a5fa") + num("서류 도우미", o.t_docs, "회", "#22c46a") + "</div></div>"
