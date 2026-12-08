@@ -3700,6 +3700,32 @@ html:where([data-theme="light"])[data-view="pc"] .footer-bottom .viewmode-btn{bo
   .kb-search{max-width:118px}
   .kb-admin{width:26px;height:26px}
 }
+/* ----- 단가표 하단 · 협력업체 지명원 아이콘 칩 (작은 배지) ----- */
+.p-partners{margin:16px 0 0;text-align:center}
+.p-partners-t{margin:0 0 9px;font-size:12px;font-weight:800;color:#a9b8ca;letter-spacing:-.02em;line-height:1.5;text-align:center;word-break:keep-all}
+.p-partners-t span{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:600;color:#5d6c82}
+:where(html[data-theme="light"]) .p-partners-t{color:#475569}
+:where(html[data-theme="light"]) .p-partners-t span{color:#64748b}
+.p-partners-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+.p-partners-list li{margin:0;padding:0;display:block;max-width:100%}
+.pc-chip{display:inline-flex;align-items:center;gap:5px;height:31px;max-width:100%;padding:0 10px 0 6px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);color:#d6e0ee;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;text-decoration:none;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s}
+:where(html[data-theme="light"]) .pc-chip{background:rgba(15,23,42,.04);border:1px solid rgba(15,23,42,.10);color:#334155}
+.pc-chip .pc-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 17px;width:17px;height:17px;border-radius:5px;background:rgba(255,210,30,.14);border:1px solid rgba(255,210,30,.30)}
+:where(html[data-theme="light"]) .pc-chip .pc-ic{background:rgba(245,158,11,.14);border:1px solid rgba(217,119,6,.34)}
+.pc-chip .pc-ic svg{display:block;flex:0 0 auto;width:10px;height:10px;max-width:10px;max-height:10px;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:where(html[data-theme="light"]) .pc-chip .pc-ic svg{stroke:var(--amber-ink)}
+.pc-chip:hover{background:rgba(255,210,30,.12);border-color:rgba(255,210,30,.45);color:#fff}
+:where(html[data-theme="light"]) .pc-chip:hover{background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.60);color:#0f172a}
+.pc-chip:active{transform:translateY(1px)}
+.pc-chip:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media (max-width:400px){
+  .p-partners{margin-top:14px}
+  .p-partners-list{gap:5px}
+  .pc-chip{height:29px;gap:4px;padding:0 9px 0 5px;font-size:10.5px}
+  .pc-chip .pc-ic{flex:0 0 16px;width:16px;height:16px}
+  .pc-chip .pc-ic svg{width:9px;height:9px;max-width:9px;max-height:9px}
+}
+
 /* ----- 협력 5개사 + 자사 지명원 PDF 버튼 ----- */
 .p-btn svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :where(html[data-theme="light"]) .p-btn svg{stroke:var(--amber-ink)}
@@ -5437,6 +5463,20 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         <p class="price-cta"><a href="#top" data-view="home">⬆ 현장 주소만 남기고 무료 배차 상담 신청</a></p>
       </div>
 
+      <!-- 협력업체 지명원 — 작은 아이콘 칩, 누르면 PDF 바로 열림 -->
+      <div class="p-partners" role="group" aria-label="협력업체 지명원 PDF 바로 보기">
+        <p class="p-partners-t">🤝 협력업체 지명원 <span>(업체를 누르면 PDF가 바로 열립니다)</span></p>
+        <ul class="p-partners-list">
+          <li><a class="pc-chip" href="ildeung-profile.pdf" target="_blank" rel="noopener" aria-label="일등도로안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>일등도로안전</a></li>
+          <li><a class="pc-chip" href="barosafety-profile.pdf" target="_blank" rel="noopener" aria-label="바로안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>바로안전</a></li>
+          <li><a class="pc-chip" href="ksafety-profile.pdf" target="_blank" rel="noopener" aria-label="케이안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>케이안전</a></li>
+          <li><a class="pc-chip" href="dbsafety-profile.pdf" target="_blank" rel="noopener" aria-label="디비 안전차단 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>디비 안전차단</a></li>
+          <li><a class="pc-chip" href="sangdo-profile.pdf" target="_blank" rel="noopener" aria-label="상도안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>상도안전</a></li>
+          <li><a class="pc-chip" href="daesung-profile.pdf" target="_blank" rel="noopener" aria-label="대성안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>대성안전</a></li>
+          <li><a class="pc-chip" href="cssafety-profile.pdf" target="_blank" rel="noopener" aria-label="씨에스안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>씨에스안전</a></li>
+        </ul>
+      </div>
+
       <div class="pricing-extra">
         <h3 class="pricing-h3">전국 9개 권역 24시간 대응</h3>
         <div class="region-grid">
@@ -5699,7 +5739,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       </div>
 
       <section class="partners" aria-label="전국 통합배차 협력사 지명원" style="margin-top:20px">
-        <p class="p-title">🤝 협력 5개사 + 자사 통합배차 지명원 <span>(클릭 시 PDF)</span></p>
+        <p class="p-title">🤝 협력 6개사 + 자사 통합배차 지명원 <span>(클릭 시 PDF)</span></p>
         <div class="p-grid">
           <a class="p-btn" href="ildeung-profile.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>일등도로안전
@@ -5718,6 +5758,9 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
           </a>
           <a class="p-btn" href="daesung-profile.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>대성안전
+          </a>
+          <a class="p-btn" href="cssafety-profile.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>씨에스안전
           </a>
         </div>
       </section>
