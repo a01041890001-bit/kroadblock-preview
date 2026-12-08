@@ -10578,17 +10578,24 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       for (var i = 0; i < n; i++) { u8[i] = bin.charCodeAt(i); }
       blob = new Blob([u8], { type: "image/png" });
     } catch (e) { blob = null; }
-    /* 1) 안드로이드·iOS 공유시트(사진에 저장/카톡 전송) */
+    /* 1) 안드로이드·iOS 공유시트(사진에 저장/카톡 전송) — 공유가 실패하면 파일 저장으로 넘긴다 */
     if (blob && navigator.canShare) {
       try {
         var file = new File([blob], name, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: "표준 차단 배치도" }).catch(function () {});
+          navigator.share({ files: [file], title: "표준 차단 배치도" }).catch(function (err) {
+            /* 사용자가 공유를 취소한 경우(AbortError)만 그냥 끝낸다. 그 외는 파일 저장으로 넘긴다. */
+            if (err && err.name === "AbortError") { return; }
+            downloadPng(blob, name);
+          });
           return;
         }
       } catch (e2) {}
     }
     /* 2) 일반 다운로드 */
+    downloadPng(blob, name);
+  }
+  function downloadPng(blob, name) {
     if (blob) {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
