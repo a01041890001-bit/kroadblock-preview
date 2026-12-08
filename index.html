@@ -76,7 +76,7 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
 <meta name="google-site-verification" content="Tdpq2bN9PEuQTJHn-MwBgyVQf7zfl2pqIxCPoGgeAEI" />
 <meta name="theme-color" content="#070c14">
 <!-- 2026-12-03 보안 강화 : 외부 악성 스크립트·프레임 삽입 차단 (기존 Google Fonts · Pretendard(jsdelivr) · Leaflet(unpkg) · Google Forms 접수 · 네이버/OSM 지도 타일 · 방문자 카운터만 허용) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://search.map.kakao.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://dapi.kakao.com https://api.vworld.kr https://photon.komoot.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -2145,6 +2145,25 @@ body.qsheet-open{overflow:hidden}
 :where(html[data-theme="light"]) .mapm-list li{color:#334155;border-bottom:1px solid rgba(15,23,42,0.06)}
 .mapm-list li:hover{background:rgba(255,255,255,.06)}
 :where(html[data-theme="light"]) .mapm-list li:hover{background:rgba(15,23,42,0.054)}
+.mapm-list li{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.mapm-list li b{font-weight:900}
+.mapm-tag{flex:0 0 auto;font-size:9.5px;font-weight:900;line-height:1.5;padding:0 5px;border-radius:6px;background:rgba(255,210,30,.18);color:#ffe066;border:1px solid rgba(255,210,30,.45)}
+:where(html[data-theme="light"]) .mapm-tag{background:rgba(217,119,6,.12);color:#b45309;border-color:rgba(217,119,6,.4)}
+.mapm-sub{font-weight:700;color:#94a3b8;font-size:10.5px}
+:where(html[data-theme="light"]) .mapm-sub{color:#64748b}
+.mapm-keys{border-bottom:1px solid var(--line);flex:0 0 auto}
+.mapm-keys:empty{display:none}
+.mapm-keys summary{padding:7px 12px;font-size:11px;font-weight:800;color:#94a3b8;cursor:pointer;list-style:none}
+.mapm-keys summary::-webkit-details-marker{display:none}
+.mapm-keys summary .opt{font-weight:700;opacity:.8;font-size:10.5px}
+:where(html[data-theme="light"]) .mapm-keys summary{color:#64748b}
+.mapm-keys-body{display:flex;flex-direction:column;gap:6px;padding:0 10px 9px}
+.mapm-keys-body input{height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:#0a1320;color:#fff;font:inherit;font-size:11.5px;font-weight:700}
+:where(html[data-theme="light"]) .mapm-keys-body input{border:1px solid rgba(15,23,42,0.17);background:#fff;color:#0f172a}
+.mapm-keys-btns{display:flex;gap:6px}
+.mapm-keys-btns .btn{flex:1 1 0;min-height:34px;font-size:11.5px}
+.mapm-keys-note{margin:0;font-size:10.5px;font-weight:700;line-height:1.6;color:#94a3b8}
+:where(html[data-theme="light"]) .mapm-keys-note{color:#64748b}
 .mapm-map{flex:1 1 auto;min-height:220px;height:min(56vh,430px);background:#0a1320}
 :where(html[data-theme="light"]) .mapm-map{background:#ffffff}
 .mapm-legend{display:flex;gap:6px;padding:7px 10px 0;flex:0 0 auto}
@@ -5921,7 +5940,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
               <li><b>작업구간</b></li>
               <li><b>작업종점</b></li>
             </ul>
-            <p class="dbm-n">※ <b>고속도로 · 국도</b> 배치도는 <b>위성 위치도(K지점) + 선형 배치도</b> 2단 구조로 보여 드립니다. 위성 위치도에 진입 예고(500·300·100m)·테이퍼·TMA 작업구간·대기선·해제 지점을 포인트로 찍고, K지점(이정)을 적어 주시면 실제 제출용 도면에 그대로 표기합니다. 웹 그림은 표준 예시·수치 가림 상태이며 현장 맞춤 원본은 무료로 그려 드립니다.</p>
+            <p class="dbm-n">※ <b>고속도로 · 국도</b> 배치도는 <b>위성 위치도(K지점) + 선형 배치도</b> 2단 구조로 보여 드립니다. 위성 위치도에 진입 예고(500·300·100m)·테이퍼·TMA 작업구간·대기선·해제 지점을 포인트로 찍고, K지점(이정)을 적어 주시면 실제 제출용 도면에 그대로 표기합니다. 이정·전방 거리는 가림 없이 입력하신 그대로 나오고, 지형 그림만 표준 예시이므로 현장 맞춤 원본은 무료로 그려 드립니다.</p>
           </div>
           </details>
           <div class="dbc" id="dbpControls" aria-label="배치도 실시간 컨트롤">
@@ -5955,7 +5974,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
               <summary><span class="cn">2</span>현장 위치 · 구간<span class="cs" id="csDbp2">이정 입력(선택)</span><span class="cv" aria-hidden="true"></span></summary>
               <div class="chap-body" style="background:none;border:0;padding:10px 0 0">
             <div class="dbc-row" id="dbcRowKm">
-              <span class="dbc-lbl">이정(K지점) <em class="dbc-em">(선택 · 실제 제출용 도면에는 그대로 표기 · 웹 그림은 가림)</em></span>
+              <span class="dbc-lbl">이정(K지점) <em class="dbc-em">(선택 · 입력한 그대로 도면에 표기)</em></span>
               <div class="dbc-km-row">
                 <input type="text" class="dbc-km" id="dbpKm" placeholder="예) 호남선 하행 84.7k ~ 88.9k (분향육교 천안방면)" maxlength="44" autocomplete="off" enterkeyhint="done">
                 <button type="button" class="btn-map btn-map-sat" id="dbpSatBtn" aria-label="위성지도에서 현장 위치 찾기">🛰️ 위성지도</button>
@@ -6055,7 +6074,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
             </div>
           </div>
 
-          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면(상단 위성 위치도 + 하단 선형 배치도)은 도용 방지를 위해 워터마크 및 핵심 수치(K지점·이정) 가림 처리가 적용된 <b>시안</b>입니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본</b>과 공무서류를 무료로 제작·발송해 드립니다.</p>
+          <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면(상단 위성 위치도 + 하단 선형 배치도)에는 도용 방지 워터마크가 들어가고, 입력하신 현장·공사일자·K지점(이정)·전방 거리는 가림 없이 그대로 표기됩니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본</b>과 공무서류를 무료로 제작·발송해 드립니다.</p>
       </div>
       <div class="modal2-foot">
         <button type="button" class="btn btn-primary" id="dbpPreviewBtn">💾 저장 · 이미지(PNG)</button>
@@ -6335,6 +6354,18 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       <button type="button" class="btn btn-primary" id="mapSearchBtn">검색</button>
     </div>
     <ul class="mapm-list" id="mapList"></ul>
+    <details class="mapm-keys" id="mapmKeys">
+      <summary>⚙️ 정밀 주소 API 키 <span class="opt">(선택 · 없어도 도로명·번지 검색됩니다)</span></summary>
+      <div class="mapm-keys-body">
+        <input type="text" id="mapKakaoKey" placeholder="카카오 REST API 키 (developers.kakao.com)" autocomplete="off" aria-label="카카오 REST API 키">
+        <input type="text" id="mapVworldKey" placeholder="VWorld 인증키 (선택 · api.vworld.kr)" autocomplete="off" aria-label="VWorld 인증키">
+        <div class="mapm-keys-btns">
+          <button type="button" class="btn btn-primary" id="mapKeySave">저장</button>
+          <button type="button" class="btn btn-ghost" id="mapKeyClear">지우기</button>
+        </div>
+        <p class="mapm-keys-note" id="mapKeyNote">키 없이도 카카오 지도 검색으로 도로명·번지·지번까지 찾습니다. 공식 키를 넣으면 카카오 공식 서버로 조회합니다. 키는 이 기기 브라우저에만 저장됩니다.</p>
+      </div>
+    </details>
     <div class="mapm-legend">
       <button type="button" id="mapLayerMap" class="is-on">🗺️ 일반지도</button>
       <button type="button" id="mapLayerSat">🛰️ 위성지도</button>
@@ -8570,12 +8601,12 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     return { auto: false, text: picked.join(" · "), truck: truck, sig: sig, balloon: balloon };
   }
 
-  /* ---------------- 고속도로 이정(K지점) — 웹 화면은 가림, 제출용 원본에 그대로 표기 ---------------- */
+  /* ---------------- 고속도로 이정(K지점) — 입력한 그대로 도면에 표기(가림 없음) ---------------- */
   function kmRaw() {
     var el = document.getElementById("dbpKm");
     return el ? String(el.value || "").replace(/\s+/g, " ").trim().slice(0, 44) : "";
   }
-  function kmMask() { return kmRaw().replace(/[0-9]/g, "■"); }
+  function kmMask() { return kmRaw(); }   /* 예전 이름 호환 — 이제 가리지 않는다 */
   var MAPH = 430;   /* 고속도로 모드 : 상단 위성 위치도 영역 높이 */
 
   /* ===================== 🔁 교행(왕복 2차로 편측 차단 · 양방향 교대 통행) =====================
@@ -8610,7 +8641,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 
   /* ===================== 🛰️ 상단 위성 위치도 (고속도로 · 국도 일반 · 교행 공통) =====================
      도공 승인본 2단 구조의 상단부. 실제 위성영상이 아니라 승인 양식 예시(시안)이며,
-     K지점·이정 수치는 ■ 가림하고 워터마크를 겹쳐 캡처 도용을 막는다.
+     K지점·이정 수치는 입력값 그대로 적고, 워터마크를 겹쳐 캡처 도용을 막는다.
      주요 포인트(진입 예고 · 테이퍼 · TMA/작업구간 · 대기선 · 해제)를 지도 위 마커로 찍는다. */
   var MAPH2 = 430;
 
@@ -9032,9 +9063,9 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     var plcsN = eqQty("PLCS");
     var sigN = eqQty("신호수");
     /* 상단 위성 위치도 라벨용 — 좌표 괄호는 떼고 길면 줄인다(마커 라벨이 겁치지 않게) */
-    var m1 = kmRaw().replace(/[0-9]/g, "■").replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, " ").trim();
+    var m1 = kmRaw().replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, " ").trim();
     if (m1.length > 20) { m1 = m1.slice(0, 20) + "…"; }
-    if (!m1) { m1 = "■■.■k"; }
+    var kS = m1 ? " " + m1 : "";
     if (kind === "hw") {
       return {
         h: MAPH2, ic: true, icT: 0.90, w1: 30, w2: 23,
@@ -9046,11 +9077,11 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         zoneA: 0.46, zoneB: 0.72, arrowT: [0.40, 0.66],
         places: [["○○마을", 80, 86], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎육교", 880, 392], ["○○천", 300, 228], ["▶ △△방면", 1088, 368]],
         markers: [
-          { t: 0.228, end: -12, dy: 26, text: "1.5km VMS " + m1 },
-          { t: 0.388, end: -12, dy: 26, text: "2차로 PLCS " + m1 },
-          { t: 0.502, end: -12, dy: 26, text: "2차로 테이퍼 " + m1 },
+          { t: 0.228, end: -12, dy: 26, text: "1.5km VMS" + kS },
+          { t: 0.388, end: -12, dy: 26, text: "2차로 PLCS" + kS },
+          { t: 0.502, end: -12, dy: 26, text: "2차로 테이퍼" + kS },
           { t: 0.628, end: -12, dy: 26, text: "작업보호차량 TMA" + (tmaN || 1), hide: tmaN === 0 },
-          { t: 0.890, end: -12, dy: 26, text: "작업종점 " + m1 }
+          { t: 0.890, end: -12, dy: 26, text: "작업종점" + kS }
         ],
         placard: { t: 0.68, dx: -210, dy: -108, l1: "○○육교 △△방면", l2: "2차로 작업" },
         box: {
@@ -9090,13 +9121,13 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       zoneA: 0.44, zoneB: 0.72, arrowT: [0.38, 0.64],
       places: [["○○마을", 90, 104], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎교차로", 880, 392], ["○○천", 752, 164], ["▶ △△방면", 1088, 366]],
       markers: [
-        { t: 0.185, end: -12, dy: 26, text: "500m 예고 " + m1 },
-        { t: 0.304, end: -12, dy: 26, text: "300m 예고 " + m1 },
-        { t: 0.409, end: -12, dy: 26, text: "100m 예고 " + m1 },
+        { t: 0.185, end: -12, dy: 26, text: "500m 예고" + kS },
+        { t: 0.304, end: -12, dy: 26, text: "300m 예고" + kS },
+        { t: 0.409, end: -12, dy: 26, text: "100m 예고" + kS },
         { t: 0.507, end: -12, dy: 26, text: "라바콘 테이퍼" },
         { t: 0.617, end: -12, dy: 26, text: "TMA 작업보호 " + (tmaN || 1) + "대", hide: tmaN === 0 },
         { t: 0.746, end: -12, dy: 26, text: "작업구간 (실공사구간)" },
-        { t: 0.879, end: -12, dy: 26, text: "해제 지점 " + m1 }
+        { t: 0.879, end: -12, dy: 26, text: "해제 지점" + kS }
       ],
       box: {
         sub: "(국도 ○○호선 △△방면 1차로 차단)",
@@ -9258,7 +9289,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     }
 
     var site = siteName(), dayL = dateLabel();
-    var km = kmRaw() ? kmRaw().replace(/[0-9]/g, "■") : "미입력 · 상담 시 확정";
+    var km = kmRaw() || "미입력 · 상담 시 확정";
     var tmaN = eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3");
     var sigN = eqQty("신호수");
 
@@ -9554,9 +9585,9 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     var g = [];
     function P(s) { g.push(s); }
 
-    /* ---------- 시안 보호 : 촘촘한 대각선 워터마크 + 이정(■) 가림 ----------
+    /* ---------- 시안 보호 : 촘촘한 대각선 워터마크 ----------
        · 사이트에서 캐프처·출력해 공짜로 쓰지 못하도록 도면 전체에 워터마크를 깐다.
-       · 이정(K지점) 수치는 ■로 가린다(제출용 원본은 상담 시 가림 없이 무료 제작).
+       · 이정(K지점)·전방 거리는 입력값을 그대로 적는다 — 경찰서·관공서 제출본과 같게 나와야 바로 쓸 수 있다.
        · 현장명·공사일자는 방문자가 직접 넣은 값이라 가리지 않는다 — 가리면 무료 인쇄물을
          그대로 쓸 수 없어 문의가 줄고, 가릴 이유도 없다. (veil()은 예전 캐시 호환용으로 둔다) */
     function wmText() { return "일등도로안전 · 010-4189-0001"; }
@@ -9661,7 +9692,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     P('<text x="28" y="88" font-size="11.5" font-weight="700" fill="#475569">공사일자 : ' + esc(dateLabel()) + '</text>');
     if (road === "hw") {
       P('<text x="28" y="107" font-size="10.5" font-weight="800" fill="#7c2d12">K지점(이정) : ' +
-        esc(kmMask() || "미입력 · 상담 시 확정") + '</text>');
+        esc(kmRaw() || "미입력 · 상담 시 확정") + '</text>');
     }
     P('<text x="' + (RX1 + 12) + '" y="68" text-anchor="end" font-size="11.5" font-weight="900" fill="#9a3412">장비 구성 : ' + esc(EQ.text) + '</text>');
     P('<text x="' + (RX1 + 12) + '" y="88" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」</text>');
@@ -9680,7 +9711,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     P('<line x1="' + dimX0 + '" y1="' + dimY + '" x2="' + dimX1 + '" y2="' + dimY + '" stroke="' + INK + '" stroke-width="1.5"/>');
     P('<path d="M' + dimX0 + ' ' + dimY + ' l10 -4.6 v9.2 z" fill="' + INK + '"/>');
     P('<path d="M' + dimX1 + ' ' + dimY + ' l-10 -4.6 v9.2 z" fill="' + INK + '"/>');
-    var advTxt = "전방 " + (road === "hw" ? R.adv.replace(/[0-9]/g, "■") : R.adv), advCx = (dimX0 + dimX1) / 2;
+    var advTxt = "전방 " + R.adv, advCx = (dimX0 + dimX1) / 2;
     P('<text x="' + fx(advCx) + '" y="' + (dimY - 6) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="#b91c1c">' + esc(advTxt) + '</text>');
 
     /* ---------- 반대방향 · 중앙 경계 ---------- */
@@ -10165,7 +10196,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     });
     if (tmaAdv && !s1k) { chain.splice(lcsUp ? 1 : 0, 0, "VMS(TMA1) 1대 · 전방 1.0km 갓길"); }
     var signChain = chain.join(" → ");
-    P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + (road === "hw" ? R.adv.replace(/[0-9]/g, "■") : R.adv) + '</text>');
+    P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + R.adv + '</text>');
     P('<text x="40" y="' + (notesY + 18) + '" font-size="11.5" font-weight="800" fill="#b91c1c">전방 안내 : ' +
       esc(signChain || "간판 없음") + ' → 라바콘 테이퍼 → 작업보호차량 → 실공사구간</text>');
     var noteBox = isFull ? "전면통제구간" : (isSh ? "갓길 작업구간" : "실공사구간");
@@ -10184,7 +10215,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 
     /* ---------- 상단 : 위성 위치도 시안 (도공 승인본 2단 구조) ----------
        상단 = K지점 위성 위치도, 하단 = 선형 차량 배치도. 실제 위성영상이 아닌 시안이며,
-       K지점·이정 수치는 ■ 가림 처리하고 워터마크를 겹쳐 캐프처 도용을 막는다. */
+       K지점·이정 수치는 입력값 그대로 적고, 워터마크를 겹쳐 캐프처 도용을 막는다. */
 
 
     var withMap = (road === "hw" || road === "nat");
@@ -10234,7 +10265,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       L.push("<p>전방 안내 표지 : <b>A·B방향 각 500 · 300 · 100m 도로공사중 · 교대통행 안내표지</b> (일반도로 주의구간 500m · 완화구간 100m 전 최종 표지)</p>");
       L.push("<p>양방향 통행 테이퍼 : <b>도류화시설 3~6m 간격</b> · 합류 테이퍼 60km/h 85m / 80km/h 175m · 대기선(정지선) 양단 설치</p>");
       L.push("<p>로봇신호수 : <b>통제 신호수 대체 불가</b> — 임시 신호등 운영은 가능</p>");
-      L.push("<p>이정(K지점) : <b>" + esc(kmRaw() ? "입력값 반영 — 웹 시안은 ■ 가림, 제출용 원본에 그대로 표기" : "미입력 (상담 시 확정)") + "</b></p>");
+      L.push("<p>이정(K지점) : <b>" + (kmRaw() ? esc(kmRaw()) + " — 도면에 입력값 그대로 표기" : "미입력 (상담 시 확정)") + "</b></p>");
       L.push("<p>기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」 2.1.1 교대통행 · 3.2.2 양방향 통행 테이퍼 · 5.2.5 교통통제수 · 도로교통법 제69조(도로공사 신고)</p>");
       return L.join("");
     }
@@ -10249,7 +10280,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         (eqQty("PLCS") > 0 ? "" : " (PLCS 미선택 시 도면 미표기)") + "</p>");
     }
     if (curRoad() === "hw") {
-      L.push("<p>고속도로 이정(K지점) : <b>" + (kmRaw() ? "입력값 반영 — 웹 시안은 ■ 가림, 제출용 원본에 그대로 표기" : "미입력 (상담 시 확정)") + "</b></p>");
+      L.push("<p>고속도로 이정(K지점) : <b>" + (kmRaw() ? esc(kmRaw()) + " — 도면에 입력값 그대로 표기" : "미입력 (상담 시 확정)") + "</b></p>");
     }
     L.push("<p>주의구간 표지 거리 : <b>" + R.adv + "</b> (" + R.advNote + ")</p>");
     L.push("<p>라바콘 도류화 테이퍼 간격 : <b>" + R.cone + "m</b> 이내 · 제한속도 " + R.speed + " 기준</p>");
@@ -12332,7 +12363,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     cs("csCalc", it ? it + " · " + (tot ? tot.textContent : "") : "장비 미선택");
     var km = txt("dbpKm");
     var d2 = LN ? LN.title() : "";
-    if (km) { d2 += (d2 ? " · " : "") + km.replace(/[0-9]/g, "■").slice(0, 20); }
+    if (km) { d2 += (d2 ? " · " : "") + km.slice(0, 20); }
     cs("csDbp2", d2 || "이정 입력(선택)");
     /* 표지 개수 — 화면 칩(.is-on)이 아니라 실제로 켜진 간판(모델)에서 센다.
        직접 입력(+추가, 예: 350m)으로 넣은 간판은 칩이 생기지 않아 칩 개수로 세면 틀린다. */
@@ -12416,6 +12447,22 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   }
 
   function revGeo(lat, lng) {
+    /* 카카오 REST 키가 있으면 공식 좌표→주소(도로명·지번)로 정확히 되돌린다 */
+    var k = geoKeys();
+    if (k.kakao) {
+      var ku = "https://dapi.kakao.com/v2/local/geo/coord2address.json?input_coord=WGS84&x=" + lng + "&y=" + lat;
+      return fetch(ku, { headers: { Authorization: "KakaoAK " + k.kakao } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var d = (j && j.documents || [])[0] || {};
+          var road = trimSido((d.road_address || {}).address_name || "");
+          var jib = trimSido((d.address || {}).address_name || "");
+          var s = road || jib;
+          if (road && jib) { s += " · " + jib; }
+          return s.slice(0, 44);
+        })
+        .catch(function () { return ""; });
+    }
     var url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=ko&lat=" + lat + "&lon=" + lng;
     return nomiJson(url)
       .then(function (j) { return j ? shortName(j) : ""; })
@@ -12429,6 +12476,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     setInfo(label
       ? ("📍 <b>" + label + "</b><br><span style='color:#9fb0c4'>위도·경도 " + fmt(lat, lng) + "</span>")
       : ("📍 <b>" + fmt(lat, lng) + "</b> · 주소 확인 중…"));
+    if (label) { return; }   /* 검색 결과로 들어온 이름이 있으면 역지오코딩을 부르지 않는다 */
     revGeo(lat, lng).then(function (name) {
       if (!pick || Math.abs(pick.lat - lat) > 1e-9 || Math.abs(pick.lng - lng) > 1e-9) { return; }
       /* 검색 결과로 들어온 이름이 있으면 그대로 쓴다(번지가 살아 있는 이름) — 역지오코딩은 빈 칸만 채운다 */
@@ -12465,11 +12513,15 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   }
 
   /* ===================== 주소 검색(지오코딩) =====================
-     · 1차 : Nominatim(OpenStreetMap, 키 없이 CORS 허용) — 도로명은 잘 찾고,
-            번지(건물점)는 OSM 에 자료가 있을 때만 나온다.
-     · 안 되면 질의를 바꿔 재시도 : 시도명 빼기 → 도로명만 → 「번지, 도로명」
-     · 403·429(요청 제한)는 “결과 없음”과 구분해 안내하고 1초 반 기다렸다 1회 재시도.
-     · 같은 검색어는 10분 캐시 — 버튼을 여러 번 눌러도 API 를 두들기지 않는다. */
+     요청 : 번지까지 정확한 국내 주소 → 좌표. OSM(Nominatim)만 쓰면 「선화1로 76」처럼
+            번지점이 빠진 곳이 많아 도로 중간에 점이 찍혔다.
+     순서 :
+       ① 카카오 Local REST 키를 저장해 두었으면 그 키로 공식 API(dapi.kakao.com)
+       ② 키가 없으면 카카오 지도 검색(JSONP · 키 없이) — 도로명+번지 · 지번(동·번지) · 건물명 · 우편번호
+       ③ 비면 VWorld(키가 있을 때) → Nominatim(OSM) → Photon(OSM 번지 보강)
+     · 결과는 모두 {lat, lon, line, sub, tag, num} 으로 맞춰 목록 · 지도 · 현장칸에 함께 쓴다.
+     · 같은 검색어는 10분 캐시 — 버튼을 여러 번 눌러도 외부 API 를 두들기지 않는다.
+     · 403·429(요청 제한)는 “결과 없음”과 구분해 안내한다. */
   var NOMI = "https://nominatim.openstreetmap.org/search";
   var geoCache = {};
   var geoChain = Promise.resolve();
@@ -12519,6 +12571,171 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   }
   function hasNum(q) { return /\d/.test(q); }
 
+  /* ---------------- 정밀 주소 공통 형식 ---------------- */
+  var GEO_KEY_LS = "krb_addr_keys";
+  function geoKeys() {
+    var o = {};
+    try { o = JSON.parse(window.localStorage.getItem(GEO_KEY_LS) || "{}") || {}; } catch (e) { o = {}; }
+    return { kakao: String(o.kakao || "").trim(), vworld: String(o.vworld || "").trim() };
+  }
+  function trimSido(s) {
+    return String(s || "").replace(/^(서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|세종특별자치시|경기도|강원특별자치도|강원도|충청북도|충청남도|전북특별자치도|전라북도|전라남도|경상북도|경상남도|제주특별자치도|전남광주통합특별시)\s+/, "").trim();
+  }
+  function mkItem(lat, lon, line, sub, tag, num) {
+    var la = Number(lat), ln = Number(lon);
+    if (!isFinite(la) || !isFinite(ln) || Math.abs(la) > 90 || Math.abs(ln) > 180 || (!la && !ln)) { return null; }
+    var L = String(line || "").replace(/\s+/g, " ").trim();
+    if (!L) { return null; }
+    return {
+      lat: la, lon: ln, line: L.slice(0, 44),
+      sub: String(sub || "").replace(/\s+/g, " ").trim().slice(0, 46),
+      tag: String(tag || ""), num: !!num
+    };
+  }
+  function dedupeItems(list) {
+    var out = [], seen = {};
+    (list || []).forEach(function (it) {
+      if (!it || !it.line) { return; }
+      var k = it.line + "|" + it.lat.toFixed(5) + "," + it.lon.toFixed(5);
+      if (seen[k]) { return; }
+      seen[k] = 1; out.push(it);
+    });
+    return out;
+  }
+
+  /* ---------------- ② 카카오 지도 검색 — 키 없이 JSONP(script 태그) ----------------
+     CORS 를 쓰지 않으므로 프록시가 필요 없다. 도로명+번지 · 지번 · 건물명 · 우편번호가 함께 온다. */
+  var daumSeqN = 0;
+  function daumJsonp(q) {
+    return new Promise(function (resolve) {
+      var name = "__kbDaumCb" + (++daumSeqN) + "_" + (Date.now() % 1000000);
+      var s = document.createElement("script"), done = false, timer = 0;
+      function finish(v) {
+        if (done) { return; }
+        done = true;
+        try { window.clearTimeout(timer); } catch (e) {}
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        if (s && s.parentNode) { s.parentNode.removeChild(s); }
+        resolve(v || null);
+      }
+      window[name] = function (d) { finish(d); };
+      s.onerror = function () { finish(null); };
+      timer = window.setTimeout(function () { finish(null); }, 7000);
+      s.src = "https://search.map.kakao.com/mapsearch/map.daum?q=" + encodeURIComponent(q) +
+        "&inputCoordSys=WGS84&outputCoordSys=WGS84&msFlag=A&sort=0&page=1&callback=" + name;
+      document.head.appendChild(s);
+    });
+  }
+  function daumSearch(q) {
+    return daumJsonp(q).then(function (d) {
+      if (!d) { return []; }
+      var out = [];
+      (d.address || []).forEach(function (a) {
+        var jibun = String(a.related_address || "").split(";")[0].split("^")[0].trim();
+        var head = trimSido(a.addr || "");
+        var line = head + (jibun ? " · " + jibun : "");
+        var sub = [String(a.building_name || "").trim(), a.zone_no ? "우편 " + a.zone_no : ""].filter(Boolean).join(" · ");
+        out.push(mkItem(a.lat, a.lon, line, sub, "정밀주소", /\d/.test(head)));
+      });
+      (d.place || []).forEach(function (p) {
+        var sub = [trimSido(p.address || ""), p.cate_name_depth2 || p.cate_name_depth1 || ""].filter(Boolean).join(" · ");
+        out.push(mkItem(p.lat, p.lon, p.name || "", sub, "지명", false));
+      });
+      return dedupeItems(out).slice(0, 10);
+    }).catch(function () { return []; });
+  }
+
+  /* ---------------- ① 카카오 공식 Local REST API (키가 저장된 경우) ---------------- */
+  function kakaoApiSearch(q, key) {
+    var H = { Authorization: "KakaoAK " + key };
+    function get(u) {
+      return fetch(u, { headers: H }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+    var base = "https://dapi.kakao.com/v2/local/search/";
+    return Promise.all([
+      get(base + "address.json?size=8&query=" + encodeURIComponent(q)),
+      get(base + "keyword.json?size=8&query=" + encodeURIComponent(q))
+    ]).then(function (rs) {
+      var out = [];
+      ((rs[0] && rs[0].documents) || []).forEach(function (d) {
+        var road = d.road_address || {}, jib = d.address || {};
+        var line = trimSido(road.address_name || d.address_name || q);
+        var sub = [String(road.building_name || "").trim(), jib.address_name ? "지번 " + trimSido(jib.address_name) : ""].filter(Boolean).join(" · ");
+        out.push(mkItem(d.y, d.x, line, sub, "정밀주소", /\d/.test(line)));
+      });
+      ((rs[1] && rs[1].documents) || []).forEach(function (d) {
+        var sub = [trimSido(d.road_address_name || d.address_name || ""), d.category_name || ""].filter(Boolean).join(" · ");
+        out.push(mkItem(d.y, d.x, d.place_name || "", sub, "지명", false));
+      });
+      return dedupeItems(out).slice(0, 10);
+    }).catch(function () { return []; });
+  }
+
+  /* ---------------- ③ VWorld (국토부 · 키가 저장된 경우) ---------------- */
+  function vworldSearch(q, key) {
+    var u = "https://api.vworld.kr/req/address?service=address&request=getcoord&version=2.0&crs=epsg:4326" +
+      "&refine=true&format=json&type=ROAD&address=" + encodeURIComponent(q) + "&key=" + encodeURIComponent(key);
+    return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+      var p = j && j.response && j.response.result && j.response.result.point;
+      if (!p) { return []; }
+      return [mkItem(p.y, p.x, trimSido(q), "VWorld 도로명주소", "정밀주소", hasNum(q))].filter(Boolean);
+    }).catch(function () { return []; });
+  }
+
+  /* ---------------- ④ OSM : Nominatim(질의 변형) → Photon(번지점 보강) ---------------- */
+  function osmSearch(q) {
+    var variants = addrVariants(q), i = 0, blocked = false;
+    return new Promise(function (resolve) {
+      function step() {
+        if (i >= variants.length) { resolve({ list: [], blocked: blocked }); return; }
+        var v = variants[i++];
+        var cached = geoCache["osm:" + v];
+        var p = (cached && (Date.now() - cached.t) < 600000)
+          ? Promise.resolve(cached.list)
+          : nomiJson(NOMI + "?format=jsonv2&addressdetails=1&limit=8&accept-language=ko&countrycodes=kr&q=" + encodeURIComponent(v))
+            .then(function (list) {
+              list = Array.isArray(list) ? list : [];
+              geoCache["osm:" + v] = { t: Date.now(), list: list };
+              return list;
+            });
+        p.then(function (list) {
+          var hint = addrHint(v), items = [];
+          (list || []).forEach(function (it) {
+            var a = it.address || {};
+            items.push(mkItem(it.lat, it.lon, addrLine(it, hint),
+              [a.city || a.county || "", a.quarter || a.suburb || a.borough || a.village || ""].filter(Boolean).join(" "),
+              a.house_number ? "OSM 정밀" : "OSM 도로", !!a.house_number));
+          });
+          items = dedupeItems(items.filter(Boolean));
+          if (items.length) { resolve({ list: items, blocked: blocked }); return; }
+          step();
+        }).catch(function (e) {
+          if (e && e.blocked) { blocked = true; }
+          step();
+        });
+      }
+      step();
+    });
+  }
+  function photonSearch(q) {
+    return fetch("https://photon.komoot.io/api/?limit=6&q=" + encodeURIComponent(q))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var out = [];
+        ((j && j.features) || []).forEach(function (f) {
+          var p = f.properties || {}, g = (f.geometry || {}).coordinates || [];
+          if (p.countrycode && p.countrycode !== "KR") { return; }
+          var road = p.street || "", num = p.housenumber || "", name = p.name || "";
+          var line = name || (road + (num ? " " + num : ""));
+          if (!line) { return; }
+          var sub = [(name && road ? road + (num ? " " + num : "") : ""), [p.locality, p.district, p.city].filter(Boolean).join(" ")].filter(Boolean).join(" · ");
+          out.push(mkItem(g[1], g[0], line, sub, num ? "OSM 정밀" : "OSM", !!num));
+        });
+        return dedupeItems(out).slice(0, 8);
+      }).catch(function () { return []; });
+  }
+
+  /* ---------------- 검색 실행 ---------------- */
   function doSearch() {
     var raw = (searchEl && searchEl.value || "").trim();
     if (!raw) { if (searchEl) { searchEl.focus(); } return; }
@@ -12532,75 +12749,94 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     }
     var q = normAddr(raw);
     if (naverEl) { naverEl.href = "https://map.naver.com/p/search/" + encodeURIComponent(q); }
-    setInfo("🔎 「" + q + "」 검색 중…");
+    var keys = geoKeys();
+    var cached = geoCache["q:" + q];
+    if (cached && (Date.now() - cached.t) < 600000) { renderResults(cached.list, q); return; }
+    setInfo("🔎 「" + q + "」 " + (keys.kakao ? "카카오 공식 정밀주소" : "국내 정밀주소") + "로 찾는 중…");
 
-    var variants = addrVariants(q);
-    var i = 0, tried = 0, blocked = false, lastErr = null;
-    function fail() {
+    var blocked = false, settled = false;
+    function done(list) {
+      if (settled) { return; }
+      settled = true;
+      list = list || [];
+      geoCache["q:" + q] = { t: Date.now(), list: list };
+      if (list.length) { renderResults(list, q); return; }
       if (blocked) {
         setInfo("⚠️ 주소 검색 서버가 잠시 요청을 제한했습니다(1~2분 뒤 다시).<br>" +
           "바로 필요하시면 <b>지도를 눌러</b> 위치를 잡거나 「35.9414, 126.9660」처럼 좌표를 넣어 검색해 주세요.");
         return;
       }
-      setInfo((lastErr ? "일시적인 연결 문제로 " : "") + "검색 결과가 없습니다.<br>" +
-        "<b>도로명 + 번지</b>(예: 익산대로 153)나 <b>지명</b>(예: 익산경찰서)으로 다시 넣어 보시거나, 지도를 직접 눌러 위치를 잡아 주세요.");
+      setInfo("검색 결과가 없습니다.<br><b>도로명 + 번지</b>(예: 익산 선화1로 76)나 <b>지명</b>(예: 익산경찰서)으로 다시 넣어 보시거나, 지도를 직접 눌러 위치를 잡아 주세요.");
     }
-    function step() {
-      if (i >= variants.length) { fail(); return; }
-      var v = variants[i++];
-      var cached = geoCache[v];
-      var p = (cached && (Date.now() - cached.t) < 600000)
-        ? Promise.resolve(cached.list)
-        : nomiJson(NOMI + "?format=jsonv2&addressdetails=1&limit=8&accept-language=ko&countrycodes=kr&q=" + encodeURIComponent(v))
-          .then(function (list) {
-            list = Array.isArray(list) ? list : [];
-            geoCache[v] = { t: Date.now(), list: list };
-            return list;
-          });
+    /* ① → ② → ③ → ④ 순서로 내려간다. 위 단계가 결과를 내면 아래는 부르지 않는다. */
+    var steps = [keys.kakao ? "kakao" : "daum", "daum"];
+    if (keys.vworld) { steps.push("vworld"); }
+    steps.push("osm");
+    var idx = 0;
+    function run() {
+      if (idx >= steps.length) { done([]); return; }
+      var s = steps[idx++];
+      var p;
+      if (s === "kakao") { p = kakaoApiSearch(q, keys.kakao); }
+      else if (s === "daum") { p = daumSearch(q); }
+      else if (s === "vworld") { p = vworldSearch(q, keys.vworld); }
+      else {
+        p = osmSearch(q).then(function (r) {
+          blocked = !!r.blocked;
+          if (r.list && r.list.length) { return r.list; }
+          return photonSearch(q);
+        });
+      }
       p.then(function (list) {
-        tried += 1;
-        if (list && list.length) { renderResults(list, q); return; }
-        step();
-      }).catch(function (e) {
-        tried += 1;
-        if (e && e.blocked) { blocked = true; }
-        else { lastErr = e; }
-        step();
-      });
+        if (settled) { return; }
+        if (list && list.length) { done(list); return; }
+        run();
+      }).catch(function () { run(); });
     }
-    step();
+    run();
   }
 
-  /* 결과 목록 — 주소(도로명 + 번지 + 동)로 보여 주고, 번지가 있는 결과를 먼저 쓴다 */
+  /* 결과 목록 — 정밀주소(번지)를 앞세우고, 지명은 들어온 순서대로. 누르면 지도·현장칸에 바로 적용 */
   function renderResults(list, q) {
-    var numbered = list.filter(function (it) { return (it.address || {}).house_number; });
-    var top = (hasNum(q) && numbered.length) ? numbered.concat(list.filter(function (it) { return numbered.indexOf(it) < 0; })) : list;
-    top = top.slice(0, 6);
-    var hint = addrHint(q);
+    list = list || [];
+    var numbered = list.filter(function (it) { return it.num; });
+    var top = (hasNum(q) && numbered.length)
+      ? numbered.concat(list.filter(function (it) { return numbered.indexOf(it) < 0; }))
+      : list;
+    top = top.slice(0, 8);
     if (listEl) { listEl.innerHTML = ""; }
     top.forEach(function (it) {
       var li = document.createElement("li");
-      var lb = addrLine(it, hint);
-      li.textContent = lb;
-      li.title = String(it.display_name || "").replace(/,\s*대한민국\s*$/, "");
+      if (it.tag) {
+        var tg = document.createElement("span");
+        tg.className = "mapm-tag";
+        tg.textContent = it.tag;
+        li.appendChild(tg);
+      }
+      var b = document.createElement("b");
+      b.textContent = it.line;
+      li.appendChild(b);
+      if (it.sub) {
+        var sp = document.createElement("span");
+        sp.className = "mapm-sub";
+        sp.textContent = it.sub;
+        li.appendChild(sp);
+      }
       li.addEventListener("click", function () {
-        var la = parseFloat(it.lat), ln = parseFloat(it.lon);
-        if (map) { map.setView([la, ln], 17); }
-        setPick(la, ln, lb);
+        if (map) { map.setView([it.lat, it.lon], 17); }
+        setPick(it.lat, it.lon, it.line);
         if (listEl) { listEl.innerHTML = ""; }
       });
       if (listEl) { listEl.appendChild(li); }
     });
-    var f = top[0], la0 = parseFloat(f.lat), ln0 = parseFloat(f.lon);
-    if (map) { map.setView([la0, ln0], 17); }
-    setPick(la0, ln0, addrLine(f, hint));
-    /* 번지를 넣었는데 결과에 번지점이 없으면 도로 기준으로 잡았다는 걸 알려 준다 */
-    if (hasNum(q) && !(f.address || {}).house_number) {
-      window.setTimeout(function () {
-        if (!infoEl) { return; }
-        infoEl.innerHTML += "<br><span style='color:#9fb0c4;font-size:11px;font-weight:700'>번지 좌표가 지도 자료에 없어 도로 위치로 잡았습니다 — 위성지도에서 한 번 눌러 미세 조정하세요.</span>";
-      }, 400);
-    }
+    var f = top[0];
+    if (!f) { return; }
+    if (map) { map.setView([f.lat, f.lon], 17); }
+    setPick(f.lat, f.lon, f.line);
+    var noNum = hasNum(q) && !top.some(function (it) { return it.num; });
+    setInfo("📍 <b>" + esc(f.line) + "</b>" + (f.sub ? " · " + esc(f.sub) : "") +
+      "<br><span style='color:#9fb0c4'>위도·경도 " + fmt(f.lat, f.lon) + (f.tag ? " · " + esc(f.tag) : "") + "</span>" +
+      (noNum ? "<br><span style='color:#9fb0c4;font-size:11px;font-weight:700'>번지 좌표가 지도 자료에 없어 도로 위치로 잡았습니다 — 위성지도에서 한 번 눌러 미세 조정하세요.</span>" : ""));
   }
 
   /* 검색어에서 도로명 · 번지 갈라내기 — 결과에 번지점이 없을 때 표기만이라도 살린다 */
@@ -12659,6 +12895,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     openMode = (mode === "dbp") ? "dbp" : "dh";
     wantBase = !!sat;
     modal.hidden = false;
+    fillKeyFields();
     document.body.style.overflow = "hidden";
     if (listEl) { listEl.innerHTML = ""; }
     var la0 = 36.35, ln0 = 127.85;
@@ -12731,6 +12968,46 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         : "📍 「현장 위치」에 넣고, 배치도 위성 위치도를 실제 영상으로 바꿨습니다. 직접 쓴 이정은 그대로 뒀습니다.");
     }
   }
+
+  /* ---------------- 정밀 주소 API 키 설정 (이 기기 브라우저에만 저장) ---------------- */
+  var kakaoKeyEl = document.getElementById("mapKakaoKey");
+  var vworldKeyEl = document.getElementById("mapVworldKey");
+  var keyNoteEl = document.getElementById("mapKeyNote");
+  function fillKeyFields() {
+    var k = geoKeys();
+    if (kakaoKeyEl) { kakaoKeyEl.value = k.kakao; }
+    if (vworldKeyEl) { vworldKeyEl.value = k.vworld; }
+    if (keyNoteEl) {
+      keyNoteEl.textContent = k.kakao
+        ? "지금은 카카오 공식 Local API로 조회합니다 — 번지·지번 정확도가 가장 높습니다."
+        : "키 없이도 카카오 지도 검색으로 도로명·번지·지번까지 찾습니다. 공식 키를 넣으면 카카오 공식 서버로 조회합니다. 키는 이 기기 브라우저에만 저장됩니다.";
+    }
+  }
+  var keySaveBtn = document.getElementById("mapKeySave");
+  if (keySaveBtn) {
+    keySaveBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var o = {
+        kakao: kakaoKeyEl ? String(kakaoKeyEl.value || "").trim() : "",
+        vworld: vworldKeyEl ? String(vworldKeyEl.value || "").trim() : ""
+      };
+      try { window.localStorage.setItem(GEO_KEY_LS, JSON.stringify(o)); } catch (err) {}
+      geoCache = {};
+      fillKeyFields();
+    });
+  }
+  var keyClearBtn = document.getElementById("mapKeyClear");
+  if (keyClearBtn) {
+    keyClearBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      try { window.localStorage.removeItem(GEO_KEY_LS); } catch (err) {}
+      if (kakaoKeyEl) { kakaoKeyEl.value = ""; }
+      if (vworldKeyEl) { vworldKeyEl.value = ""; }
+      geoCache = {};
+      fillKeyFields();
+    });
+  }
+  fillKeyFields();
 
   if (btn) { btn.addEventListener("click", function (e) { e.preventDefault(); openModal("dh", false); }); }
   if (btnSat) { btnSat.addEventListener("click", function (e) { e.preventDefault(); openModal("dh", true); }); }
