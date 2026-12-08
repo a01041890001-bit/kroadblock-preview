@@ -10578,8 +10578,10 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       for (var i = 0; i < n; i++) { u8[i] = bin.charCodeAt(i); }
       blob = new Blob([u8], { type: "image/png" });
     } catch (e) { blob = null; }
-    /* 1) 안드로이드·iOS 공유시트(사진에 저장/카톡 전송) — 공유가 실패하면 파일 저장으로 넘긴다 */
-    if (blob && navigator.canShare) {
+    /* 1) 휴대폰(안드로이드·iOS)만 공유시트(사진에 저장/카톡 전송) — PC·공유 미지원 브라우저는 바로 파일 저장
+       (PC 크롬에서 공유시트가 안 떠 채 아무 일도 안 일어나는 문제를 막는다) */
+    var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(String(navigator.userAgent || ""));
+    if (blob && isPhone && navigator.canShare) {
       try {
         var file = new File([blob], name, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
