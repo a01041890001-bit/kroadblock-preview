@@ -238,6 +238,29 @@
   .fl-sum b{color:#e2e8f0;font-variant-numeric:tabular-nums}
   .fl-load{padding:22px 4px;text-align:center;font-size:12.5px;font-weight:700;color:#93a5ba;line-height:1.5}
   .fl-note{margin:0;font-size:10.5px;font-weight:700;color:#f0a5a5;line-height:1.45}
+  .fl-zero{margin:7px 0 0;font-size:10.5px;font-weight:700;color:#8fa1b8;line-height:1.4}
+  /* 오늘(메인) 카드 — 매일 0시 리셋 */
+  .fl-today{position:relative;border:1px solid rgba(255,207,58,.46);border-radius:15px;padding:12px 12px 11px;
+    background:linear-gradient(180deg,rgba(255,207,58,.13),rgba(255,207,58,.035) 46%,rgba(7,12,20,.55));
+    box-shadow:inset 0 1px 0 rgba(255,231,150,.14),0 10px 30px rgba(0,0,0,.3)}
+  .fl-today-h{display:flex;align-items:center;gap:7px;margin:0 0 9px}
+  .fl-today-h b{font-size:13px;font-weight:900;color:#ffe08a;letter-spacing:-.02em}
+  .fl-badge{margin-left:auto;font-size:9.5px;font-weight:900;letter-spacing:-.01em;color:#2a1d00;background:#ffcf3a;
+    border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .fl-hero{display:flex;align-items:flex-end;gap:8px;padding:1px 1px 10px;border-bottom:1px dashed rgba(255,207,58,.26);margin-bottom:10px}
+  .fl-hero em{font-style:normal;font-size:11px;font-weight:800;color:#ffedb2;padding-bottom:3px}
+  .fl-hero strong{margin-left:auto;font-size:32px;font-weight:900;color:#ffcf3a;font-variant-numeric:tabular-nums;
+    letter-spacing:-.05em;line-height:1;white-space:nowrap}
+  .fl-hero strong i{font-style:normal;font-size:12px;font-weight:800;color:#c8b276;margin-left:3px;letter-spacing:0}
+  .fl-h4{margin:0 0 8px;font-size:11.5px;font-weight:900;color:#dbe4ef;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .fl-h4 span{font-size:9.5px;font-weight:700;color:#8b9cb2}
+  .fl-sub{padding:0}
+  .fl-sub + .fl-sub{margin-top:11px;padding-top:10px;border-top:1px solid rgba(148,163,184,.16)}
+  /* 전체 누적 구분선 */
+  .fl-div{display:flex;align-items:center;gap:9px;margin:2px 0 0}
+  .fl-div span{font-size:10px;font-weight:900;letter-spacing:.04em;color:#8fa1b8;white-space:nowrap}
+  .fl-div:before,.fl-div:after{content:"";height:1px;flex:1;
+    background:linear-gradient(90deg,rgba(148,163,184,0),rgba(148,163,184,.42),rgba(148,163,184,0))}
   .fl-close{width:100%;height:44px;border:0;border-radius:12px;background:rgba(148,163,184,.17);color:#e2e8f0;
     font-size:13.5px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
   .fl-close:active{transform:translateY(1px)}
@@ -556,7 +579,7 @@
       <button class="fl-hbtn" id="flClose" type="button" aria-label="닫기" title="닫기">✕</button>
     </div>
     <div class="fl-body" id="flBody"></div>
-    <div class="fl-foot">순수 외부 유입은 자동화 브라우저·내부 기기(?internal=1)·?notrack=1 접속과 같은 기기의 하루 두 번째 방문을 빼고 셉니다. 모든 값은 KST 기준입니다.</div>
+    <div class="fl-foot">오늘 숫자는 매일 0시(KST)에 0부터 다시 셉니다. 순수 외부 유입은 자동화 브라우저·내부 기기(?internal=1)·?notrack=1 접속과 같은 기기의 하루 두 번째 방문을 빼고 셉니다. 모든 값은 KST 기준입니다.</div>
   </div>
 </div>
 
@@ -2181,10 +2204,17 @@
 /* ================= 📊 유입 카운터 · 유입경로 모달 (2026-12-04) =================
    · PIN 잠금 해제 후 관리자 화면(#app)에서만 보인다.
    · 값은 CountAPI 에서 그때그때 읽는다(get). 접수 관리 쪽 API·로직과는 완전히 따로 돈다.
-   · 키 : kroadblock_ext_visit_total / kroadblock_ext_visit_YYYYMMDD (순수 외부 유입)
-          kroadblock_ext_src_naver|kakao|google|daum|insta|other|direct (유입경로 누적)
-          kroadblock_ext_click_dbp|docs (배치도·서류도우미 클릭 누적)
-          kroadblock_visit_total / kroadblock_visit_d_YYYYMMDD (화면 배지 참고) */
+   · 키
+     [오늘 · 매일 KST 0시 리셋]  (2026-12-08 추가)
+        kroadblock_ext_visit_YYYYMMDD                            ← 오늘 순수 외부 유입(기존)
+        kroadblock_ext_src_{naver|kakao|google|daum|insta|other|direct}_YYYY-MM-DD
+        kroadblock_ext_click_dbp_YYYY-MM-DD · kroadblock_ext_click_docs_YYYY-MM-DD
+     [누적]
+        kroadblock_ext_visit_total
+        kroadblock_ext_src_naver|kakao|google|daum|insta|other|direct
+        kroadblock_ext_click_dbp|docs
+     [참고 · 화면 배지]
+        kroadblock_visit_total / kroadblock_visit_d_YYYYMMDD                     */
 (function () {
   "use strict";
   var GET = "https://countapi.mileshilliard.com/api/v1/get/";
@@ -2208,6 +2238,11 @@
   function stampKST() {
     var d = new Date((new Date()).getTime() + 9 * 3600 * 1000);
     return pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) + " " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+  }
+  /* 일별 키에 붙는 날짜 — KST 기준 YYYY-MM-DD (매일 0시에 새 키가 시작된다) */
+  function dayD() {
+    var d = new Date((new Date()).getTime() + 9 * 3600 * 1000);
+    return "" + d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   }
   function fmt(n) {
     try { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); } catch (e) { return String(n); }
@@ -2262,30 +2297,58 @@
     return '<div class="fl-num' + (small ? " sm" : "") + '"><em>' + lbl + "</em>"
       + '<strong style="color:' + color + '">' + (v === null ? "—" : fmt(v)) + "<i>" + unit + "</i></strong></div>";
   }
-  function draw(o) {
-    var d = dayKST();
-    var sum = 0, i;
-    for (i = 0; i < SRC.length; i++) { sum += (o["s_" + SRC[i].k] || 0); }
-    var srcHtml = "";
+  /* ── 유입경로 막대 한 묶음 ── pre: 키 이름 접두어(t_s_ = 오늘 · s_ = 누적) ── */
+  function srcRows(o, pre) {
+    var sum = 0, fail = 0, i, v;
     for (i = 0; i < SRC.length; i++) {
-      var s = SRC[i], v = o["s_" + s.k] || 0;
-      var pct = sum > 0 ? Math.round(v * 1000 / sum) / 10 : 0;
-      var w = v > 0 ? Math.max(3, pct) : 0;
-      srcHtml += '<div class="fl-row"><span class="nm">' + s.nm + "</span>"
-        + '<span class="fl-bar"><i style="width:' + w + "%;background:" + s.c + '"></i></span>'
-        + '<span class="vl"><b>' + fmt(v) + "</b>명 · " + pct + "%</span></div>";
+      v = o[pre + SRC[i].k];
+      if (v === null) { fail++; } else { sum += v; }
     }
+    var h = "";
+    for (i = 0; i < SRC.length; i++) {
+      var s = SRC[i], raw = o[pre + s.k], n = (raw === null) ? 0 : raw;
+      var pct = sum > 0 ? Math.round(n * 1000 / sum) / 10 : 0;
+      var w = n > 0 ? Math.max(3, pct) : 0;
+      h += '<div class="fl-row"><span class="nm">' + s.nm + "</span>"
+        + '<span class="fl-bar"><i style="width:' + w + "%;background:" + s.c + '"></i></span>'
+        + '<span class="vl"><b>' + (raw === null ? "—" : fmt(n)) + "</b>명 · " + (raw === null ? "—" : pct + "%") + "</span></div>";
+    }
+    return { html: h, sum: sum, fail: fail };
+  }
+
+  function draw(o) {
+    var dd = dayD();                       /* 오늘 일별 키 날짜 (YYYY-MM-DD) */
+    var td = srcRows(o, "t_s_");           /* 오늘 유입경로 */
+    var cd = srcRows(o, "s_");             /* 누적 유입경로 */
 
     var h = "";
-    h += '<div class="fl-sec"><h3>순수 외부 유입 <span>자동화·내부 기기 제외 · 같은 기기 1일 1회</span></h3>'
-      + '<div class="fl-nums">' + num("오늘", o.today, "명", "#ffcf3a") + num("누적", o.total, "명", "#ffffff") + "</div></div>";
-    h += '<div class="fl-sec"><h3>어디서 들어왔나요? <span>유입경로별 누적</span></h3>'
-      + '<div class="fl-src">' + srcHtml + "</div>"
-      + '<div class="fl-sum">유입경로 합계 <b>' + fmt(sum) + "</b>명</div></div>";
-    h += '<div class="fl-sec"><h3>사이트 내 주요 클릭 <span>누적</span></h3><div class="fl-nums">'
+
+    /* ── ① 오늘 (메인) · 매일 KST 0시에 0부터 다시 셈 ── */
+    h += '<div class="fl-today">'
+      + '<div class="fl-today-h"><b>오늘 유입 현황</b><span class="fl-badge">매일 0시 리셋</span></div>'
+      + '<div class="fl-hero"><em>오늘 순수 외부 유입</em><strong>' + (o.today === null ? "—" : fmt(o.today)) + "<i>명</i></strong></div>"
+      + '<div class="fl-sub"><h4 class="fl-h4">오늘 어디서 들어왔나요? <span>' + dd.slice(5).replace("-", "/") + " 00:00 ~ 지금</span></h4>"
+      + '<div class="fl-src">' + td.html + "</div>"
+      + '<div class="fl-sum">오늘 유입경로 합계 <b>' + (td.fail ? "—" : fmt(td.sum)) + "</b>명</div>"
+      + ((!td.fail && td.sum === 0) ? '<p class="fl-zero">오늘은 아직 외부 유입 기록이 없습니다 · 0시에 0부터 다시 셉니다.</p>' : "")
+      + "</div>"
+      + '<div class="fl-sub"><h4 class="fl-h4">오늘 사이트 내 주요 클릭</h4><div class="fl-nums">'
+      + num("차단 배치도", o.t_dbp, "회", "#60a5fa") + num("서류 도우미", o.t_docs, "회", "#22c46a") + "</div></div>"
+      + "</div>";
+
+    /* ── ② 전체 누적 현황 (오늘 숫자와 섞이지 않게 아래로 분리) ── */
+    h += '<div class="fl-div"><span>전체 누적 현황</span></div>';
+    h += '<div class="fl-sec"><h3>누적 외부 유입 <span>처음부터 지금까지</span></h3><div class="fl-nums">'
+      + num("누적 방문", o.total, "명", "#ffffff") + "</div></div>";
+    h += '<div class="fl-sec"><h3>유입경로별 누적 <span>누적</span></h3><div class="fl-src">' + cd.html + "</div>"
+      + '<div class="fl-sum">유입경로 합계 <b>' + (cd.fail ? "—" : fmt(cd.sum)) + "</b>명</div></div>";
+    h += '<div class="fl-sec"><h3>주요 클릭 누적 <span>누적</span></h3><div class="fl-nums">'
       + num("차단 배치도", o.dbp, "회", "#60a5fa") + num("서류 도우미", o.docs, "회", "#22c46a") + "</div></div>";
+
+    /* ── ③ 참고 · 화면 배지 (그대로 유지) ── */
     h += '<div class="fl-sec"><h3>참고 · 화면 배지 <span>테스트 접속 포함</span></h3><div class="fl-nums">'
       + num("오늘", o.vt, "명", "#cbd5e1", true) + num("누적", o.vtot, "명", "#cbd5e1", true) + "</div></div>";
+
     if (o.__fail) { h += '<p class="fl-note">일부 값을 불러오지 못했습니다(— 표시). ↻ 로 다시 시도해 주세요.</p>'; }
     h += '<button class="fl-close" id="flClose2" type="button">닫기</button>';
 
@@ -2302,16 +2365,21 @@
     $("flRefresh").disabled = true;
     $("flBody").innerHTML = '<div class="fl-load">불러오는 중…</div>';
     $("flStamp").textContent = "";
-    var d = dayKST();
+    var d = dayKST(), dd = dayD();
     var keys = {
       today: "kroadblock_ext_visit_" + d,
       total: "kroadblock_ext_visit_total",
+      t_dbp: "kroadblock_ext_click_dbp_" + dd,
+      t_docs: "kroadblock_ext_click_docs_" + dd,
       dbp: "kroadblock_ext_click_dbp",
       docs: "kroadblock_ext_click_docs",
       vt: "kroadblock_visit_d_" + d,
       vtot: "kroadblock_visit_total"
     };
-    for (var i = 0; i < SRC.length; i++) { keys["s_" + SRC[i].k] = "kroadblock_ext_src_" + SRC[i].k; }
+    for (var i = 0; i < SRC.length; i++) {
+      keys["t_s_" + SRC[i].k] = "kroadblock_ext_src_" + SRC[i].k + "_" + dd;
+      keys["s_" + SRC[i].k] = "kroadblock_ext_src_" + SRC[i].k;
+    }
     all(keys).then(function (o) {
       if (o.__fail && o.__fail === Object.keys(keys).length) {
         $("flBody").innerHTML = '<div class="fl-load">카운터 서버에 연결하지 못했습니다.<br>잠시 후 ↻(새로고침)로 다시 시도해 주세요.</div>'

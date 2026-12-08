@@ -11937,8 +11937,11 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         · 자동화 브라우저(navigator.webdriver) · ?internal=1 기기 · ?notrack=1 접속은 제외
         · 같은 날 같은 기기는 방문 1회만 (1일 1명)
         · kroadblock_ext_visit_total / kroadblock_ext_visit_YYYYMMDD
-        · kroadblock_ext_src_naver | _kakao | _google | _daum | _insta | _other | _direct
-        · kroadblock_ext_click_dbp / kroadblock_ext_click_docs
+        · kroadblock_ext_src_naver | _kakao | _google | _daum | _insta | _other | _direct   (누적)
+        · kroadblock_ext_click_dbp / kroadblock_ext_click_docs                             (누적)
+        · 일별 키 (2026-12-08 추가 · 매일 KST 0시에 0부터 다시 셈 · 관리자 '오늘' 칸)
+            kroadblock_ext_src_{naver|kakao|google|daum|insta|other|direct}_YYYY-MM-DD
+            kroadblock_ext_click_dbp_YYYY-MM-DD · kroadblock_ext_click_docs_YYYY-MM-DD
    · ?internal=1 → 이 기기를 영구 제외(localStorage kb_internal) · ?internal=0 → 해제
    · 조회 : downloads/kroadblock-counter.sh
    · 네트워크·API 장애가 사이트 동작에 영향을 주지 않도록 try/catch + silent */
@@ -11966,6 +11969,11 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   function dayKST() {
     var d = new Date(nowMs() + 9 * 3600 * 1000);
     return "" + d.getUTCFullYear() + ("0" + (d.getUTCMonth() + 1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2);
+  }
+  /* KST 기준 오늘 날짜 키 — YYYY-MM-DD (일별 유입경로·클릭 키 뒤에 붙는다 · 매일 0시에 새 키 시작) */
+  function dayKeyKST() {
+    var d = new Date(nowMs() + 9 * 3600 * 1000);
+    return "" + d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2);
   }
 
   function send(url) {
@@ -12081,16 +12089,20 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       var d = dayKST();
       if (lsGet("kb_ext_day") === d) { return; }   /* 같은 날 재방문은 1회만 */
       lsSet("kb_ext_day", d);
-      ping("kroadblock_ext_visit_total");
+      var k = srcClass();
+      var dk = dayKeyKST();                        /* 2026-12-08 · 일별(YYYY-MM-DD) 키 */
+      ping("kroadblock_ext_visit_total");           /* 누적 */
       ping("kroadblock_ext_visit_" + d);
-      ping("kroadblock_ext_src_" + srcClass());
+      ping("kroadblock_ext_src_" + k);              /* 누적 · 유입경로 */
+      ping("kroadblock_ext_src_" + k + "_" + dk);    /* 오늘 · 유입경로 (매일 0시 리셋) */
     } catch (e) {}
   }
   function clickOnce(key) {
     var now = nowMs();
     if (lastClick[key] && now - lastClick[key] < 700) { return; }
     lastClick[key] = now;
-    ping(key);
+    ping(key);                                        /* 누적 */
+    ping(key + "_" + dayKeyKST());                    /* 오늘 (매일 0시 리셋) */
   }
   function on(sel, key) {
     try {
