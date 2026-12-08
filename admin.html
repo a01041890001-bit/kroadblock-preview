@@ -2340,9 +2340,9 @@
     h += '<div class="fl-div"><span>전체 누적 현황</span></div>';
     h += '<div class="fl-sec"><h3>누적 외부 유입 <span>처음부터 지금까지</span></h3><div class="fl-nums">'
       + num("누적 방문", o.total, "명", "#ffffff") + "</div></div>";
-    h += '<div class="fl-sec"><h3>유입경로별 누적 <span>누적</span></h3><div class="fl-src">' + cd.html + "</div>"
+    h += '<div class="fl-sec"><h3>유입경로별 누적 <span>전체 기간</span></h3><div class="fl-src">' + cd.html + "</div>"
       + '<div class="fl-sum">유입경로 합계 <b>' + (cd.fail ? "—" : fmt(cd.sum)) + "</b>명</div></div>";
-    h += '<div class="fl-sec"><h3>주요 클릭 누적 <span>누적</span></h3><div class="fl-nums">'
+    h += '<div class="fl-sec"><h3>주요 클릭 누적 <span>전체 기간</span></h3><div class="fl-nums">'
       + num("차단 배치도", o.dbp, "회", "#60a5fa") + num("서류 도우미", o.docs, "회", "#22c46a") + "</div></div>";
 
     /* ── ③ 참고 · 화면 배지 (그대로 유지) ── */
