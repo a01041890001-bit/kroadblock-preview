@@ -1737,8 +1737,16 @@
       + '<div class="t"><span>마지막 달성일</span><b>' + esc(p.lastActivation || "-") + '</b></div>'
       + '<div class="t"><span>유지 종료일</span><b>' + esc(p.windowEnd || "-") + '</b></div>'
       + '<div class="t"><span>잔여</span><b>' + (p.phase === "활성" ? "D-" + p.remainingDays : (p.phase === "강등" ? "90일 경과" : "대기")) + '</b></div>'
-      + '</div>'
-      + '<p class="mo-hint" style="margin-top:9px">· 산하 3명 + 그 달 팀 매출 1,500만 원을 넘긴 순간 지사장(10% 풀), <b>그 달 1일~말일 매출은 소급</b> 정산합니다.<br>'
+      + '</div>';
+    if (p.subs && p.subs.length) {
+      body += '<div class="pr-set" style="margin-top:8px"><div class="t"><span>산하 파트너 ' + p.subs.length + '명</span><b>이번 달 매출</b></div>';
+      for (var si = 0; si < p.subs.length; si++) {
+        body += '<div class="t"><span>' + esc(p.subs[si].name) + ' · ' + esc(p.subs[si].code) + '</span><b>'
+          + won_(p.subs[si].monthConfirmed) + '원</b></div>';
+      }
+      body += '</div>';
+    }
+    body += '<p class="mo-hint" style="margin-top:9px">· 산하 3명 + 그 달 팀 매출 1,500만 원을 넘긴 순간 지사장(10% 풀), <b>그 달 1일~말일 매출은 소급</b> 정산합니다.<br>'
       + '· 달성일부터 <b>90일 유지</b>, 90일 안에 다시 넘기면 90일이 새로 시작됩니다.<br>'
       + '· 90일이 지나면 일반(5%)로 내려가고 <b>산하 귀속은 그대로</b> 남습니다(다시 넘기면 복귀).</p>';
     $("prmBody").innerHTML = body;
