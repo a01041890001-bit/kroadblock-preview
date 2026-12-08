@@ -3735,6 +3735,7 @@ html:where([data-theme="light"])[data-view="pc"] .footer-bottom .viewmode-btn{bo
 #docs-helper .p-title span{color:#94a3b8;font-weight:600;font-size:12px}
 :where(html[data-theme="light"]) #docs-helper .p-title span{color:#475569}
 #docs-helper .p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:959px){#docs-helper .p-grid>.p-btn:last-child:nth-child(odd){grid-column:1 / -1}}
 #docs-helper .p-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:800;color:#d6e0ee;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-decoration:none}
 :where(html[data-theme="light"]) #docs-helper .p-btn{background:rgba(15,23,42,0.045);border:1px solid rgba(15,23,42,0.102);color:#334155}
 #docs-helper .p-btn svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
