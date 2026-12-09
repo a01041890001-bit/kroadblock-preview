@@ -118,6 +118,35 @@
   .st.rst{color:#a7f3d0;border-color:rgba(34,196,106,.5);background:rgba(34,196,106,.12)}
   .st.rst:active{transform:translateY(1px)}
 
+  /* ── 🗑️ 휴지통 비우기 버튼·경고창 (2026-12-09 v10) ── */
+  .trash-bar{display:flex;align-items:center;gap:8px;padding:0 0 10px}
+  .trash-bar .tb-hint{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:#93a5ba;line-height:1.35;word-break:keep-all}
+  .trash-bar[hidden]{display:none}
+  .emptybtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;
+    border-radius:11px;border:1px solid rgba(240,82,82,.6);background:linear-gradient(180deg,rgba(240,82,82,.28),rgba(240,82,82,.12));
+    color:#ffd0d0;font-size:13px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+  .emptybtn i{font-style:normal;font-size:15px;line-height:1}
+  .emptybtn:active{transform:translateY(1px);background:rgba(240,82,82,.34)}
+  .emptybtn:disabled{opacity:.42}
+  .et-back{position:fixed;inset:0;z-index:120;background:rgba(3,7,13,.84);-webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+  .et-back[hidden]{display:none}
+  .et-card{width:100%;max-width:380px;background:linear-gradient(180deg,#20111a,#101726);border:2px solid #f05252;
+    border-radius:18px;box-shadow:0 24px 70px rgba(240,82,82,.35);overflow:hidden;animation:alPop .2s ease-out}
+  .et-head{padding:13px 16px;background:linear-gradient(90deg,#ef4444,#b91c1c);color:#fff;font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+  .et-body{padding:16px;display:grid;gap:8px}
+  .et-big{margin:0;font-size:17px;font-weight:900;color:#fff;line-height:1.45}
+  .et-big b{color:#ffd75e;font-variant-numeric:tabular-nums}
+  .et-warn{margin:0;font-size:12.5px;font-weight:700;color:#fca5a5;line-height:1.55}
+  .et-warn b{color:#fff}
+  .et-foot{display:flex;gap:8px;padding:0 16px 16px}
+  .et-no{flex:0 0 92px;height:46px;border:1px solid var(--line);border-radius:12px;background:rgba(148,163,184,.16);
+    color:#e2e8f0;font-size:14px;font-weight:900}
+  .et-yes{flex:1;height:46px;border:0;border-radius:12px;background:linear-gradient(180deg,#ef4444,#dc2626);color:#fff;
+    font-size:15px;font-weight:900;box-shadow:0 8px 22px rgba(239,68,68,.38)}
+  .et-no:active,.et-yes:active{transform:translateY(1px)}
+  .et-yes:disabled{opacity:.6}
+
   .empty{text-align:center;padding:52px 16px;color:var(--muted)}
   .empty b{display:block;font-size:34px;margin-bottom:10px}
   /* 문장 속 강조(<b>)는 아이콘처럼 커지지 않게 */
@@ -585,6 +614,12 @@
       <span id="countLine">—</span>
       <span id="updLine"></span>
     </div>
+    <div class="trash-bar" id="trashBar" hidden>
+      <span class="tb-hint" id="trashHint">휴지통에 있는 접수를 한 번에 지웁니다</span>
+      <button class="emptybtn" id="btnEmptyTrash" type="button" aria-haspopup="dialog" aria-controls="etModal">
+        <i aria-hidden="true">🗑️</i>휴지통 비우기
+      </button>
+    </div>
     <div class="list" id="list"></div>
   </div>
 
@@ -790,6 +825,21 @@
     <div class="al-foot">
       <button class="al-ok" id="alClose" type="button">확인</button>
       <a class="al-call" id="alCall" href="tel:">📞 바로 전화</a>
+    </div>
+  </div>
+</div>
+
+<!-- 🗑️ 휴지통 비우기 경고창 (2026-12-09 v10) — [영구 삭제]를 눌러야만 서버를 부른다 -->
+<div class="et-back" id="etModal" hidden>
+  <div class="et-card" role="alertdialog" aria-modal="true" aria-labelledby="etTitle" aria-describedby="etWarn">
+    <div class="et-head" id="etTitle">⚠️ 정말 비울까요?</div>
+    <div class="et-body">
+      <p class="et-big">휴지통 접수 <b id="etN">0</b>건이<br>영구 삭제됩니다.</p>
+      <p class="et-warn" id="etWarn">삭제하면 <b>되살릴 수 없습니다.</b><br>고객DB·영업DB 자료는 지워지지 않습니다.</p>
+    </div>
+    <div class="et-foot">
+      <button class="et-no" id="etNo" type="button">취소</button>
+      <button class="et-yes" id="etYes" type="button">영구 삭제</button>
     </div>
   </div>
 </div>
@@ -1174,8 +1224,20 @@
       if (tabOf(state.items[t]) === TRASH_VIEW) { trashN++; }
     }
     var shown = state.items.filter(function (it) { return tabOf(it) === v; });
+    /* 🗑️ 휴지통 비우기 버튼 — 휴지통 모드에서만 보이고, 0건이면 눌리지 않는다 */
+    var tb = $("trashBar");
+    if (tb) {
+      tb.hidden = (v !== TRASH_VIEW);
+      var eb = $("btnEmptyTrash");
+      if (eb) { eb.disabled = (!trashN || !!state.busy); }
+      if ($("trashHint")) {
+        $("trashHint").textContent = trashN
+          ? "비우면 되살릴 수 없습니다 · 고객DB는 그대로"
+          : "휴지통이 비어 있습니다";
+      }
+    }
     if (v === TRASH_VIEW) {
-      $("countLine").innerHTML = "🗑️ 휴지통 <b>" + shown.length + "</b>건 · 기록은 지워지지 않습니다";
+      $("countLine").innerHTML = "🗑️ 휴지통 <b>" + shown.length + "</b>건 · 비우기 전까지 보관됩니다";
     } else {
       $("countLine").innerHTML = esc(label) + " <b>" + shown.length + "</b>건 · 전체 " + Math.max(state.items.length - trashN, 0) + "건";
     }
@@ -1297,6 +1359,56 @@
         return;
       }
       toast("🗑️ 휴지통으로 옮겼습니다");
+    });
+  }
+
+  /* ───────── 🗑️ 휴지통 비우기 (2026-12-09 v10) ─────────
+     · 버튼을 누르면 먼저 경고창(영구 삭제·복구 불가)을 띄운다.
+     · 경고창의 [영구 삭제]를 눌렀을 때만 admin_empty_trash 를 부른다(취소는 아무것도 안 한다).
+     · 서버(Admin.gs v10)가 상담접수·폼응답_상담의 '휴지통' 행을 실제로 지운다. */
+  function trashN_() {
+    var n = 0;
+    for (var i = 0; i < state.items.length; i++) {
+      if (tabOf(state.items[i]) === TRASH_VIEW) { n++; }
+    }
+    return n;
+  }
+  function openEmptyTrash() {
+    if (!state.pin || state.busy) { return; }
+    var n = trashN_();
+    if (!n) { toast("휴지통이 이미 비어 있습니다"); return; }
+    $("etN").textContent = String(n);
+    $("etYes").disabled = false;
+    $("etModal").hidden = false;
+    try { $("etNo").focus(); } catch (e) {}
+  }
+  function closeEmptyTrash() { $("etModal").hidden = true; }
+  function doEmptyTrash() {
+    var n = trashN_();
+    if (!state.pin || state.busy || !n) { closeEmptyTrash(); return; }
+    closeEmptyTrash();
+    state.busy = true;
+    if ($("btnEmptyTrash")) { $("btnEmptyTrash").disabled = true; }
+    api({ action: "admin_empty_trash", pin: state.pin }, function (res) {
+      if (!res || !res.ok) {
+        state.busy = false;
+        render(updRes());
+        if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+        if (res && res.error === "locked") { handleLocked(res); return; }
+        if (res && (res.error === "unknown_action" || res.error === "no_status_col")) {
+          toast("구글 스크립트 v10 배포 후 작동합니다", true);
+          return;
+        }
+        toast("휴지통을 비우지 못했어요. 다시 눌러 주세요.", true);
+        return;
+      }
+      var d = Number(res.deleted || 0);
+      /* 서버가 지운 건을 화면에서도 바로 내린다 — 목록이 그 자리에서 0건이 된다 */
+      state.items = state.items.filter(function (it) { return tabOf(it) !== TRASH_VIEW; });
+      state.busy = false;
+      render(updRes());
+      toast(d ? ("🗑️ 휴지통 " + d + "건을 영구 삭제했습니다") : "휴지통이 이미 비어 있습니다");
+      load(false);
     });
   }
 
@@ -1543,7 +1655,7 @@
   function prLoad(showMsg) {
     if (!state.pin) { return; }
     /* 서버가 v9 이전이면 부르지도 않는다 (v8 은 이 액션을 모른다) */
-    if (state.server && state.server !== "admin-v9") {
+    if (state.server && state.server !== "admin-v9" && state.server !== "admin-v10") {
       prState.unsupported = true;
       prRender();
       return;
@@ -2537,6 +2649,13 @@
   $("vtabWait").addEventListener("click", function () { setView("대기"); });
   $("vtabConfirm").addEventListener("click", function () { setView("배차확정"); });
   $("vtabTrash").addEventListener("click", function () { setView(TRASH_VIEW); });
+  $("btnEmptyTrash").addEventListener("click", openEmptyTrash);
+  $("etNo").addEventListener("click", closeEmptyTrash);
+  $("etYes").addEventListener("click", doEmptyTrash);
+  $("etModal").addEventListener("click", function (e) { if (e.target === this) { closeEmptyTrash(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("etModal") && !$("etModal").hidden) { e.preventDefault(); closeEmptyTrash(); }
+  });
   $("list").addEventListener("click", function (e) {
     var del = e.target.closest("[data-del]");
     if (del) {
