@@ -4577,7 +4577,6 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 #dbpModal .modal2-body{background:var(--sheet-bg)!important}
 #dbpModal .modal2-foot{background:#ffffff!important;border-top:1px solid var(--sheet-line)!important}
 #dbpModal .modal2-foot .btn{border-radius:11px!important;box-shadow:none!important;transform:none!important}
-#dbpModal #dbpPreviewBtn{background:var(--sheet-blue)!important;border:1px solid var(--sheet-blue)!important;color:#ffffff!important}
 #dbpModal #dbpModalClose{background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:var(--sheet-navy)!important}
 
 /* 안내문 · 단계 알약 */
@@ -5722,7 +5721,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
           <div class="dh-actions">
             <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
             <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
-            <button type="button" class="btn btn-orig" id="origAskDoc">📩 계약·배차 확정 · 원본 요청 (공무팀 서류)</button>
+            <button type="button" class="btn btn-orig" id="origAskDoc">📩 파일 저장 · 원본 요청 (공무팀 서류)</button>
           </div>
           <div class="dh-more">
             <button type="button" class="dh-more-btn" data-goto="police">📄 경찰서 신고서 (별지 22호)</button>
@@ -6143,8 +6142,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
           <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면(상단 위성 위치도 + 하단 선형 배치도)에는 도용 방지 워터마크가 들어가고, 입력하신 현장·공사일자·K지점(이정)·전방 거리는 가림 없이 그대로 표기됩니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본</b>과 공무서류를 무료로 제작·발송해 드립니다.</p>
       </div>
       <div class="modal2-foot">
-        <button type="button" class="btn btn-orig" id="origAskDbp">📩 계약·배차 확정 · 원본 요청</button>
-        <button type="button" class="btn btn-primary" id="dbpPreviewBtn">💾 저장 · 이미지(PNG)</button>
+        <button type="button" class="btn btn-orig" id="origAskDbp">📩 이미지 저장 · 원본 요청</button>
         <button type="button" class="btn btn-ghost" id="dbpModalClose">닫기</button>
       </div>
     </div>
@@ -6475,7 +6473,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       </div>
       <p style="margin:0;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--note-txt)">✏️ 고칠 곳이 있으면 <b>닫기</b>를 눌러 <b>1단계 현장 정보</b>에서 고치세요 — 견적서 · 배치도에 함께 반영됩니다.</p>
       <div class="qdoc-btns">
-        <button type="button" class="btn btn-orig" id="origAskQuote">📩 계약·배차 확정 · 원본 요청</button>
+        <button type="button" class="btn btn-orig" id="origAskQuote">📩 파일 저장 · 원본 요청</button>
         <button type="button" class="btn btn-primary" id="qdPrint">🖨️ 인쇄 / PDF 저장</button>
         <button type="button" class="btn btn-ghost" id="qdClose">✕ 닫기</button>
       </div>
@@ -6497,11 +6495,11 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음 사진"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </div>
 
-<!-- ===================== 📩 계약·배차 확정 · 원본 요청 (v11 · 2026-12-09) ===================== -->
+<!-- ===================== 📩 이미지 저장 · 원본 요청 (v12 · 2026-12-09) ===================== -->
 <div class="omod" id="origModal" role="dialog" aria-modal="true" aria-labelledby="origTitle" hidden>
   <div class="omod-panel">
     <div class="omod-bar">
-      <strong id="origTitle">📩 계약·배차 확정 · 원본 요청</strong>
+      <strong id="origTitle">📩 이미지 저장 · 원본 요청</strong>
       <button type="button" class="modal2-x" id="origX" aria-label="닫기">✕</button>
     </div>
     <div class="omod-body">
@@ -6569,7 +6567,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 .od-kakao{background:#fee500;color:#3c1e1e}
 .od-tel{background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.2)}
 :where(html[data-theme="light"]) .od-tel{background:#0f172a;color:#fff}
-/* 모바일: 배치도 창 하단 3버튼 — 원본 요청은 한 줄 전체 폭 (2026-12-09) */
+/* 모바일: 배치도 창 하단 — 원본 요청은 한 줄 전체 폭, 닫기만 남김 (2026-12-09 v12) */
 @media (max-width:520px){
   .modal2-foot{flex-wrap:wrap}
   .modal2-foot .btn-orig{flex:1 1 100%;order:-1;font-size:13px}
@@ -6582,7 +6580,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 <script>
 /* =========================================================================
    📩 원본 요청 · 워터마크 없는 원본 출력 (2026-12-09 v11)
-   · 방문자 : 배치도/공무서류 화면에서 [계약·배차 확정 · 원본 요청] → 업체명·연락처 →
+   · 방문자 : 배치도/공무서류 화면에서 [이미지 저장 · 원본 요청] → 업체명·연락처 →
               Admin.gs(원본요청 시트 + 상담접수)에 저장 + 카톡 문구 복사 + 카카오 1:1 연결
    · 원본 출력 : URL ?orig=<토큰> 만으로는 아무것도 바뀌지 않는다.
               Admin.gs(original_render)에 토큰을 확인받아 ok 일 때만 window.__WM_HIDDEN = true.
@@ -6784,7 +6782,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     curDoc = (doc === "공무서류") ? "공무서류" : "배치도";
     askState = readState(curDoc);
     var t = $("origTitle");
-    if (t) { t.textContent = curDoc === "공무서류" ? "📩 계약·배차 확정 · 원본 요청 (공무팀 서류)" : "📩 계약·배차 확정 · 원본 요청 (경찰서 배치도)"; }
+    if (t) { t.textContent = curDoc === "공무서류" ? "📩 파일 저장 · 원본 요청 (공무팀 서류)" : "📩 이미지 저장 · 원본 요청 (경찰서 배치도)"; }
     var s = $("origSum");
     if (s) { s.innerHTML = summaryHTML(askState); }
     var c = $("origCompany");
