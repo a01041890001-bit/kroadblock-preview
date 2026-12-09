@@ -6742,7 +6742,9 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         body.hidden = false;
       }
       if (window.__QDOC_OPEN) { try { window.__QDOC_OPEN(); } catch (e) {} }
-      if (window.__POLICE_SET) { try { window.__POLICE_SET.prepare(); } catch (e) {} }
+      /* 신고서 인쇄 DOM 을 채워만 두고 인쇄 모드(body.police-print-mode)는 바로 해제한다 —
+         견적서 PDF/화면 캡처가 신고서로 바뀌지 않게 */
+      if (window.__POLICE_SET) { try { window.__POLICE_SET.prepare(); window.__POLICE_SET.done(); } catch (e) {} }
       return "공무서류";
     }
     if (window.__DBP_OPEN) { try { window.__DBP_OPEN(); } catch (e) {} }
