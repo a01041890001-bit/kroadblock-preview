@@ -658,7 +658,7 @@
   <div id="panePartner" hidden>
     <div class="pt-sub-h">🏢 지사장 · 파트너 정산 <span id="prMonth"></span></div>
     <div class="pr-bar" id="prBar"></div>
-    <p class="pr-note" id="prNote">산하 <b>3명 이상</b> + 그 달 팀(지사장+산하) 확정 매출 <b>1,500만 원</b>을 넘긴 순간 지사장(10% 풀)이 되고, <b>그 달 1일~말일 매출은 소급 적용</b>됩니다. 달성일부터 <b>90일 유지</b>(다시 달성하면 90일 리셋), 90일이 지나면 일반(5%)로 내려가며 산하 귀속은 그대로 남습니다.</p>
+    <p class="pr-note" id="prNote">산하 <b>3명 이상</b> + 그 달 팀(지사장+산하) 확정 매출 <b>1,500만 원</b>을 넘긴 순간 지사장이 됩니다. 지사장이 <b>직접</b> 딴 건은 일반 파트너와 같은 <b>5%</b>, <b>팀원이 딴 건</b>에만 <b>팀원 5% + 지사장 오버라이드 5%</b>가 붙습니다(달성한 달 1일~말일 팀원 매출은 소급). 달성일부터 <b>90일 유지</b>(다시 달성하면 90일 리셋), 90일이 지나면 오버라이드가 끝나고 산하 귀속은 그대로 남습니다.</p>
     <div class="pr-list" id="prList"></div>
 
     <div class="pt-sub-h" style="margin-top:16px">🤝 고객 귀속 상세 <span>추천 링크로 들어온 상담</span></div>
@@ -1694,8 +1694,10 @@
   }
   function prLoad(showMsg) {
     if (!state.pin) { return; }
-    /* 서버가 v9 이전이면 부르지도 않는다 (v8 은 이 액션을 모른다) */
-    if (state.server && state.server !== "admin-v9" && state.server !== "admin-v10") {
+    /* 서버가 v9 이전이면 부르지도 않는다 (v8 은 이 액션을 모른다).
+       v11·v12 처럼 버전이 올라가도 계속 보이도록 숫자로 비교한다. */
+    var svNum = Number((String(state.server || "").match(/admin-v(\d+)/) || [])[1] || 0);
+    if (state.server && svNum < 9) {
       prState.unsupported = true;
       prRender();
       return;
@@ -1739,7 +1741,7 @@
     if (prState.unsupported) {
       if (month) { month.textContent = ""; }
       bar.innerHTML = "";
-      list.innerHTML = '<div class="pr-empty">🏢 지사장 기능은 서버(<b>Admin.gs v9</b>) 배포 후 표시됩니다.<br>지금은 아래 기존 파트너 고객만 보입니다.</div>';
+      list.innerHTML = '<div class="pr-empty">🏢 지사장 기능은 서버(<b>Admin.gs v9 이상</b>) 배포 후 표시됩니다.<br>지금은 아래 기존 파트너 고객만 보입니다.</div>';
       return;
     }
     var d = prState.data;
@@ -1758,7 +1760,7 @@
     if (eb) { eb.addEventListener("click", prEval); }
 
     var out = '<div class="pr-set" style="margin-bottom:2px">'
-      + '<div class="t"><span>지사장 직접 영업 10%</span><b>' + won_(s.direct10) + '원</b></div>'
+      + '<div class="t"><span>지사장 직접 영업 5%</span><b>' + won_(s.branchOwn5 != null ? s.branchOwn5 : s.direct10) + '원</b></div>'
       + '<div class="t"><span>팀 오버라이드 5% (지사장)</span><b>' + won_(s.override5) + '원</b></div>'
       + '<div class="t"><span>팀원 수당 5% (산하 파트너)</span><b>' + won_(s.member5) + '원</b></div>'
       + '<div class="t"><span>일반·미달 기간 5%</span><b>' + won_(s.normal5) + '원</b></div>'
@@ -1799,7 +1801,7 @@
         ? '유지 <b class="y">D-' + p.remainingDays + '</b> · 마지막 달성 <b>' + esc(p.lastActivation || "-") + '</b> → <b>' + esc(p.windowEnd || "-") + '</b>까지'
         : (p.phase === "강등"
           ? '90일 경과 · 지금 일반 5% · 마지막 달성 ' + esc(p.lastActivation || "-")
-          : (p.phase === "대기" ? '산하 3명 충족 · 팀 매출 1,500만 원을 넘기면 그 달부터 10% 소급' : '산하 3명부터 지사장 자격'))) + '</p>';
+          : (p.phase === "대기" ? '산하 3명 충족 · 팀 매출 1,500만 원을 넘기면 그 달부터 팀원 매출 5% 오버라이드' : '산하 3명부터 지사장 자격'))) + '</p>';
     }
 
     if (p.subCount || isBr) {
@@ -1819,8 +1821,7 @@
         + '<div class="sum"><span>내 정산 합계</span><b>' + won_(p.commission.total) + '원</b></div>'
         + '<div class="t"><span>진행 중 예정</span><b>' + won_(p.pending.own) + '원</b></div>';
     } else {
-      if (p.commission.own10 > 0) { h += '<div class="t"><span>직접 영업 10%</span><b>' + won_(p.commission.own10) + '원</b></div>'; }
-      if (p.commission.own5 > 0) { h += '<div class="t"><span>일반(미달 기간) 5%</span><b>' + won_(p.commission.own5) + '원</b></div>'; }
+      if (p.commission.own > 0) { h += '<div class="t"><span>내 직접 영업 5%</span><b>' + won_(p.commission.own) + '원</b></div>'; }
       if (p.commission.override > 0 || isBr) { h += '<div class="t"><span>팀 오버라이드 5%</span><b>' + won_(p.commission.override) + '원</b></div>'; }
       h += '<div class="sum"><span>내 정산 합계</span><b>' + won_(p.commission.total) + '원</b></div>'
         + '<div class="t"><span>진행 중 예정</span><b>' + won_(p.pending.total) + '원</b></div>';
@@ -1898,9 +1899,9 @@
       }
       body += '</div>';
     }
-    body += '<p class="mo-hint" style="margin-top:9px">· 산하 3명 + 그 달 팀 매출 1,500만 원을 넘긴 순간 지사장(10% 풀), <b>그 달 1일~말일 매출은 소급</b> 정산합니다.<br>'
+    body += '<p class="mo-hint" style="margin-top:9px">· 산하 3명 + 그 달 팀 매출 1,500만 원을 넘긴 순간 지사장이 되고, 지사장 <b>직접 매출은 5%</b>·<b>팀원 매출은 팀원 5% + 지사장 5%</b>로 정산합니다(달성한 달 팀원 매출은 1일부터 소급).<br>'
       + '· 달성일부터 <b>90일 유지</b>, 90일 안에 다시 넘기면 90일이 새로 시작됩니다.<br>'
-      + '· 90일이 지나면 일반(5%)로 내려가고 <b>산하 귀속은 그대로</b> 남습니다(다시 넘기면 복귀).</p>';
+      + '· 90일이 지나면 팀 오버라이드가 끝나고 <b>산하 귀속은 그대로</b> 남습니다(다시 넘기면 복귀).</p>';
     $("prmBody").innerHTML = body;
     $("prmFoot").innerHTML = '<button type="button" class="mo-cancel" id="prmCancel">닫기</button>'
       + '<button type="button" class="mo-save" id="prmDo">지금 판정 실행</button>';
