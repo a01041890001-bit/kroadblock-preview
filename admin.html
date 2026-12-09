@@ -115,6 +115,11 @@
     border-radius:9px;border:1px solid rgba(240,82,82,.42);background:rgba(240,82,82,.09);color:#ffb4b4;
     font-size:11px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
   .cdel:active{transform:translateY(1px);background:rgba(240,82,82,.2)}
+  /* 🖼️ 원본(워터마크 X) 버튼 — 원본요청 접수에만 */
+  .corig{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 9px;
+    border-radius:9px;border:1px solid rgba(255,210,30,.5);background:rgba(255,210,30,.12);color:#ffe066;
+    font-size:11px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+  .corig:active{transform:translateY(1px);background:rgba(255,210,30,.24)}
   .st.rst{color:#a7f3d0;border-color:rgba(34,196,106,.5);background:rgba(34,196,106,.12)}
   .st.rst:active{transform:translateY(1px)}
 
@@ -1296,6 +1301,7 @@
               ? '<a class="callbtn" href="tel:' + esc(digits(it.phone)) + '" aria-label="' + esc(tel) + '로 전화">'
                 + '<svg viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></svg>전화</a>'
               : "")
+          + (origIdOf(it) ? '<button class="corig" type="button" data-orig="' + esc(origIdOf(it)) + '" aria-label="워터마크 없는 원본 파일 출력" title="워터마크 없는 원본 파일 출력">🖼<span class="cdel-t">원본</span></button>' : "")
           + '<button class="cdel" type="button" data-del="' + it.row + '" aria-label="이 접수를 휴지통으로 옮기기" title="휴지통으로 옮기기">🗑<span class="cdel-t">삭제</span></button>'
           + "</div></article>";
       }
@@ -1327,6 +1333,40 @@
       }
       if (before === TRASH_VIEW) { toast("↩️ 복원했습니다 · " + (VIEW_LABEL[tab] || tab)); return; }
       toast(tab === "대기" ? "⏳ 대기로 옮겼습니다" : (tab === "배차확정" ? "🚚 배차 확정으로 옮겼습니다" : "📥 신규로 되돌렸습니다"));
+    });
+  }
+
+  /* ───────── 🖼️ 원본 파일 출력 (워터마크 X) — 2026-12-09 v11 ─────────
+     · 유입경로가 '원본요청_배치도/원본요청_공무서류' 인 접수 카드에만 버튼이 붙는다.
+     · 서버(original_get)가 PIN 을 확인하고 48시간짜리 토큰을 발급하면,
+       그 토큰으로 chadan.co.kr/index.html?orig=… 를 열어 워터마크 없는 원본을 뽑는다.
+       (토큰 없이 주소만 쳐도 워터마크는 절대 빠지지 않는다) */
+  function origIdOf(it) {
+    var srcTxt = String((it && it.source) || "");
+    if (srcTxt.indexOf("원본요청") !== 0) { return ""; }
+    var m = /OR\d{8}-\d{3}/.exec(String((it && it.memo) || ""));
+    return m ? m[0] : "";
+  }
+  function openOriginal(id) {
+    if (!state.pin || state.busy) { return; }
+    if (!id) { return; }
+    state.busy = true;
+    toast("원본 파일을 준비하는 중…");
+    api({ action: "original_get", pin: state.pin, id: id }, function (res) {
+      state.busy = false;
+      if (res && res.ok && res.renderUrl) {
+        var w = window.open(res.renderUrl, "_blank", "noopener");
+        toast("🔓 워터마크 없는 원본 화면을 열었습니다 · " + (res.doc || "") + " · 저장은 PNG/PDF 버튼으로");
+        if (!w) { toast("팝업이 막혔습니다 — 브라우저 팝업 허용 후 다시 눌러 주세요", true); }
+        return;
+      }
+      if (res && res.error === "invalid_pin") { hardLock("비밀번호가 맞지 않습니다. 다시 입력해 주세요."); return; }
+      if (res && res.error === "locked") { handleLocked(res); return; }
+      if (res && (res.error === "unknown_action" || res.error === "not_found")) {
+        toast("구글 스크립트 v11 배포 후 원본 출력이 됩니다 (지금은 서버가 옛 버전)", true);
+        return;
+      }
+      toast("원본을 열지 못했어요. 다시 눌러 주세요.", true);
     });
   }
 
@@ -2657,6 +2697,11 @@
     if (e.key === "Escape" && $("etModal") && !$("etModal").hidden) { e.preventDefault(); closeEmptyTrash(); }
   });
   $("list").addEventListener("click", function (e) {
+    var og = e.target.closest("[data-orig]");
+    if (og) {
+      openOriginal(og.getAttribute("data-orig"));
+      return;
+    }
     var del = e.target.closest("[data-del]");
     if (del) {
       trashItem(Number(del.getAttribute("data-del")));

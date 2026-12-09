@@ -3328,26 +3328,36 @@ body.pcv-active.pcv-dbp #docs-helper .cta-free-docs{display:none!important}
 /* ---------- ① 공통 워터마크 패턴 (진한 네이비 · 대각선 반복) ---------- */
 .wm-fixed{position:fixed!important;inset:0!important;z-index:2147483000!important;pointer-events:none!important;
   background-repeat:repeat!important;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.30'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27146%27%3E%3Cg%20transform%3D%27rotate%28-22%20210%2073%29%27%3E%3Ctext%20x%3D%27210%27%20y%3D%2773%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%230f172a%27%20fill-opacity%3D%270.50%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%27.9%27%20letter-spacing%3D%27.8%27%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
 
 /* A4 견적서 · 경찰서 신고서 · 비목 판정표 : 종이 위에 진하게 (화면 + 인쇄/PDF 동일) */
 .qsheet,.ps-page,#bimokSheet{position:relative}
 /* 비목 판정표는 화면(어두운 패널)에서는 흰 글씨 워터마크 */
 #bimokSheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;background-repeat:repeat;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%23ffffff'%20fill-opacity%3D'0.32'%20stroke%3D'%23000000'%20stroke-opacity%3D'0.35'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27146%27%3E%3Cg%20transform%3D%27rotate%28-22%20210%2073%29%27%3E%3Ctext%20x%3D%27210%27%20y%3D%2773%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.52%27%20stroke%3D%27%23000000%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%27.9%27%20letter-spacing%3D%27.8%27%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .qsheet::after,.ps-page::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
   background-repeat:repeat;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.30'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27146%27%3E%3Cg%20transform%3D%27rotate%28-22%20210%2073%29%27%3E%3Ctext%20x%3D%27210%27%20y%3D%2773%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%230f172a%27%20fill-opacity%3D%270.50%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%27.9%27%20letter-spacing%3D%27.8%27%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")
 }
 /* 견적서 미리보기 창은 넘치는 내용을 자르므로 시트 기준으로 다시 깔아 준다 */
 #quoteDocModal .qdoc-scroll{position:relative}
 @media print{
   .qsheet::after,.ps-page::after,#bimokSheet::after{
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
-    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.32'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27146%27%3E%3Cg%20transform%3D%27rotate%28-22%20210%2073%29%27%3E%3Ctext%20x%3D%27210%27%20y%3D%2773%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%230f172a%27%20fill-opacity%3D%270.50%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%27.9%27%20letter-spacing%3D%27.8%27%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")
   }
 }
+
+/* ---------- ①-b 원본 출력 모드 (관리자 토큰 확인 후 html[data-wm="off"]) ----------
+   · 일반 방문자는 이 속성을 켤 수 없다 — index.html 의 원본 모드 스크립트가
+     Admin.gs 에 토큰을 확인받은 뒤에만 켠다(no_wm=1 만으로는 절대 꺼지지 않음). */
+html[data-wm="off"] .qsheet::after,
+html[data-wm="off"] .ps-page::after,
+html[data-wm="off"] #bimokSheet::after,
+html[data-wm="off"] .dh-wm,
+html[data-wm="off"] .dhcheck-wm,
+html[data-wm="off"] .wm-fixed{display:none!important;background-image:none!important}
 
 /* ---------- ② 복제 방지 : 서류·배치도·도면은 선택/드래그/길게누르기 차단 ---------- */
 #dbpStage,#dbpPrint,.qsheet,#policePrint,#psDbpStage,#bimokSheet,
@@ -3364,8 +3374,8 @@ input,textarea,select,option,label,[contenteditable="true"]{
 }
 
 /* 공무팀 서류 도우미 샘플(어두운 패널 · 흰 종이) 워터마크 — 일등도로안전으로 교체 */
-.dh-protect .dh-wm{opacity:1;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%23ffffff'%20fill-opacity%3D'0.32'%20stroke%3D'%23000000'%20stroke-opacity%3D'0.35'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-.dhcheck-wm{opacity:1;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'340'%20height%3D'118'%3E%3Cg%20transform%3D'rotate(-22%20170%2059)'%3E%3Ctext%20x%3D'170'%20y%3D'59'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'900'%20fill%3D'%230f172a'%20fill-opacity%3D'0.32'%20stroke%3D'%23ffffff'%20stroke-opacity%3D'0.45'%20stroke-width%3D'.6'%20letter-spacing%3D'.6'%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.dh-protect .dh-wm{opacity:1;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27146%27%3E%3Cg%20transform%3D%27rotate%28-22%20210%2073%29%27%3E%3Ctext%20x%3D%27210%27%20y%3D%2773%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.52%27%20stroke%3D%27%23000000%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%27.9%27%20letter-spacing%3D%27.8%27%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.dhcheck-wm{opacity:1;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27146%27%3E%3Cg%20transform%3D%27rotate%28-22%20210%2073%29%27%3E%3Ctext%20x%3D%27210%27%20y%3D%2773%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27900%27%20fill%3D%27%230f172a%27%20fill-opacity%3D%270.50%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.55%27%20stroke-width%3D%27.9%27%20letter-spacing%3D%27.8%27%3E%EC%9D%BC%EB%93%B1%EB%8F%84%EB%A1%9C%EC%95%88%EC%A0%84%20%C2%B7%20010-4189-0001%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 </style>
 <script type="application/ld+json">
 {
@@ -5712,6 +5722,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
           <div class="dh-actions">
             <button type="button" class="btn btn-primary" id="dhA4Open">📄 A4 예상 견적서 열기 · 인쇄/PDF</button>
             <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
+            <button type="button" class="btn btn-orig" id="origAskDoc">📩 계약·배차 확정 · 원본 요청 (공무팀 서류)</button>
           </div>
           <div class="dh-more">
             <button type="button" class="dh-more-btn" data-goto="police">📄 경찰서 신고서 (별지 22호)</button>
@@ -6132,6 +6143,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
           <p class="dbp-note">※ 배치도는 신고 · 협의 서류 첨부용 개념도입니다. 실제 설치 위치와 거리는 현장 여건, 제한속도, 관할 경찰서 · 도로관리청 지침에 따라 최종 조정하세요.<br>※ 웹 도면(상단 위성 위치도 + 하단 선형 배치도)에는 도용 방지 워터마크가 들어가고, 입력하신 현장·공사일자·K지점(이정)·전방 거리는 가림 없이 그대로 표기됩니다. 실제 견적·배차 진행 시 <b>현장 주소 기반 K지점 위성배치도 원본</b>과 공무서류를 무료로 제작·발송해 드립니다.</p>
       </div>
       <div class="modal2-foot">
+        <button type="button" class="btn btn-orig" id="origAskDbp">📩 계약·배차 확정 · 원본 요청</button>
         <button type="button" class="btn btn-primary" id="dbpPreviewBtn">💾 저장 · 이미지(PNG)</button>
         <button type="button" class="btn btn-ghost" id="dbpModalClose">닫기</button>
       </div>
@@ -6463,6 +6475,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       </div>
       <p style="margin:0;font-size:11.5px;font-weight:700;line-height:1.5;color:var(--note-txt)">✏️ 고칠 곳이 있으면 <b>닫기</b>를 눌러 <b>1단계 현장 정보</b>에서 고치세요 — 견적서 · 배치도에 함께 반영됩니다.</p>
       <div class="qdoc-btns">
+        <button type="button" class="btn btn-orig" id="origAskQuote">📩 계약·배차 확정 · 원본 요청</button>
         <button type="button" class="btn btn-primary" id="qdPrint">🖨️ 인쇄 / PDF 저장</button>
         <button type="button" class="btn btn-ghost" id="qdClose">✕ 닫기</button>
       </div>
@@ -6483,6 +6496,441 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   </figure>
   <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음 사진"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </div>
+
+<!-- ===================== 📩 계약·배차 확정 · 원본 요청 (v11 · 2026-12-09) ===================== -->
+<div class="omod" id="origModal" role="dialog" aria-modal="true" aria-labelledby="origTitle" hidden>
+  <div class="omod-panel">
+    <div class="omod-bar">
+      <strong id="origTitle">📩 계약·배차 확정 · 원본 요청</strong>
+      <button type="button" class="modal2-x" id="origX" aria-label="닫기">✕</button>
+    </div>
+    <div class="omod-body">
+      <p class="omod-lead" id="origLead">지금 화면에 만든 <b>도면·서류 그대로</b>를 <b>워터마크 없는 원본 파일</b>로 만들어 카카오톡으로 보내 드립니다.</p>
+      <div class="omod-sum" id="origSum"></div>
+      <label class="omod-lb" for="origCompany">업체명 <b>필수</b></label>
+      <input id="origCompany" type="text" maxlength="40" autocomplete="organization" placeholder="예) ○○건설(주)">
+      <label class="omod-lb" for="origPhone">담당자 연락처 <b>필수</b></label>
+      <input id="origPhone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      <p class="omod-err" id="origErr" hidden role="alert"></p>
+      <p class="omod-note">보내기를 누르면 <b>요청 문구가 클립보드에 복사</b>되고 <b>카카오톡 1:1 채팅</b>이 열립니다 — 그 창에 <b>붙여넣기(길게 눌러 붙여넣기)</b>만 하시면 접수됩니다. 연락처는 원본 전달에만 씁니다.</p>
+    </div>
+    <div class="omod-foot">
+      <button type="button" class="btn btn-primary" id="origSend">원본 요청 보내기</button>
+      <button type="button" class="btn btn-ghost" id="origClose">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="orig-badge" id="origBadge" hidden>🔓 원본 모드 · 워터마크 없음 (관리자)</div>
+<style>
+.omod{position:fixed;inset:0;z-index:2147482900;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,9,16,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.omod[hidden]{display:none}
+@media (min-width:720px){.omod{align-items:center}}
+.omod-panel{width:100%;max-width:430px;background:#0d1726;border:1px solid rgba(255,255,255,.14);border-radius:16px 16px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5);overflow:hidden}
+@media (min-width:720px){.omod-panel{border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.55)}}
+:where(html[data-theme="light"]) .omod-panel{background:#fff;border-color:rgba(15,23,42,.12)}
+.omod-bar{display:flex;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,210,30,.06)}
+:where(html[data-theme="light"]) .omod-bar{background:#fff8e6;border-bottom-color:rgba(15,23,42,.1)}
+.omod-bar strong{flex:1;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#ffe066}
+:where(html[data-theme="light"]) .omod-bar strong{color:#8a4b00}
+.omod-body{padding:14px 15px 4px;max-height:56vh;overflow:auto}
+.omod-lead{margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.62;color:#c8d6e6;letter-spacing:-.02em;word-break:keep-all}
+:where(html[data-theme="light"]) .omod-lead{color:#334155}
+.omod-lead b{color:#ffe066;font-weight:900}
+:where(html[data-theme="light"]) .omod-lead b{color:#b45309}
+.omod-sum{margin:0 0 12px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,210,30,.28);background:rgba(255,210,30,.06);font-size:11.2px;font-weight:800;line-height:1.72;color:#dbe6f4;letter-spacing:-.02em;word-break:keep-all}
+:where(html[data-theme="light"]) .omod-sum{border-color:rgba(217,119,6,.35);background:#fffbeb;color:#3f3f46}
+.omod-sum i{font-style:normal;color:#93a4b8;font-weight:700}
+:where(html[data-theme="light"]) .omod-sum i{color:#64748b}
+.omod-lb{display:block;margin:0 0 5px;font-size:11.5px;font-weight:900;color:#e2ebf6;letter-spacing:-.02em}
+:where(html[data-theme="light"]) .omod-lb{color:#0f172a}
+.omod-lb b{color:#f87171;font-size:10px;margin-left:3px}
+.omod-body input{width:100%;height:44px;margin:0 0 11px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#081120;color:#fff;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em}
+:where(html[data-theme="light"]) .omod-body input{border-color:rgba(15,23,42,.18);background:#fff;color:#0f172a}
+.omod-body input:focus{outline:none;border-color:#ffd21e;box-shadow:0 0 0 3px rgba(255,210,30,.16)}
+.omod-body input.is-err{border-color:#f87171}
+.omod-err{margin:0 0 9px;font-size:11.5px;font-weight:800;color:#fca5a5}
+.omod-note{margin:0 0 12px;font-size:10.6px;font-weight:700;line-height:1.66;color:#9fb0c4;letter-spacing:-.02em;word-break:keep-all}
+:where(html[data-theme="light"]) .omod-note{color:#475569}
+.omod-note b{color:#ffe066}
+:where(html[data-theme="light"]) .omod-note b{color:#b45309}
+.omod-foot{display:flex;gap:8px;padding:11px 15px 14px;border-top:1px solid rgba(255,255,255,.1)}
+:where(html[data-theme="light"]) .omod-foot{border-top-color:rgba(15,23,42,.08)}
+.omod-foot .btn{flex:1;height:46px;font-size:13.5px}
+.btn-orig{background:linear-gradient(180deg,#f59e0b,#d97706);color:#1a1205;border:1px solid #b45309;font-weight:900}
+.btn-orig:hover{filter:brightness(1.05)}
+.omod-done{padding:6px 2px 10px;text-align:center}
+.omod-done .od-ico{font-size:34px;line-height:1}
+.omod-done h4{margin:6px 0 6px;font-size:15px;font-weight:900;color:#ffe066;letter-spacing:-.03em}
+:where(html[data-theme="light"]) .omod-done h4{color:#8a4b00}
+.omod-done p{margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.68;color:#c8d6e6;word-break:keep-all}
+:where(html[data-theme="light"]) .omod-done p{color:#334155}
+.omod-done .od-k{display:flex;gap:8px;margin-top:8px}
+.omod-done .od-k a{flex:1;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:10px;font-size:13px;font-weight:900;text-decoration:none}
+.od-kakao{background:#fee500;color:#3c1e1e}
+.od-tel{background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.2)}
+:where(html[data-theme="light"]) .od-tel{background:#0f172a;color:#fff}
+.orig-badge{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.94);color:#04140d;font-size:11px;font-weight:900;letter-spacing:-.02em;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.orig-badge[hidden]{display:none}
+</style>
+<script>
+/* =========================================================================
+   📩 원본 요청 · 워터마크 없는 원본 출력 (2026-12-09 v11)
+   · 방문자 : 배치도/공무서류 화면에서 [계약·배차 확정 · 원본 요청] → 업체명·연락처 →
+              Admin.gs(원본요청 시트 + 상담접수)에 저장 + 카톡 문구 복사 + 카카오 1:1 연결
+   · 원본 출력 : URL ?orig=<토큰> 만으로는 아무것도 바뀌지 않는다.
+              Admin.gs(original_render)에 토큰을 확인받아 ok 일 때만 window.__WM_HIDDEN = true.
+              (관리자 창의 [원본 파일 출력] 버튼이 토큰을 발급하고, 조빵이 그 링크로 뽑는다)
+   ========================================================================= */
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec";
+  var KAKAO = "https://pf.kakao.com/_VYTeX/chat";
+  var EQ = ["TMA1", "TMA2", "TMA3", "PLCS", "신호수", "야간 벌룬"];
+  function $(id) { return document.getElementById(id); }
+  function v(id) { var e = $(id); return e ? String(e.value || "").replace(/\s+/g, " ").trim() : ""; }
+  function scalar(x) { return x == null ? "" : String(x); }
+
+  /* ── JSONP (정적 호스팅 + Apps Script, CORS 없이) ── */
+  var seq = 0;
+  function jsonp(params, done) {
+    var fn = "__orig" + (++seq) + "_" + new Date().getTime();
+    var el = document.createElement("script");
+    var finished = false;
+    function cleanup() { try { delete window[fn]; } catch (e) { window[fn] = undefined; } if (el.parentNode) { el.parentNode.removeChild(el); } }
+    function finish(d) { if (finished) { return; } finished = true; done(d || { ok: false, error: "no_data" }); cleanup(); }
+    window[fn] = finish;
+    el.onerror = function () { finish({ ok: false, error: "network" }); };
+    var q = [];
+    for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) { q.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k])); } }
+    el.src = API + "?" + q.join("&") + "&callback=" + fn;
+    document.body.appendChild(el);
+    window.setTimeout(function () { finish({ ok: false, error: "timeout" }); }, 20000);
+  }
+
+  /* ── 현재 화면 상태 읽기 / 되살리기 ── */
+  function qtyOf(name) {
+    var el = document.querySelector('.qc-item[data-name="' + name + '"] [data-qty]');
+    return el ? (parseInt(String(el.textContent).replace(/[^0-9]/g, ""), 10) || 0) : 0;
+  }
+  function onChip(sel) { return document.querySelector(sel + " .dh-chip.is-on"); }
+
+  function readState(doc) {
+    var L = window.__DBP_LANES, S = window.__DBP_SIGNS, C = window.__DBP_CROSS;
+    var sg = [];
+    if (S && S.active) { sg = S.active().map(function (s) { return s.key; }); }
+    var eq = {};
+    EQ.forEach(function (k) { var n = qtyOf(k); if (n > 0) { eq[k] = n; } });
+    var bm = onChip("#bimokChips");
+    var night = !!(window.__PMODE && window.__PMODE.isNight && window.__PMODE.isNight());
+    var rb = onChip("#dhRoadGroup"), tb = onChip("#dhTypeGroup");
+    return {
+      v: 1, doc: (doc === "공무서류" ? "공무서류" : "배치도"),
+      r: rb ? rb.getAttribute("data-road") : "hw",
+      t: tb ? tb.getAttribute("data-type") : "lane1",
+      ln: L ? L.total() : 3, lo: L ? L.lo() : 1, hi: L ? L.hi() : 1,
+      sh: (L && L.shoulder()) ? 1 : 0, fl: (L && L.full()) ? 1 : 0, br: (L && L.bridge()) ? 1 : 0,
+      cx: (C && C.on()) ? 1 : 0, rb2: (C && C.robot()) ? 1 : 0,
+      sg: sg, eq: eq, pm: night ? "night" : "day",
+      bm: bm ? bm.getAttribute("data-bimok") : "safety",
+      f: {
+        cl: v("dhClient"), wk: v("dhWork"), mg: v("dhManager"), mt: v("dhManagerTel"),
+        pl: v("dhPlace"), co: v("dhCoord"), tm: v("dhTime"), ed: v("dhEndDate"),
+        tt: v("dhTypeText"), km: v("dbpKm"), dy: v("qcDays"), nt: v("qcNet"), sb: v("qcSanbi")
+      }
+    };
+  }
+
+  function setField(id, val) {
+    var el = $(id);
+    if (!el || val == null) { return; }
+    if (String(el.value) === String(val)) { return; }
+    el.value = val;
+    try {
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch (e) {}
+  }
+  function clickChip(sel, attr, val) {
+    var on = document.querySelector(sel + " .dh-chip.is-on");
+    if (on && on.getAttribute(attr) === val) { return true; }
+    var b = document.querySelector(sel + " .dh-chip[" + attr + '="' + val + '"]');
+    if (!b) { return false; }
+    b.click();
+    return true;
+  }
+  function clickLane(k) {
+    var b = document.querySelector('#dbcLaneChips .dbc-chip[data-lane="' + k + '"]');
+    if (b) { b.click(); return true; }
+    return false;
+  }
+
+  function applyState(st) {
+    if (!st) { return { ok: false, why: "no_state" }; }
+    var f = st.f || {};
+    ["dhClient", "dhWork", "dhManager", "dhManagerTel", "dhPlace", "dhCoord", "dhTime", "dhEndDate", "dhTypeText", "dbpKm"].forEach(function (id, i) {
+      var keys = ["cl", "wk", "mg", "mt", "pl", "co", "tm", "ed", "tt", "km"];
+      setField(id, f[keys[i]]);
+    });
+    clickChip("#dhRoadGroup", "data-road", st.r || "hw");
+    var L = window.__DBP_LANES, C = window.__DBP_CROSS, S = window.__DBP_SIGNS;
+    if (C) { C.set(!!st.cx); C.setRobot(st.rb2 == null ? true : !!st.rb2); }
+    if (L) {
+      L.setRoadLanes(parseInt(st.ln, 10) || ((st.r === "hw") ? 3 : 2));
+      if (st.sh && !L.shoulder()) { L.setMode("shoulder"); }
+      if (st.fl && !L.full()) { L.setMode("full"); }
+      if (st.br && !L.bridge()) { L.setMode("bridge"); }
+      var lo = parseInt(st.lo, 10) || 1, hi = parseInt(st.hi, 10) || 1;
+      if (!st.cx) {
+        for (var k = 2; k <= hi; k++) { if (!L.on(k)) { clickLane(k); } }
+        for (var k2 = 1; k2 < lo; k2++) { if (L.on(k2)) { clickLane(k2); } }
+      }
+    }
+    clickChip("#dhTypeGroup", "data-type", st.t || "lane1");
+    if (S && st.sg && st.sg.length) { S.apply(st.sg); S.toCustom(); }
+    EQ.forEach(function (name) {
+      var tgt = (st.eq && st.eq[name]) ? parseInt(st.eq[name], 10) : 0;
+      var box = document.querySelector('.qc-item[data-name="' + name + '"]');
+      if (!box) { return; }
+      var cur = qtyOf(name), guard = 0;
+      while (cur !== tgt && guard++ < 40) {
+        var step = (tgt > cur) ? 1 : -1;
+        var b = box.querySelector('[data-step="' + step + '"]');
+        if (!b || b.disabled) { break; }
+        b.click();
+        cur = qtyOf(name);
+      }
+    });
+    var pmBtn = document.querySelector('#dhCalcMode [data-pmode="' + (st.pm === "night" ? "night" : "day") + '"]');
+    if (pmBtn && pmBtn.getAttribute("aria-pressed") !== "true") { pmBtn.click(); }
+    clickChip("#bimokChips", "data-bimok", st.bm || "safety");
+    setField("qcDays", f.dy); setField("qcNet", f.nt); setField("qcSanbi", f.sb);
+    window.setTimeout(function () {
+      if (window.__DBP_RENDER) { window.__DBP_RENDER(); }
+      if (window.__DH_SUMMARY) { window.__DH_SUMMARY(); }
+      if (window.__DBP_PREPARE_PRINT) { try { window.__DBP_PREPARE_PRINT(); } catch (e) {} }
+    }, 60);
+    return { ok: true };
+  }
+
+  /* ── 워터마크 끄기(관리자 토큰 확인 후에만) ── */
+  function setClean(on) {
+    window.__WM_HIDDEN = !!on;
+    try { document.documentElement.setAttribute("data-wm", on ? "off" : "on"); } catch (e) {}
+    var badge = $("origBadge");
+    if (badge) { badge.hidden = !on; }
+    ["origAskDbp", "origAskDoc", "origAskQuote"].forEach(function (id) {
+      var b = $(id);
+      if (b) { b.style.display = on ? "none" : ""; }
+    });
+  }
+  window.__ORIG_CLEAN = setClean;
+
+  /* ── 원본 보기: 문서 종류에 맞는 화면을 펼친다 ── */
+  window.__ORIG_VIEW = function (doc) {
+    if (doc === "공무서류") {
+      var body = $("dhBody");
+      if (body && body.hidden) {
+        var openBtn = document.querySelector('[data-docs-open],#dhStartBtn');
+        if (openBtn) { try { openBtn.click(); } catch (e) {} }
+        body.hidden = false;
+      }
+      if (window.__QDOC_OPEN) { try { window.__QDOC_OPEN(); } catch (e) {} }
+      if (window.__POLICE_SET) { try { window.__POLICE_SET.prepare(); } catch (e) {} }
+      return "공무서류";
+    }
+    if (window.__DBP_OPEN) { try { window.__DBP_OPEN(); } catch (e) {} }
+    return "배치도";
+  };
+
+  /* ── 방문자 요청 모달 ── */
+  var curDoc = "배치도", askState = null;
+  function summaryHTML(st) {
+    var L = window.__DBP_LANES;
+    var roadTxt = (st.cx ? "국도·지방도(교행)" : (st.r === "hw" ? "고속도로" : "국도·지방도"));
+    var typeTxt = ({
+      lane1: "1차로 통제", lanes: "2차로·다차로 통제", shoulder: "갓길·노견 작업",
+      full: "전면통제·우회", bridge: "교량·터널 보수", tma: "이동·단기 작업(TMA)",
+      night: "야간 집중 작업", custom: "직접 입력"
+    })[st.t] || "1차로 통제";
+    if (st.t === "custom" && st.f && st.f.tt) { typeTxt = st.f.tt; }
+    var eqs = [];
+    EQ.forEach(function (k) { if (st.eq && st.eq[k]) { eqs.push(k + " ×" + st.eq[k]); } });
+    var laneTxt = st.sh ? "갓길" : (st.fl ? "전면통제" : ((L && L.title) ? "" : ""));
+    var rows = [];
+    rows.push("<i>현장</i> " + (st.f.pl || st.f.wk || "미입력"));
+    rows.push("<i>도로·형태</i> " + roadTxt + " · " + typeTxt);
+    rows.push("<i>장비</i> " + (eqs.length ? eqs.join(" · ") : "미선택"));
+    if (st.f.km) { rows.push("<i>이정</i> " + st.f.km); }
+    if (st.f.tm) { rows.push("<i>일정</i> " + st.f.tm); }
+    return rows.join("<br>");
+  }
+  function err(msg) {
+    var e = $("origErr");
+    if (!e) { return; }
+    e.textContent = msg;
+    e.hidden = false;
+  }
+  function openAsk(doc) {
+    if (window.__WM_HIDDEN) { return; }
+    curDoc = (doc === "공무서류") ? "공무서류" : "배치도";
+    askState = readState(curDoc);
+    var t = $("origTitle");
+    if (t) { t.textContent = curDoc === "공무서류" ? "📩 계약·배차 확정 · 원본 요청 (공무팀 서류)" : "📩 계약·배차 확정 · 원본 요청 (경찰서 배치도)"; }
+    var s = $("origSum");
+    if (s) { s.innerHTML = summaryHTML(askState); }
+    var c = $("origCompany");
+    if (c && !c.value.trim()) { c.value = v("dhClient") || ""; }
+    var e = $("origErr"); if (e) { e.hidden = true; }
+    var m = $("origModal");
+    if (!m) { return; }
+    m.hidden = false;
+    document.body.style.overflow = "hidden";
+    window.setTimeout(function () { try { (c || $("origSend")).focus(); } catch (x) {} }, 60);
+  }
+  function closeAsk() {
+    var m = $("origModal");
+    if (m) { m.hidden = true; }
+    document.body.style.overflow = "";
+  }
+  function copyText(txt) {
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+        ok = true;
+      }
+    } catch (e) {}
+    return ok;
+  }
+  function doneView(res) {
+    var body = document.querySelector("#origModal .omod-body");
+    var foot = document.querySelector("#origModal .omod-foot");
+    if (!body || !foot) { return; }
+    body.innerHTML = '<div class="omod-done">'
+      + '<div class="od-ico">✅</div>'
+      + '<h4>원본 요청이 접수되었습니다</h4>'
+      + '<p>요청번호 <b>' + (res.id ? String(res.id) : "-") + '</b><br>'
+      + '요청 문구가 <b>클립보드에 복사</b>되었습니다.<br>'
+      + '아래 <b>카카오톡 1:1</b>을 눌러 그 창에 <b>길게 눌러 붙여넣기</b>만 하시면 됩니다.<br>'
+      + '(워터마크 없는 원본은 확인 후 바로 보내 드립니다)</p>'
+      + '<div class="od-k"><a class="od-kakao" href="' + KAKAO + '" target="_blank" rel="noopener">💬 카카오톡 1:1</a>'
+      + '<a class="od-tel" href="tel:01041890001">📞 010-4189-0001</a></div></div>';
+    foot.innerHTML = '<button type="button" class="btn btn-ghost" id="origClose2">닫기</button>';
+    var c2 = $("origClose2");
+    if (c2) { c2.addEventListener("click", closeAsk); }
+  }
+  function sendAsk() {
+    if (window.__ORIG_SENDING) { return; }
+    var company = String(($("origCompany") || {}).value || "").replace(/\s+/g, " ").trim();
+    var phone = String(($("origPhone") || {}).value || "").trim();
+    var dg = phone.replace(/[^0-9]/g, "");
+    var e = $("origErr");
+    if (!company) {
+      if (e) { e.textContent = "업체명을 적어 주세요."; e.hidden = false; }
+      try { $("origCompany").focus(); } catch (x) {}
+      return;
+    }
+    if (dg.length < 9) {
+      if (e) { e.textContent = "연락 받으실 전화번호를 정확히 적어 주세요. (예: 010-0000-0000)"; e.hidden = false; }
+      try { $("origPhone").focus(); } catch (x) {}
+      return;
+    }
+    var label = curDoc === "공무서류" ? "공무팀 서류" : "경찰서 배치도";
+    var txt = label + " 워터마크 없는 원본 파일 요청합니다 — [" + company + " / " + phone + "]";
+    copyText(txt);
+    try { window.open(KAKAO, "_blank", "noopener"); } catch (x) {}
+    var st = askState || readState(curDoc);
+    window.__ORIG_SENDING = true;
+    jsonp({
+      action: "original_request", doc: curDoc, company: company, phone: phone,
+      site: String((st.f && (st.f.pl || st.f.wk)) || ""), settings: JSON.stringify(st),
+      ref: v("refField")
+    }, function (res) {
+      window.__ORIG_SENDING = false;
+      if (res && res.ok) { doneView(res); return; }
+      if (e) {
+        e.textContent = (res && res.error === "need_phone")
+          ? "연락처를 다시 확인해 주세요."
+          : (res && res.error === "need_company" ? "업체명을 적어 주세요."
+            : "전송이 지연되고 있습니다. 잠시 뒤 다시 눌러 주시거나 010-4189-0001로 전화 주세요.");
+        e.hidden = false;
+      }
+    });
+  }
+
+  /* ── 버튼 · 모달 연결 ── */
+  ["origAskDbp", "origAskDoc", "origAskQuote"].forEach(function (id) {
+    var b = $(id);
+    if (!b) { return; }
+    b.addEventListener("click", function (ev) {
+      if (ev) { ev.preventDefault(); }
+      openAsk(id === "origAskDbp" ? "배치도" : "공무서류");
+    });
+  });
+  ["origX", "origClose"].forEach(function (id) {
+    var b = $(id);
+    if (b) { b.addEventListener("click", closeAsk); }
+  });
+  var ms = $("origModal");
+  if (ms) {
+    ms.addEventListener("click", function (ev) { if (ev.target === ms) { closeAsk(); } });
+  }
+  var sb = $("origSend");
+  if (sb) { sb.addEventListener("click", function (ev) { if (ev) { ev.preventDefault(); } sendAsk(); }); }
+  var ph = $("origPhone");
+  if (ph) {
+    ph.addEventListener("input", function () { if ($("origErr")) { $("origErr").hidden = true; } });
+    ph.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); sendAsk(); } });
+  }
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.key === "Escape" || ev.key === "Esc") && ms && !ms.hidden) { closeAsk(); }
+  });
+
+  /* ── 원본 모드 부팅 (?orig=<관리자 토큰>) ──
+     · no_wm=1 같은 파라미터만으로는 절대 워터마크가 빠지지 않는다. */
+  function param(name) {
+    var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(location.search || "");
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  window.__ORIG_READY = false;
+  var tk = param("orig") || param("orig_token");
+  if (param("no_wm")) { window.__WM_BLOCKED = true; }
+  if (tk) {
+    jsonp({ action: "original_render", tk: tk, use: "1" }, function (res) {
+      if (!res || !res.ok || !res.settings) {
+        window.__ORIG_READY = "fail";
+        try { console.warn("[orig] token check failed", res && res.error); } catch (e) {}
+        return;
+      }
+      var st = res.settings;
+      if (typeof st === "string") { try { st = JSON.parse(st); } catch (e) { st = null; } }
+      if (!st) { window.__ORIG_READY = "fail"; return; }
+      setClean(true);
+      var r = applyState(st);
+      window.setTimeout(function () {
+        window.__ORIG_VIEW(st.doc);
+        window.__ORIG_READY = r && r.ok ? true : "apply_fail";
+        window.__ORIG_META = { id: res.id || "", doc: st.doc || "배치도", company: res.company || "", at: res.at || "" };
+      }, 700);
+    });
+  }
+
+  /* 테스트/점검용 (숨김) */
+  window.__ORIG_TEST = { read: readState, apply: applyState, clean: setClean, send: sendAsk, open: openAsk, state: function () { return askState; } };
+})();
+</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -8063,6 +8511,9 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 
   if (openBtn) { openBtn.addEventListener("click", openModal); }
   if (closeBtn) { closeBtn.addEventListener("click", closeModal); }
+  /* 원본 출력(토큰 확인) 모드에서 견적서를 펼치는 훅 — 2026-12-09 */
+  window.__QDOC_OPEN = openModal;
+  window.__QDOC_CLOSE = closeModal;
   var goSite = document.getElementById("qdocGoSite");
   if (goSite) {
     goSite.addEventListener("click", function (e) {
@@ -9001,22 +9452,26 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       P('<path d="M' + fx(px - 3.4) + ' ' + fx(py + 4) + ' h6.8 M' + fx(px) + ' ' + fx(py - 4) + ' v8" stroke="' + (tone === "b" ? "#1d4ed8" : "#a16207") + '" stroke-width="1.6"/>');
       chip(cx, cy, txt, tone);
     }
+    function wmText() { return "일등도로안전 · 010-4189-0001"; }
     function wm(y0, y1) {
-      /* 일등도로안전 워터마크 — 위성 지도(어두운 배경) 위에서도 폰 촬영에 선명하게 남도록 흰색 굵은 글씨 */
-      var out = [], stepX = 380, stepY = 92, ang = -22, row = 0;
+      /* 일등도로안전 워터마크 — v11(2026-12-09) 대폭 강화 : 24px · 투명도 .52 + 중앙 104px · .46
+         위성 지도(어두운 배경) 위에서 폰 촬영·캡처로 그대로 쓰지 못하게 진하고 크게 깐다.
+         관리자 원본 출력(토큰 확인)일 때만 window.__WM_HIDDEN 로 통째로 빠진다. */
+      if (window.__WM_HIDDEN) { return ""; }
+      var out = [], stepX = 330, stepY = 86, ang = -22, row = 0;
       for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
         for (var wx = -60 + off; wx < W + 100; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
-            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="17" font-weight="900" ' +
-            'fill="#ffffff" fill-opacity=".34" stroke="#000000" stroke-opacity=".35" stroke-width=".7" letter-spacing=".5">' +
-            '일등도로안전 · 010-4189-0001</text></g>');
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="24" font-weight="900" ' +
+            'fill="#ffffff" fill-opacity=".52" stroke="#000000" stroke-opacity=".55" stroke-width="1" letter-spacing=".6">' +
+            wmText() + '</text></g>');
         }
         row += 1;
       }
       out.push('<g transform="rotate(-22 ' + fx(W / 2) + ' ' + fx((y0 + y1) / 2) + ')">' +
-        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="72" font-weight="900" ' +
-        'fill="#ffffff" fill-opacity=".20" stroke="#000000" stroke-opacity=".22" stroke-width="1" letter-spacing="3">일등도로안전</text></g>');
+        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="104" font-weight="900" ' +
+        'fill="#ffffff" fill-opacity=".46" stroke="#000000" stroke-opacity=".5" stroke-width="1.4" letter-spacing="6">일등도로안전</text></g>');
       return out.join("");
     }
 
@@ -9311,22 +9766,26 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     function wmText() { return "일등도로안전 · 010-4189-0001"; }
     function watermarkLayer(y0, y1) {
       /* 일등도로안전 워터마크 — 교차로 배치도에도 진한 네이비 대각선 반복 + 중앙 대형 */
-      var out = [], stepX = 380, stepY = 92, ang = -22, row = 0;
+      /* v11(2026-12-09) 대폭 강화 : 24px · 투명도 .52 + 중앙 100px · .46 —
+         흰 종이 위에서도 도면을 그대로 베껴 쓰지 못하게 진하게 깐다.
+         관리자 원본 출력(토큰 확인)일 때만 window.__WM_HIDDEN 로 빠진다. */
+      if (window.__WM_HIDDEN) { return ""; }
+      var out = [], stepX = 330, stepY = 86, ang = -22, row = 0;
       if (y0 == null) { y0 = 92; }
       if (y1 == null) { y1 = H - 40; }
       for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
         for (var wx = -60 + off; wx < W + 100; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
-            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="17" font-weight="900" ' +
-            'fill="#0f172a" fill-opacity=".30" stroke="#ffffff" stroke-opacity=".5" stroke-width=".7" letter-spacing=".5">' +
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="24" font-weight="900" ' +
+            'fill="#0f172a" fill-opacity=".50" stroke="#ffffff" stroke-opacity=".6" stroke-width="1" letter-spacing=".6">' +
             wmText() + '</text></g>');
         }
         row += 1;
       }
       out.push('<g transform="rotate(-22 ' + fx(W / 2) + ' ' + fx((y0 + y1) / 2) + ')">' +
-        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="72" font-weight="900" ' +
-        'fill="#0f172a" fill-opacity=".13" stroke="#ffffff" stroke-opacity=".35" stroke-width="1" letter-spacing="3">일등도로안전</text></g>');
+        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="100" font-weight="900" ' +
+        'fill="#0f172a" fill-opacity=".42" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4" letter-spacing="6">일등도로안전</text></g>');
       return out.join("");
     }
     function veil(x, y, w, h) {
@@ -9649,22 +10108,26 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     function watermarkLayer(y0, y1) {
       /* 일등도로안전 워터마크 — 선형 배치도(흰 바탕) 위에 진한 네이비 대각선 반복 + 중앙 대형.
          PNG 저장 이미지에도 그대로 박힌다(같은 SVG를 canvas로 굽기 때문). */
-      var out = [], stepX = 380, stepY = 92, ang = -22, row = 0;
+      /* v11(2026-12-09) 대폭 강화 : 24px · 투명도 .52 + 중앙 100px · .46 —
+         흰 종이 위에서도 도면을 그대로 베껴 쓰지 못하게 진하게 깐다.
+         관리자 원본 출력(토큰 확인)일 때만 window.__WM_HIDDEN 로 빠진다. */
+      if (window.__WM_HIDDEN) { return ""; }
+      var out = [], stepX = 330, stepY = 86, ang = -22, row = 0;
       if (y0 == null) { y0 = 92; }
       if (y1 == null) { y1 = H - 40; }
       for (var wy = y0; wy < y1; wy += stepY) {
         var off = (row % 2) ? stepX / 2 : 0;
         for (var wx = -60 + off; wx < W + 100; wx += stepX) {
           out.push('<g transform="rotate(' + ang + ' ' + fx(wx) + ' ' + fx(wy) + ')">' +
-            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="17" font-weight="900" ' +
-            'fill="#0f172a" fill-opacity=".30" stroke="#ffffff" stroke-opacity=".5" stroke-width=".7" letter-spacing=".5">' +
+            '<text x="' + fx(wx) + '" y="' + fx(wy) + '" text-anchor="middle" font-size="24" font-weight="900" ' +
+            'fill="#0f172a" fill-opacity=".50" stroke="#ffffff" stroke-opacity=".6" stroke-width="1" letter-spacing=".6">' +
             wmText() + '</text></g>');
         }
         row += 1;
       }
       out.push('<g transform="rotate(-22 ' + fx(W / 2) + ' ' + fx((y0 + y1) / 2) + ')">' +
-        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="72" font-weight="900" ' +
-        'fill="#0f172a" fill-opacity=".13" stroke="#ffffff" stroke-opacity=".35" stroke-width="1" letter-spacing="3">일등도로안전</text></g>');
+        '<text x="' + fx(W / 2) + '" y="' + fx((y0 + y1) / 2) + '" text-anchor="middle" font-size="100" font-weight="900" ' +
+        'fill="#0f172a" fill-opacity=".42" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.4" letter-spacing="6">일등도로안전</text></g>');
       return out.join("");
     }
     function veil(x, y, w, h) {
