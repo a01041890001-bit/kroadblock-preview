@@ -6569,6 +6569,13 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 .od-kakao{background:#fee500;color:#3c1e1e}
 .od-tel{background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.2)}
 :where(html[data-theme="light"]) .od-tel{background:#0f172a;color:#fff}
+/* 모바일: 배치도 창 하단 3버튼 — 원본 요청은 한 줄 전체 폭 (2026-12-09) */
+@media (max-width:520px){
+  .modal2-foot{flex-wrap:wrap}
+  .modal2-foot .btn-orig{flex:1 1 100%;order:-1;font-size:13px}
+  .dh-actions .btn-orig{flex:1 1 100%}
+  .qdoc-btns .btn-orig{flex:1 1 100%}
+}
 .orig-badge{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.94);color:#04140d;font-size:11px;font-weight:900;letter-spacing:-.02em;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
 .orig-badge[hidden]{display:none}
 </style>
