@@ -6502,13 +6502,6 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         </span>
       </div>
 
-      <nav class="step-rail" aria-label="공무팀 서류 만들기 단계">
-        <a href="#chapSite"><b>1</b>현장 정보</a>
-        <a href="#chapRoad"><b>2</b>도로·작업</a>
-        <a href="#dhStep3"><b>3</b>장비·견적</a>
-        <a href="#dhOutPanel"><b>4</b>서류·출력</a>
-      </nav>
-
       <div class="dh-wrap">
         <div class="dh-card">
           <details class="chap" id="chapSite">
@@ -7030,13 +7023,6 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         <button type="button" class="modal2-x" id="dbpModalX" aria-label="닫기">✕</button>
       </div>
       <div class="modal2-body dbp-body" id="dbpBody">
-          <p class="dbp-lead"><b>도로 유형</b>과 <b>차단 형태</b>만 고르면 바로 그려집니다. 국토교통부 「도로 공사장 교통관리지침(2024.6)」 기준.</p>
-          <nav class="step-rail" aria-label="경찰서 배치도 만들기 단계">
-            <button type="button" data-step="chapDbp1"><b>1</b>도로 유형</button>
-            <button type="button" data-step="chapDbp2"><b>2</b>현장·구간</button>
-            <button type="button" data-step="chapDbp3"><b>3</b>표지·장비</button>
-            <button type="button" data-step="dbcStep3"><b>4</b>배치도·출력</button>
-          </nav>
           <details class="dbp-help">
             <summary>🏗️ 한국도로공사 승인 배치도 기준 순서 보기</summary>
           <div class="dbp-manual" role="note" aria-label="한국도로공사 승인 배치도 기준 순서">
@@ -12075,19 +12061,6 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       closeDbpModal();
     }
   });
-  /* 모달 안 상단 단계 바로가기 — 페이지가 아니라 창 안에서만 움직인다 */
-  Array.prototype.forEach.call(document.querySelectorAll("#dbpModal .step-rail [data-step]"), function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-step");
-      var d = id ? document.getElementById(id) : null;
-      if (!d) { return; }
-      d.open = true;
-      var sc = document.getElementById("dbpBody");
-      var top = d.offsetTop - 6;
-      if (sc) { sc.scrollTop = Math.max(0, top); }
-    });
-  });
-
   if (printBtn) {
     printBtn.addEventListener("click", function (e) {
       e.preventDefault();
