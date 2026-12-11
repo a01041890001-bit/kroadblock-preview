@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" id="chadanViewport" content="width=device-width, initial-scale=1">
 <script>
+/* 📲 PWA 설치 프롬프트 조기 수신 — 페이지 초기 로딩 중에 먼저 발생하는 beforeinstallprompt 를 놓치지 않도록
+   head 최상단에서 바로 잡아 둡니다(아래 설치 스크립트가 이 값을 먼저 참조). */
+window.__deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  try { e.preventDefault(); } catch (x) {}
+  window.__deferredInstallPrompt = e;
+});
+</script>
+<script>
 /* 진단용 오류 기록 — 화면에는 아무것도 하지 않고 window.__QA_LOG 에만 쌓는다 (자체 점검·QA 확인용) */
 window.__QA_LOG = [];
 window.addEventListener("error", function (e) { try { window.__QA_LOG.push(String((e && e.message) || e)); } catch (x) {} });
@@ -6118,9 +6127,11 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   window.addEventListener("beforeinstallprompt", function (e) {
     try { e.preventDefault(); } catch (x) {}
     deferred = e;
+    try { window.__deferredInstallPrompt = e; } catch (x) {}
   });
   window.addEventListener("appinstalled", function () {
     deferred = null;
+    try { window.__deferredInstallPrompt = null; } catch (x) {}
     hideBtn();
   });
 
@@ -6128,8 +6139,10 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   if (isStandalone()) { hideBtn(); }
 
   btn.addEventListener("click", function () {
-    if (deferred && typeof deferred.prompt === "function") {
-      var ev = deferred;
+    /* head 에서 미리 잡아 둔 이벤트(window.__deferredInstallPrompt)를 먼저, 없으면 여기서 잡은 deferred */
+    var ev = window.__deferredInstallPrompt || deferred;
+    if (ev && typeof ev.prompt === "function") {
+      window.__deferredInstallPrompt = null;
       deferred = null;
       try { ev.prompt(); } catch (e) { openDlg(); return; }
       if (ev.userChoice && typeof ev.userChoice.then === "function") {
