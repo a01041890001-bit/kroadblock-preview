@@ -7227,6 +7227,8 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
     body.scrollTop = 0;
     modal.focus({ preventScroll: true });
     syncCount();
+    /* 그림이 자리를 잡은 다음 프레임에 한 번 더 — 처음 값이 2/N 으로 보이던 문제 */
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(syncCount); });
   }
 
   function close() {
@@ -7249,6 +7251,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) { close(); }
   });
+  body.addEventListener("load", function () { syncCount(); }, true);   /* 페이지 그림이 늦게 로드돼도 번호를 다시 맞춘다 */
   body.addEventListener("scroll", function () {
     if (ticking) { return; }
     ticking = true;
