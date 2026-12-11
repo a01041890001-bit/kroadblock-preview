@@ -1058,6 +1058,52 @@ html[data-theme="dark"] .plc-note{color:#8fa2bb}
 :where(html[data-theme="light"]) .qa-b{ color:#334155 }
 :where(html[data-theme="light"]) .qa-b b{ color:#0f172a }
 
+/* ---------- 2026-12-11 ① 파트너 5% 수당 슬라이더 (시안) ---------- */
+.plc{margin:2px 0 0;padding:14px 14px 11px;border-radius:16px;border:1px solid rgba(217,119,6,.26);background:linear-gradient(165deg,#fffdf7,#fff9f0 70%,#fffdf7)}
+html[data-theme="dark"] .plc{border-color:rgba(255,210,30,.26);background:linear-gradient(165deg,rgba(255,210,30,.10),rgba(9,17,29,.55))}
+.plc-q{margin:0 0 10px;font-size:13px;font-weight:900;letter-spacing:-.035em;color:#0f172a;display:flex;align-items:center;gap:6px}
+.plc-q::before{content:"🧮";font-size:14px}
+html[data-theme="dark"] .plc-q{color:#f1f5f9}
+.plc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.plc-o{padding:9px 11px;border-radius:12px;border:1px solid rgba(15,23,42,.09);background:#fff}
+.plc-o span{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:#64748b}
+.plc-o b{display:block;margin-top:2px;font-size:17px;font-weight:900;letter-spacing:-.045em;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plc-o.is-fee{border-color:rgba(217,119,6,.45);background:linear-gradient(160deg,#fff6e2,#fff2d6)}
+.plc-o.is-fee span{color:#b45309}
+.plc-o.is-fee b{color:#b45309;font-size:19px}
+html[data-theme="dark"] .plc-o{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.05)}
+html[data-theme="dark"] .plc-o span{color:#9dabc0}
+html[data-theme="dark"] .plc-o b{color:#fff}
+html[data-theme="dark"] .plc-o.is-fee{border-color:rgba(255,210,30,.5);background:rgba(255,210,30,.13)}
+html[data-theme="dark"] .plc-o.is-fee span{color:#ffe066}
+html[data-theme="dark"] .plc-o.is-fee b{color:#ffe066}
+.plc-range{display:block;width:100%;height:30px;margin:0;padding:0;background:transparent;accent-color:#d97706;cursor:pointer}
+html[data-theme="dark"] .plc-range{accent-color:#ffd21e}
+.plc-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#d97706 0%,#f59e0b var(--fill,11%),#e8edf4 var(--fill,11%),#e8edf4 100%)}
+html[data-theme="dark"] .plc-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffd21e 0%,#ff9a1e var(--fill,11%),rgba(255,255,255,.14) var(--fill,11%),rgba(255,255,255,.14) 100%)}
+.plc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #d97706;box-shadow:0 3px 8px rgba(15,23,42,.22)}
+html[data-theme="dark"] .plc-range::-webkit-slider-thumb{background:#0e1929;border-color:#ffd21e;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.plc-range::-moz-range-track{height:8px;border-radius:999px;background:#e8edf4}
+.plc-range::-moz-range-progress{height:8px;border-radius:999px;background:#d97706}
+.plc-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #d97706}
+html[data-theme="dark"] .plc-range::-moz-range-track{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .plc-range::-moz-range-progress{background:#ffd21e}
+html[data-theme="dark"] .plc-range::-moz-range-thumb{background:#0e1929;border-color:#ffd21e}
+.plc-scale{display:flex;justify-content:space-between;margin:-3px 1px 9px;font-size:10px;font-weight:700;letter-spacing:-.02em;color:#94a3b8}
+html[data-theme="dark"] .plc-scale{color:#8595ab}
+.plc-pre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.plc-pre button{padding:7px 11px;border-radius:9px;border:1px solid rgba(15,23,42,.13);background:#fff;color:#334155;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.plc-pre button:hover{border-color:#d97706;color:#b45309}
+.plc-pre button.is-on{border-color:#d97706;background:rgba(217,119,6,.10);color:#b45309}
+html[data-theme="dark"] .plc-pre button{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#cbd5e1}
+html[data-theme="dark"] .plc-pre button:hover{border-color:rgba(255,210,30,.7);color:#ffe066}
+html[data-theme="dark"] .plc-pre button.is-on{border-color:rgba(255,210,30,.75);background:rgba(255,210,30,.14);color:#ffe066}
+.plc-note{margin:0;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#8a94a6;word-break:keep-all}
+.plc-note b{color:#b45309;font-weight:900}
+html[data-theme="dark"] .plc-note{color:#8fa0b6}
+html[data-theme="dark"] .plc-note b{color:#ffe066}
+@media (max-width:359px){ .plc-o b{font-size:15.5px} .plc-o.is-fee b{font-size:17px} }
+
 /* ---------- /p 전용 : 파트너 카드가 헤더 바로 아래 첫 화면 ---------- */
 #partner.p-first{position:relative;z-index:1;margin-top:12px!important;margin-bottom:4px}
 @media (min-width:900px){#partner.p-first{margin-top:16px!important}}
@@ -1151,7 +1197,17 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         <span class="pl-loginbar-a" aria-hidden="true">›</span>
       </button>
 
-      <p class="pl-ex">고속도로 5대 세트 하루 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> 원 <span>(1일 견적 320만·370만 원의 5%)</span></p>
+      <p class="pl-ex">5대 세트 330만 → <b>세트 320만</b> · 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> <span>(세트가의 5%)</span></p>
+
+      <!-- 2026-12-11 ① 파트너 5% 수당 슬라이더 (시안) -->
+      <div class="plc" id="plCalc">
+        <p class="plc-q">소개한 현장 견적이 얼마쯤 될까요?</p>
+        <div class="plc-out">
+          <div class="plc-o"><span>현장 견적</span><b id="plcAmt">320만 원</b></div>
+          <div class="plc-o is-fee"><span>내 수당 (5%)</span><b id="plcFee">16만 원</b></div>
+        </div>        <input type="range" class="plc-range" id="plcRange" min="100" max="2000" step="10" value="320" aria-label="소개할 현장 견적 — 100만 원부터 2,000만 원, 10만 원 단위">
+        <p class="plc-note">5대 세트 정상 330만 → <b>세트 할인 320만</b> 기준</p>
+      </div>
     </div>
 
     <!-- ===== 자주 묻는 질문 (Q&A) — 처음엔 전부 접힘 ===== -->
@@ -1171,7 +1227,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         <summary><b>수당은 얼마나, 언제 받나요?</b><em>고속도로 5대 세트 예시</em></summary>
         <div class="qa-b">
           <table class="qa-tbl">
-            <caption>고속도로 5대 세트 · 주간 (TMA1 3대 + TMA3 1대 + PLCS 1대)</caption>
+            <caption>고속도로 5대 세트 · 주간 (TMA1 3대 + TMA3 1대 + PLCS 1대) — 정상 330만 원을 세트 할인 320만 원으로</caption>
             <thead><tr><th scope="col">기간</th><th scope="col">총 견적</th><th scope="col">내 5% 수당</th></tr></thead>
             <tbody>
               <tr><td>4일</td><td>1,280만</td><td>64만 원</td></tr>
@@ -6659,5 +6715,49 @@ var qrcode = function() {
 
 </script>
 <!-- pl-v3-end -->
+
+<!-- 2026-12-11 시안 : 파트너 5% 수당 슬라이더 계산 -->
+<script id="prv-slider-js">
+(function () {
+  "use strict";
+  var range = document.getElementById("plcRange");
+  if (!range) { return; }
+  var amtEl = document.getElementById("plcAmt");
+  var feeEl = document.getElementById("plcFee");
+  var pres = document.querySelectorAll(".plc-pre button");
+  var RATE = 0.05;
+
+  function manWon(n) {
+    var man = Math.floor(n + 1e-6);
+    var cheon = Math.round((n - man) * 10);
+    var s = man.toLocaleString("ko-KR") + "만";
+    if (cheon >= 10) { man += 1; cheon -= 10; s = man.toLocaleString("ko-KR") + "만"; }
+    if (cheon > 0) { s += " " + cheon + "천"; }
+    return s + " 원";
+  }
+
+  function sync() {
+    var v = Number(range.value) || 0;
+    var min = Number(range.min) || 0, max = Number(range.max) || 1;
+    var pct = Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
+    range.style.setProperty("--fill", pct.toFixed(1) + "%");
+    if (amtEl) { amtEl.textContent = manWon(v); }
+    if (feeEl) { feeEl.textContent = manWon(v * RATE); }
+    for (var i = 0; i < pres.length; i++) {
+      pres[i].classList.toggle("is-on", Number(pres[i].getAttribute("data-plc")) === v);
+    }
+  }
+
+  range.addEventListener("input", sync);
+  range.addEventListener("change", sync);
+  for (var i = 0; i < pres.length; i++) {
+    pres[i].addEventListener("click", function () {
+      range.value = this.getAttribute("data-plc");
+      sync();
+    });
+  }
+  sync();
+})();
+</script>
 </body>
 </html>

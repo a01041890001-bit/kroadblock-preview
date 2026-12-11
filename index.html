@@ -5569,6 +5569,123 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
 
 </style>
 <script id="pmode-boot">(function(){try{var q=location.search||"",h=location.hash||"";if(/[?&]p=1(&|$)/.test(q)||/[?&]partner=1(&|$)/.test(q)||/^#partner$/.test(h)){document.documentElement.classList.add("pmode");setTimeout(function(){document.documentElement.classList.remove("pmode");},1800);}}catch(e){}})();</script>
+<style id="prv-20261211-css">
+/* =========================================================================
+   2026-12-11 시안 (방철원 님 승인 전 로컬 미리보기)
+   ① 파트너 5% 수당 슬라이더  ② 시공 사례 유형 필터
+   ③ 직접배차 · 대체 보장 · 원스톱 문구  ④ 배치도·서류 결과 → 상담 연결
+   ========================================================================= */
+
+/* ---------- ③ 히어로 : 직접배차 · 대체 보장 · 원스톱 (한 줄) ---------- */
+.hero-oneshot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font-size:12.5px;font-weight:800;letter-spacing:-.025em;color:#c6d2e2}
+.hero-oneshot b{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid rgba(61,220,132,.45);background:rgba(61,220,132,.12);color:#d8f7e5;font-weight:900;white-space:nowrap}
+.hero-oneshot b::before{content:"✓";font-size:10.5px;color:var(--green)}
+.hero-oneshot span{margin-left:2px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+:where(html[data-theme="light"]) .hero-oneshot{color:#334155}
+:where(html[data-theme="light"]) .hero-oneshot b{border-color:rgba(22,163,74,.45);background:rgba(22,163,74,.10);color:#14532d}
+:where(html[data-theme="light"]) .hero-oneshot b::before{color:#15803d}
+:where(html[data-theme="light"]) .hero-oneshot span{color:#64748b}
+@media (max-width:680px){ .hero-oneshot{margin-top:10px;font-size:12px;gap:4px 5px} .hero-oneshot b{padding:3px 8px} .hero-oneshot span{font-size:11px} }
+
+/* ---------- ② 시공 사례 유형 필터 ---------- */
+.cfbar{display:flex;gap:7px;margin:0 0 18px;padding:2px 1px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cfbar::-webkit-scrollbar{display:none}
+.cf-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.025em;cursor:pointer;white-space:nowrap;transition:background .16s,border-color .16s,color .16s,transform .12s}
+.cf-btn:hover{border-color:rgba(255,210,30,.55);color:#fff}
+.cf-btn:active{transform:translateY(1px)}
+.cf-btn em{font-style:normal;font-size:10.5px;font-weight:900;opacity:.7}
+.cf-btn.is-on{border-color:var(--yellow);background:rgba(255,210,30,.16);color:#fff}
+.cf-btn.is-on em{opacity:.92}
+:where(html[data-theme="light"]) .cf-btn{border-color:#e2e8f0;background:#fff;color:#475569}
+:where(html[data-theme="light"]) .cf-btn:hover{border-color:#d97706;color:#0f172a}
+:where(html[data-theme="light"]) .cf-btn.is-on{border-color:#d97706;background:rgba(217,119,6,.12);color:#0f172a}
+.case-card.is-off{display:none!important}
+.cf-empty{margin:4px 0 0;padding:26px 14px;border:1px dashed var(--line-strong);border-radius:14px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.cf-empty[hidden]{display:none}
+/* 사례 목록이 PC·넓은 화면에서만 펼쳐지는 구조라, 휴대폰에서는 첫 화면 사례 줄 위에 같은 필터를 둔다 */
+@media (max-width:959px){ #caseFilterBar{display:none!important} }
+@media (min-width:960px){ #caseFilterBarM{display:none!important} }
+.cfbar-m{margin:9px 0 3px;padding-bottom:2px}
+@media (max-width:680px){
+  .cfbar{gap:5px;margin-bottom:14px}
+  .cf-btn{padding:8px 10px;font-size:11.8px}
+  .cf-btn em{display:none}
+}
+
+/* ---------- ① 파트너 5% 수당 슬라이더 ---------- */
+.plc{margin:2px 0 0;padding:14px 14px 11px;border-radius:16px;border:1px solid rgba(217,119,6,.26);background:linear-gradient(165deg,#fffdf7,#fff9f0 70%,#fffdf7)}
+html[data-theme="dark"] .plc{border-color:rgba(255,210,30,.26);background:linear-gradient(165deg,rgba(255,210,30,.10),rgba(9,17,29,.55))}
+.plc-q{margin:0 0 10px;font-size:13px;font-weight:900;letter-spacing:-.035em;color:#0f172a;display:flex;align-items:center;gap:6px}
+.plc-q::before{content:"🧮";font-size:14px}
+html[data-theme="dark"] .plc-q{color:#f1f5f9}
+.plc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.plc-o{padding:9px 11px;border-radius:12px;border:1px solid rgba(15,23,42,.09);background:#fff}
+.plc-o span{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:#64748b}
+.plc-o b{display:block;margin-top:2px;font-size:17px;font-weight:900;letter-spacing:-.045em;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plc-o.is-fee{border-color:rgba(217,119,6,.45);background:linear-gradient(160deg,#fff6e2,#fff2d6)}
+.plc-o.is-fee span{color:#b45309}
+.plc-o.is-fee b{color:#b45309;font-size:19px}
+html[data-theme="dark"] .plc-o{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.05)}
+html[data-theme="dark"] .plc-o span{color:#9dabc0}
+html[data-theme="dark"] .plc-o b{color:#fff}
+html[data-theme="dark"] .plc-o.is-fee{border-color:rgba(255,210,30,.5);background:rgba(255,210,30,.13)}
+html[data-theme="dark"] .plc-o.is-fee span{color:#ffe066}
+html[data-theme="dark"] .plc-o.is-fee b{color:#ffe066}
+.plc-range{display:block;width:100%;height:30px;margin:0;padding:0;background:transparent;accent-color:#d97706;cursor:pointer}
+html[data-theme="dark"] .plc-range{accent-color:#ffd21e}
+.plc-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#d97706 0%,#f59e0b var(--fill,11%),#e8edf4 var(--fill,11%),#e8edf4 100%)}
+html[data-theme="dark"] .plc-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffd21e 0%,#ff9a1e var(--fill,11%),rgba(255,255,255,.14) var(--fill,11%),rgba(255,255,255,.14) 100%)}
+.plc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #d97706;box-shadow:0 3px 8px rgba(15,23,42,.22)}
+html[data-theme="dark"] .plc-range::-webkit-slider-thumb{background:#0e1929;border-color:#ffd21e;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.plc-range::-moz-range-track{height:8px;border-radius:999px;background:#e8edf4}
+.plc-range::-moz-range-progress{height:8px;border-radius:999px;background:#d97706}
+.plc-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #d97706}
+html[data-theme="dark"] .plc-range::-moz-range-track{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .plc-range::-moz-range-progress{background:#ffd21e}
+html[data-theme="dark"] .plc-range::-moz-range-thumb{background:#0e1929;border-color:#ffd21e}
+.plc-scale{display:flex;justify-content:space-between;margin:-3px 1px 9px;font-size:10px;font-weight:700;letter-spacing:-.02em;color:#94a3b8}
+html[data-theme="dark"] .plc-scale{color:#8595ab}
+.plc-pre{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.plc-pre button{padding:7px 11px;border-radius:9px;border:1px solid rgba(15,23,42,.13);background:#fff;color:#334155;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.plc-pre button:hover{border-color:#d97706;color:#b45309}
+.plc-pre button.is-on{border-color:#d97706;background:rgba(217,119,6,.10);color:#b45309}
+html[data-theme="dark"] .plc-pre button{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#cbd5e1}
+html[data-theme="dark"] .plc-pre button:hover{border-color:rgba(255,210,30,.7);color:#ffe066}
+html[data-theme="dark"] .plc-pre button.is-on{border-color:rgba(255,210,30,.75);background:rgba(255,210,30,.14);color:#ffe066}
+.plc-note{margin:0;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#8a94a6;word-break:keep-all}
+.plc-note b{color:#b45309;font-weight:900}
+html[data-theme="dark"] .plc-note{color:#8fa0b6}
+html[data-theme="dark"] .plc-note b{color:#ffe066}
+@media (max-width:359px){ .plc-o b{font-size:15.5px} .plc-o.is-fee b{font-size:17px} }
+
+/* ---------- ⑤ 단가표 : 5대 세트 할인 기준 ---------- */
+.price-setline{margin:0 0 10px;padding:11px 13px;border-radius:12px;border:1px dashed rgba(217,119,6,.45);background:rgba(217,119,6,.07);font-size:12px;font-weight:800;line-height:1.55;letter-spacing:-.025em;color:#7c2d12;word-break:keep-all}
+.price-setline b{color:#b45309;font-weight:900}
+:where(html[data-theme="light"]) .price-setline{background:rgba(217,119,6,.07)}
+html[data-theme="dark"] .price-setline{border-color:rgba(255,210,30,.42);background:rgba(255,210,30,.08);color:#ffe6a1}
+html[data-theme="dark"] .price-setline b{color:#ffe066}
+
+/* ---------- ④ 배치도 · 서류 결과 → 상담 연결 ---------- */
+.dh-consult{margin:12px 0 0;padding:12px 13px;border-radius:14px;border:1px solid rgba(22,163,74,.42);background:#f0fdf4}
+.dh-consult>b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.035em;color:#15803d}
+.dh-consult>span{display:block;margin:2px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#334155;word-break:keep-all}
+.dh-consult>span b{color:#0f172a;font-weight:900}
+.dh-consult-b{display:grid;grid-template-columns:1.4fr 1fr;gap:7px;margin-top:9px}
+.dh-consult-b a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 10px;border-radius:11px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:13px;font-weight:900;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.dh-consult-b .dhc-call{border-color:#16a34a;background:#16a34a;color:#fff}
+.dh-consult-b a:active{transform:translateY(1px)}
+:where(html[data-theme="light"]) .dh-consult{border-color:rgba(22,163,74,.42);background:#f0fdf4}
+:where(html[data-theme="light"]) .dh-consult>b{color:#15803d}
+:where(html[data-theme="light"]) .dh-consult>span{color:#334155}
+:where(html[data-theme="light"]) .dh-consult>span b{color:#0f172a}
+:where(html[data-theme="light"]) .dh-consult-b a{border-color:#cbd5e1;background:#fff;color:#0f172a}
+:where(html[data-theme="light"]) .dh-consult-b .dhc-call{border-color:#16a34a;background:#16a34a;color:#fff}
+
+.dbp-consult{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--sheet-line2,#cbd5e1);background:#f0fdf4}
+.dbp-consult b{flex:1 1 150px;font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:#15803d}
+.dbp-consult a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;border:1px solid #16a34a;background:#16a34a;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.dbp-consult a.is-kakao{border-color:#f59e0b;background:#fff;color:#b45309}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5704,6 +5821,9 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       <h1>현장 주소만 <br class="pc-br"><span class="hl">남기세요</span></h1>
       <p class="lead">필요한 장비·인력은 저희가 맞춰 연락드립니다</p>
       <p class="sub">도로차단 차량(싸인카·TMA)이 몇 대 필요한지 몰라도 괜찮습니다. 24시간 전국 통합 배차.</p>
+
+      <!-- 2026-12-11 ③ 중개 앱 대비 — 한 줄로 짧게 -->
+      <p class="hero-oneshot"><b>직접 배차</b> · <b>대체 배차</b> · <b>배치도·서류 원스톱</b><span>중개 앱이 아닙니다</span></p>
 
       <div class="hero-figs pc-only" aria-label="핵심 실적">
         <div><b>서울·원주청</b><span>ITS 무사고 완료</span></div>
@@ -6050,8 +6170,15 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <a href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그 →</a>
           </div>
         </div>
-        <div class="hc-slider">
-          <button type="button" class="hc-arrow hc-prev" id="hcPrev" aria-label="이전 시공 사례"><span aria-hidden="true">‹</span></button>
+        <!-- 2026-12-11 ② 휴대폰용 사례 유형 필터 — 첫 화면 사례 줄을 바로 걸러 봅니다 -->
+        <div class="cfbar cfbar-m" id="caseFilterBarM" role="group" aria-label="시공 사례 유형 필터 (첫 화면)">
+          <button type="button" class="cf-btn is-on" data-cf="all" aria-pressed="true">전체 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="hw" aria-pressed="false">고속도로 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="nat" aria-pressed="false">국도·도심 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="brg" aria-pressed="false">교량·터널 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="ngt" aria-pressed="false">야간·전면 <em>0</em></button>
+        </div>
+        <div class="hc-slider">          <button type="button" class="hc-arrow hc-prev" id="hcPrev" aria-label="이전 시공 사례"><span aria-hidden="true">‹</span></button>
           <div class="hc-viewport" id="heroCasesViewport" tabindex="0" role="group" aria-label="시공 사례 슬라이드 — 마우스로 끌거나 좌우로 넘겨 보세요">
             <div class="hc-track" id="heroCasesTrack" role="list"></div>
           </div>
@@ -6080,8 +6207,18 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         <p>고속도로·국도·지하차도·교량·터널·도심까지, 직접 수행한 현장 사진입니다. 사진을 누르면 크게 볼 수 있고, 네이버 블로그 현장 기록으로 이어집니다.</p>
       </div>
 
+      <!-- 2026-12-11 ② 시공 사례 유형 필터 — 누르면 해당 카드만 바로 걸러집니다 -->
+      <div class="cfbar" id="caseFilterBar" role="group" aria-label="시공 사례 유형 필터">
+        <button type="button" class="cf-btn is-on" data-cf="all" aria-pressed="true">전체 <em>0</em></button>
+        <button type="button" class="cf-btn" data-cf="hw" aria-pressed="false">고속도로 <em>0</em></button>
+        <button type="button" class="cf-btn" data-cf="nat" aria-pressed="false">국도·도심 <em>0</em></button>
+        <button type="button" class="cf-btn" data-cf="brg" aria-pressed="false">교량·터널 <em>0</em></button>
+        <button type="button" class="cf-btn" data-cf="ngt" aria-pressed="false">야간·전면 <em>0</em></button>
+      </div>
+      <p class="cf-empty" id="caseFilterEmpty" role="status" aria-live="polite" hidden>이 유형의 현장 사진을 준비 중입니다. 전화 주시면 비슷한 현장을 바로 보내 드립니다.</p>
+
       <div class="case-grid" id="caseGrid">
-        <figure class="case-card" data-cat="yeongnam" data-blog="https://blog.naver.com/qkdcjfdnjs/224511382358">
+        <figure class="case-card" data-tags="brg" data-cat="yeongnam" data-tags="brg" data-blog="https://blog.naver.com/qkdcjfdnjs/224511382358">
           <button type="button" class="case-btn" aria-label="경북 성주터널 벽면세척 500m 표지판·싸인카 차로통제 시공 사진 크게 보기">
             <img src="img/cases/seongju-tunnel-wallwash-20261210.jpg" width="1000" height="1000" alt="경북 성주터널 입구에서 성주터널 벽면세척공사 안내판과 전담 신호수 경광봉·적색 깃발로 차로를 규제한 현장" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6092,7 +6229,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>터널 벽면 물청소 구간을 주간 차선규제로 막은 현장. 500m·300m·100m·50m 표지판과 속도제한 40, X자 LED 싸인카와 라바콘 테이퍼, 터널 입구 전담 신호수 경광봉·적색 깃발까지 단계별로 세웠습니다.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/sy6780/224511178003">
+        <figure class="case-card" data-tags="nat" data-cat="honam" data-blog="https://blog.naver.com/sy6780/224511178003">
           <button type="button" class="case-btn" aria-label="전주 시내 VMS 크레인 도로차단 싸인카 2대 시공 사진 크게 보기">
             <img src="img/cases/jeonju-vms-20261210.jpg" width="1000" height="1000" alt="전북 전주 시내 간선도로 VMS 크레인 작업 구간 앞뒤로 세운 X자 LED 사인보드 싸인카 2대와 라바콘 테이퍼" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6103,7 +6240,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>전북대학교 방면 4.7km 표지판이 있는 전주덕진경찰서 앞 간선도로. VMS 크레인·고소작업차 앞뒤로 싸인카 2대를 세우고, 라바콘 테이퍼와 LED 화살표 유도판, 경광봉 신호수로 시내 합류 차로를 통제했습니다.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/sy6780/224509868849">
+        <figure class="case-card" data-tags="nat" data-cat="honam" data-blog="https://blog.naver.com/sy6780/224509868849">
           <button type="button" class="case-btn" aria-label="전주·군산IC 국도21번 레미콘 타설 차로통제 시공 사진 크게 보기">
             <img src="img/cases/jeonju-gunsan-ic-gukdo21.jpg" width="1000" height="1000" alt="전북 전주·군산 국도21번 내흥암거1 레미콘 거푸집 타설 구간의 X자 사인보드 싸인카와 라바콘 테이퍼 차로통제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6114,7 +6251,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>내흥암거1 레미콘 거푸집 타설 구간. 80km 제한속도에 300m·100m 공사중 표지판, 라바콘 테이퍼, X자 싸인카와 경광봉 신호수로 차로 하나를 확실히 막았습니다.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs/224508632653">
+        <figure class="case-card" data-tags="hw" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs/224508632653">
           <button type="button" class="case-btn" aria-label="여수 순천 자동차전용도로 TMA 3대 배치 시공 사진 크게 보기">
             <img src="img/cases/yeosu-suncheon-tma3.jpg" width="1000" height="1000" alt="전남 여수 자동차전용도로 중앙차로 분기구간 TMA 사인카 3대 차선규제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6125,7 +6262,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>중앙차로 분기구간 문형식 표지판 작업. 500m·300m·100m 표지판 풀세트와 싸인카 3대, 전담 신호수 2명 경광봉 유도로 차선 규제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="busan" data-blog="https://blog.naver.com/qkdcjfdnjs">
+        <figure class="case-card" data-tags="brg ngt" data-cat="busan" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="부산 을숙도대교 야간 전면통제 시공 사진 크게 보기">
             <img src="img/cases/busan-eulsukdo-night.jpg" width="1000" height="1000" alt="부산 을숙도대교 야간 전면통제 현장의 TMA X자 사인보드와 라바콘 테이퍼" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6136,7 +6273,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>천마터널·녹산산단 방면 대형 행사. 경찰 순찰차와 공조해 TMA X자 사인보드와 라바콘 테이퍼로 전면 통제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="metro" data-blog="https://blog.naver.com/qkdcjfdnjs">
+        <figure class="case-card" data-tags="nat ngt" data-cat="metro" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="과천대로 지하차도 야간 2차로 시공 사진 크게 보기">
             <img src="img/cases/gwacheon-underpass-night.jpg" width="1000" height="1000" alt="경기 과천대로 지하차도 진입부 야간 2차로 차단 현장" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6147,7 +6284,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>양재·사당 방면 지하차도 진입부. 2차로 차단 LED 전광판과 TMA, 야간 LED 경광콘·화살표 유도판으로 통제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="brg" data-cat="honam">
           <button type="button" class="case-btn" aria-label="목포대교 해상 사장교 차선통제 시공 사진 크게 보기">
             <img src="img/cases/mokpo-bridge.jpg" width="1000" height="1000" alt="전남 목포대교 해상 사장교 구간 로봇신호수와 TMA 사인카 차선통제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6158,7 +6295,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>목포대교 주탑 구간. 500m·300m·100m 순차 예고와 로봇신호수, 817다 1220 사인카, 해제 표지까지 표준 배치.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs">
+        <figure class="case-card" data-tags="nat" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="해남 국도13호선 완도방면 시공 사진 크게 보기">
             <img src="img/cases/haenam-gukdo13.jpg" width="1000" height="1000" alt="전남 해남 국도13호선 완도·화산 방면 TMA와 단계별 안전표지판 차선규제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6169,7 +6306,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>1km부터 해제까지 7단계 안전표지판과 TMA 2대, 로봇신호수·전담 신호수를 투입한 국도 차선규제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs">
+        <figure class="case-card" data-tags="brg" data-cat="honam" data-blog="https://blog.naver.com/qkdcjfdnjs">
           <button type="button" class="case-btn" aria-label="담양 대곡터널 굴삭기 작업 시공 사진 크게 보기">
             <img src="img/cases/damyang-daegok-tunnel.jpg" width="1000" height="1000" alt="전남 담양 국도24호선 대곡터널 진입부 굴삭기 작업 지원 차선규제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6180,7 +6317,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>금성면 대곡터널 진입 전 구간. 500m~해제 단계별 표지판과 TMA 2대, 로봇신호수로 차선을 규제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="brg" data-cat="honam">
           <button type="button" class="case-btn" aria-label="광양 남도대교 교량점검 시공 사진 크게 보기">
             <img src="img/cases/gwangyang-namdo-bridge.jpg" width="1000" height="1000" alt="전남 광양 남도대교 아치교 위 교량점검차 지원 TMA 사인카 편도 교행" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6191,7 +6328,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>섬진강 아치교 교량점검차 지원. 500m·100m·60km 순차 감속과 817다 1220·83로 2928 사인카 편도 교행.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="yeongnam">
+        <figure class="case-card" data-tags="brg" data-cat="yeongnam">
           <button type="button" class="case-btn" aria-label="창원 팔룡터널 고소작업차 점검 시공 사진 크게 보기">
             <img src="img/cases/changwon-pallyong-tunnel.jpg" width="1000" height="1000" alt="경남 창원 팔룡터널 진입부 TMA 사인카 후방 방호와 터널 점검 작업" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6202,7 +6339,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>민자터널 진입부·내부 고소작업차 점검. 사인카 2대와 AEROSOFT TMA로 3중 방호, 요금소 전방 해제 표지.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="metro">
+        <figure class="case-card" data-tags="brg" data-cat="metro">
           <button type="button" class="case-btn" aria-label="화성 팔탄면 구장교 보수공사 시공 사진 크게 보기">
             <img src="img/cases/hwaseong-gujang-bridge.jpg" width="1000" height="1000" alt="경기 화성 팔탄면 구장교 보수공사 817다 1220 사인보드 1차로 통제" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6213,7 +6350,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>구장교 보수공사 500m·300m·200m·100m·50m 5단계 예고판과 817다 1220 사인보드 1차로 통제.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="brg" data-cat="honam">
           <button type="button" class="case-btn" aria-label="나주 고막교 신축이음 보수 시공 사진 크게 보기">
             <img src="img/cases/naju-gomak-bridge.jpg" width="1000" height="1000" alt="전남 나주 국도1호선 고막교 교량 신축이음 보수공사 TMA 거치" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6224,7 +6361,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>국도1호선 고막교 교량 신축이음 보수. 500m·300m·100m 순차 예고와 80가 1171 AEROSOFT TMA 거치.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="brg" data-cat="honam">
           <button type="button" class="case-btn" aria-label="여수 백야대교 편측 차단 시공 사진 크게 보기">
             <img src="img/cases/yeosu-baekya-bridge.jpg" width="1000" height="1000" alt="전남 여수 백야대교 왕복 2차로 편측 차단 TMA 후면 방호" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6235,7 +6372,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>왕복 2차로 교량 편측 차단, 양단 신호수 교대 통행(교행) 운영과 82소 0823·80가 1171 TMA 2대 방호.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="chungcheong">
+        <figure class="case-card" data-tags="hw" data-cat="chungcheong">
           <button type="button" class="case-btn" aria-label="서해안고속도로 대천IC 갓길 시공 사진 크게 보기">
             <img src="img/cases/daecheon-ic-shoulder.jpg" width="1000" height="1000" alt="서해안고속도로 대천IC 195.4k 갓길 차단 공사중 500m 앞 표지판" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6246,7 +6383,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>대천톨게이트 195.4k 갓길 차단. 공사중 500m·갓길없음 300m 예고판과 TMA, 해제 표지로 마무리.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="hw brg" data-cat="honam">
           <button type="button" class="case-btn" aria-label="부안 덕림2교 방호벽 보수 시공 사진 크게 보기">
             <img src="img/cases/buan-deokrim2-bridge.jpg" width="1000" height="1000" alt="서해안고속도로 부안휴게소 앞 덕림2교 방호벽 보수 갓길 차단 TMA" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6257,7 +6394,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>부안휴게소 600m 앞 덕림2교 방호벽 보수. 갓길 차단과 82소 0823 TMA, 로봇신호수 배치.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="nat brg" data-cat="honam">
           <button type="button" class="case-btn" aria-label="익산 용정분기점 교량 차선통제 시공 사진 크게 보기">
             <img src="img/cases/iksan-yongjeong-junction.jpg" width="1000" height="1000" alt="전북 익산 국도21호선 용정분기점 교량 300m 차선감소 표지판" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6268,7 +6405,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>국도21호선 용정분기점 교량. 300m·100m 예고판과 로봇신호수, 화살표 유도판, TMA 사인카 후방 방호.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="metro">
+        <figure class="case-card" data-tags="nat" data-cat="metro">
           <button type="button" class="case-btn" aria-label="화성 국도 39 · 82호선 시공 사진 크게 보기">
             <img src="img/cases/hwaseong-gukdo39-82.jpg" width="1000" height="1000" alt="경기 화성 국도 39·82호선에서 TMA 차량과 로봇신호수로 갓길을 차단한 현장" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6279,7 +6416,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>갓길 차단과 TMA 후방 보호, 로봇신호수 배치로 주행 차로 안전 확보.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="metro">
+        <figure class="case-card" data-tags="nat" data-cat="metro">
           <button type="button" class="case-btn" aria-label="송파 · 위례 지하차도 시공 사진 크게 보기">
             <img src="img/cases/songpa-wiryae-underpass.jpg" width="1000" height="1000" alt="서울 송파·위례 지하차도 진입부에서 안전조끼를 입은 인력들이 작업 전 안전교육을 받는 현장" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6290,7 +6427,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <p>지하차도 진입부 통제 구간, 투입 인력 안전교육 후 신호수 배치·차량 동선 분리.</p>
           </figcaption>
         </figure>
-        <figure class="case-card" data-cat="honam">
+        <figure class="case-card" data-tags="nat" data-cat="honam">
           <button type="button" class="case-btn" aria-label="익산청 ITS · 새만금 방조제 시공 사진 크게 보기">
             <img src="img/cases/saemangeum-its.jpg" width="1000" height="1000" alt="새만금 방조제 도로에서 공사중 500m 앞 표지판과 TMA 차량을 배치한 현장" loading="lazy" decoding="async">
             <span class="case-zoom" aria-hidden="true">확대</span>
@@ -6408,6 +6545,8 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
           </tbody>
         </table>
         <p class="price-note">※ 2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대 · 1일 기준(VAT 별도). 현장 여건과 통제 구간 길이에 따라 대수가 달라지며, <strong>장비 대수를 모르셔도</strong> 현장 주소와 연락처만 남겨 주시면 저희가 산정해 드립니다. 싸인카 비용은 장비 대수와 주·야간 여부에 따라 달라지며, 직접 견적 계산기로도 바로 확인하실 수 있습니다.</p>
+        <!-- 2026-12-11 ⑤ 단가 합계(330만)와 파트너 세트가(320만) 모순 해소 -->
+        <p class="price-setline">🎁 고속도로 5대 세트 = TMA1 3대 + TMA3 1대 + PLCS 1대 → 정상 <b>330만 원</b>, 세트 할인 <b>320만 원</b> (야간 정상 380만 → <b>370만</b>) · 파트너 5% 수당은 <b>세트가 기준 주간 16만 · 야간 18만 5천 원</b></p>
         <p class="price-cta"><a href="#top" data-view="home">⬆ 현장 주소만 남기고 무료 배차 상담 신청</a></p>
       </div>
 
@@ -6612,6 +6751,15 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <button type="button" class="btn btn-calc" id="dhCalcOpen"><span aria-hidden="true">🧮</span> 직접 견적 계산기 열기</button>
             <button type="button" class="btn btn-orig" id="origAskDoc">📩 파일 저장 · 원본 요청 (공무팀 서류)</button>
           </div>
+          <!-- 2026-12-11 ④ 배치도·서류 결과 → 바로 상담 연결 -->
+          <div class="dh-consult">
+            <b>이 배치도로 신고하면 됩니다</b>
+            <span>주소·연락처만 남기면 <b>바로 전화</b> 드립니다.</span>
+            <div class="dh-consult-b">
+              <a class="dhc-call" href="tel:01041890001">📞 010-4189-0001</a>
+              <a href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카톡</a>
+            </div>
+          </div>
           <div class="dh-more">
             <button type="button" class="dh-more-btn" data-goto="police">📄 경찰서 신고서 (별지 22호)</button>
             <button type="button" class="dh-more-btn" data-goto="dbp">🗺️ 차단 배치도</button>
@@ -6749,7 +6897,18 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
           <span class="pl-loginbar-a" aria-hidden="true">›</span>
         </button>
 
-        <p class="pl-ex">고속도로 5대 세트 하루 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> 원 <span>(1일 견적 320만·370만 원의 5%)</span> · <a href="https://chadan.co.kr/partner.html">파트너 안내 자세히</a></p>
+        <p class="pl-ex">5대 세트 330만 → <b>세트 320만</b> · 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> <span>(세트가의 5%)</span> · <a href="https://chadan.co.kr/partner.html">자세히</a></p>
+
+        <!-- 2026-12-11 ① 파트너 5% 수당 슬라이더 — 방철원 님 Muse 시안 선택 -->
+        <div class="plc" id="plCalc">
+          <p class="plc-q">소개한 현장 견적이 얼마쯤 될까요?</p>
+          <div class="plc-out">
+            <div class="plc-o"><span>현장 견적</span><b id="plcAmt">320만 원</b></div>
+            <div class="plc-o is-fee"><span>내 수당 (5%)</span><b id="plcFee">16만 원</b></div>
+          </div>
+          <input type="range" class="plc-range" id="plcRange" min="100" max="2000" step="10" value="320" aria-label="소개할 현장 견적 — 100만 원부터 2,000만 원, 10만 원 단위">
+          <p class="plc-note">5대 세트 정상 330만 → <b>세트 할인 320만</b> 기준</p>
+        </div>
       </div>
     </div>
   </section>
@@ -7122,6 +7281,13 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
           <div class="dbp-meta" id="dbpMeta"></div>
           <p class="dbp-legend" id="dbpLegend"></p>
           <div class="dbp-printline"><button type="button" class="dbp-printlink" id="dbpPrintBtn">🖨️ 배치도 A4 인쇄 · PDF 저장</button></div>
+
+          <!-- 2026-12-11 ④ 배치도 결과 → 빠른 상담 연결 -->
+          <div class="dbp-consult">
+            <b>이 배치도로 신고하면 됩니다</b>
+            <a href="tel:01041890001">📞 전화</a>
+            <a class="is-kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카톡</a>
+          </div>
           <div class="pfr" id="policeForm">
             <button type="button" class="pfr-toggle" id="pfrToggle" aria-expanded="false" aria-controls="pfrBody">
               <span id="pfrToggleLabel">📄 경찰서 도로공사신고서 (별지 제22호) 보기 ▾</span>
@@ -14998,20 +15164,29 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
   var srcCards = grid.querySelectorAll(".case-card");
   if (!srcCards.length) { return; }
 
-  var html = "";
-  for (var i = 0; i < srcCards.length; i++) {
-    var c = srcCards[i];
-    var img = c.querySelector("img");
-    var cat = c.querySelector(".case-cat");
-    var tit = c.querySelector("h3");
-    if (!img || !tit) { continue; }
-    var title = tit.textContent.replace(/"/g, "");
-    html += '<button type="button" class="hc-card" role="listitem" data-case="' + i + '" aria-label="' + title + ' 사진 크게 보기">' +
-      '<img src="' + img.getAttribute("src") + '" alt="' + (img.getAttribute("alt") || "").replace(/"/g, "") + '" loading="lazy" decoding="async">' +
-      '<span class="hc-meta"><em>' + (cat ? cat.textContent : "시공 사례") + '</em><b>' + title + '</b></span>' +
-      '</button>';
+  /* 2026-12-11 ② 사례 유형 필터에서도 같은 카드 목록을 다시 그릴 수 있게 함수로 분리 */
+  function buildTrack(list) {
+    var html = "";
+    for (var k = 0; k < list.length; k++) {
+      var i = list[k];
+      var c = srcCards[i];
+      if (!c) { continue; }
+      var img = c.querySelector("img");
+      var cat = c.querySelector(".case-cat");
+      var tit = c.querySelector("h3");
+      if (!img || !tit) { continue; }
+      var title = tit.textContent.replace(/"/g, "");
+      html += '<button type="button" class="hc-card" role="listitem" data-case="' + i + '" aria-label="' + title + ' 사진 크게 보기">' +
+        '<img src="' + img.getAttribute("src") + '" alt="' + (img.getAttribute("alt") || "").replace(/"/g, "") + '" loading="lazy" decoding="async">' +
+        '<span class="hc-meta"><em>' + (cat ? cat.textContent : "시공 사례") + '</em><b>' + title + '</b></span>' +
+        '</button>';
+    }
+    track.innerHTML = html;
   }
-  track.innerHTML = html;
+
+  var allIdx = [];
+  for (var s0 = 0; s0 < srcCards.length; s0++) { allIdx.push(s0); }
+  buildTrack(allIdx);
 
   var cards = track.children;
   var per = 4, step = 4, pages = 1, current = 0, raf = 0;
@@ -15147,6 +15322,14 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
 
   layout();
   window.addEventListener("load", layout);
+
+  /* 2026-12-11 ② 사례 유형 필터 → 첫 화면 슬라이드도 같은 카드만 다시 그린다 */
+  window.__HC_FILTER = function (list) {
+    buildTrack(list && list.length ? list : allIdx);
+    cards = track.children;
+    current = 0;
+    layout();
+  };
   var rt = 0;
   window.addEventListener("resize", function () {
     clearTimeout(rt);
@@ -19776,5 +19959,107 @@ var qrcode = function() {
 
 </script>
 <!-- pl-v3-end -->
+
+<!-- ============ 2026-12-11 시안 : ① 파트너 5% 슬라이더 · ② 사례 유형 필터 ============ -->
+<script id="prv-20261211-js">
+(function () {
+  "use strict";
+
+  /* ---------- ① 파트너 5% 수당 슬라이더 ---------- */
+  (function () {
+    var range = document.getElementById("plcRange");
+    if (!range) { return; }
+    var amtEl = document.getElementById("plcAmt");
+    var feeEl = document.getElementById("plcFee");
+    var pres = document.querySelectorAll(".plc-pre button");
+    var RATE = 0.05;
+
+    function manWon(n) {                    /* n = 만 원 단위 숫자 */
+      var man = Math.floor(n + 1e-6);
+      var cheon = Math.round((n - man) * 10);   /* 0.1만 원 = 1천 원 */
+      var s = man.toLocaleString("ko-KR") + "만";
+      if (cheon >= 10) { man += 1; cheon -= 10; s = man.toLocaleString("ko-KR") + "만"; }
+      if (cheon > 0) { s += " " + cheon + "천"; }
+      return s + " 원";
+    }
+
+    function sync() {
+      var v = Number(range.value) || 0;
+      var min = Number(range.min) || 0, max = Number(range.max) || 1;
+      var pct = Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
+      range.style.setProperty("--fill", pct.toFixed(1) + "%");
+      if (amtEl) { amtEl.textContent = manWon(v); }
+      if (feeEl) { feeEl.textContent = manWon(v * RATE); }
+      for (var i = 0; i < pres.length; i++) {
+        pres[i].classList.toggle("is-on", Number(pres[i].getAttribute("data-plc")) === v);
+      }
+    }
+
+    range.addEventListener("input", sync);
+    range.addEventListener("change", sync);
+    for (var i = 0; i < pres.length; i++) {
+      pres[i].addEventListener("click", function () {
+        range.value = this.getAttribute("data-plc");
+        sync();
+      });
+    }
+    sync();
+  })();
+
+  /* ---------- ② 시공 사례 유형 필터 ---------- */
+  (function () {
+    var bars = [document.getElementById("caseFilterBar"), document.getElementById("caseFilterBarM")].filter(Boolean);
+    var grid = document.getElementById("caseGrid");
+    if (!bars.length || !grid) { return; }
+    var cards = [].slice.call(grid.querySelectorAll(".case-card"));
+    if (!cards.length) { return; }
+    var KEYS = ["hw", "nat", "brg", "ngt"];
+
+    function tags(c) { return (c.getAttribute("data-tags") || "").split(/\s+/); }
+
+    var counts = { all: cards.length };
+    KEYS.forEach(function (k) {
+      counts[k] = cards.filter(function (c) { return tags(c).indexOf(k) >= 0; }).length;
+    });
+    bars.forEach(function (bar) {
+      [].forEach.call(bar.querySelectorAll(".cf-btn"), function (b) {
+        var em = b.querySelector("em");
+        var k = b.getAttribute("data-cf");
+        if (em && counts[k] != null) { em.textContent = counts[k]; }
+      });
+    });
+
+    var empty = document.getElementById("caseFilterEmpty");
+
+    function apply(k) {
+      var list = [];
+      cards.forEach(function (c, i) {
+        var on = (k === "all") || tags(c).indexOf(k) >= 0;
+        c.classList.toggle("is-off", !on);
+        if (on) { list.push(i); }
+      });
+      bars.forEach(function (bar) {
+        [].forEach.call(bar.querySelectorAll(".cf-btn"), function (b) {
+          var on = b.getAttribute("data-cf") === k;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+      if (empty) { empty.hidden = list.length > 0; }
+      /* 휴대폰 : 첫 화면 사례 줄도 같은 카드만 다시 그린다 */
+      if (typeof window.__HC_FILTER === "function") { window.__HC_FILTER(list); }
+    }
+
+    bars.forEach(function (bar) {
+      bar.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest(".cf-btn") : null;
+        if (!b || !bar.contains(b)) { return; }
+        apply(b.getAttribute("data-cf"));
+      });
+    });
+    apply("all");
+  })();
+})();
+</script>
 </body>
 </html>

@@ -23,6 +23,9 @@
   var TERM_DAYS = 90;
   var MAXAGE = TERM_DAYS * 24 * 60 * 60;
   var PAGES = /^\/(?:|index\.html|free\.html|partner\.html|simple\.html|dispatch\.html|proto-docs\.html|proto-full\.html)$/i;
+  /* 2026-12-11 지역·작업 전용 페이지(/jeonju/ · /tunnel/ …)도 추천인을 이어받는다 */
+  var REGION = /^\/(?:jeonju|iksan|yeosu|suncheon|mokpo|seoul|daejeon|busan|tunnel)\/(?:index\.html)?$/i;
+  var REGION_HOME = /^\/(?:jeonju|iksan|yeosu|suncheon|mokpo|seoul|daejeon|busan|tunnel)$/i;
 
   function norm(v) {
     return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 40);
@@ -88,7 +91,7 @@
     try {
       var u = new URL(href, location.href);
       if (u.origin !== location.origin) { return href; }
-      if (!PAGES.test(u.pathname)) { return href; }
+      if (!PAGES.test(u.pathname) && !REGION.test(u.pathname) && !REGION_HOME.test(u.pathname)) { return href; }
       var cur = "";
       try { cur = norm(u.searchParams.get("ref")); } catch (e0) {}
       if (cur) { return href; }
