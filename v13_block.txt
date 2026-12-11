@@ -1,0 +1,196 @@
+/* ───────── v13: 파트너 PIN 잠금 (전화번호별) ─────────
+   관리자 PIN 과 같은 규칙 — 5회 연속 오입력이면 10분 잠금, 성공하면 횟수를 0으로 되돌린다.
+   전화번호 단위로 세므로 한 사람이 틀려도 다른 파트너는 그대로 쓸 수 있다. */
+function adminPartnerPinKey_(phone) {
+  var k = adminDigits_(phone || '');
+  return k.length >= 9 ? ('pl_' + k) : '';
+}
+function adminPartnerGuard_(phone) {
+  var k = adminPartnerPinKey_(phone);
+  if (!k) { return null; }
+  var props = PropertiesService.getScriptProperties();
+  var now = Date.now();
+  var until = Number(props.getProperty(k + '_lock') || 0) || 0;
+  if (until && until <= now) {
+    props.deleteProperty(k + '_lock');
+    props.setProperty(k + '_fail', '0');
+    until = 0;
+  }
+  if (until > now) { return { retryAfter: Math.ceil((until - now) / 1000) }; }
+  return null;
+}
+function adminPartnerFail_(phone) {
+  var k = adminPartnerPinKey_(phone);
+  if (!k) { return { locked: false, failCount: 0, remaining: ADMIN_FAIL_MAX }; }
+  var props = PropertiesService.getScriptProperties();
+  var fails = (Number(props.getProperty(k + '_fail') || 0) || 0) + 1;
+  if (fails >= ADMIN_FAIL_MAX) {
+    props.setProperty(k + '_fail', String(ADMIN_FAIL_MAX));
+    props.setProperty(k + '_lock', String(Date.now() + ADMIN_LOCK_MS));
+    return { locked: true, failCount: fails, remaining: 0, retryAfter: Math.ceil(ADMIN_LOCK_MS / 1000) };
+  }
+  props.setProperty(k + '_fail', String(fails));
+  return { locked: false, failCount: fails, remaining: ADMIN_FAIL_MAX - fails };
+}
+function adminPartnerReset_(phone) {
+  var k = adminPartnerPinKey_(phone);
+  if (!k) { return; }
+  var props = PropertiesService.getScriptProperties();
+  props.deleteProperty(k + '_lock');
+  props.setProperty(k + '_fail', '0');
+}
+
+/* ───────── v13: 파트너 1:1 문의 (파트너문의 시트 + 상담접수 한 줄) ─────────
+   · 로그인(PIN)한 파트너만 접수할 수 있다. 제목 60자·내용 500자, 같은 번호 1시간 5건까지.
+   · 파트너문의 시트에 구조화해 남기고, 같은 내용을 폼응답_상담·상담접수 에도 한 줄로 만들어
+     기존 5분 카톡 알림·관리자 창(접수 목록)에 그대로 잡히게 한다(원본요청과 같은 방식). */
+var ADMIN_ASK_TAB = '파트너문의';
+var ADMIN_ASK_HEAD = ['접수일시', '파트너코드', '파트너명', '연락처', '제목', '내용', '상태'];
+var ADMIN_ASK_MAX_TITLE = 60;
+var ADMIN_ASK_MAX_BODY = 500;
+var ADMIN_ASK_MAX_HOUR = 5;
+
+function adminAskSheet_(ss) {
+  var sh = ss.getSheetByName(ADMIN_ASK_TAB);
+  var lock = null;
+  if (!sh) {
+    lock = LockService.getScriptLock();
+    try { lock.waitLock(15000); } catch (e0) {}
+    sh = ss.getSheetByName(ADMIN_ASK_TAB);
+    if (!sh) {
+      sh = ss.insertSheet(ADMIN_ASK_TAB);
+      try { sh.setFrozenRows(1); } catch (e1) {}
+    }
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+  var width = Math.max(sh.getLastColumn(), ADMIN_ASK_HEAD.length, 1);
+  var head = sh.getRange(1, 1, 1, width).getValues()[0] || [];
+  var any = false;
+  for (var i = 0; i < head.length; i++) {
+    if (String(head[i] == null ? '' : head[i]).replace(/\s/g, '') !== '') { any = true; break; }
+  }
+  if (!any) {
+    sh.getRange(1, 1, 1, ADMIN_ASK_HEAD.length).setValues([ADMIN_ASK_HEAD]);
+    try {
+      sh.getRange(1, 1, 1, ADMIN_ASK_HEAD.length)
+        .setFontWeight('bold').setBackground('#243247').setFontColor('#ffffff')
+        .setHorizontalAlignment('center');
+      sh.setFrozenRows(1);
+    } catch (e3) {}
+  }
+  return sh;
+}
+
+function adminPartnerAsk_(p) {
+  var phone = adminDigits_(p.phone || '');
+  var pin = String(p.pin == null ? '' : p.pin).replace(/[^0-9]/g, '');
+  if (phone.length < 9 || pin.length !== 4) {
+    return { ok: false, error: '연락처와 4자리 비밀번호를 확인해 주세요.', server: ADMIN_SERVER };
+  }
+  var gate = adminPartnerGuard_(phone);
+  if (gate) {
+    return { ok: false, error: '비밀번호를 5회 틀려 10분 동안 잠겼습니다. 잠시 후 다시 시도해 주세요.',
+      locked: true, retryAfter: gate.retryAfter, server: ADMIN_SERVER };
+  }
+
+  var ss = SpreadsheetApp.openById(SS_ID);
+  var partners = adminPartnerRead_(ss);
+  var me = adminPartnerFindByPhone_(partners, phone, pin);
+  if (!me) {
+    var f = adminPartnerFail_(phone);
+    if (f.locked) {
+      return { ok: false, error: '비밀번호를 5회 틀려 10분 동안 잠겼습니다. 잠시 후 다시 시도해 주세요.',
+        locked: true, retryAfter: f.retryAfter, failCount: f.failCount, server: ADMIN_SERVER };
+    }
+    return { ok: false, error: '일치하는 파트너 정보가 없습니다.', failCount: f.failCount,
+      remaining: f.remaining, server: ADMIN_SERVER };
+  }
+  adminPartnerReset_(phone);
+
+  var title = String(p.title == null ? '' : p.title).replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+  var body = String(p.body == null ? '' : p.body).replace(/\r\n?/g, '\n').trim();
+  if (!title) { return { ok: false, error: '제목을 적어 주세요.', field: 'title', server: ADMIN_SERVER }; }
+  if (title.length > ADMIN_ASK_MAX_TITLE) { title = title.slice(0, ADMIN_ASK_MAX_TITLE); }
+  if (body.length < 5) { return { ok: false, error: '문의 내용을 5자 이상 적어 주세요.', field: 'body', server: ADMIN_SERVER }; }
+  if (body.length > ADMIN_ASK_MAX_BODY) { body = body.slice(0, ADMIN_ASK_MAX_BODY); }
+
+  /* 같은 번호 1시간 5건까지 (연타·도배 방지) */
+  var props = PropertiesService.getScriptProperties();
+  var rk = adminPartnerPinKey_(phone) + '_ask';
+  var now = Date.now();
+  var old = String(props.getProperty(rk) || '').split(',');
+  var keep = [], i;
+  for (i = 0; i < old.length; i++) {
+    var t = Number(old[i]) || 0;
+    if (t && now - t < 3600000) { keep.push(String(t)); }
+  }
+  if (keep.length >= ADMIN_ASK_MAX_HOUR) {
+    return { ok: false, error: '문의가 1시간에 ' + ADMIN_ASK_MAX_HOUR + '건까지 접수됩니다. 잠시 후 다시 시도해 주세요.',
+      server: ADMIN_SERVER };
+  }
+  keep.push(String(now));
+  props.setProperty(rk, keep.join(','));
+
+  var out;
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (e0) {}
+  try {
+    var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+    var memo = '[파트너문의] ' + title + ' · ' + body.replace(/\n/g, ' ').slice(0, 160);
+    var ref = adminRefClean_(me.code);
+
+    var sh = adminAskSheet_(ss);
+    var head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), ADMIN_ASK_HEAD.length, 1)).getValues()[0] || [];
+    var row = [];
+    for (i = 0; i < head.length; i++) { row.push(''); }
+    function putAsk_(names, v) { var c = col_(head, names); if (c >= 0 && c < row.length) { row[c] = v; } }
+    putAsk_(['접수일시'], stamp);
+    putAsk_(['파트너코드'], ref);
+    putAsk_(['파트너명'], me.name);
+    putAsk_(['연락처'], me.phone || adminPhone_(phone));
+    putAsk_(['제목'], title);
+    putAsk_(['내용'], body);
+    putAsk_(['상태'], '신규');
+    sh.appendRow(row.length ? row : [stamp, ref, me.name, adminPhone_(phone), title, body, '신규']);
+
+    /* 상담접수·폼응답_상담에 같은 줄 → 5분 카톡 알림·관리자 창에 그대로 잡힌다 */
+    var form = ss.getSheetByName(ADMIN_FORM_TAB);
+    var led = ss.getSheetByName(ADMIN_LEDGER_TAB);
+    var rowNo = 0;
+    if (form) {
+      var fh = form.getRange(1, 1, 1, Math.max(form.getLastColumn(), 6, 1)).getValues()[0] || [];
+      rowNo = adminOrigAppend_(form, fh, {
+        '타임스탬프': new Date(), '유입경로': '파트너문의',
+        '현장주소': title, '연락처': me.phone || adminPhone_(phone),
+        '메모': memo, '추천인': ref, '추천인코드': ref, '동의': '예'
+      });
+    }
+    if (led) {
+      var lh = led.getRange(1, 1, 1, Math.max(led.getLastColumn(), 10, 1)).getValues()[0] || [];
+      var at = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy.MM.dd HH:mm');
+      if (rowNo >= 2 && rowNo > led.getLastRow()) {
+        var lrow = [];
+        for (i = 0; i < lh.length; i++) { lrow.push(''); }
+        function putLed_(names, v) { var c = col_(lh, names); if (c >= 0 && c < lrow.length) { lrow[c] = v; } }
+        putLed_(['접수일시', '타임스탬프'], at);
+        putLed_(['유입경로'], '파트너문의');
+        putLed_(['현장주소', '주소'], title);
+        putLed_(['연락처', '전화'], me.phone || adminPhone_(phone));
+        putLed_(['메모', '견적'], memo);
+        putLed_(['추천인코드', '추천인'], ref);
+        putLed_(['상태'], '신규');
+        putLed_(['확정계약금액', '계약금액'], 0);
+        putLed_(['파트너수당'], 0);
+        putLed_(['정산'], '');
+        led.getRange(rowNo, 1, 1, lh.length).setValues([lrow]);
+      }
+    }
+    out = { ok: true, at: stamp, code: ref, name: me.name, server: ADMIN_SERVER };
+  } catch (err) {
+    out = { ok: false, error: 'server_error', server: ADMIN_SERVER };
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+  return out;
+}
+
