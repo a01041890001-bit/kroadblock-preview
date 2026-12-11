@@ -7186,6 +7186,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
   function syncCount() {
     ticking = false;
     if (modal.hidden || !pages.length) { return; }
+    if (pages[0].offsetHeight < 20) { return; }   /* 그림이 아직 자리를 못 잡았으면 1/N 그대로 둔다 */
     var boxTop = body.getBoundingClientRect().top;
     var line = boxTop + 14;   /* 화면 맨 위에 걸친 페이지를 현재 페이지로 */
     var idx = 0;
@@ -7207,6 +7208,8 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
     for (var i = 1; i <= d.n; i++) {
       var fig = document.createElement("figure");
       fig.className = "pvf-page";
+      /* 그림이 로드되기 전에도 페이지 높이를 잡아 둔다 (번호·스크롤 어긋남 방지) */
+      fig.style.aspectRatio = d.w + " / " + d.h;
       var img = document.createElement("img");
       img.src = "img/profiles/" + slug + "/p" + i + ".jpg";
       img.width = d.w;
