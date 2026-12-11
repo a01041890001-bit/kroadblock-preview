@@ -1006,6 +1006,22 @@ body.docs-modal-open .docsm-bar{display:flex;align-items:center;justify-content:
 body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#fff;letter-spacing:-.02em}
 :where(html[data-theme="light"]) body.docs-modal-open .docsm-bar strong{color:#0f172a}
 @media (max-width:640px){.modal2{padding:0}.modal2-panel{max-width:none;height:100%;max-height:100%;border-radius:0}.modal2-body{padding:10px}}
+
+/* ---------- 🤝 협력업체 지명원 뷰어 (2026-12-11) — PDF 대신 전 페이지를 그림으로 바로 펼침 ---------- */
+.pvf{position:fixed;inset:0;z-index:380;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(3,6,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pvf[hidden]{display:none}
+.pvf-panel{display:flex;flex-direction:column;width:100%;max-width:840px;max-height:100%;background:#0a1320;border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.pvf-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#ffffff;border-bottom:1px solid rgba(15,23,42,.12);flex:0 0 auto}
+.pvf-bar strong{flex:1 1 auto;min-width:0;font-size:13px;font-weight:900;letter-spacing:-.03em;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvf-cnt{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#475569;background:#f1f5f9;border:1px solid rgba(15,23,42,.10);border-radius:999px;padding:3px 8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pvf-save,.pvf-x{flex:0 0 auto;appearance:none;-webkit-appearance:none;border:1px solid rgba(15,23,42,.12);background:#f8fafc;color:#0f172a;border-radius:999px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.03em;padding:6px 10px;text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
+.pvf-save{background:#fde68a;border-color:#f0b429;color:#3b2503}
+.pvf-x{font-size:15px;padding:4px 9px;line-height:1}
+.pvf-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#e9eef5;padding:8px;display:flex;flex-direction:column;gap:8px}
+.pvf-page{position:relative;margin:0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.10)}
+.pvf-page img{display:block;width:100%;height:auto;background:#fff}
+.pvf-page span{position:absolute;right:8px;bottom:8px;background:rgba(15,23,42,.62);color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:-.02em}
+@media (max-width:640px){.pvf{padding:0}.pvf-panel{max-width:none;height:100%;max-height:100%;border-radius:0;border:0}.pvf-body{padding:6px;gap:6px}.pvf-bar strong{font-size:12.5px}}
 .dbp-help{border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.03);padding:0 12px}
 :where(html[data-theme="light"]) .dbp-help{border:1px dashed rgba(15,23,42,0.136);background:rgba(15,23,42,0.027)}
 .dbp-help>summary{list-style:none;cursor:pointer;padding:10px 0;font-size:11.5px;font-weight:800;color:#9fb0c4;letter-spacing:-.02em}
@@ -6396,69 +6412,17 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       </div>
 
       <!-- 협력업체 지명원 — 작은 아이콘 칩, 누르면 PDF 바로 열림 -->
-      <div class="p-partners" role="group" aria-label="협력업체 지명원 PDF 바로 보기">
-        <p class="p-partners-t">🤝 협력업체 지명원 <span>(업체를 누르면 PDF가 바로 열립니다)</span></p>
+      <div class="p-partners" role="group" aria-label="협력업체 지명원 바로 펼쳐 보기">
+        <p class="p-partners-t">🤝 협력업체 지명원 <span>(업체를 누르면 바로 펼쳐집니다)</span></p>
         <ul class="p-partners-list">
-          <li><a class="pc-chip" href="ildeung-profile.pdf" target="_blank" rel="noopener" aria-label="일등도로안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>일등도로안전</a></li>
-          <li><a class="pc-chip" href="barosafety-profile.pdf" target="_blank" rel="noopener" aria-label="바로안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>바로안전</a></li>
-          <li><a class="pc-chip" href="ksafety-profile.pdf" target="_blank" rel="noopener" aria-label="케이안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>케이안전</a></li>
-          <li><a class="pc-chip" href="dbsafety-profile.pdf" target="_blank" rel="noopener" aria-label="디비 안전차단 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>디비 안전차단</a></li>
-          <li><a class="pc-chip" href="sangdo-profile.pdf" target="_blank" rel="noopener" aria-label="상도안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>상도안전</a></li>
-          <li><a class="pc-chip" href="daesung-profile.pdf" target="_blank" rel="noopener" aria-label="대성안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>대성안전</a></li>
-          <li><a class="pc-chip" href="cssafety-profile.pdf" target="_blank" rel="noopener" aria-label="씨에스안전 지명원 PDF 열기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>씨에스안전</a></li>
+          <li><a class="pc-chip" href="ildeung-profile.pdf" data-pvf="ildeung" target="_blank" rel="noopener" aria-label="일등도로안전 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>일등도로안전</a></li>
+          <li><a class="pc-chip" href="barosafety-profile.pdf" data-pvf="barosafety" target="_blank" rel="noopener" aria-label="바로안전 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>바로안전</a></li>
+          <li><a class="pc-chip" href="ksafety-profile.pdf" data-pvf="ksafety" target="_blank" rel="noopener" aria-label="케이안전 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>케이안전</a></li>
+          <li><a class="pc-chip" href="dbsafety-profile.pdf" data-pvf="dbsafety" target="_blank" rel="noopener" aria-label="디비 안전차단 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>디비 안전차단</a></li>
+          <li><a class="pc-chip" href="sangdo-profile.pdf" data-pvf="sangdo" target="_blank" rel="noopener" aria-label="상도안전 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>상도안전</a></li>
+          <li><a class="pc-chip" href="daesung-profile.pdf" data-pvf="daesung" target="_blank" rel="noopener" aria-label="대성안전 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>대성안전</a></li>
+          <li><a class="pc-chip" href="cssafety-profile.pdf" data-pvf="cssafety" target="_blank" rel="noopener" aria-label="씨에스안전 지명원 펼쳐 보기"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>씨에스안전</a></li>
         </ul>
-      </div>
-
-      <div class="pricing-extra">
-        <h3 class="pricing-h3">전국 9개 권역 24시간 대응</h3>
-        <div class="region-grid">
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">수도권</span></span>
-          <strong class="r-name">서울 · 경기</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">전북</span></span>
-          <strong class="r-name">전북 전역</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">광주 · 전남</span></span>
-          <strong class="r-name">광주 · 전남 전역</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">대전 · 세종 · 충남</span></span>
-          <strong class="r-name">대전 · 세종 · 충남</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">충북</span></span>
-          <strong class="r-name">충북 전역</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">강원</span></span>
-          <strong class="r-name">강원 전역</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">대구 · 경북</span></span>
-          <strong class="r-name">대구 · 경북 전역</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">부산 · 울산 · 경남</span></span>
-          <strong class="r-name">부산 · 울산 · 경남</strong>
-          <span class="r-state">당일 · 야간 긴급 배차 가능</span>
-        </div>
-        <div class="region-card">
-          <span class="r-top"><i class="r-dot" aria-hidden="true"></i><span class="r-area">제주</span></span>
-          <strong class="r-name">제주 전역</strong>
-          <span class="r-state">내륙 출발 · 선적 일정 협의</span>
-        </div>
-        </div>
-        <p class="small-note pricing-foot-note">※ 표시된 상태는 오늘 기준 안내이며, 실제 배차 확정은 카카오톡 채널 문의로 확인됩니다. 권역 외 지역도 문의 시 담당팀을 확인해 드립니다.</p>
       </div>
     </div>
   </section>
@@ -7182,6 +7146,117 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       </div>
     </div>
   </div>
+
+      <!-- 🤝 협력업체 지명원 뷰어 — PDF 대신 전 페이지를 그림으로 한 번에 펼친다 (2026-12-11) -->
+      <div class="pvf" id="pvfModal" role="dialog" aria-modal="true" aria-labelledby="pvfTitle" tabindex="-1" hidden>
+        <div class="pvf-panel">
+          <div class="pvf-bar">
+            <strong id="pvfTitle">협력업체 지명원</strong>
+            <span class="pvf-cnt" id="pvfCount" aria-live="polite">1 / 1</span>
+            <a class="pvf-save" id="pvfSave" href="#" download>📥 PDF 저장</a>
+            <button type="button" class="pvf-x" id="pvfX" aria-label="닫기">✕</button>
+          </div>
+          <div class="pvf-body" id="pvfBody"></div>
+        </div>
+      </div>
+
+<script>
+/* 🤝 협력업체 지명원 뷰어 — 누르면 전 페이지가 위→아래로 쏱 펼쳐지고, 스크롤로 바로 본다 */
+(function () {
+  "use strict";
+  var DATA = {
+    ildeung:     { name: "일등도로안전",  n: 13, w: 1100, h: 762, pdf: "ildeung-profile.pdf" },
+    barosafety:  { name: "바로안전",      n: 5,  w: 1100, h: 778, pdf: "barosafety-profile.pdf" },
+    ksafety:     { name: "케이안전",      n: 5,  w: 1100, h: 778, pdf: "ksafety-profile.pdf" },
+    dbsafety:    { name: "디비 안전차단", n: 5,  w: 1100, h: 778, pdf: "dbsafety-profile.pdf" },
+    sangdo:      { name: "상도안전",      n: 5,  w: 1100, h: 778, pdf: "sangdo-profile.pdf" },
+    daesung:     { name: "대성안전",      n: 5,  w: 1100, h: 778, pdf: "daesung-profile.pdf" },
+    cssafety:    { name: "씨에스안전",    n: 6,  w: 1100, h: 778, pdf: "cssafety-profile.pdf" }
+  };
+  var modal = document.getElementById("pvfModal");
+  if (!modal) { return; }
+  var body = document.getElementById("pvfBody");
+  var title = document.getElementById("pvfTitle");
+  var count = document.getElementById("pvfCount");
+  var saveA = document.getElementById("pvfSave");
+  var pages = [];
+  var lastFocus = null;
+  var ticking = false;
+
+  function syncCount() {
+    ticking = false;
+    if (modal.hidden || !pages.length) { return; }
+    var boxTop = body.getBoundingClientRect().top;
+    var line = boxTop + body.clientHeight * 0.35;
+    var idx = 0;
+    for (var i = 0; i < pages.length; i++) {
+      if (pages[i].getBoundingClientRect().top - 1 <= line) { idx = i; } else { break; }
+    }
+    count.textContent = (idx + 1) + " / " + pages.length;
+  }
+
+  function open(slug) {
+    var d = DATA[slug];
+    if (!d) { return; }
+    lastFocus = document.activeElement;
+    title.textContent = d.name + " 지명원";
+    saveA.setAttribute("href", d.pdf);
+    saveA.setAttribute("download", d.pdf);
+    body.innerHTML = "";
+    pages = [];
+    for (var i = 1; i <= d.n; i++) {
+      var fig = document.createElement("figure");
+      fig.className = "pvf-page";
+      var img = document.createElement("img");
+      img.src = "img/profiles/" + slug + "/p" + i + ".jpg";
+      img.width = d.w;
+      img.height = d.h;
+      img.alt = d.name + " 지명원 " + i + "페이지";
+      img.decoding = "async";
+      if (i > 1) { img.loading = "lazy"; }
+      var cap = document.createElement("span");
+      cap.textContent = i + " / " + d.n;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      body.appendChild(fig);
+      pages.push(fig);
+    }
+    count.textContent = "1 / " + d.n;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    body.scrollTop = 0;
+    modal.focus({ preventScroll: true });
+    syncCount();
+  }
+
+  function close() {
+    if (modal.hidden) { return; }
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    body.innerHTML = "";
+    pages = [];
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("[data-pvf]") : null;
+    if (!a) { return; }
+    e.preventDefault();
+    open(a.getAttribute("data-pvf"));
+  });
+  document.getElementById("pvfX").addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) { close(); } });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) { close(); }
+  });
+  body.addEventListener("scroll", function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(syncCount);
+  }, { passive: true });
+  window.addEventListener("resize", function () { if (!modal.hidden) { syncCount(); } });
+})();
+</script>
 
       <!-- 🧾 비목 판정표 (A4 1장) — 누르면 위에 창이 뜬다 -->
       <div class="modal2" id="bimokModal" role="dialog" aria-modal="true" aria-labelledby="bimokModalTitle" hidden>
