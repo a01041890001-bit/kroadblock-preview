@@ -5281,18 +5281,49 @@ html[data-theme="dark"] .pl-loginbar-a{color:#ffe066}
 html[data-theme="dark"] .pl-loginbar-i{background:rgba(255,210,30,.14);border-color:rgba(255,210,30,.3)}
 html[data-theme="dark"] .pl-ex a{color:#ffe066;border-bottom-color:rgba(255,224,102,.4)}
 
-/* ---------- 대시보드 : 영업이사 명함 입구 ---------- */
-.plc-entry{
-  display:flex;align-items:center;gap:9px;width:100%;min-width:0;margin-top:9px;padding:9px 11px;
-  border-radius:12px;border:1px solid #e7e2d3;background:linear-gradient(180deg,#fffdf5,#fff8e6);
-  font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+/* ---------- 대시보드 : 영업이사 명함 (미리보기 + 옆 저장 버튼) ---------- */
+.plc-inline{
+  display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px;align-items:stretch;
+  margin-top:9px;padding:9px;border-radius:14px;
+  border:1px solid #e7e2d3;background:linear-gradient(180deg,#fffdf5,#fff8e6);
 }
-.plc-entry:active{transform:translateY(1px)}
-.plc-entry:hover{border-color:#f0b429}
-.plc-entry-i{flex:0 0 24px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;background:rgba(245,158,11,.18);border:1px solid rgba(217,119,6,.28)}
-.plc-entry-t{flex:1 1 auto;min-width:0;display:block;font-size:12.5px;font-weight:900;letter-spacing:-.04em;color:#0f172a;line-height:1.2}
-.plc-entry-t em{display:block;margin-top:2px;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:-.03em;color:#b45309}
-.plc-entry-a{flex:0 0 auto;font-size:16px;font-weight:900;color:#b45309;line-height:1}
+.plc-thumb{
+  position:relative;display:block;width:100%;max-width:118px;aspect-ratio:2126/2480;padding:0;margin:0;
+  border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;
+  -webkit-tap-highlight-color:transparent;font-family:inherit;
+}
+.plc-thumb img{display:block;width:100%;height:auto;background:#fff}
+.plc-thumb:active{transform:translateY(1px)}
+.plc-thumb-wait{
+  position:absolute;inset:0;display:grid;place-items:center;padding:4px;
+  font-size:9.5px;font-weight:800;letter-spacing:-.03em;color:#94a3b8;background:#f8fafc;
+}
+.plc-inline.is-ready .plc-thumb-wait{display:none}
+.plc-thumb-zoom{
+  position:absolute;right:4px;bottom:4px;display:grid;place-items:center;
+  width:18px;height:18px;border-radius:6px;background:rgba(15,23,42,.62);color:#fff;
+  font-size:10px;font-weight:900;line-height:1;
+}
+.plc-inline-side{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.plc-inline-t{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.04em;color:#0f172a;line-height:1.2}
+.plc-inline-t em{display:block;margin-top:2px;font-style:normal;font-size:9px;font-weight:700;letter-spacing:-.03em;color:#b45309}
+.plc-dl{
+  height:40px;border:1px solid #d97706;border-radius:10px;
+  background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#1a1206;
+  font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.04em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 14px rgba(245,158,11,.2);
+}
+.plc-dl:active{transform:translateY(1px)}
+.plc-dl[disabled]{opacity:.55;box-shadow:none;cursor:default}
+.plc-pr{
+  height:30px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#64748b;
+  font-family:inherit;font-size:10.5px;font-weight:900;letter-spacing:-.03em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.plc-pr:hover{background:#f8fafc;color:#334155}
+.plc-inline-msg{margin:0;font-size:9.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#15803d;word-break:keep-all}
+.plc-inline-msg:empty{display:none}
+.plc-inline-msg.err{color:#dc2626}
 
 /* ---------- 명함 화면 ---------- */
 .plm-back{
@@ -5314,9 +5345,11 @@ html[data-theme="dark"] .pl-ex a{color:#ffe066;border-bottom-color:rgba(255,224,
   border:1px solid #dbe2ea;text-align:center;
 }
 .plc-note{margin:2px 0 2px;padding:0 2px;font-size:10px;font-weight:700;line-height:1.55;letter-spacing:-.03em;color:#64748b;word-break:keep-all;text-align:center}
-.plc-foot{grid-template-columns:1fr 1fr 1.15fr}
+.plc-foot{grid-template-columns:1.5fr 1fr}
 .plc-foot button{font-size:12px}
 .plc-foot .plm-close{box-shadow:0 6px 14px rgba(245,158,11,.2)}
+.plc-save{display:grid;place-items:center;align-content:center;gap:1px;line-height:1.15;white-space:nowrap}
+.plc-save em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:-.03em;opacity:.72}
 .plc-msg{margin:6px 0 0;padding:0 16px;font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:#15803d;text-align:center}
 .plc-msg:empty{display:none}
 .plc-msg.err{color:#dc2626}
@@ -5324,11 +5357,12 @@ html[data-theme="dark"] .pl-ex a{color:#ffe066;border-bottom-color:rgba(255,224,
   display:grid;place-items:center;min-height:120px;border-radius:12px;border:1px dashed #cbd5e1;
   font-size:12px;font-weight:800;color:#94a3b8;
 }
-html[data-theme="dark"] .plc-entry{background:rgba(255,210,30,.07);border-color:rgba(255,210,30,.34)}
-html[data-theme="dark"] .plc-entry-t{color:#fff}
-html[data-theme="dark"] .plc-entry-t em,
-html[data-theme="dark"] .plc-entry-a{color:#ffe066}
-html[data-theme="dark"] .plc-entry-i{background:rgba(255,210,30,.14);border-color:rgba(255,210,30,.3)}
+html[data-theme="dark"] .plc-inline{background:rgba(255,210,30,.07);border-color:rgba(255,210,30,.34)}
+html[data-theme="dark"] .plc-inline-t{color:#fff}
+html[data-theme="dark"] .plc-inline-t em{color:#ffe066}
+html[data-theme="dark"] .plc-thumb{border-color:rgba(255,255,255,.16)}
+html[data-theme="dark"] .plc-thumb-wait{background:rgba(15,23,42,.9);color:#8fa2bb}
+html[data-theme="dark"] .plc-pr{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#cbd5e1}
 html[data-theme="dark"] .plm-back{background:rgba(255,255,255,.08);color:#e2e8f0}
 html[data-theme="dark"] .plc-stage{background:repeating-linear-gradient(45deg,#131d2e,#131d2e 6px,#0e1726 6px,#0e1726 12px);border-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .plc-cap{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#cbd5e1}
@@ -15361,12 +15395,20 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
           </a>
         </div>
 
-        <!-- 영업이사 명함 : 내 이름·직통번호·전용 QR이 박힌 대외용 명함 -->
-        <button type="button" class="plc-entry" id="plcOpen" aria-haspopup="dialog">
-          <span class="plc-entry-i" aria-hidden="true">🪪</span>
-          <span class="plc-entry-t">내 영업이사 명함<em>내 QR·번호 그대로 · PNG · 인쇄용 PDF</em></span>
-          <span class="plc-entry-a" aria-hidden="true">›</span>
-        </button>
+        <!-- 영업이사 명함 : 로그인하자마자 내 명함이 보이고, 옆 버튼으로 바로 저장 -->
+        <div class="plc-inline" id="plcInline">
+          <button type="button" class="plc-thumb" id="plcZoom" aria-label="내 영업이사 명함 크게 보기">
+            <img id="plcThumb" alt="내 영업이사 명함 미리보기 (앞·뒷면 1장)" width="2126" height="2480">
+            <span class="plc-thumb-wait" id="plcThumbWait">명함 준비 중…</span>
+            <span class="plc-thumb-zoom" aria-hidden="true">⤢</span>
+          </button>
+          <div class="plc-inline-side">
+            <b class="plc-inline-t">내 영업이사 명함<em>앞·뒷면 1장 · 카톡·문자 전송용</em></b>
+            <button type="button" class="plc-dl" id="plcPng">⬇️ 명함 저장</button>
+            <button type="button" class="plc-pr" id="plcPrint">🖨️ 인쇄 · PDF</button>
+            <p class="plc-inline-msg" id="plcMsgIn" role="status" aria-live="polite"></p>
+          </div>
+        </div>
 
         <!-- 요약 : 카드를 누르면 그 내역만 아래 목록에 표시 (기본 = 전체) -->
         <div id="plSum">
@@ -15411,7 +15453,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
               <dt>내 링크로 들어온 사람이 파트너로 가입하면 어떻게 되나요?</dt>
               <dd>본사–지사장–파트너 <b>2단계까지만</b> 인정합니다. 지사장이면 팀원 매출에 5%가 더 붙고, 일반 파트너는 그 사람 건에 수당이 없습니다(3단계 없음).</dd>
               <dt>영업이사 명함은 어떻게 쓰나요?</dt>
-              <dd>위 <b>🪪 내 영업이사 명함</b>에서 내 이름·직통번호·전용 QR이 박힌 명함을 <b>PNG로 저장</b>하거나 <b>인쇄용 PDF</b>로 뽑아 인쇄소에 그대로 넘기면 됩니다. 실물 90×50mm입니다.</dd>
+              <dd>로그인하면 바로 아래에 <b>내 이름·직통번호·전용 QR</b>이 박힌 명함이 보입니다. <b>⬇️ 명함 저장</b>을 누르면 <b>앞면과 뒷면이 한 장에 붙은 PNG</b>가 저장돼 카톡·문자로 그대로 보낼 수 있습니다. 인쇄소에는 <b>🖨️ 인쇄·PDF</b>로 뽑은 90×50mm 2장짜리 PDF를 넘기면 됩니다.</dd>
               <dt>정산은 언제 되나요?</dt>
               <dd>건별로 시공 완료·입금 확인 후 <b>3영업일 이내</b>입니다. 같은 달 여러 건은 한 번에 정산합니다.</dd>
               <dt>수당은 어디로 받나요?</dt>
@@ -15437,31 +15479,26 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       </div>
     </section>
 
-    <!-- 3단계 : 내 영업이사 명함 (미리보기 + PNG/인쇄) -->
+    <!-- 3단계 : 내 영업이사 명함 크게 보기 (앞·뒷면 1장 합본) -->
     <section class="plm-view" id="plCardView" hidden>
       <div class="plm-head">
         <button type="button" class="plm-back" id="plcBackBtn" aria-label="대시보드로 돌아가기">←</button>
         <h2 class="plm-title" id="plcTitle"><span aria-hidden="true">🪪</span> 내 영업이사 명함</h2>
         <button type="button" class="plm-x" data-pl-close aria-label="닫기">✕</button>
       </div>
-      <p class="plm-lead" id="plcLead">내 이름·직통번호·전용 QR이 그대로 박힌 대외용 명함입니다. 인쇄소에 PDF를 넘기거나 카톡으로 PNG를 보내세요.</p>
+      <p class="plm-lead" id="plcLead">앞면과 뒷면이 한 장에 붙은 명함입니다. 이 파일 하나만 카톡·문자로 보내면 앞뒷장이 같이 갑니다. 인쇄소에는 PDF를 넘기세요.</p>
 
       <div class="plm-scroll plc-scroll">
-        <div class="plc-stage" id="plcStageF">
-          <img id="plcFront" alt="영업이사 명함 앞면 미리보기" width="2126" height="1182">
-          <span class="plc-cap">앞면 · 90×50mm</span>
+        <div class="plc-stage" id="plcStage">
+          <img id="plcCombo" alt="영업이사 명함 미리보기 — 앞면과 뒷면 1장 합본" width="2126" height="2480">
+          <span class="plc-cap">앞·뒷면 1장 · 2126×2480px</span>
         </div>
-        <div class="plc-stage" id="plcStageB">
-          <img id="plcBackImg" alt="영업이사 명함 뒷면 미리보기" width="2126" height="1182">
-          <span class="plc-cap">뒷면 · 90×50mm</span>
-        </div>
-        <p class="plc-note" id="plcNote">600dpi(2126×1182px) · 재단 여백 없이 바로 출력 · QR은 내 추천 링크로 연결됩니다.</p>
+        <p class="plc-note" id="plcNote">600dpi 고해상도 · 위=앞면, 아래=뒷면 · QR은 내 추천 링크로 연결됩니다.</p>
       </div>
 
       <div class="plm-foot plc-foot">
-        <button type="button" class="plm-out" id="plcPngF">🖼️ 앞면 PNG</button>
-        <button type="button" class="plm-out" id="plcPngB">🖼️ 뒷면 PNG</button>
-        <button type="button" class="plm-close" id="plcPrint">🖨️ 인쇄 · PDF</button>
+        <button type="button" class="plm-close plc-save" id="plcPng2" aria-label="명함 저장 (앞·뒷면 1장)">🖼️ 명함 저장<em>앞·뒷면 1장</em></button>
+        <button type="button" class="plm-out" id="plcPrint2">🖨️ 인쇄 · PDF</button>
       </div>
       <p class="plc-msg" id="plcMsg" role="status" aria-live="polite"></p>
     </section>
@@ -17774,7 +17811,8 @@ var qrcode = function() {
    원본 인쇄 시안: downloads/_cardP_kimwoong/draw_card_kimwoong.py
      (화이트 바탕 + 안전 옐로/블랙 45° 사선 띠 · 방패 엠블럼 · 94×54mm 재단여백 2mm → 완성 90×50mm · 600dpi)
    여기서는 로그인한 파트너의 이름·직통번호·전용 추천 링크(QR)만 바꿔 넣어 같은 디자인을 그대로 그립니다.
-   · 출력: 2126×1182px (= 90×50mm @600dpi) 앞면/뒷면 PNG, 인쇄용 PDF(브라우저 인쇄)
+   · 출력: 앞면 위 + 뒷면 아래를 한 장에 붙인 합본 PNG 2126×2480px (카톡·문자로 그대로 전송)
+           + 인쇄용 PDF(앞/뒤 90×50mm 2장, 인쇄소 넘김용)
    · 내부 수당(5%·페이백·정산) 문구는 고객에게 그대로 건네는 명함이라 넣지 않습니다. */
 (function () {
   "use strict";
@@ -17782,6 +17820,9 @@ var qrcode = function() {
   var ART_W = 94, ART_H = 54, DPI = 600, U = DPI / 25.4;
   var CW = Math.round(ART_W * U), CH = Math.round(ART_H * U);
   var BLEED = Math.round(2 * U);
+  /* 앞·뒷면 1장 합본: 2126 × 2480px (앞 1182 + 흰 여백 116 + 뒤 1182) */
+  var COMBO_W = CW - BLEED * 2;
+  var COMBO_H = 2480;
   var STACK = '"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif';
   var WT = { Regular: "400", Medium: "500", SemiBold: "600", Bold: "700", ExtraBold: "800", Black: "900" };
   var YEL = "#FFD100", INK = "#0A0B0C", WHITE = "#FFFFFF";
@@ -18120,6 +18161,19 @@ var qrcode = function() {
     c.drawImage(src, BLEED, BLEED, out.width, out.height, 0, 0, out.width, out.height);
     return out;
   }
+  /* 앞면(위) + 흰 여백 + 뒷면(아래) = 1장. 카톡·문자로 앞뒷장을 같이 보낼 때 쓰는 파일. */
+  function composeCombo(f, b) {
+    var gap = Math.max(0, COMBO_H - f.height - b.height);
+    var out = document.createElement("canvas");
+    out.width = Math.max(f.width, b.width, COMBO_W);
+    out.height = f.height + gap + b.height;
+    var c = out.getContext("2d");
+    c.fillStyle = WHITE;
+    c.fillRect(0, 0, out.width, out.height);
+    c.drawImage(f, 0, 0);
+    c.drawImage(b, 0, f.height + gap);
+    return out;
+  }
   function loadLogo() {
     if (logoImg) { return Promise.resolve(logoImg); }
     if (logoPromise) { return logoPromise; }
@@ -18168,8 +18222,13 @@ var qrcode = function() {
       drawFront(fc.getContext("2d"), d);
       drawBack(bc.getContext("2d"), d);
       var f = cropCanvas(fc), b = cropCanvas(bc);
+      var combo = composeCombo(f, b);
       return {
         data: d,
+        /* 카톡·문자 전송용 = 앞·뒷면 1장 합본 */
+        comboUrl: combo.toDataURL("image/png"),
+        comboWidth: combo.width, comboHeight: combo.height,
+        /* 인쇄소 출력용 = 앞/뒤 따로 (90×50mm 2장) */
         frontUrl: f.toDataURL("image/png"),
         backUrl: b.toDataURL("image/png"),
         width: f.width, height: f.height
@@ -18181,7 +18240,8 @@ var qrcode = function() {
     build: build,
     /* 검증용 */
     _norm: norm,
-    _size: function () { return { w: CW - BLEED * 2, h: CH - BLEED * 2 }; }
+    _size: function () { return { w: CW - BLEED * 2, h: CH - BLEED * 2 }; },
+    _combo: function () { return { w: COMBO_W, h: COMBO_H }; }
   };
 })();
 
@@ -18507,6 +18567,7 @@ var qrcode = function() {
     paintSum_(sums_(d));
     paintList_();
     showDash_();
+    buildCard_();          /* 로그인하자마자 내 명함 미리보기를 바로 그린다 */
   }
 
   function openPrefilled_(phone, pin) {
@@ -18540,7 +18601,7 @@ var qrcode = function() {
     if (elErr) { elErr.textContent = ""; }
     if (elPin) { elPin.value = ""; }
     state.data = null; state.filter = null; state.pin = "";
-    cardReady = false; cardData = null;
+    resetCard_();
     qaFold_();
     updateLock_();
   }
@@ -18901,22 +18962,19 @@ var qrcode = function() {
     }
   }
 
-  /* ================= 모달 : 영업이사 명함 (미리보기 · PNG · 인쇄/PDF) ================= */
-  var cardReady = false, cardData = null;
+  /* ================= 모달 : 영업이사 명함 (대시보드 미리보기 · 1장 저장 · 인쇄/PDF) ================= */
+  var cardReady = false, cardLoading = false, cardData = null;
   var elCardView = $("plCardView"), elCardMsg = $("plcMsg");
 
   function plcMsg_(s, bad) {
-    if (!elCardMsg) { return; }
-    elCardMsg.textContent = s || "";
-    elCardMsg.className = "plc-msg" + (bad ? " err" : "");
+    var cls = "plc-msg" + (bad ? " err" : "");
+    if (elCardMsg) { elCardMsg.textContent = s || ""; elCardMsg.className = cls; }
+    var inl = $("plcMsgIn");
+    if (inl) { inl.textContent = s || ""; inl.className = "plc-inline-msg" + (bad ? " err" : ""); }
   }
-  function fileName_(side) {
+  function fileName_() {
     var nm = String((cardData && cardData.data && cardData.data.name) || "partner").replace(/[\\\/:*?"<>|]/g, "").slice(0, 20);
-    return "전국도로차단_영업이사_" + nm + "_" + side + ".png";
-  }
-  function sideFile_(side) {
-    if (!cardData) { return ""; }
-    return side === "뒷면" ? cardData.backUrl : cardData.frontUrl;
+    return "전국도로차단_영업이사_" + nm + "_앞뒷면1장.png";
   }
   function download_(dataUrl, name) {
     if (!dataUrl) { return; }
@@ -18928,34 +18986,70 @@ var qrcode = function() {
       document.body.appendChild(a);
       a.click();
       window.setTimeout(function () { if (a.parentNode) { a.parentNode.removeChild(a); } }, 600);
-      plcMsg_(name + " 저장을 시작했습니다.");
+      plcMsg_("명함 저장 시작 — 카톡·문자로 그대로 보내세요.");
     } catch (e) {
       plcMsg_("저장이 막혔습니다 — 이미지를 길게 눌러 저장해 주세요.", true);
     }
   }
-  function openCard_() {
-    if (!state.data) { return; }
-    if (elDash) { elDash.hidden = true; }
-    if (elCardView) { elCardView.hidden = false; }
-    var body = elCardView ? elCardView.querySelector(".plm-scroll") : null;
-    if (body) { body.scrollTop = 0; }
-    if (cardReady) { return; }
-    plcMsg_("명함을 만드는 중…");
+  /* 로그아웃·재로그인 시 이전 사람 명함이 남지 않게 비운다 */
+  function resetCard_() {
+    cardReady = false; cardLoading = false; cardData = null;
+    var box = $("plcInline"); if (box) { box.classList.remove("is-ready"); }
+    var t = $("plcThumb"); if (t) { t.removeAttribute("src"); }
+    var c = $("plcCombo"); if (c) { c.removeAttribute("src"); }
+    plcMsg_("");
+  }
+  /* 명함 이미지를 대시보드 썸네일 + 크게 보기 화면에 같이 꽂는다 */
+  function paintCard_() {
+    if (!cardData) { return; }
+    var t = $("plcThumb"), c = $("plcCombo"), box = $("plcInline");
+    if (t) { t.src = cardData.comboUrl; }
+    if (c) { c.src = cardData.comboUrl; }
+    if (box) { box.classList.add("is-ready"); }
+    var dl = $("plcPng");
+    if (dl) { dl.removeAttribute("disabled"); }
+  }
+  /* 로그인 직후 대시보드에서 바로 그린다 (한 번만) */
+  function buildCard_() {
+    if (cardReady) { paintCard_(); return; }
+    if (cardLoading || !state.data) { return; }
+    if (!window.PLCard) {
+      plcMsg_("명함 기능을 불러오지 못했습니다. 새로 고침 후 다시 시도해 주세요.", true);
+      return;
+    }
+    cardLoading = true;
     var p = state.data.partner || {};
-    if (!window.PLCard) { plcMsg_("명함 기능을 불러오지 못했습니다. 새로 고침 후 다시 시도해 주세요.", true); return; }
     window.PLCard.build({
       name: p.name || "",
       tel: p.phone || state.phone || "",
       refUrl: (state.data.links && state.data.links.ref) || ""
     }).then(function (r) {
-      cardData = r; cardReady = true;
-      var f = $("plcFront"), b = $("plcBackImg");
-      if (f) { f.src = r.frontUrl; }
-      if (b) { b.src = r.backUrl; }
+      cardLoading = false; cardData = r; cardReady = true;
+      paintCard_();
       plcMsg_("");
     }).catch(function () {
+      cardLoading = false;
       plcMsg_("명함을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.", true);
     });
+  }
+  function openCard_() {
+    if (!state.data) {
+      buildCard_();
+      return;
+    }
+    if (elDash) { elDash.hidden = true; }
+    if (elCardView) { elCardView.hidden = false; }
+    var body = elCardView ? elCardView.querySelector(".plm-scroll") : null;
+    if (body) { body.scrollTop = 0; }
+    if (!cardReady) { buildCard_(); }
+  }
+  function saveCard_() {
+    if (!cardData) {
+      plcMsg_("명함을 아직 만드는 중입니다. 잠시 후 다시 눌러 주세요.", true);
+      buildCard_();
+      return;
+    }
+    download_(cardData.comboUrl, fileName_());
   }
   function printCards_() {
     if (!cardData) { plcMsg_("명함을 아직 만들고 있습니다. 잠시 후 다시 눌러 주세요.", true); return; }
@@ -18982,16 +19076,17 @@ var qrcode = function() {
       plcMsg_("인쇄 창을 열지 못했습니다. PNG로 저장해 주세요.", true);
     }
   }
-  if ($("plcOpen")) { $("plcOpen").addEventListener("click", openCard_); }
+  if ($("plcZoom")) { $("plcZoom").addEventListener("click", openCard_); }
   if ($("plcBackBtn")) {
     $("plcBackBtn").addEventListener("click", function () {
       if (elCardView) { elCardView.hidden = true; }
       if (elDash) { elDash.hidden = false; }
     });
   }
-  if ($("plcPngF")) { $("plcPngF").addEventListener("click", function () { download_(sideFile_("앞면"), fileName_("앞면")); }); }
-  if ($("plcPngB")) { $("plcPngB").addEventListener("click", function () { download_(sideFile_("뒷면"), fileName_("뒷면")); }); }
+  if ($("plcPng")) { $("plcPng").addEventListener("click", saveCard_); }
+  if ($("plcPng2")) { $("plcPng2").addEventListener("click", saveCard_); }
   if ($("plcPrint")) { $("plcPrint").addEventListener("click", printCards_); }
+  if ($("plcPrint2")) { $("plcPrint2").addEventListener("click", printCards_); }
 
   window.__plPaint = paint_;          /* 검증용 */
   window.__plQr = qrUrl_;             /* 검증용 */
