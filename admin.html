@@ -416,6 +416,24 @@
   .pr-check i.n{background:rgba(239,68,68,.2);color:#ffb4b4}
   .pr-check b{color:#eef2f8;font-variant-numeric:tabular-nums}
 
+  /* ── 2026-12-11 밤 : 파트너 카드를 '이름·등급·전화' 한 줄 요약으로 접어 두고, 누르면 아래가 펼쳐진다 ── */
+  .pr-sum{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:1px 0;border:0;background:transparent;
+    color:inherit;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pr-sum-main{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1 1 auto}
+  .pr-sum-name{font-size:15px;font-weight:900;letter-spacing:-.03em;color:#eef2f8}
+  .pr-sum-tel{font-size:12px;font-weight:800;color:#bfdbfe;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .pr-sum-tel.none{color:#7f90a5;font-weight:700}
+  .pr-sum .pr-acc-req,.pr-sum .pr-acc-temp{margin-left:0}
+  .pr-sum-ar{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;
+    background:rgba(255,207,58,.14);border:1px solid rgba(255,207,58,.3);color:#ffe27a;
+    font-size:11px;font-weight:900;line-height:1;transition:transform .16s}
+  .pr-card.open .pr-sum-ar{transform:rotate(180deg)}
+  .pr-card.open{border-color:rgba(255,207,58,.45)}
+  .pr-sum:focus-visible{outline:2px solid rgba(255,207,58,.7);outline-offset:3px;border-radius:8px}
+  .pr-body{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(148,163,184,.2)}
+  .pr-body[hidden]{display:none}
+  .pr-body-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 1px}
+
   @media (max-width:430px){
     .pr-lrow{flex-wrap:wrap}
     .pr-lrow span{flex:1 1 100%}
@@ -1795,10 +1813,20 @@
     var isBr = p.phase === "활성";
     var cls = "pr-card" + (isBr ? " br" : "") + (p.phase === "강등" ? " bad" : "");
     var h = '<article class="' + cls + '">'
-      + '<div class="pr-head"><b class="pr-name">' + esc(p.name) + '</b>'
+      + '<button type="button" class="pr-sum" aria-expanded="false" aria-label="' + esc(p.name) + ' 상세 펼치기">'
+      + '<span class="pr-sum-main">'
+      + '<b class="pr-sum-name">' + esc(p.name) + '</b>'
       + '<span class="pr-role ' + (isBr ? "br" : "nm") + '">' + (isBr ? "지사장" : "일반") + '</span>'
-      + '<span class="pr-code">' + esc(p.code || "") + '</span>'
-      + '<span class="pr-sp"></span>' + prStatusBadge(p) + '</div>';
+      + '<span class="pr-sum-tel' + (p.phone ? "" : " none") + '">' + esc(p.phone || "연락처 없음") + '</span>'
+      + (p.pinReset ? '<span class="pr-acc-req">🔑 재설정 요청</span>' : '')
+      + (p.tempPin ? '<span class="pr-acc-temp">임시비번 0000</span>' : '')
+      + '</span>'
+      + '<span class="pr-sum-ar" aria-hidden="true">▾</span>'
+      + '</button>'
+      + '<div class="pr-body" hidden>'
+      + '<div class="pr-body-top">'
+      + (p.code ? '<span class="pr-code">' + esc(p.code) + '</span>' : '')
+      + prStatusBadge(p) + '</div>';
     if (p.branchName) { h += '<p class="pr-line">소속 지사장 <b>' + esc(p.branchName) + '</b></p>'; }
     h += '<p class="pr-line">산하 <b>' + p.subCount + '</b>명'
       + (p.subCount || isBr
@@ -1861,6 +1889,7 @@
     h += '<div class="pr-actions">'
       + '<button type="button" class="pr-btn" data-info="' + esc(p.code) + '">자격 · 90일 보기</button>'
       + '<button type="button" class="pr-btn gold" data-pin="' + esc(p.code) + '">🔑 PIN 초기화 (0000)</button>'
+      + '</div>'
       + '</div></article>';
     return h;
   }
@@ -2603,6 +2632,17 @@
       listEl.addEventListener("click", function (e) {
         var t = e.target;
         while (t && t !== listEl && t.nodeType === 1) {
+          if (t.classList && t.classList.contains("pr-sum")) {
+            var card = t.closest(".pr-card");
+            var body = card ? card.querySelector(".pr-body") : null;
+            if (body) {
+              var willOpen = body.hasAttribute("hidden");
+              if (willOpen) { body.removeAttribute("hidden"); } else { body.setAttribute("hidden", ""); }
+              card.classList.toggle("open", willOpen);
+              t.setAttribute("aria-expanded", willOpen ? "true" : "false");
+            }
+            return;
+          }
           if (t.hasAttribute("data-copy")) { prCopy(t.getAttribute("data-copy") || "", t); return; }
           if (t.hasAttribute("data-info")) { prOpenModal(t.getAttribute("data-info")); return; }
           if (t.hasAttribute("data-pin")) { prOpenPin(t.getAttribute("data-pin")); return; }
