@@ -10307,7 +10307,6 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     var minRight = RX1 - relRun - 22;
     var boxX0max = minRight - boxW;
     var vehX0 = taperX1 + 26;
-    var avail = Math.max(112, boxX0max - 30 - vehX0);
 
     var vehAll = HIDE_VEH_WHEN_NO_EQ && noEquip() ? [] : vehicleList();
     if (lcsUp) {
@@ -10321,6 +10320,13 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       }
     }
     var nAll = vehAll.length, drawN = Math.min(nAll, 5), over = nAll - drawN;
+
+    /* 신호수 자리 미리 확보 — 신호수는 「TMA 차량 뒤 ~ 실공사구간 앞」 통제 차로 안에 선다(2026-12-11 지시).
+       그래서 마지막 차량과 실공사구간 박스 사이를 신호수 인원만큼 벌려 둔다. */
+    var sigN = HIDE_VEH_WHEN_NO_EQ ? Math.min(4, EQ.sig || 0) : (EQ.sig > 0 ? Math.min(4, EQ.sig) : 1);
+    var sigStep = 24;                                        /* 신호수 사이 간격 */
+    var sigGap = sigN > 0 ? (54 + 22 * (sigN - 1) + (drawN < 1 ? 26 : 0)) : 0;   /* 신호수가 차지할 가로 폭 (차량 0대면 테이퍼 끝 여유까지) */
+    var avail = Math.max(112, boxX0max - (sigN > 0 ? sigGap : 30) - vehX0);
     var rowCap = isSh ? 1 : Math.min(3, Math.max(1, nc));
     var useRows = (isSh || drawN < 2 || nc < 2) ? 1 : 2;
     var perRow = drawN > 0 ? Math.ceil(drawN / useRows) : 1;
@@ -10345,12 +10351,12 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     }
 
     var blockW = drawN > 0 ? ((perRow - 1) * (vw + vGap) + vw) : 0;
-    if (vehX0 + blockW + 8 > boxX0max) {
-      vehX0 = Math.max(taperX1 + 12, boxX0max - 8 - blockW);
+    if (vehX0 + blockW + (sigN > 0 ? sigGap : 8) > boxX0max) {
+      vehX0 = Math.max(taperX1 + 12, boxX0max - (sigN > 0 ? sigGap : 8) - blockW);
     }
     var lastX1 = vehX0 + blockW;
     if (drawN < 1) { lastX1 = taperX1; }
-    var boxX0 = Math.min(lastX1 + 26, boxX0max);
+    var boxX0 = Math.min(lastX1 + (sigN > 0 ? sigGap : 26), boxX0max);
     if (boxX0 < lastX1 + 8) { boxX0 = lastX1 + 8; }
     var boxX1 = boxX0 + boxW;
     var boxCy, boxH2;
@@ -10605,24 +10611,26 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
         var syBot = TOP + seg.lane * laneH - 5;
         var svh = Math.min(42, laneH - 20);
         P(vehIcon(svx, syBot, svw, svh, vehAll[fs].label));
-        vehUsed.push({ x: svx, yBot: syBot, vh: svh, label: vehAll[fs].label });
+        vehUsed.push({ x: svx, yBot: syBot, vh: svh, w: svw, label: vehAll[fs].label });
         stepPlaced++;
       }
     }
     var remN = drawN - stepPlaced;
     if (remN > 0) {
-      var remAvail = Math.max(60, (boxX0 - 10) - (taperX1 + 14));
+      /* 신호수를 골랐으면 차량 줄의 오른쪽 끝을 그만큼 비워 둔다 — 신호수가 차량 위로 걸터앉지 않게 */
+      var rowEnd = boxX0 - (sigN > 0 ? sigGap : 8);
+      var remAvail = Math.max(60, (rowEnd - 2) - (taperX1 + 14));
       var rvw = Math.max(38, Math.min(82, Math.round((remAvail - 12 * (remN - 1)) / remN)));
       var rGap = remN > 1 ? Math.max(8, Math.min(90, (remAvail - remN * rvw) / (remN - 1))) : 0;
       var rxStart = taperX1 + 16;
-      if (rxStart + remN * rvw + (remN - 1) * rGap > boxX0 - 8) {
-        rxStart = Math.max(taperX1 + 8, (boxX0 - 8) - (remN * rvw + (remN - 1) * rGap));
+      if (rxStart + remN * rvw + (remN - 1) * rGap > rowEnd) {
+        rxStart = Math.max(taperX1 + 8, rowEnd - (remN * rvw + (remN - 1) * rGap));
       }
       for (i = 0; i < remN; i++) {
         var vi = stepPlaced + i;
         var vx = rxStart + i * (rvw + rGap);
         P(vehIcon(vx, borderRowY, rvw, borderRowH, vehAll[vi].label));
-        vehUsed.push({ x: vx, yBot: borderRowY, vh: borderRowH, label: vehAll[vi].label });
+        vehUsed.push({ x: vx, yBot: borderRowY, vh: borderRowH, w: rvw, label: vehAll[vi].label });
       }
     }
 
@@ -10685,19 +10693,40 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       return s;
     }
     /* 신호수(사람) 아이콘 — 고른 수만큼만 그리고, 장비 0대면 그리지 않는다.
-       위치 : 작업구간(실공사구간) 바로 앞 — 진입 방향에서 실공사구간에 닿기 직전 갓길.
-       (2026-12-11 지시 "신호수 선택 시 위치는 작업구간 바로 앞" · 국토부 「도로 공사장 교통관리지침」
+       위치 : 「TMA 차량 뒤 → 실공사구간 앞」 통제 차로(라바콘 안쪽) 안.
+       (2026-12-11 지시 "신호수는 라바콘 안쪽 공사구간 앞" · 국토교통부 「도로 공사장 교통관리지침」
         수신호 담당자는 통제구간 진입부·작업구간 앞에서 차량을 유도한다)
-       여러 명이면 첫 사람이 작업구간 앞, 다음 사람은 진입 쪽으로 물러선다. */
-    var sigN = HIDE_VEH_WHEN_NO_EQ ? Math.min(4, EQ.sig || 0) : (EQ.sig > 0 ? Math.min(4, EQ.sig) : 1);
+       첫 사람이 실공사구간 바로 앞, 2명 이상이면 진입(=차량) 쪽으로 물러선다. */
     var sPos = [];
     if (sigN > 0) {
-      var sigFront = boxX0 - 16;                                   /* 작업구간 바로 앞 */
-      var sigBack = isSh ? Math.min(vehX0 - 12, taperX1 + 40) : (taperX1 + 18);
-      sigBack = Math.min(sigBack, sigFront - 20 * (sigN - 1));
-      var sigStep = sigN > 1 ? Math.min(56, (sigFront - sigBack) / (sigN - 1)) : 0;
-      for (i = 0; i < sigN; i++) { sPos.push([sigFront - sigStep * i, SHB - 5]); }
-      sPos.forEach(function (p) { P(signaler(p[0], p[1], !!T.night)); });
+      var sigFront = boxX0 - 44;                                  /* 깃발 끝을 ⑥ 번호원·박스에서 떼어 놓는다 */
+      /* 실제로 그린 차량(제일 뒤 차) 오른쪽 끝을 기준으로 삼는다 — 글자 폭 어림값보다 정확 */
+      var sigBack = 0;
+      for (i = 0; i < vehUsed.length; i++) {
+        if (Math.abs(vehUsed[i].yBot - borderRowY) < 6) {
+          sigBack = Math.max(sigBack, vehUsed[i].x + (vehUsed[i].w || 0));
+        }
+      }
+      sigBack = (sigBack > 0 ? sigBack : Math.max(lastX1, taperX1 + 16)) + 8;
+      var sigY = (isSh ? SHB : bandBot) - 6;                      /* 라바콘 경계 안쪽 통제 차로 */
+      /* 한 줄에 다 못 세우면(고속도로 간판 많은 구간) 라바콘 안쪽 차로 안에서 두 줄로 나눠 세운다 */
+      var sigRowsN = 1, sigPerRow = sigN;
+      if (sigN > 2 && laneH >= 52 && (sigFront - sigBack) / (sigN - 1) < sigStep) {
+        sigRowsN = 2; sigPerRow = Math.ceil(sigN / 2);
+      }
+      var sigStepUse = sigPerRow > 1 ? Math.max(20, Math.min(sigStep, (sigFront - sigBack) / (sigPerRow - 1))) : 0;
+      var sigX0 = sigFront;
+      if (sigPerRow > 1) {
+        var sigNeed = sigBack + sigStepUse * (sigPerRow - 1);
+        if (sigNeed > sigFront) { sigX0 = Math.min(sigNeed, boxX0 - 30); }   /* 자리가 모자라면 차량 쪽 대신 박스 쪽으로 붙인다 */
+        if (sigX0 - sigStepUse * (sigPerRow - 1) < sigBack) {
+          sigStepUse = Math.max(18, (sigX0 - sigBack) / (sigPerRow - 1));
+        }
+      }
+      for (i = 0; i < sigN; i++) {
+        sPos.push([sigX0 - sigStepUse * Math.floor(i / sigRowsN), sigY - 26 * (i % sigRowsN)]);
+      }
+      sPos.forEach(function (p, si) { P('<g data-sig="' + si + '">' + signaler(p[0], p[1], !!T.night) + '</g>'); });
     }
 
     /* ---------- 야간 벌룬 ---------- */
@@ -10738,8 +10767,13 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     } else if (lcsUp || tmaAdv) {
       P(badge((lcsUp ? lcsX : tmaAdvX) + advW / 2, BOT + 9, 4));
     }
-    if (sigN > 0) { P(badge(sPos[0][0] - 17, sPos[0][1] - 21, 5)); }
-    P(badge(boxX0 - 15, boxCy, 6));
+    if (sigN > 0) {
+      var sigTop = sPos[0];
+      for (i = 1; i < sPos.length; i++) { if (sPos[i][1] < sigTop[1]) { sigTop = sPos[i]; } }
+      P(badge(sigTop[0], sigTop[1] - 30, 5));
+    }
+    /* ⑥ 실공사구간 표시 — 신호수를 그리면 박스 왼쪽에 설 자리가 없으므로 박스 안 왼쪽 위에 찍는다 */
+    P(sigN > 0 ? badge(boxX0 + 12, boxY + 10, 6) : badge(boxX0 - 15, boxCy, 6));
     if (T.night) { P(badge(boxX0 + boxW / 2 - (EQ.balloon > 0 ? Math.min(3, EQ.balloon) : 2) * 10 - 20, SHB - 24, 7)); }
 
     /* 자동 산정값을 상태 문구(2단계 푸터)에 한 줄로 넘긴다 — 경우의 수는 도면 엔진이 계산 */
@@ -10760,7 +10794,8 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     var signChain = chain.join(" → ");
     P('<text x="40" y="' + notesY + '" font-size="12" font-weight="900" fill="' + INK + '">▶ 진행 방향 · 라바콘 도류화(테이퍼) 간격 ' + R.cone + 'm 이내 · 주의구간 표지 전방 ' + R.adv + '</text>');
     P('<text x="40" y="' + (notesY + 18) + '" font-size="11.5" font-weight="800" fill="#b91c1c">전방 안내 : ' +
-      esc(signChain || "간판 없음") + ' → 라바콘 테이퍼 → 작업보호차량 → 실공사구간</text>');
+      esc(signChain || "간판 없음") + ' → 라바콘 테이퍼 → 작업보호차량' +
+      (sigN > 0 ? ' → 신호수 ' + sigN + '명' : '') + ' → 실공사구간</text>');
     var noteBox = isFull ? "전면통제구간" : (isSh ? "갓길 작업구간" : "실공사구간");
     var vehNote = (drawN > 1)
       ? "TMA·유도차 " + drawN + "대를 통제 차로 안쪽에 간격 배치(진입 테이퍼 뒤 · " + noteBox + " 직전)" + (over > 0 ? " · 외 " + over + "대 생략" : "")
