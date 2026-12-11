@@ -9582,6 +9582,10 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     if (!cc.rows.length && !budget().mode) { miss.push("장비 수량"); }
     return miss;
   }
+  /* 🚧 라바콘 표준 소요량 — 배치도(위성 시안) · 견적서 · 경찰서 신고서 첨부①이 모두 이 한 값을 쓴다.
+     (2026-12-12 : 국도에서 배치도는 35개인데 신고서는 40EA, 우회표지는 700m·400m로 찍히던 불일치 수정) */
+  function coneStd(road) { return road === "hw" ? 50 : (road === "urban" ? 25 : 35); }
+  window.__DBP_CONE_STD = coneStd;
   function includedRows() {
     var S = window.__DBP_SIGNS;
     var signN = S ? Math.max(3, S.count()) : 3;
@@ -9589,7 +9593,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       var el = document.querySelector("#dhRoadGroup .dh-chip.is-on");
       return el ? el.getAttribute("data-road") : "nat";
     })();
-    var coneN = road === "hw" ? 50 : (road === "urban" ? 25 : 35);
+    var coneN = coneStd(road);
     return [
       { key: "sign", name: "안전표지판 (공사중·차선감소·제한속도)", spec: "1200×2400 · D900", spec2: "표준 배치", qty: signN },
       { key: "cone", name: "라바콘 도류화·경계", spec: "400×750", spec2: "테이퍼 " + (road === "hw" ? "20" : "15") + "m 이내", qty: coneN }
@@ -10116,6 +10120,9 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
   var laneState = { lo: 1, hi: 1, lane: true, shoulder: false, full: false, bridge: false, roadLanes: null };
   var laneTouched = true;   /* 처음 1차로 켜진 상태에서 2차로 누르면 바로 1·2차로로 연결 */
   var lanePicked = false;   /* 차로 칩을 직접 골랐는가 — 갓길만 누를 때는 차로 선택을 비운다 */
+  /* 2026-12-12 : 도로 유형(고속도로 · 국도)만 골라도 2단계를 건드린 것이라
+     견적서의 「기본값 미리보기 — 도로·차단형태」 오탐 경고를 띄우지 않는다. */
+  var roadPicked = false;
   function laneBase(road) { return (ROADP[road] || ROADP.hw).lanes; }
   function laneActive() {
     var a = [];
@@ -10176,6 +10183,9 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     roadLanes: function () { return laneTotalNow(); },
     fullByCount: laneFullByCount,
     picked: function () { return lanePicked; },
+    markPicked: function () { lanePicked = true; },      /* 작업 형태 · 차단 형태를 직접 골랐다 */
+    markRoadPicked: function () { roadPicked = true; },  /* 도로 유형을 직접 골랐다 */
+    roadPicked: function () { return roadPicked; },
     setRoadLanes: function (n) {
       var minL = (curRoad() === "hw") ? 2 : 1;
       n = Math.max(minL, Math.min(5, parseInt(n, 10) || minL));
@@ -10236,6 +10246,9 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       } else if (t === "full") { laneState.full = true; }
       else if (t === "lane1") { laneState.lane = true; laneState.shoulder = false; laneState.full = false; laneState.lo = 1; laneState.hi = 1; }
       else if (t === "lanes") { laneState.lane = true; laneState.shoulder = false; laneState.full = false; laneState.lo = 1; laneState.hi = 2; }
+      /* 작업 형태(1차로 · 갓길 · 전면통제 · 직접 입력 등)를 직접 골랐다 = 차단 형태를 정했다.
+         (2026-12-12 — 2단계에서 골랐는데도 견적서에 「도로·차단형태가 비었다」고 뜨던 오탐 수정) */
+      lanePicked = true;
     }
   };
 
@@ -10965,7 +10978,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       ],
       box: {
         sub: "(국도 ○○호선 △△방면 1차로 차단)",
-        lines: ["TMA : " + (tmaN ? tmaN + "대" : "미투입"), "신호수 : " + (sigN ? sigN + "명" : "미투입"), "라바콘 : 35개", "안내표지 : " + (signN || 3) + "개"]
+        lines: ["TMA : " + (tmaN ? tmaN + "대" : "미투입"), "신호수 : " + (sigN ? sigN + "명" : "미투입"), "라바콘 : " + (window.__DBP_CONE_STD ? window.__DBP_CONE_STD("nat") : 35) + "개", "안내표지 : " + (signN || 3) + "개"]
       },
       foot: "※ 위성 위치도는 승인 양식 예시(시안)이며 실제 지형 · 이정과 다릅니다. 현장 주소를 주시면 국도 K지점 위성배치도 원본을 무료로 그려 드립니다."
     };
@@ -12823,7 +12836,12 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     clearTimeout(announceFull._t);
     announceFull._t = setTimeout(function () { el.classList.remove("is-show"); }, 3400);
   }
-  window.__DBP_PICKED = function () { var L = laneApi(); return !!(L && L.picked && L.picked()); };
+  /* 도로 유형이든 작업·차단 형태든 2단계에서 하나라도 직접 골라면 「선택됨」 */
+  window.__DBP_PICKED = function () {
+    var L = laneApi();
+    if (!L) { return false; }
+    return !!((L.roadPicked && L.roadPicked()) || (L.picked && L.picked()));
+  };
 
   var signAddBtn = document.getElementById("dbcSignAdd");
   var signMInput = document.getElementById("dbcSignM");
@@ -12952,6 +12970,9 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     if (g) {
       g.addEventListener("click", function () {
         window.setTimeout(function () {
+          if (sel === "#dhRoadGroup" && window.__DBP_LANES && window.__DBP_LANES.markRoadPicked) {
+            window.__DBP_LANES.markRoadPicked();   /* 도로 유형을 직접 골랐다 = 2단계를 채웠다 */
+          }
           if (sel === "#dhTypeGroup" && !laneGuard && window.__DBP_LANES) {
             var b = $('#dhTypeGroup .dh-chip.is-on');
             if (b) { window.__DBP_LANES.setFromType(b.getAttribute("data-type")); }
@@ -13025,6 +13046,11 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     return "";
   }
 
+  /* 라바콘 수량은 배치도 · 견적서와 같은 한 값을 쓴다(2026-12-12 불일치 수정) */
+  function coneStd(road) {
+    if (window.__DBP_CONE_STD) { return window.__DBP_CONE_STD(road); }
+    return road === "hw" ? 50 : (road === "urban" ? 25 : 35);
+  }
   function autoVals() {
     var r = curRoad(), t = curType();
     var R = ROAD_BASE[r] || ROAD_BASE.hw;
@@ -13126,7 +13152,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       lanesAll: String(lanesAll),
       lanesClose: String(lanesClose),
       roadType: r === "hw" ? "highway" : "trunk",
-      sign1: String(crossOn ? 6 : (signCount() || 2)), sign2: "2", cone: String(crossOn ? 21 : 40), board: String(vehN || 2), drum: "4", lamp: "2", signal: String(crossOn ? Math.max(2, sigN) : sigN),
+      sign1: String(crossOn ? 6 : (signCount() || 2)), sign2: "2", cone: String(crossOn ? 21 : coneStd(r)), board: String(vehN || 2), drum: "4", lamp: "2", signal: String(crossOn ? Math.max(2, sigN) : sigN),
       lampSignal: "—",
       etc: etc.join(" · "),
       station: stationOf(place),
@@ -13275,7 +13301,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       radio("rt", "roadType", "etc", "기타") + '</div></td></tr>');
     h.push('<tr><th>안전시설</th><td><div class="pfc-grid">' +
       fcol("공사안내판 (개)", txt("sign1", "2")) + fcol("안내판 (개)", txt("sign2", "2")) +
-      fcol("교통안전울타리·교통콘 (개)", txt("cone", "40")) + fcol("발광 사인보드 (개)", txt("board", "2")) +
+      fcol("교통안전울타리·교통콘 (개)", txt("cone", "35")) + fcol("발광 사인보드 (개)", txt("board", "2")) +
       fcol("PE드럼 (개)", txt("drum", "4")) + fcol("경광등 (개)", txt("lamp", "2")) + fcol("신호수 (명)", txt("signal", "2")) +
       fcol("지시표시등 (개)", txt("lampSignal", "—")) +
       '</div></td></tr>');
@@ -13378,19 +13404,26 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
   function safetyTableHTML() {
     var S = signApi();
     var dists = S ? S.active().filter(function (s) { return s.kind === "dist"; }) : [];
+    var distLabels = dists.map(function (s) { return s.label; });
     var frontFar = dists.length ? dists[0].label : "1.0km";
     var mergeN = dists.filter(function (s) { return s.merge; }).length;
+    /* 설치위치는 하드코딩하지 않고 배치도에서 고른 전방 안내 거리(500·300·100m 등)를 그대로 쓴다.
+       (2026-12-12 : 국도 기본 500·300·100m 배치도인데 우회표지가 700m·400m로 찍히던 불일치 수정) */
+    var mergePos = mergeN
+      ? dists.filter(function (s) { return s.merge; }).map(function (s) { return s.label; }).join(" · ")
+      : distLabels.slice(-2).join(" · ");
+    var speedPos = distLabels.length > 1 ? distLabels[distLabels.length - 2] : frontFar;
     var robotOn = !!(S && S.isOn && S.isOn("로봇신호수"));
     var speedOn = !!(S && S.isOn && (S.isOn("60") || S.isOn("80")));
     var tmaN = qty("TMA1") + qty("TMA2") + qty("TMA3");
     var carN = tmaN + qty("PLCS");
     var signN = parseInt(String(V.sign1 || "").replace(/[^0-9]/g, ""), 10) || signCount() || 2;
-    var coneN = parseInt(String(V.cone || "").replace(/[^0-9]/g, ""), 10) || 40;
+    var coneN = parseInt(String(V.cone || "").replace(/[^0-9]/g, ""), 10) || coneStd(curRoad());
     var rows = [
-      { ico: "work", cap: "공사중 표지", ea: signN + "EA", pos: "공사구간 전방 " + frontFar + " 지점" },
-      { ico: "speed", cap: "속도제한 표지", ea: (speedOn ? "2EA" : "1EA"), pos: "공사구간 전방 300m 지점" },
+      { ico: "work", cap: "공사중 표지", ea: signN + "EA", pos: "공사구간 전방 " + (distLabels.join(" · ") || frontFar) + " 지점" },
+      { ico: "speed", cap: "속도제한 표지", ea: (speedOn ? "2EA" : "1EA"), pos: "공사구간 전방 " + speedPos + " 지점" },
       { ico: "robot", cap: "안전로봇 신호수", ea: robotOn ? "1EA" : "—", pos: robotOn ? "공사구간 시점부 및 주요지점" : "미투입 (현장 여건에 따라 배치)" },
-      { ico: "merge", cap: "차선변경(우회) 표지", ea: (mergeN || 2) + "EA", pos: "공사구간 전방 700m · 400m 지점" },
+      { ico: "merge", cap: "차선변경(우회) 표지", ea: (mergeN || 2) + "EA", pos: "공사구간 전방 " + (mergePos || frontFar) + " 지점" },
       { ico: "sain", cap: "싸인카 (경광등)", ea: (carN || 1) + "EA", pos: "공사구간 시점부 및 주요지점" },
       { ico: "cone", cap: "라바콘", ea: coneN + "EA", pos: "공사구간 5~10m 간격 · 공사마감구간 10~20m 간격" },
       { ico: "arrow", cap: "화살표(방향지시표지)", ea: "2EA", pos: "공사구간 시점부" }
