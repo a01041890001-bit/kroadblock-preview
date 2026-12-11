@@ -4121,6 +4121,13 @@ body.docs-modal-open #docs-helper .dh-hub{margin-top:6px}
   flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
   width:46px;height:46px;border-radius:14px;font-size:24px;line-height:1
 }
+/* 2026-12-11 밤 : OS 이모지(🗺️·📑) → 지역 페이지와 같은 라바콘·서류 SVG (방철원 님 지시 #39482) */
+.dh-hub-ico .i-svg{width:28px;height:28px;display:block}
+.dh-hub-dbp .dh-hub-ico{color:#facc15}
+.dh-hub-docs .dh-hub-ico{color:#34d399}
+:where(html[data-theme="light"]) .dh-hub-dbp .dh-hub-ico{color:#b45309}
+:where(html[data-theme="light"]) .dh-hub-docs .dh-hub-ico{color:#047857}
+.i-em{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em;flex:0 0 auto}
 .dh-hub-h{font-size:19.5px;font-weight:900;letter-spacing:-.04em;line-height:1.28;word-break:keep-all}
 .dh-hub-d{font-size:12.8px;font-weight:600;line-height:1.62;letter-spacing:-.02em;word-break:keep-all}
 .dh-hub-cta{
@@ -5851,7 +5858,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
           <a class="dh-hub-card dh-hub-dbp hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
             <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
             <span class="dh-hub-top">
-              <span class="dh-hub-ico" aria-hidden="true">🗺️</span>
+              <span class="dh-hub-ico" aria-hidden="true"><svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/><path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/><path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/><rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/></svg></span>
               <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
             </span>
             <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다.</span>
@@ -5861,7 +5868,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
           <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
             <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
             <span class="dh-hub-top">
-              <span class="dh-hub-ico" aria-hidden="true">📑</span>
+              <span class="dh-hub-ico" aria-hidden="true"><svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
               <span class="dh-hub-h">공무팀 무료 서류</span>
             </span>
             <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
@@ -6106,7 +6113,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
           <a class="dh-hub-card dh-hub-dbp hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
             <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
             <span class="dh-hub-top">
-              <span class="dh-hub-ico" aria-hidden="true">🗺️</span>
+              <span class="dh-hub-ico" aria-hidden="true"><svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/><path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/><path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/><rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/></svg></span>
               <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
             </span>
             <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다.</span>
@@ -6116,7 +6123,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
           <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
             <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
             <span class="dh-hub-top">
-              <span class="dh-hub-ico" aria-hidden="true">📑</span>
+              <span class="dh-hub-ico" aria-hidden="true"><svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
               <span class="dh-hub-h">공무팀 무료 서류</span>
             </span>
             <span class="dh-hub-d">도로공사 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
@@ -6546,7 +6553,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
         </table>
         <p class="price-note">※ 2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대 · 1일 기준(VAT 별도). 현장 여건과 통제 구간 길이에 따라 대수가 달라지며, <strong>장비 대수를 모르셔도</strong> 현장 주소와 연락처만 남겨 주시면 저희가 산정해 드립니다. 싸인카 비용은 장비 대수와 주·야간 여부에 따라 달라지며, 직접 견적 계산기로도 바로 확인하실 수 있습니다.</p>
         <!-- 2026-12-11 ⑤ 단가 합계(330만)와 파트너 세트가(320만) 모순 해소 -->
-        <p class="price-setline">🎁 고속도로 5대 세트 = TMA1 3대 + TMA3 1대 + PLCS 1대 → 정상 <b>330만 원</b>, 세트 할인 <b>320만 원</b> (야간 정상 380만 → <b>370만</b>) · 파트너 5% 수당은 <b>세트가 기준 주간 16만 · 야간 18만 5천 원</b></p>
+        <p class="price-setline">🎁 고속도로 5대 세트(하루·1일) = TMA1 3대 + TMA3 1대 + PLCS 1대 → 정상 <b>330만 원</b>, 세트 할인 <b>320만 원</b> (야간 정상 380만 → <b>370만</b>) · 파트너 5% 수당은 <b>세트가 기준 하루 주간 16만 · 야간 18만 5천 원</b></p>
         <p class="price-cta"><a href="#top" data-view="home">⬆ 현장 주소만 남기고 무료 배차 상담 신청</a></p>
       </div>
 
@@ -6569,7 +6576,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
   <!-- ================= 공무팀 무료 서류 도우미 ================= -->
   <section class="section" id="docs-helper">
     <div class="docsm-bar" id="docsModalBar">
-      <strong>🗺️ 배치도 · 📑 공무팀 서류</strong>
+      <strong><svg class="i-svg i-em" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/><path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/><path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/><rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/></svg> 배치도 · <svg class="i-svg i-em" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg> 공무팀 서류</strong>
       <button type="button" class="modal2-x" id="docsModalClose" aria-label="닫기">✕</button>
     </div>
     <div class="wrap">
@@ -6588,12 +6595,12 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       <!-- 📑 서류 폼은 처음엔 접어 둡니다 — 「서류 만들기」를 눌렀을 때만 펼쳐집니다 (2026-12-05) -->
       <div class="dh-body" id="dhBody" hidden>
       <div class="dh-form-top">
-        <span class="dh-form-top-t">📑 <b>공무팀 무료 서류</b> · 아래 <b>1~2단계</b>만 채우면 신고서 · 견적서 · 배치도가 함께 만들어집니다</span>
+        <span class="dh-form-top-t"><svg class="i-svg i-em" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg> <b>공무팀 무료 서류</b> · 아래 <b>1~2단계</b>만 채우면 신고서 · 견적서 · 배치도가 함께 만들어집니다</span>
         <button type="button" class="dh-form-collapse" id="dhFormCollapse" aria-controls="dhBody" aria-expanded="true">접기 ▲</button>
       </div>
       <div class="section-head">
         <span class="eyebrow">공무팀 무료 서류 도우미</span>
-        <h2>📑 비목 판정 · 견적서 · 신고서<br>한 화면에서</h2>
+        <h2><svg class="i-svg i-em" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg> 비목 판정 · 견적서 · 신고서<br>한 화면에서</h2>
         <p>도로 구분과 작업 형태만 고르면 <strong>정산 비목(건진법 안전관리비 / 산안비 / 공사비)</strong>을 먼저 판정하고, <strong>경찰서 도로공사 신고서(별지 제22호)</strong>·<strong>품목별 견적서</strong>·배치도까지 이어서 만들어집니다. <strong>가입·로그인 없이</strong> 연락처만 남기면 수정 가능한 원본 양식(엑셀·한글·PDF)을 무료로 보내드립니다.</p>
       </div>
 
@@ -6821,7 +6828,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       </div>
       <div class="dbp" id="dbp">
         <button type="button" class="dbp-toggle" id="dbpToggle" aria-expanded="false" aria-controls="dbpModal">
-          <span id="dbpToggleLabel">🗺️ 경찰서 제출용 표준 차단 배치도 열기</span>
+          <span id="dbpToggleLabel"><svg class="i-svg i-em" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/><path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/><path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/><rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/></svg> 경찰서 제출용 표준 차단 배치도 열기</span>
         </button>
       </div>
       </div><!-- /#dhBody : 서류 폼 접기 끝 -->
@@ -6897,7 +6904,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
           <span class="pl-loginbar-a" aria-hidden="true">›</span>
         </button>
 
-        <p class="pl-ex">5대 세트 330만 → <b>세트 320만</b> · 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> <span>(세트가의 5%)</span> · <a href="https://chadan.co.kr/partner.html">자세히</a></p>
+        <p class="pl-ex">하루(1일) 5대 세트 330만 → <b>세트 320만</b> · 하루 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> <span>(세트가의 5%)</span> · <a href="https://chadan.co.kr/partner.html">자세히</a></p>
 
         <!-- 2026-12-11 ① 파트너 5% 수당 슬라이더 — 방철원 님 Muse 시안 선택 -->
         <div class="plc" id="plCalc">
@@ -6907,7 +6914,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
             <div class="plc-o is-fee"><span>내 수당 (5%)</span><b id="plcFee">16만 원</b></div>
           </div>
           <input type="range" class="plc-range" id="plcRange" min="100" max="2000" step="10" value="320" aria-label="소개할 현장 견적 — 100만 원부터 2,000만 원, 10만 원 단위">
-          <p class="plc-note">5대 세트 정상 330만 → <b>세트 할인 320만</b> 기준</p>
+          <p class="plc-note">고속도로 5대 세트 하루(1일) 정상 330만 → <b>세트 할인 320만</b> 기준</p>
         </div>
       </div>
     </div>
@@ -7142,7 +7149,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
   <div class="modal2" id="dbpModal" role="dialog" aria-modal="true" aria-labelledby="dbpModalTitle" hidden>
     <div class="modal2-panel">
       <div class="modal2-bar">
-        <strong id="dbpModalTitle">🗺️ 경찰서 제출용 표준 차단 배치도</strong>
+        <strong id="dbpModalTitle"><svg class="i-svg i-em" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/><path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/><path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/><rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/></svg> 경찰서 제출용 표준 차단 배치도</strong>
         <button type="button" class="modal2-x" id="dbpModalX" aria-label="닫기">✕</button>
       </div>
       <div class="modal2-body dbp-body" id="dbpBody">
