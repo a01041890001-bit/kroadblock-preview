@@ -7187,7 +7187,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
     ticking = false;
     if (modal.hidden || !pages.length) { return; }
     var boxTop = body.getBoundingClientRect().top;
-    var line = boxTop + body.clientHeight * 0.35;
+    var line = boxTop + 14;   /* 화면 맨 위에 걸친 페이지를 현재 페이지로 */
     var idx = 0;
     for (var i = 0; i < pages.length; i++) {
       if (pages[i].getBoundingClientRect().top - 1 <= line) { idx = i; } else { break; }
