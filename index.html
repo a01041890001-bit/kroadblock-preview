@@ -4504,9 +4504,24 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   border:1px solid var(--sheet-line2)!important;background:#ffffff!important;color:var(--sheet-navy)!important;
   border-radius:9px!important;padding:9px 12px!important;font-size:12px!important;
 }
+/* 「접기」 뒤 창 안 안내 (2026-12-11) — 창이 튕겨 닫히지 않게 */
+#docs-helper .dh-folded{
+  display:block;margin:10px 0 4px;padding:14px 14px 12px;border-radius:13px;
+  border:1px solid #f0d9a8;background:#fff8e1;
+}
+#docs-helper .dh-folded[hidden]{display:none}
+#docs-helper .dh-folded b{display:block;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#3b2f13;margin-bottom:4px}
+#docs-helper .dh-folded span{display:block;font-size:12px;font-weight:700;line-height:1.6;color:#5b4a1d;word-break:keep-all}
+#docs-helper .dh-folded span b{display:inline;font-size:12px;color:#8a5a00}
+#docs-helper .dh-folded-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+#docs-helper .dh-folded-b button{
+  flex:1 1 auto;min-width:132px;height:44px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:900;
+  letter-spacing:-.03em;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#docs-helper #dhUnfold{border:0;background:linear-gradient(180deg,#ffe14a,#ffb400);color:#20180a}
+#docs-helper #dhFoldedClose{border:1px solid #e2d5b4;background:#fff;color:#5b4a1d}
 
-/* ---------- D. 「직접 작성이 어려우신가요?」 ---------- */
-#docs-helper .dh-hand{
+/* ---------- D. 「직접 작성이 어려우신가요?」 ---------- */#docs-helper .dh-hand{
   border:1px solid var(--sheet-line)!important;background:#ffffff!important;border-radius:12px!important;
   padding:12px!important;margin:0 0 12px!important;
 }
@@ -4890,7 +4905,8 @@ html[data-theme="dark"] .pl-ex b{color:#ffe066}
 
 /* ---------- 대시보드 ---------- */
 .plm-dashhead{padding:16px 16px 10px;border-bottom:1px solid #f1f5f9;background:#fff;border-radius:22px 22px 0 0}
-.plm-who{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.plm-dashtop{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.plm-who{flex:1 1 auto;min-width:0}
 .plm-name{margin:0;font-size:18px;font-weight:900;letter-spacing:-.05em;color:#0f172a}
 .plm-name em{font-style:normal;font-weight:700;font-size:14px;color:#64748b;margin-left:1px}
 .plm-badge{
@@ -4898,6 +4914,34 @@ html[data-theme="dark"] .pl-ex b{color:#ffe066}
   font-size:10.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
   background:rgba(245,158,11,.13);border:1px solid rgba(217,119,6,.28);color:#b45309;
 }
+/* ⚙️ 내 정보 (2026-12-11 v5) — 이름·배지 오른쪽 끝 */
+.plm-gear{
+  flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;
+  border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;
+  font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.plm-gear:hover{background:#eef2f7;color:#0f172a}
+.plm-gear:active{transform:translateY(1px)}
+.plm-acct{
+  display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
+  font-size:10px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
+  background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.28);color:#b91c1c;
+}
+/* 임시 비밀번호(0000) 안내 배너 */
+.pl-temp{
+  margin:0 0 10px;padding:9px 11px;border-radius:12px;display:grid;gap:2px;
+  background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.26);color:#7f1d1d;
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.5;
+}
+.pl-temp[hidden]{display:none}
+.pl-temp b{font-size:12px;font-weight:900;color:#b91c1c}
+.pl-temp button{
+  justify-self:start;margin-top:5px;height:32px;padding:0 12px;border:0;border-radius:9px;
+  background:#dc2626;color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;
+  letter-spacing:-.03em;cursor:pointer;
+}
+.pl-temp button:active{transform:translateY(1px)}
 .plm-demo{
   display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:999px;
   font-size:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
@@ -5124,6 +5168,23 @@ html[data-theme="dark"] .pl-ask-go.is-done{background:rgba(255,255,255,.08);colo
 html[data-theme="dark"] .plm-foot{border-top-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .plm-out{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#cbd5e1}
 html[data-theme="dark"] .plm-badge{background:rgba(255,210,30,.12);border-color:rgba(255,210,30,.28);color:#ffe066}
+html[data-theme="dark"] .plm-gear{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#e2e8f0}
+html[data-theme="dark"] .plm-gear:hover{background:rgba(255,255,255,.1);color:#fff}
+html[data-theme="dark"] .plm-acct{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4);color:#fca5a5}
+html[data-theme="dark"] .pl-temp{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#e2e8f0}
+html[data-theme="dark"] .pl-temp b{color:#fca5a5}
+html[data-theme="dark"] .plm-find{color:#fbbf24}
+html[data-theme="dark"] .pl-find-ok{background:rgba(22,163,74,.16);border-color:rgba(22,163,74,.4);color:#bbf7d0}
+html[data-theme="dark"] .pl-set-card{background:#131f33;border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .pl-set-h{color:#f1f5f9}
+html[data-theme="dark"] .pl-set-card .plm-field label{color:#cbd5e1}
+html[data-theme="dark"] .pl-set-card .plm-field input,
+html[data-theme="dark"] .pl-set-card .plm-field select{background:#0f1a2b;border-color:rgba(255,255,255,.14);color:#f8fafc}
+html[data-theme="dark"] .pl-set-card .plm-field input[readonly]{background:#0c1524;color:#94a3b8}
+html[data-theme="dark"] .pl-set-note{color:#94a3b8}
+html[data-theme="dark"] .pl-set-note b{color:#cbd5e1}
+html[data-theme="dark"] .pl-set-msg{color:#86efac}
+html[data-theme="dark"] .pl-set-msg.err{color:#fca5a5}
 html[data-theme="dark"] .plm-demo{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#94a3b8}
 html[data-theme="dark"] .pl-lk-t{color:#ffe066}
 body.pl-lock{overflow:hidden}
@@ -5281,6 +5342,62 @@ html[data-theme="dark"] .pl-loginbar-a{color:#ffe066}
 html[data-theme="dark"] .pl-loginbar-i{background:rgba(255,210,30,.14);border-color:rgba(255,210,30,.3)}
 html[data-theme="dark"] .pl-ex a{color:#ffe066;border-bottom-color:rgba(255,224,102,.4)}
 
+/* ---------- 로그인 : 비밀번호 찾기 / 찾기 화면 ---------- */
+.plm-find{
+  display:block;margin:12px auto 0;border:0;background:none;color:#b45309;font-family:inherit;
+  font-size:12px;font-weight:900;letter-spacing:-.03em;text-decoration:underline;text-underline-offset:3px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pl-find-tel{
+  display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 18px 0;height:46px;
+  border-radius:13px;background:#16a34a;color:#fff;text-decoration:none;
+  font-size:13.5px;font-weight:900;letter-spacing:-.03em;
+}
+.pl-find-tel:active{transform:translateY(1px)}
+.pl-find-ok{
+  margin:10px 18px 0;padding:9px 11px;border-radius:11px;background:rgba(22,163,74,.09);
+  border:1px solid rgba(22,163,74,.3);color:#14532d;font-size:11.5px;font-weight:800;
+  letter-spacing:-.02em;line-height:1.55;word-break:keep-all;
+}
+.pl-find-ok:empty{display:none}
+
+/* ---------- ⚙️ 내 정보 · 설정 ---------- */
+.pl-set-scroll{margin:0;padding:12px 16px 10px;overflow-y:auto}
+.pl-set-card{
+  margin:0 0 10px;padding:11px 12px 12px;border-radius:14px;display:grid;gap:8px;
+  border:1px solid #e8edf4;background:#f8fafc;
+}
+.pl-set-h{
+  margin:0 0 1px;font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:#0f172a;
+  display:flex;align-items:center;gap:5px;
+}
+.pl-set-card .plm-field label{font-size:11.5px;font-weight:900;color:#475569}
+.pl-set-card .plm-field input{
+  height:44px;font-size:15px;background:#fff;
+}
+.pl-set-card .plm-field input[readonly]{background:#eef2f7;color:#64748b;font-weight:800}
+.pl-set-card .plm-field select{
+  width:100%;height:44px;padding:0 11px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;
+  color:#0f172a;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
+  -webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#94a3b8 50%),linear-gradient(135deg,#94a3b8 50%,transparent 50%);
+  background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.pl-set-card .plm-field select:focus{outline:none;border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.pl-set-note{margin:0;font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em;color:#64748b;word-break:keep-all}
+.pl-set-note b{color:#334155}
+.pl-set-go{
+  height:44px;border:0;border-radius:12px;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#1a1206;
+  font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.04em;
+  box-shadow:0 6px 14px rgba(245,158,11,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pl-set-go:active{transform:translateY(1px)}
+.pl-set-go[disabled]{opacity:.6;cursor:default}
+.pl-set-msg{margin:0;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.5;color:#15803d;word-break:keep-all}
+.pl-set-msg:empty{display:none}
+.pl-set-msg.err{color:#dc2626}
+
 /* ---------- 대시보드 : 영업이사 명함 (미리보기 + 옆 저장 버튼) ---------- */
 .plc-inline{
   display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px;align-items:stretch;
@@ -5367,6 +5484,66 @@ html[data-theme="dark"] .plm-back{background:rgba(255,255,255,.08);color:#e2e8f0
 html[data-theme="dark"] .plc-stage{background:repeating-linear-gradient(45deg,#131d2e,#131d2e 6px,#0e1726 6px,#0e1726 12px);border-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .plc-cap{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#cbd5e1}
 html[data-theme="dark"] .plc-note{color:#8fa2bb}
+
+/* ---------- partner.html : 히어로 + 핵심 카드 + Q&A 아코디언 (2026-12-11) ---------- */
+.hero-lead{padding:15px 0 0;text-align:left}
+.hero-lead h1{font-size:27px;line-height:1.22}
+.hero-lead .sub{margin-top:8px;font-size:13px;color:#c3cfdf;line-height:1.55}
+.pt-main{margin:12px 0 4px}
+.pt-main .pl-h{font-size:18.5px;line-height:1.3}
+.pt-main .pl-sub{font-size:12.5px}
+
+.qa-wrap{margin:20px 0 4px}
+.qa-h{
+  margin:0;font-size:15px;font-weight:900;letter-spacing:-.04em;color:#fff;
+  display:flex;align-items:center;gap:6px;
+}
+.qa-lead{margin:5px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:#8fa2bb}
+.qa-i{
+  margin:0 0 8px;border-radius:13px;border:1px solid rgba(148,163,184,.22);
+  background:rgba(15,23,42,.55);overflow:hidden;
+}
+.qa-i>summary{
+  display:grid;gap:3px;padding:13px 14px;cursor:pointer;list-style:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.qa-i>summary::-webkit-details-marker{display:none}
+.qa-i>summary::after{
+  content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;color:#8fa2bb;
+}
+.qa-i{position:relative}
+.qa-i>summary b{
+  display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:#f1f5f9;
+  padding-right:18px;word-break:keep-all;
+}
+.qa-i>summary em{
+  font-style:normal;font-size:11px;font-weight:700;letter-spacing:-.02em;color:#8fa2bb;
+}
+.qa-i[open]>summary{border-bottom:1px solid rgba(148,163,184,.18);background:rgba(255,210,30,.05)}
+.qa-i[open]>summary::after{content:"▴";color:#ffd21e}
+.qa-b{padding:12px 14px 13px;font-size:12px;font-weight:600;line-height:1.65;letter-spacing:-.02em;color:#cbd8e8;word-break:keep-all}
+.qa-b p{margin:0 0 8px}
+.qa-b p:last-child{margin-bottom:0}
+.qa-b b{color:#fff;font-weight:900}
+.qa-b a{color:#ffe066;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(255,224,102,.4)}
+.qa-dim{margin:8px 0 0;font-size:11px;font-weight:700;line-height:1.6;color:#8fa2bb}
+.qa-ul{margin:0;padding-left:16px;display:grid;gap:5px}
+.qa-ul li{font-size:12px;line-height:1.6}
+.qa-tbl{width:100%;border-collapse:collapse;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.qa-tbl caption{
+  caption-side:top;text-align:left;padding:0 0 6px;font-size:11px;font-weight:900;
+  letter-spacing:-.02em;color:#ffd21e;
+}
+.qa-tbl th,.qa-tbl td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.16);font-size:11.5px;text-align:left}
+.qa-tbl th{font-weight:900;color:#8fa2bb;font-size:10.5px}
+.qa-tbl td{font-weight:700;color:#e2e8f0}
+.qa-tbl td b{color:#ffe066}
+:where(html[data-theme="light"]) .qa-h{ color:#0f172a }
+:where(html[data-theme="light"]) .qa-lead{ color:#64748b }
+:where(html[data-theme="light"]) .qa-i{ background:#fff;border-color:#e2e8f0 }
+:where(html[data-theme="light"]) .qa-i>summary b{ color:#0f172a }
+:where(html[data-theme="light"]) .qa-b{ color:#334155 }
+:where(html[data-theme="light"]) .qa-b b{ color:#0f172a }
 
 /* ---------- /p 전용 : 파트너 카드가 헤더 바로 아래 첫 화면 ---------- */
 #partner.p-first{position:relative;z-index:1;margin-top:12px!important;margin-bottom:4px}
@@ -6295,6 +6472,16 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
     <div class="wrap">
       <!-- 🚀 무료 도구 카드 2개는 상담 폼의 「무료 배차 상담 신청하기」 바로 아래로 올렸습니다 (2026-12-06 · 여기 중복 섹션 제거) -->
 
+      <!-- 📑 접힘 안내 (2026-12-11) — 「접기」를 눌렀을 때 창이 튕겨 닫히지 않도록 창 안에서 안내 -->
+      <div class="dh-folded" id="dhFolded" hidden>
+        <b>📑 공무팀 무료 서류 폼을 접었습니다</b>
+        <span>다시 입력하려면 <b>서류 폼 다시 펼치기</b>를, 그만두려면 오른쪽 위 <b>✕</b>를 누르세요.</span>
+        <div class="dh-folded-b">
+          <button type="button" id="dhUnfold">📑 서류 폼 다시 펼치기 ▾</button>
+          <button type="button" id="dhFoldedClose">창 닫기</button>
+        </div>
+      </div>
+
       <!-- 📑 서류 폼은 처음엔 접어 둡니다 — 「서류 만들기」를 눌렀을 때만 펼쳐집니다 (2026-12-05) -->
       <div class="dh-body" id="dhBody" hidden>
       <div class="dh-form-top">
@@ -7126,6 +7313,8 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
 
   function expand(goStep1) {
     body.hidden = false;
+    var folded0 = document.getElementById("dhFolded");
+    if (folded0) { folded0.hidden = true; }
     paint();
     /* 2026-12-07 : 1~4단계 아코디언은 모두 접힌 채로 시작 — 필요한 단계만 눌러 펼칩니다 */
     var st = step1();
@@ -7140,14 +7329,19 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
     body.hidden = true;
     paint();
     if (!backToHub) { return; }
-    if (hub) {
-      if (document.body.classList.contains("docs-modal-open")) { sec.scrollTop = 0; }
-      try { hub.scrollIntoView({ block: "start" }); } catch (e) {}
+    var folded = document.getElementById("dhFolded");
+    if (folded) { folded.hidden = false; }
+    /* 2026-12-11 신고 수정 — 카드 2개가 히어로(#hs)로 옮겨져 #docs-helper 안에는 .dh-hub 가 없다.
+       예전에는 hub 가 없어 창을 닫아 버렸고(docs-modal-open 제거 + pcvGo('home')), 그래서 「접기」를
+       누르면 화면이 튕겨 나간 것처럼 보였다. 이제는 창을 닫지 않고 폼만 접은 뒤, 창 안 맨 위(접힘 안내)로
+       올린다. 창을 닫는 건 오른쪽 위 ✕(또는 접힘 안내의 「창 닫기」)로만 한다. */
+    if (sec && document.body.classList.contains("docs-modal-open")) {
+      try { sec.scrollTop = 0; } catch (e0) {}
       return;
     }
-    /* 카드 2개가 히어로로 올라갔으므로(2026-12-06) 접었을 때 빈 창에 남지 않게 창을 답습니다 */
-    document.body.classList.remove("docs-modal-open");
-    if (window.pcvGo && document.body.classList.contains("pcv-active")) { window.pcvGo("home"); }
+    if (hub) {
+      try { hub.scrollIntoView({ block: "start" }); } catch (e) {}
+    }
   }
 
   paint();
@@ -7168,9 +7362,30 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       }, 160);
     });
   });
-  /* 「접기 ▲」 : 다시 카드 2개 */
+  /* 「접기 ▲」 : 폼만 접고 창은 그대로 — 접힘 안내에서 다시 펼치거나 창을 닫는다 (2026-12-11) */
   if (colBtn) {
     colBtn.addEventListener("click", function (e) { e.preventDefault(); collapse(true); });
+  }
+  var unfoldBtn = document.getElementById("dhUnfold");
+  if (unfoldBtn) {
+    unfoldBtn.addEventListener("click", function (e) {
+      if (e) { e.preventDefault(); }
+      expand(false);
+      var st0 = step1();
+      if (st0) {
+        window.requestAnimationFrame(function () {
+          try { st0.scrollIntoView({ block: "start" }); } catch (e2) { try { st0.scrollIntoView(); } catch (e3) {} }
+        });
+      }
+    });
+  }
+  var foldedCloseBtn = document.getElementById("dhFoldedClose");
+  if (foldedCloseBtn) {
+    foldedCloseBtn.addEventListener("click", function (e) {
+      if (e) { e.preventDefault(); }
+      if (window.__DOCS_CLOSE) { window.__DOCS_CLOSE(); }
+      else { document.body.classList.remove("docs-modal-open"); }
+    });
   }
 
   /* 서류 도우미 창을 새로 열면 항상 카드 2개(접힌) 상태로 */
@@ -15368,19 +15583,31 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       </div>
       <p class="plm-err" id="plErr" role="alert" aria-live="polite"></p>
       <button type="button" class="plm-primary" id="plLoginGo">로그인</button>
+      <button type="button" class="plm-find" id="plFindOpen">🔑 비밀번호를 잊으셨나요?</button>
       <p class="plm-alt">아직 링크가 없으신가요? <a href="https://chadan.co.kr/partner.html">파트너 신청 (30초)</a></p>
     </section>
 
     <!-- 2단계 : 파트너 전용 대시보드 (모달 내부) -->
     <section class="plm-view" id="plDashView" hidden>
       <div class="plm-dashhead">
-        <div class="plm-who">
-          <h2 class="plm-name" id="plName">파트너<em> 님</em></h2>
-          <span class="plm-badge" id="plRole">일반 파트너 · 5%</span>
+        <div class="plm-dashtop">
+          <div class="plm-who">
+            <h2 class="plm-name" id="plName">파트너<em> 님</em></h2>
+            <span class="plm-badge" id="plRole">일반 파트너 · 5%</span>
+            <span class="plm-acct" id="plAcct" hidden>계좌 미등록</span>
+          </div>
+          <button type="button" class="plm-gear" id="plSetOpen" aria-haspopup="dialog" title="내 정보 · 계좌 · 비밀번호">⚙️ <span>내 정보</span></button>
         </div>
       </div>
 
       <div class="plm-dashbody">
+        <!-- 임시 비밀번호(0000)로 들어온 경우 — 바로 새 PIN 을 정하게 안내 -->
+        <div class="pl-temp" id="plTempBanner" hidden>
+          <b>임시 비밀번호(0000)로 로그인했습니다.</b>
+          <span>보안을 위해 새 비밀번호를 설정해 주세요.</span>
+          <button type="button" id="plTempGo">비밀번호 변경</button>
+        </div>
+
         <div class="pl-lk">
           <div class="pl-lk-main">
             <span class="pl-lk-t">내 전용 추천 링크</span>
@@ -15457,7 +15684,9 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
               <dt>정산은 언제 되나요?</dt>
               <dd>건별로 시공 완료·입금 확인 후 <b>3영업일 이내</b>입니다. 같은 달 여러 건은 한 번에 정산합니다.</dd>
               <dt>수당은 어디로 받나요?</dt>
-              <dd>신청할 때 적은 계좌로 입금됩니다. <b>사업자는 세금계산서 후 전액</b>, 개인은 <b>3.3% 원천징수 후</b> 지급합니다.</dd>
+              <dd>위 <b>⚙️ 내 정보</b>에서 넣은 <b>수당 입금 계좌</b>로 보냅니다. 사업자는 세금계산서 후 전액, 개인은 3.3% 원천징수 후 지급합니다.</dd>
+              <dt>이름·계좌·비밀번호를 바꾸고 싶어요.</dt>
+              <dd>오른쪽 위 <b>⚙️ 내 정보</b>를 누르면 이름·수당 계좌·4자리 비밀번호를 바로 바꿀 수 있습니다. 이름을 바꾸면 명함도 새 이름으로 다시 만들어 집니다.</dd>
             </dl>
 
             <div class="pl-ask">
@@ -15477,6 +15706,103 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         <button type="button" class="plm-close" data-pl-close>닫기</button>
         <button type="button" class="plm-out" id="plLogout">로그아웃</button>
       </div>
+    </section>
+
+    <!-- 4단계 : ⚙️ 내 정보 · 계좌 · 비밀번호 -->
+    <section class="plm-view" id="plSetView" hidden>
+      <div class="plm-head">
+        <button type="button" class="plm-back" id="plSetBack" aria-label="대시보드로 돌아가기">←</button>
+        <h2 class="plm-title" id="plSetTitle"><span aria-hidden="true">⚙️</span> 내 정보 · 설정</h2>
+        <button type="button" class="plm-x" data-pl-close aria-label="닫기">✕</button>
+      </div>
+
+      <div class="plm-scroll pl-set-scroll">
+        <div class="pl-set-card">
+          <b class="pl-set-h">👤 내 정보</b>
+          <div class="plm-field">
+            <label for="plSetName">이름</label>
+            <input id="plSetName" type="text" maxlength="30" autocomplete="name" placeholder="예) 김반장">
+          </div>
+          <div class="plm-field">
+            <label for="plSetPhone">연락처 (로그인 아이디)</label>
+            <input id="plSetPhone" type="tel" readonly tabindex="-1">
+          </div>
+          <p class="pl-set-note">이름을 바꾸면 대시보드와 명함에 바로 반영됩니다. 추천 링크 주소는 그대로라 이미 뿌린 링크도 계속 살아 있습니다.</p>
+        </div>
+
+        <div class="pl-set-card">
+          <b class="pl-set-h">🏦 수당 입금 계좌</b>
+          <div class="plm-field">
+            <label for="plSetBank">은행</label>
+            <select id="plSetBank"></select>
+            <input id="plSetBankEtc" type="text" maxlength="20" placeholder="은행명 직접 입력" hidden>
+          </div>
+          <div class="plm-field">
+            <label for="plSetAcct">계좌번호</label>
+            <input id="plSetAcct" type="tel" inputmode="numeric" maxlength="30" placeholder="'-' 없이 숫자만" autocomplete="off">
+          </div>
+          <div class="plm-field">
+            <label for="plSetHolder">예금주</label>
+            <input id="plSetHolder" type="text" maxlength="20" placeholder="예금주 성함" autocomplete="off">
+          </div>
+          <p class="pl-set-note">수당 정산은 이 계좌로 입금됩니다. 본인 명의 계좌를 넣어 주세요.</p>
+        </div>
+
+        <div class="pl-set-card">
+          <b class="pl-set-h">🔐 본인 확인</b>
+          <div class="plm-field">
+            <label for="plSetCur">현재 비밀번호 4자리</label>
+            <input id="plSetCur" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="지금 쓰는 4자리">
+          </div>
+          <p class="pl-set-note">위 <b>내 정보 · 계좌</b>를 저장할 때 한 번 넣으면 됩니다.</p>
+          <p class="pl-set-msg" id="plSetMsg" role="status" aria-live="polite"></p>
+          <button type="button" class="pl-set-go" id="plSetSave">내 정보 · 계좌 저장</button>
+        </div>
+
+        <div class="pl-set-card">
+          <b class="pl-set-h">🔒 비밀번호(PIN) 변경</b>
+          <div class="plm-field">
+            <label for="plSetPinCur">현재 비밀번호 4자리</label>
+            <input id="plSetPinCur" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="지금 쓰는 4자리">
+          </div>
+          <div class="plm-field">
+            <label for="plSetPinNew">새 비밀번호 4자리</label>
+            <input id="plSetPinNew" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="새로 쓸 4자리">
+          </div>
+          <div class="plm-field">
+            <label for="plSetPinNew2">새 비밀번호 확인</label>
+            <input id="plSetPinNew2" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="한 번 더">
+          </div>
+          <p class="pl-set-note">숫자 4자리. 잊으면 로그인 창의 <b>🔑 비밀번호를 잊으셨나요?</b>로 본사에 요청할 수 있습니다.</p>
+          <p class="pl-set-msg" id="plSetPinMsg" role="status" aria-live="polite"></p>
+          <button type="button" class="pl-set-go" id="plSetPinGo">비밀번호 변경</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5단계 : 🔑 비밀번호 찾기 (로그인 전) -->
+    <section class="plm-view" id="plFindView" hidden>
+      <div class="plm-head">
+        <button type="button" class="plm-back" id="plFindBack" aria-label="로그인으로 돌아가기">←</button>
+        <h2 class="plm-title"><span aria-hidden="true">🔑</span> 비밀번호 찾기</h2>
+        <button type="button" class="plm-x" data-pl-close aria-label="닫기">✕</button>
+      </div>
+      <p class="plm-lead">가입할 때 적은 성함과 연락처를 넣으면 본사로 재설정 요청이 접수됩니다. 본인 확인 후 새 비밀번호(0000)로 바꿔 드립니다.</p>
+      <div class="plm-form">
+        <div class="plm-field">
+          <label for="plFindName">성함</label>
+          <input id="plFindName" type="text" maxlength="30" placeholder="예) 김반장" autocomplete="name">
+        </div>
+        <div class="plm-field">
+          <label for="plFindPhone">연락처</label>
+          <input id="plFindPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+        </div>
+      </div>
+      <p class="plm-err" id="plFindErr" role="alert" aria-live="polite"></p>
+      <button type="button" class="plm-primary" id="plFindGo">재설정 요청 보내기</button>
+      <a class="pl-find-tel" id="plFindTel" href="tel:01041890001">📞 본사에 바로 전화 (010-4189-0001)</a>
+      <p class="pl-find-ok" id="plFindOk" role="status" aria-live="polite"></p>
+      <p class="plm-alt">비밀번호를 잊어도 링크·실적은 그대로입니다.</p>
     </section>
 
     <!-- 3단계 : 내 영업이사 명함 크게 보기 (앞·뒷면 1장 합본) -->
@@ -18265,6 +18591,7 @@ var qrcode = function() {
 
   var $ = function (id) { return document.getElementById(id); };
   var elModal = $("plModal"), elLogin = $("plLoginView"), elDash = $("plDashView");
+  var elSet = $("plSetView"), elFind = $("plFindView");
   var elPhone = $("plPhone"), elPin = $("plPin"), elErr = $("plErr"), elGo = $("plLoginGo");
   var elList = $("plList"), elSum = $("plSum"), elListTitle = $("plListTitle");
   var elListCnt = $("plListCnt"), elAll = $("plAll");
@@ -18551,12 +18878,7 @@ var qrcode = function() {
     state.data = d || {};
     state.filter = null;
     var p = d.partner || {};
-    var nameEl = $("plName");
-    if (nameEl) { nameEl.innerHTML = esc_(p.name || "파트너") + "<em> 님</em>"; }
-    var role = $("plRole");
-    if (role) {
-      role.textContent = (p.role === "지사장") ? "지사장 · 직접 5% + 팀 5%" : "일반 파트너 · 5%";
-    }
+    paintHead_(d);
 
     var ref = (d.links && d.links.ref) || "";
     window.__plRef = ref;
@@ -18595,6 +18917,8 @@ var qrcode = function() {
   }
   function showLogin_() {
     if (elDash) { elDash.hidden = true; }
+    if (elSet) { elSet.hidden = true; }
+    if (elFind) { elFind.hidden = true; }
     var cv = $("plCardView");
     if (cv) { cv.hidden = true; }
     if (elLogin) { elLogin.hidden = false; }
@@ -18607,6 +18931,8 @@ var qrcode = function() {
   }
   function showDash_() {
     if (elLogin) { elLogin.hidden = true; }
+    if (elSet) { elSet.hidden = true; }
+    if (elFind) { elFind.hidden = true; }
     var cv0 = $("plCardView");
     if (cv0) { cv0.hidden = true; }
     if (elDash) { elDash.hidden = false; }
@@ -19088,7 +19414,281 @@ var qrcode = function() {
   if ($("plcPrint")) { $("plcPrint").addEventListener("click", printCards_); }
   if ($("plcPrint2")) { $("plcPrint2").addEventListener("click", printCards_); }
 
+  /* ================= ⚙️ 내 정보 · 계좌 · 비밀번호 / 🔑 비밀번호 찾기 (2026-12-11 v5) =================
+     · 로그인한 파트너가 대시보드 오른쪽 위 ⚙️ 내 정보를 눌러 들어온다.
+     · 저장·변경은 Admin.gs 의 partner_update (현재 PIN 검증·5회 잠금) 로 바로 반영된다.
+     · 이름을 바꾸면 대시보드 머리글과 영업이사 명함을 다시 그린다. */
+  var PL_BANKS = ["KB국민은행", "신한은행", "우리은행", "하나은행", "NH농협은행", "IBK기업은행",
+    "카카오뱅크", "토스뱅크", "케이뱅크", "새마을금고", "신협", "우체국예금", "수협은행",
+    "부산은행", "광주은행", "전북은행", "대구은행", "경남은행", "제주은행", "SC제일은행", "한국씨티은행"];
+
+  function digits_(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function setMsg_(id, msg, bad) {
+    var el = $(id);
+    if (!el) { return; }
+    el.textContent = msg || "";
+    el.className = "pl-set-msg" + (bad ? " err" : "");
+  }
+  function errText_(res, fallback) {
+    if (res && res.error && /[가-힣]/.test(res.error)) { return res.error; }
+    return fallback || "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  }
+  function bad_(el) { if (el) { el.classList.add("is-bad"); try { el.focus(); } catch (e) {} } }
+
+  /* 대시보드 머리글 : 이름 · 역할 · 계좌 미등록 배지 · 임시비번 배너 */
+  function paintHead_(d) {
+    var p = (d && d.partner) || {};
+    var nameEl = $("plName");
+    if (nameEl) { nameEl.innerHTML = esc_(p.name || "파트너") + "<em> 님</em>"; }
+    var role = $("plRole");
+    if (role) {
+      role.textContent = (p.role === "지사장") ? "지사장 · 직접 5% + 팀 5%" : "일반 파트너 · 5%";
+    }
+    var acct = $("plAcct");
+    if (acct) { acct.hidden = !!p.hasAccount; }
+    var tb = $("plTempBanner");
+    if (tb) { tb.hidden = !p.tempPin; }
+  }
+
+  /* 은행 select(+직접 입력) */
+  function bankInit_() {
+    var sel = $("plSetBank");
+    if (!sel || sel.getAttribute("data-ready") === "1") { return; }
+    var html = '<option value="">은행 선택</option>', i;
+    for (i = 0; i < PL_BANKS.length; i++) {
+      html += '<option value="' + PL_BANKS[i] + '">' + PL_BANKS[i] + '</option>';
+    }
+    html += '<option value="__etc">직접 입력</option>';
+    sel.innerHTML = html;
+    sel.setAttribute("data-ready", "1");
+    sel.addEventListener("change", function () {
+      var etc = sel.value === "__etc";
+      var box = $("plSetBankEtc");
+      if (box) {
+        box.hidden = !etc;
+        if (etc) { try { box.focus(); } catch (e) {} }
+        else { box.value = ""; }
+      }
+    });
+  }
+  function bankValue_() {
+    var sel = $("plSetBank");
+    if (!sel) { return ""; }
+    if (sel.value === "__etc") { return String(($("plSetBankEtc") || {}).value || "").trim(); }
+    return String(sel.value || "").trim();
+  }
+  function setBank_(bank) {
+    bankInit_();
+    var sel = $("plSetBank"), box = $("plSetBankEtc");
+    if (!sel) { return; }
+    bank = String(bank || "").trim();
+    var hit = PL_BANKS.indexOf(bank) >= 0;
+    if (!bank) { sel.value = ""; if (box) { box.hidden = true; box.value = ""; } return; }
+    sel.value = hit ? bank : "__etc";
+    if (box) { box.hidden = hit; box.value = hit ? "" : bank; }
+  }
+
+  function showSet_() {
+    if (elLogin) { elLogin.hidden = true; }
+    if (elDash) { elDash.hidden = true; }
+    if (elFind) { elFind.hidden = true; }
+    var cv = $("plCardView"); if (cv) { cv.hidden = true; }
+    if (elSet) {
+      elSet.hidden = false;
+      var sc = elSet.querySelector(".pl-set-scroll");
+      if (sc) { sc.scrollTop = 0; }
+    }
+  }
+  function openSet_(focusPin) {
+    var d = state.data || {};
+    var p = d.partner || {};
+    var a = p.account || {};
+    if ($("plSetName")) { $("plSetName").value = p.name || ""; }
+    if ($("plSetPhone")) { $("plSetPhone").value = p.phone || state.phone || ""; }
+    setBank_(a.bank);
+    if ($("plSetAcct")) { $("plSetAcct").value = a.account || ""; }
+    if ($("plSetHolder")) { $("plSetHolder").value = a.holder || p.name || ""; }
+    setMsg_("plSetMsg", "");
+    setMsg_("plSetPinMsg", "");
+    var clears = ["plSetCur", "plSetPinCur", "plSetPinNew", "plSetPinNew2"];
+    for (var i = 0; i < clears.length; i++) {
+      var el = $(clears[i]);
+      if (el) { el.value = ""; el.classList.remove("is-bad"); }
+    }
+    showSet_();
+    if (focusPin) {
+      window.setTimeout(function () {
+        try { $(focusPin).focus(); } catch (e) {}
+        var sc = elSet ? elSet.querySelector(".pl-set-scroll") : null;
+        var card = $(focusPin) ? $(focusPin).closest(".pl-set-card") : null;
+        if (sc && card) { sc.scrollTop = Math.max(0, card.offsetTop - 8); }
+      }, 80);
+    }
+  }
+
+  /* 이름·계좌 저장 */
+  function saveInfo_() {
+    var nameEl = $("plSetName"), curEl = $("plSetCur"), btn = $("plSetSave");
+    var name = String(nameEl && nameEl.value || "").trim();
+    var cur = digits_(curEl && curEl.value);
+    var acct = String($("plSetAcct") && $("plSetAcct").value || "").replace(/[^0-9-]/g, "");
+    var holder = String($("plSetHolder") && $("plSetHolder").value || "").trim();
+    var bank = bankValue_();
+    setMsg_("plSetMsg", "");
+    [nameEl, curEl, $("plSetAcct"), $("plSetHolder")].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    if (!name) { setMsg_("plSetMsg", "이름을 입력해 주세요.", true); bad_(nameEl); return; }
+    if (cur.length !== 4) { setMsg_("plSetMsg", "현재 비밀번호 4자리를 넣어 주세요.", true); bad_(curEl); return; }
+    if (btn && btn.disabled) { return; }
+    if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+    request_({ action: "partner_update", phone: state.phone, pin: cur,
+      name: name, bank: bank, account: acct, holder: holder }, function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "내 정보 · 계좌 저장"; }
+      if (!res || !res.ok) {
+        setMsg_("plSetMsg", errText_(res), true);
+        if (res && (res.field === "pin" || res.locked) && curEl) { bad_(curEl); }
+        return;
+      }
+      var np = res.partner || {};
+      state.data = state.data || {};
+      state.data.partner = state.data.partner || {};
+      state.data.partner.name = np.name || name;
+      state.data.partner.account = np.account || { bank: bank, account: acct, holder: holder };
+      state.data.partner.hasAccount = !!np.hasAccount;
+      paintHead_(state.data);
+      rebuildCard_();
+      if ($("plSetCur")) { $("plSetCur").value = ""; }
+      setMsg_("plSetMsg", np.hasAccount
+        ? "저장되었습니다. 수당은 " + (bank || "") + " " + acct + " (예금주 " + holder + ") 로 입금됩니다."
+        : "저장되었습니다.");
+    });
+  }
+
+  /* 비밀번호(PIN) 변경 */
+  function savePin_() {
+    var curEl = $("plSetPinCur"), newEl = $("plSetPinNew"), new2El = $("plSetPinNew2"), btn = $("plSetPinGo");
+    var cur = digits_(curEl && curEl.value), np = digits_(newEl && newEl.value), np2 = digits_(new2El && new2El.value);
+    setMsg_("plSetPinMsg", "");
+    [curEl, newEl, new2El].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    if (cur.length !== 4) { setMsg_("plSetPinMsg", "현재 비밀번호 4자리를 넣어 주세요.", true); bad_(curEl); return; }
+    if (np.length !== 4) { setMsg_("plSetPinMsg", "새 비밀번호를 숫자 4자리로 정해 주세요.", true); bad_(newEl); return; }
+    if (np !== np2) { setMsg_("plSetPinMsg", "새 비밀번호 두 번이 서로 다릅니다.", true); bad_(new2El); return; }
+    if (np === cur) { setMsg_("plSetPinMsg", "지금 쓰는 비밀번호와 다르게 정해 주세요.", true); bad_(newEl); return; }
+    if (btn && btn.disabled) { return; }
+    if (btn) { btn.disabled = true; btn.textContent = "변경 중…"; }
+    request_({ action: "partner_update", phone: state.phone, pin: cur, new_pin: np }, function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "비밀번호 변경"; }
+      if (!res || !res.ok) {
+        setMsg_("plSetPinMsg", errText_(res), true);
+        if (res && (res.field === "pin" || res.locked) && curEl) { bad_(curEl); }
+        return;
+      }
+      state.pin = np;                       /* 1:1 문의 등 다음 요청은 새 PIN 으로 */
+      if (state.data && state.data.partner) { state.data.partner.tempPin = false; }
+      paintHead_(state.data || {});
+      if (curEl) { curEl.value = ""; }
+      if (newEl) { newEl.value = ""; }
+      if (new2El) { new2El.value = ""; }
+      setMsg_("plSetPinMsg", "비밀번호가 변경되었습니다. 다음 로그인부터 새 비밀번호 4자리를 쓰세요.");
+    });
+  }
+
+  /* 비밀번호 찾기 (로그인 전) */
+  function showFind_() {
+    if (elLogin) { elLogin.hidden = true; }
+    if (elDash) { elDash.hidden = true; }
+    if (elSet) { elSet.hidden = true; }
+    var cv = $("plCardView"); if (cv) { cv.hidden = true; }
+    if (elFind) { elFind.hidden = false; }
+    var ph = $("plFindPhone"), errEl = $("plFindErr"), okEl = $("plFindOk"), btn = $("plFindGo");
+    if (ph && !ph.value && elPhone && elPhone.value) { ph.value = elPhone.value; }
+    if (errEl) { errEl.textContent = ""; }
+    if (okEl) { okEl.textContent = ""; okEl.className = "pl-find-ok"; }
+    if (btn) { btn.disabled = false; btn.textContent = "재설정 요청 보내기"; }
+  }
+  function sendFind_() {
+    var nameEl = $("plFindName"), phEl = $("plFindPhone"), errEl = $("plFindErr");
+    var okEl = $("plFindOk"), btn = $("plFindGo");
+    var name = String(nameEl && nameEl.value || "").trim();
+    var phone = digits_(phEl && phEl.value);
+    if (errEl) { errEl.textContent = ""; }
+    if (okEl) { okEl.textContent = ""; }
+    [nameEl, phEl].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    if (!name) { if (errEl) { errEl.textContent = "성함을 입력해 주세요."; } bad_(nameEl); return; }
+    if (phone.length < 9) { if (errEl) { errEl.textContent = "연락처를 정확히 입력해 주세요."; } bad_(phEl); return; }
+    if (btn && btn.disabled) { return; }
+    if (btn) { btn.disabled = true; btn.textContent = "접수 중…"; }
+    request_({ action: "partner_pin_reset_req", name: name, phone: phone }, function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "재설정 요청 보내기"; }
+      if (!res || !res.ok) {
+        if (errEl) { errEl.textContent = errText_(res, "접수하지 못했습니다. 010-4189-0001 로 전화 주세요."); }
+        return;
+      }
+      if (okEl) {
+        okEl.textContent = "✅ " + (res.message || "재설정 요청이 접수되었습니다. 본사에서 본인 확인 후 새 비밀번호로 바꿔 드립니다.");
+      }
+      var ph2 = $("plFindPhone");
+      if (ph2) { ph2.value = elPhone && elPhone.value ? elPhone.value : ph2.value; }
+    });
+  }
+
+  /* 이름이 바뀌면 명함을 새 이름으로 다시 그린다 */
+  function rebuildCard_() {
+    cardReady = false;
+    cardData = null;
+    var box = $("plcInline");
+    if (box) { box.classList.remove("is-ready"); }
+    var th = $("plcThumb");
+    if (th) { th.removeAttribute("src"); }
+    var cb = $("plcCombo");
+    if (cb) { cb.removeAttribute("src"); }
+    buildCard_();
+  }
+
+  /* 이벤트 */
+  (function () {
+    var go = $("plSetOpen");
+    if (go) { go.addEventListener("click", function () { openSet_(); }); }
+    var temp = $("plTempGo");
+    if (temp) { temp.addEventListener("click", function () { openSet_("plSetPinNew"); }); }
+    var back = $("plSetBack");
+    if (back) { back.addEventListener("click", showDash_); }
+    var save = $("plSetSave");
+    if (save) { save.addEventListener("click", saveInfo_); }
+    var savePin = $("plSetPinGo");
+    if (savePin) { savePin.addEventListener("click", savePin_); }
+    var findOpen = $("plFindOpen");
+    if (findOpen) { findOpen.addEventListener("click", showFind_); }
+    var findBack = $("plFindBack");
+    if (findBack) { findBack.addEventListener("click", showLogin_); }
+    var findGo = $("plFindGo");
+    if (findGo) { findGo.addEventListener("click", sendFind_); }
+    var nums = ["plSetCur", "plSetPinCur", "plSetPinNew", "plSetPinNew2"];
+    for (var i = 0; i < nums.length; i++) {
+      (function (id) {
+        var el = $(id);
+        if (!el) { return; }
+        el.addEventListener("input", function () {
+          el.value = el.value.replace(/[^0-9]/g, "").slice(0, 4);
+          el.classList.remove("is-bad");
+        });
+      })(nums[i]);
+    }
+    var acct = $("plSetAcct");
+    if (acct) {
+      acct.addEventListener("input", function () {
+        acct.value = acct.value.replace(/[^0-9-]/g, "").slice(0, 30);
+        acct.classList.remove("is-bad");
+      });
+    }
+    var findPhone = $("plFindPhone");
+    if (findPhone) {
+      findPhone.addEventListener("input", function () { findPhone.classList.remove("is-bad"); var e2 = $("plFindErr"); if (e2) { e2.textContent = ""; } });
+    }
+  })();
+
   window.__plPaint = paint_;          /* 검증용 */
+  window.__plOpenSet = openSet_;      /* 검증용 */
+  window.__plShowFind = showFind_;    /* 검증용 */
   window.__plQr = qrUrl_;             /* 검증용 */
   window.__plCard = function () { return cardData; };   /* 검증용 */
   window.__plOpenPrefilled = openPrefilled_;            /* 검증용 */

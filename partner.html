@@ -418,7 +418,8 @@ html[data-theme="dark"] .pl-ex b{color:#ffe066}
 
 /* ---------- 대시보드 ---------- */
 .plm-dashhead{padding:16px 16px 10px;border-bottom:1px solid #f1f5f9;background:#fff;border-radius:22px 22px 0 0}
-.plm-who{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.plm-dashtop{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.plm-who{flex:1 1 auto;min-width:0}
 .plm-name{margin:0;font-size:18px;font-weight:900;letter-spacing:-.05em;color:#0f172a}
 .plm-name em{font-style:normal;font-weight:700;font-size:14px;color:#64748b;margin-left:1px}
 .plm-badge{
@@ -426,6 +427,34 @@ html[data-theme="dark"] .pl-ex b{color:#ffe066}
   font-size:10.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
   background:rgba(245,158,11,.13);border:1px solid rgba(217,119,6,.28);color:#b45309;
 }
+/* ⚙️ 내 정보 (2026-12-11 v5) — 이름·배지 오른쪽 끝 */
+.plm-gear{
+  flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;
+  border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;
+  font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.plm-gear:hover{background:#eef2f7;color:#0f172a}
+.plm-gear:active{transform:translateY(1px)}
+.plm-acct{
+  display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;
+  font-size:10px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
+  background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.28);color:#b91c1c;
+}
+/* 임시 비밀번호(0000) 안내 배너 */
+.pl-temp{
+  margin:0 0 10px;padding:9px 11px;border-radius:12px;display:grid;gap:2px;
+  background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.26);color:#7f1d1d;
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.5;
+}
+.pl-temp[hidden]{display:none}
+.pl-temp b{font-size:12px;font-weight:900;color:#b91c1c}
+.pl-temp button{
+  justify-self:start;margin-top:5px;height:32px;padding:0 12px;border:0;border-radius:9px;
+  background:#dc2626;color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;
+  letter-spacing:-.03em;cursor:pointer;
+}
+.pl-temp button:active{transform:translateY(1px)}
 .plm-demo{
   display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:999px;
   font-size:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
@@ -652,6 +681,23 @@ html[data-theme="dark"] .pl-ask-go.is-done{background:rgba(255,255,255,.08);colo
 html[data-theme="dark"] .plm-foot{border-top-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .plm-out{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#cbd5e1}
 html[data-theme="dark"] .plm-badge{background:rgba(255,210,30,.12);border-color:rgba(255,210,30,.28);color:#ffe066}
+html[data-theme="dark"] .plm-gear{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#e2e8f0}
+html[data-theme="dark"] .plm-gear:hover{background:rgba(255,255,255,.1);color:#fff}
+html[data-theme="dark"] .plm-acct{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4);color:#fca5a5}
+html[data-theme="dark"] .pl-temp{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#e2e8f0}
+html[data-theme="dark"] .pl-temp b{color:#fca5a5}
+html[data-theme="dark"] .plm-find{color:#fbbf24}
+html[data-theme="dark"] .pl-find-ok{background:rgba(22,163,74,.16);border-color:rgba(22,163,74,.4);color:#bbf7d0}
+html[data-theme="dark"] .pl-set-card{background:#131f33;border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .pl-set-h{color:#f1f5f9}
+html[data-theme="dark"] .pl-set-card .plm-field label{color:#cbd5e1}
+html[data-theme="dark"] .pl-set-card .plm-field input,
+html[data-theme="dark"] .pl-set-card .plm-field select{background:#0f1a2b;border-color:rgba(255,255,255,.14);color:#f8fafc}
+html[data-theme="dark"] .pl-set-card .plm-field input[readonly]{background:#0c1524;color:#94a3b8}
+html[data-theme="dark"] .pl-set-note{color:#94a3b8}
+html[data-theme="dark"] .pl-set-note b{color:#cbd5e1}
+html[data-theme="dark"] .pl-set-msg{color:#86efac}
+html[data-theme="dark"] .pl-set-msg.err{color:#fca5a5}
 html[data-theme="dark"] .plm-demo{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#94a3b8}
 html[data-theme="dark"] .pl-lk-t{color:#ffe066}
 body.pl-lock{overflow:hidden}
@@ -809,6 +855,62 @@ html[data-theme="dark"] .pl-loginbar-a{color:#ffe066}
 html[data-theme="dark"] .pl-loginbar-i{background:rgba(255,210,30,.14);border-color:rgba(255,210,30,.3)}
 html[data-theme="dark"] .pl-ex a{color:#ffe066;border-bottom-color:rgba(255,224,102,.4)}
 
+/* ---------- 로그인 : 비밀번호 찾기 / 찾기 화면 ---------- */
+.plm-find{
+  display:block;margin:12px auto 0;border:0;background:none;color:#b45309;font-family:inherit;
+  font-size:12px;font-weight:900;letter-spacing:-.03em;text-decoration:underline;text-underline-offset:3px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pl-find-tel{
+  display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 18px 0;height:46px;
+  border-radius:13px;background:#16a34a;color:#fff;text-decoration:none;
+  font-size:13.5px;font-weight:900;letter-spacing:-.03em;
+}
+.pl-find-tel:active{transform:translateY(1px)}
+.pl-find-ok{
+  margin:10px 18px 0;padding:9px 11px;border-radius:11px;background:rgba(22,163,74,.09);
+  border:1px solid rgba(22,163,74,.3);color:#14532d;font-size:11.5px;font-weight:800;
+  letter-spacing:-.02em;line-height:1.55;word-break:keep-all;
+}
+.pl-find-ok:empty{display:none}
+
+/* ---------- ⚙️ 내 정보 · 설정 ---------- */
+.pl-set-scroll{margin:0;padding:12px 16px 10px;overflow-y:auto}
+.pl-set-card{
+  margin:0 0 10px;padding:11px 12px 12px;border-radius:14px;display:grid;gap:8px;
+  border:1px solid #e8edf4;background:#f8fafc;
+}
+.pl-set-h{
+  margin:0 0 1px;font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:#0f172a;
+  display:flex;align-items:center;gap:5px;
+}
+.pl-set-card .plm-field label{font-size:11.5px;font-weight:900;color:#475569}
+.pl-set-card .plm-field input{
+  height:44px;font-size:15px;background:#fff;
+}
+.pl-set-card .plm-field input[readonly]{background:#eef2f7;color:#64748b;font-weight:800}
+.pl-set-card .plm-field select{
+  width:100%;height:44px;padding:0 11px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;
+  color:#0f172a;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
+  -webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#94a3b8 50%),linear-gradient(135deg,#94a3b8 50%,transparent 50%);
+  background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.pl-set-card .plm-field select:focus{outline:none;border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.pl-set-note{margin:0;font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em;color:#64748b;word-break:keep-all}
+.pl-set-note b{color:#334155}
+.pl-set-go{
+  height:44px;border:0;border-radius:12px;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#1a1206;
+  font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.04em;
+  box-shadow:0 6px 14px rgba(245,158,11,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pl-set-go:active{transform:translateY(1px)}
+.pl-set-go[disabled]{opacity:.6;cursor:default}
+.pl-set-msg{margin:0;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.5;color:#15803d;word-break:keep-all}
+.pl-set-msg:empty{display:none}
+.pl-set-msg.err{color:#dc2626}
+
 /* ---------- 대시보드 : 영업이사 명함 (미리보기 + 옆 저장 버튼) ---------- */
 .plc-inline{
   display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px;align-items:stretch;
@@ -896,6 +998,66 @@ html[data-theme="dark"] .plc-stage{background:repeating-linear-gradient(45deg,#1
 html[data-theme="dark"] .plc-cap{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#cbd5e1}
 html[data-theme="dark"] .plc-note{color:#8fa2bb}
 
+/* ---------- partner.html : 히어로 + 핵심 카드 + Q&A 아코디언 (2026-12-11) ---------- */
+.hero-lead{padding:15px 0 0;text-align:left}
+.hero-lead h1{font-size:27px;line-height:1.22}
+.hero-lead .sub{margin-top:8px;font-size:13px;color:#c3cfdf;line-height:1.55}
+.pt-main{margin:12px 0 4px}
+.pt-main .pl-h{font-size:18.5px;line-height:1.3}
+.pt-main .pl-sub{font-size:12.5px}
+
+.qa-wrap{margin:20px 0 4px}
+.qa-h{
+  margin:0;font-size:15px;font-weight:900;letter-spacing:-.04em;color:#fff;
+  display:flex;align-items:center;gap:6px;
+}
+.qa-lead{margin:5px 0 10px;font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:#8fa2bb}
+.qa-i{
+  margin:0 0 8px;border-radius:13px;border:1px solid rgba(148,163,184,.22);
+  background:rgba(15,23,42,.55);overflow:hidden;
+}
+.qa-i>summary{
+  display:grid;gap:3px;padding:13px 14px;cursor:pointer;list-style:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.qa-i>summary::-webkit-details-marker{display:none}
+.qa-i>summary::after{
+  content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;color:#8fa2bb;
+}
+.qa-i{position:relative}
+.qa-i>summary b{
+  display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:#f1f5f9;
+  padding-right:18px;word-break:keep-all;
+}
+.qa-i>summary em{
+  font-style:normal;font-size:11px;font-weight:700;letter-spacing:-.02em;color:#8fa2bb;
+}
+.qa-i[open]>summary{border-bottom:1px solid rgba(148,163,184,.18);background:rgba(255,210,30,.05)}
+.qa-i[open]>summary::after{content:"▴";color:#ffd21e}
+.qa-b{padding:12px 14px 13px;font-size:12px;font-weight:600;line-height:1.65;letter-spacing:-.02em;color:#cbd8e8;word-break:keep-all}
+.qa-b p{margin:0 0 8px}
+.qa-b p:last-child{margin-bottom:0}
+.qa-b b{color:#fff;font-weight:900}
+.qa-b a{color:#ffe066;font-weight:900;text-decoration:none;border-bottom:1px solid rgba(255,224,102,.4)}
+.qa-dim{margin:8px 0 0;font-size:11px;font-weight:700;line-height:1.6;color:#8fa2bb}
+.qa-ul{margin:0;padding-left:16px;display:grid;gap:5px}
+.qa-ul li{font-size:12px;line-height:1.6}
+.qa-tbl{width:100%;border-collapse:collapse;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.qa-tbl caption{
+  caption-side:top;text-align:left;padding:0 0 6px;font-size:11px;font-weight:900;
+  letter-spacing:-.02em;color:#ffd21e;
+}
+.qa-tbl th,.qa-tbl td{padding:6px 8px;border-bottom:1px solid rgba(148,163,184,.16);font-size:11.5px;text-align:left}
+.qa-tbl th{font-weight:900;color:#8fa2bb;font-size:10.5px}
+.qa-tbl td{font-weight:700;color:#e2e8f0}
+.qa-tbl td b{color:#ffe066}
+:where(html[data-theme="light"]) .qa-h{ color:#0f172a }
+:where(html[data-theme="light"]) .qa-lead{ color:#64748b }
+:where(html[data-theme="light"]) .qa-i{ background:#fff;border-color:#e2e8f0 }
+:where(html[data-theme="light"]) .qa-i>summary b{ color:#0f172a }
+:where(html[data-theme="light"]) .qa-b{ color:#334155 }
+:where(html[data-theme="light"]) .qa-b b{ color:#0f172a }
+
 /* ---------- /p 전용 : 파트너 카드가 헤더 바로 아래 첫 화면 ---------- */
 #partner.p-first{position:relative;z-index:1;margin-top:12px!important;margin-bottom:4px}
 @media (min-width:900px){#partner.p-first{margin-top:16px!important}}
@@ -933,201 +1095,133 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
 
 <main>
   <div class="wrap">
-    <section class="hero">
+    <section class="hero hero-lead">
       <h1>현장 한 건 소개하면 <span class="hl">전체 견적의 5%</span></h1>
-      <p class="sub">스카이차 · 고소작업차 · 크레인 · 화물 · 아스콘 · 굴삭기 · 공무 · 신호수 누구나 · 회원가입 없이 30초</p>
+      <p class="sub">현장에서 "차 좀 막아달라" 소리 들으면 번호만 넘기세요 · 회원가입 없이 30초</p>
+    </section>
 
-      <div class="drv">
-        <p class="drv-one">현장에서 <b>"차 좀 막아달라"</b> 소리 들으면 번호만 넘기세요 — <b>장비는 안 대셔도 됩니다.</b></p>
-        <p class="drv-ex">기사님이 현장에서 소개하면 · 고속도로 5대 세트 <b>5일(1,600만 원)</b> → <b class="won">수당 80만 원</b></p>
-      </div>
-      <p class="sub" style="margin-top:9px">🏢 <b style="color:#ffe066">지사장</b>은 산하 파트너 3명 + 그 달 팀 매출 1,500만 원을 넘기고 <b style="color:#ffe066">본사 상담·확인</b>을 거치면 승격되며, 직접 영업은 일반 파트너와 같은 <b style="color:#ffe066">5%</b>, 팀원이 딴 건은 <b style="color:#ffe066">팀원 5% + 지사장 5%</b> (달성한 달은 1일부터 소급).</p>
-
-      <div class="strip">
-        <div><span>고속도로 5대 세트 · 주간 하루</span><b>수당 16만 원</b><small>예시: 1일 견적 320만 원의 5%</small></div>
-        <div><span>같은 세트 주간 10일 공사</span><b>수당 160만 원</b><small>예시: 3,200만 원의 5%</small></div>
-      </div>
-      <p class="strip-note">TMA1 3대 + TMA3 1대 + PLCS 1대 기준 · 금액은 장비 대여료가 아닌 5% 수당 예시 · 야간은 하루 수당 18만 5천 / 10일 185만</p>
-      <div class="pl-cta">
-        <button type="button" class="pl-cta-btn" id="plOpenLogin" aria-haspopup="dialog">
-          🔑 파트너 로그인 <em>내 링크 · 실적 · 수당 보기</em>
-        </button>
-        <p class="pl-cta-note">이미 링크를 만든 파트너는 연락처와 4자리 비밀번호로 바로 들어옵니다.</p>
+    <!-- ===== 핵심 카드 : 링크 만들기 + 로그인 (index.html 과 같은 카드) ===== -->
+    <div class="pl-card pt-main">
+      <div class="pl-card-h">
+        <span class="pl-eyebrow">영업 파트너십 · 추천인 수당 5%</span>
+        <h2 class="pl-h">링크 만들기는 30초, <em>수당은 5%</em></h2>
+        <p class="pl-sub">링크만 카톡으로 보내면 끝입니다. <b>회원가입 없음</b>, 휴대폰 번호 1개당 1회 등록.</p>
       </div>
 
-
-      <form class="card" id="spForm" novalidate>
-        <div class="card-h"><b>🔗 내 5% 추천 링크 만들기</b><span>회원가입 없음</span></div>
-
-        <div class="reg-rule">
-          <b>⚠️ 휴대폰 번호 1개당 1회만 등록됩니다. (중복 등록 불가)</b>
-          <span>이름 변경·해제·등록 오류가 생길 경우 <a href="tel:01041890001">010-4189-0001</a>로 전화 문의해 주시면 바로 처리해 드립니다.</span>
-        </div>
-
-        <div class="br-note" id="spBranchNote" hidden aria-live="polite"></div>
-        <input type="hidden" id="spBranch" name="partner_branch" value="">
-
-        <div class="field">
-          <label for="spName">성함 <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="spName" name="partner_name" placeholder="예) 김반장" autocomplete="name" enterkeyhint="next" maxlength="30">
-        </div>
-        <div class="field tel">
-          <label for="spPhone">연락처 <span class="req" aria-hidden="true">*</span></label>
-          <input type="tel" id="spPhone" name="partner_phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20">
-        </div>
-        <div class="field pin">
-          <label for="spPin">조회 비밀번호 4자리 <span class="req" aria-hidden="true">*</span></label>
-          <input type="tel" id="spPin" name="partner_pin" placeholder="숫자 4자리 (예: 1234)" inputmode="numeric" autocomplete="off" enterkeyhint="go" maxlength="4">
-        </div>
-
-        <p class="err" id="spError" role="alert" aria-live="polite"></p>
-
-        <div class="reg-bad" id="spDup" role="alert" hidden aria-live="polite"></div>
-
-        <button type="button" class="submit" id="makeRefLink">🔗 내 5% 추천 링크 바로 만들기</button>
-
-        <div class="result" id="spResult" hidden aria-live="polite">
-          <span class="r-label" id="spCopyState">링크가 만들어졌습니다</span>
-          <div class="r-row">
-            <input type="text" id="spLink" readonly aria-label="내 추천 링크">
-            <button type="button" class="r-copy" id="copyRefLink">복사</button>
+      <form class="plf" id="plfForm" novalidate>
+        <div class="plf-grid">
+          <div class="plf-field">
+            <label for="plfName">성함</label>
+            <input id="plfName" name="partner_name" type="text" maxlength="30" autocomplete="name" placeholder="예) 김반장" enterkeyhint="next">
           </div>
-          <p class="r-note" id="spResultNote">링크를 복사해 현장 관계자에게 보내기만 하세요. 신청 기록도 함께 접수됩니다.</p>
-
-          <div class="link-box" id="spLinks" hidden></div>
-
-          <div class="bizcard" id="spCardBox" hidden>
-            <div class="bizcard-h">내 영업 명함 <span>카톡 · 문자로 바로 보내기</span></div>
-            <img class="bizcard-img" id="spCardImg" width="1260" height="1520" alt="영업 명함 이미지" decoding="async">
-            <button type="button" class="bizcard-save" id="spCardSave">📥 내 영업 명함 이미지 저장</button>
-            <p class="bizcard-note">이미지를 길게 눌러 저장해도 됩니다. 인쇄하면 명함처럼 쓸 수 있습니다.</p>
+          <div class="plf-field">
+            <label for="plfPhone">연락처</label>
+            <input id="plfPhone" name="partner_phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="next">
+          </div>
+          <div class="plf-field">
+            <label for="plfPin">비밀번호 4자리</label>
+            <input id="plfPin" name="partner_pin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리" enterkeyhint="go">
           </div>
         </div>
-
-        <p class="privacy">성함·연락처는 추천 링크 발급과 정산 안내에만 사용합니다 · 등록 문의 <a href="tel:01041890001" style="color:#8affc0;font-weight:800">010-4189-0001</a></p>
+        <p class="plf-err" id="plfErr" role="alert" aria-live="polite"></p>
+        <button type="button" class="plf-go" id="plfGo">🔗 내 5% 링크 만들기</button>
+        <p class="plf-rule">변경·해제·등록 오류는 <a href="tel:01041890001">010-4189-0001</a>로 전화 주시면 바로 처리해 드립니다.</p>
       </form>
 
-      <div class="quick">
-        <a class="tel-q" href="tel:01041890001">📞 전화 문의 (010-4189-0001)</a>
-        <span class="bar" aria-hidden="true"></span>
-        <a class="kakao-q" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+      <div class="plf-out" id="plfOut" hidden aria-live="polite">
+        <span class="plf-out-t" id="plfOutT">✅ 링크가 만들어졌습니다</span>
+        <div class="plf-out-row">
+          <input id="plfLink" type="text" readonly aria-label="내 5% 추천 링크">
+          <button type="button" id="plfCopy">복사</button>
+        </div>
+        <div class="plf-out-foot">
+          <img id="plfQr" alt="내 추천 링크 QR 코드" width="84" height="84">
+          <div class="plf-out-txt">
+            <b>내 QR</b>
+            <p id="plfOutNote">이 링크·QR로 들어온 현장만 5%로 잡힙니다. 영업이사 명함에도 그대로 들어갑니다.</p>
+          </div>
+        </div>
+        <button type="button" class="plf-dash" id="plfDash">🪪 내 명함 · 실적 보기</button>
       </div>
 
-      <section class="acc" aria-label="누가 참여할 수 있나요">
-        <button type="button" class="acc-toggle" id="whoToggle" aria-expanded="false" aria-controls="whoBody">
-          <span id="whoToggleLabel">🙋 누가 참여할 수 있나요 · 기사님 포함 ▾</span>
-        </button>
-        <div class="acc-body" id="whoBody" hidden>
-          <ul class="who">
-            <li><b>스카이차 · 고소작업차 · 카고크레인 기사님</b><p>장비는 안 대셔도 됩니다. 현장에서 공무팀·소장님이 "차 좀 막아야 된다", "싸인카 어디 없나" 하실 때 저희 번호만 넘겨주세요.</p></li>
-            <li><b>카고 · 윙 · 탑차 기사님</b><p>아스콘·자재 납품하고 상하차 기다리면서 소장님·공무 담당자와 이야기 나누는 그 자리에서 "차단 업체 어디 썼어요?" 한마디면 됩니다.</p></li>
-            <li><b>아스콘 · 레미콘 기사님</b><p>포장 현장에 매일 드나드시니 어디가 언제 막히는지 가장 잘 아십니다. 현장소장님과 매일 얼굴을 보는 자리가 그대로 접점입니다.</p></li>
-            <li><b>공무 · 현장소장 · 안전관리자</b><p>발주와 서류를 직접 챙기는 자리라, 견적을 비교해 보시는 것만으로도 5%가 붙습니다.</p></li>
-            <li><b>신호수 · 교통정리 인력</b><p>권역이나 장비가 안 맞아 직접 못 받는 현장을 넘겨주실 때.</p></li>
-            <li><b>지역 지인 누구나</b><p>익산·전북 현장을 아는 분이면 충분합니다. 회원가입 없이 30초, 성함과 연락처만 있으면 됩니다.</p></li>
-          </ul>
-          <p class="who-note">다니시는 회사의 일정이나 거래처를 빼오는 방식은 안내하지 않습니다. 권역·장비가 안 맞아 못 받는 건만 연결해 주세요. 수당은 실제 배차·정산이 끝난 건에 한해 지급됩니다.</p>
-        </div>
-      </section>
+      <div class="pl-sep" aria-hidden="true"><span>이미 등록한 파트너</span></div>
+      <button type="button" class="pl-loginbar" id="plOpenLogin" aria-haspopup="dialog">
+        <span class="pl-loginbar-i" aria-hidden="true">🔑</span>
+        <span class="pl-loginbar-t">로그인하고 실적·수당·명함 보기<em>내 링크 · 배차 현황 · 영업이사 명함 다운로드</em></span>
+        <span class="pl-loginbar-a" aria-hidden="true">›</span>
+      </button>
 
-      <section class="acc" aria-label="수당 예시">
-        <button type="button" class="acc-toggle" id="payToggle" aria-expanded="false" aria-controls="payBody">
-          <span id="payToggleLabel">💰 고속도로 5대 세트 · 기간별 수당 예시 보기 ▾</span>
-        </button>
-        <div class="acc-body" id="payBody" hidden>
-          <table class="pay">
-            <caption>고속도로 5대 세트 · 주간</caption>
+      <p class="pl-ex">고속도로 5대 세트 하루 수당 <b>주간 16만</b> · <b>야간 18만 5천</b> 원 <span>(1일 견적 320만·370만 원의 5%)</span></p>
+    </div>
+
+    <!-- ===== 자주 묻는 질문 (Q&A) — 처음엔 전부 접힘 ===== -->
+    <section class="qa-wrap" aria-label="자주 묻는 질문">
+      <h2 class="qa-h"><span aria-hidden="true">❓</span> 자주 묻는 질문 (Q&amp;A)</h2>
+      <p class="qa-lead">궁금한 항목을 누르면 요약이 펼쳐집니다.</p>
+
+      <details class="qa-i">
+        <summary><b>누가 참여할 수 있나요?</b><em>기사님·공무·현장소장·지인 누구나</em></summary>
+        <div class="qa-b">
+          <p><b>스카이차·고소작업차·크레인·카고·윙·탑차·아스콘·레미콘 기사님</b>, <b>공무·현장소장·안전관리자</b>, <b>신호수</b>, 지역 지인 누구나 됩니다. <b>장비를 대지 않아도 되고</b>, 회원가입 없이 성함·연락처만 있으면 30초에 끝납니다.</p>
+          <p class="qa-dim">현장에서 "차 좀 막아야 된다" 소리를 들었을 때 저희 번호나 내 링크만 넘겨 주세요. 다니시는 회사의 일정·거래처를 빼오는 방식은 안내하지 않습니다.</p>
+        </div>
+      </details>
+
+      <details class="qa-i">
+        <summary><b>수당은 얼마나, 언제 받나요?</b><em>고속도로 5대 세트 예시</em></summary>
+        <div class="qa-b">
+          <table class="qa-tbl">
+            <caption>고속도로 5대 세트 · 주간 (TMA1 3대 + TMA3 1대 + PLCS 1대)</caption>
             <thead><tr><th scope="col">기간</th><th scope="col">총 견적</th><th scope="col">내 5% 수당</th></tr></thead>
             <tbody>
               <tr><td>4일</td><td>1,280만</td><td>64만 원</td></tr>
-              <tr><td>5일</td><td>1,600만</td><td>80만 원</td></tr>
+              <tr><td>5일</td><td>1,600만</td><td><b>80만 원</b></td></tr>
               <tr><td>10일</td><td>3,200만</td><td>160만 원</td></tr>
               <tr><td>20일</td><td>6,400만</td><td>320만 원</td></tr>
             </tbody>
           </table>
-
-          <table class="pay">
-            <caption class="night">고속도로 5대 세트 · 야간</caption>
-            <thead><tr><th scope="col">기간</th><th scope="col">총 견적</th><th scope="col">내 5% 수당</th></tr></thead>
-            <tbody>
-              <tr><td>4일</td><td>1,480만</td><td>74만 원</td></tr>
-              <tr><td>5일</td><td>1,850만</td><td>92만 5천 원</td></tr>
-              <tr><td>10일</td><td>3,700만</td><td>185만 원</td></tr>
-              <tr><td>20일</td><td>7,400만</td><td>370만 원</td></tr>
-            </tbody>
-          </table>
-
-          <table class="pay">
-            <caption class="local">국도 · 시내 소규모 (TMA1 1대 + 신호수 2명)</caption>
-            <thead><tr><th scope="col">기간</th><th scope="col">총 견적</th><th scope="col">내 5% 수당</th></tr></thead>
-            <tbody>
-              <tr><td>3일</td><td>270만</td><td>13만 5천 원</td></tr>
-            </tbody>
-          </table>
-          <p class="pay-note">* 고속도로 5대 세트 = TMA1 3대 + TMA3 1대 + PLCS 1대. <b>세트 기준</b> 1일 주간 320만 원 / 야간 370만 원 (단품으로 따로 부를 때는 주간 330만 원 / 야간 380만 원) VAT 별도. 5% 수당은 주간 16만 원 / 야간 18만 5천 원입니다. 신호수·야간 벌룬·안전펜스는 별도 협의이며, 현장 여건에 따라 대수·기간이 달라집니다.</p>
+          <p class="qa-dim">야간은 하루 18만 5천 원(5일 92만 5천). 국도·시내 소규모(TMA1 1대+신호수 2명, 3일 270만)는 13만 5천 원. 정산은 시공 완료·원청 입금 확인 후 <b>3영업일 이내</b>이고, 개인은 <b>3.3% 원천징수 후</b>, 사업자는 <b>세금계산서 후 전액</b>입니다.</p>
         </div>
-      </section>
+      </details>
 
-      <section class="acc" aria-label="지사장 2단계 구조와 승격 기준">
-        <button type="button" class="acc-toggle" id="orgToggle" aria-expanded="false" aria-controls="orgBody">
-          <span id="orgToggleLabel">🏢 지사장 구조 — 직접 5% · 팀원 매출 5% 오버라이드 · 승격·유지 기준 ▾</span>
-        </button>
-        <div class="acc-body" id="orgBody" hidden>
-          <table class="role-tbl">
-            <thead><tr><th scope="col">구분</th><th scope="col">내가 받는 수당</th><th scope="col">조건</th></tr></thead>
-            <tbody>
-              <tr><td><b>영업 파트너</b><small>본사 직속</small></td><td>내가 소개한 건 <b>5%</b></td><td>성함·연락처만 등록</td></tr>
-              <tr><td><b>지사장</b><small>직접 영업</small></td><td>내가 직접 소개한 건 <b>5%</b> <small>(일반 파트너와 같음)</small></td><td rowspan="2">산하 <b>3명 이상</b> + 그 달 팀 매출 <b>1,500만 원</b> 달성</td></tr>
-              <tr><td><b>지사장</b><small>팀원이 소개한 건</small></td><td><b>팀원 5%</b> + 지사장 <b>5%</b> (총 10%)</td></tr>
-            </tbody>
-          </table>
-          <div class="step">
-            <div><i>1</i><span><b>승격</b> — 산하 3명 이상 + 그 달 팀(본인+산하) 확정 매출이 <b>1,500만 원</b>을 넘긴 후 <b>본사에 전화 상담·승격 요청(<a href="tel:01041890001" style="color:#ffe066;text-decoration:underline">010-4189-0001</a>)</b>을 거쳐 확인되면 지사장으로 승격됩니다. 내가 직접 딴 건은 그대로 <b>5%</b>이고, <b>그 달 1일~말일 팀원 매출</b>에 팀원 5% + 지사장 5%가 소급 적용됩니다.</span></div>
-            <div><i>2</i><span><b>유지 90일</b> — 달성일부터 <b>90일</b> 지사장 자격이 유지됩니다. 90일 안에 다시 1,500만 원을 넘기면 그 날부터 <b>90일이 새로 시작</b>됩니다.</span></div>
-            <div><i>3</i><span><b>강등·재승격</b> — 마지막 달성 후 <b>90일</b>이 지나면 일반 파트너(5%)로 내려갑니다. 팀원 귀속은 그대로 남고, 다시 1,500만 원을 넘기면 지사장으로 복귀합니다.</span></div>
-            <div><i>4</i><span><b>2단계까지만</b> — 지사장 밑 파트너가 또 파트너를 모으는 3단계는 없습니다. 링크로 <b>처음 붙은 소속</b>이 계속 유지됩니다.</span></div>
-          </div>
-          <p class="role-note">지사장 링크는 두 가지입니다 — 고객에게 주는 <b>?ref=내코드</b>(지사장도 직접 5%), 파트너를 모으는 <b>partner.html?branch=내코드</b>(등록 시 자동으로 내 팀).<br>※ 지사장도 <b>혼자 딴 매출은 5%</b>이고, <b>팀원이 딴 매출에만</b> 팀원 5% + 지사장 5%가 붙습니다. 팀원 매출 오버라이드 5%는 <b>초기 마케팅 기준</b>이며, 향후 본사 정책에 따라 사전 안내 후 조정될 수 있습니다.</p>
-        </div>
-      </section>
-
-      <section class="acc" aria-label="내 추천 실적·수당 조회">
-        <button type="button" class="acc-toggle" id="lookToggle" aria-expanded="false" aria-controls="lookBody">
-          <span id="lookToggleLabel">🔍 내 추천 실적·수당 조회하기 ▾</span>
-        </button>
-        <div class="acc-body" id="lookBody" hidden>
-          <div class="field tel">
-            <label for="lkPhone">연락처</label>
-            <input type="tel" id="lkPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" maxlength="20">
-          </div>
-          <div class="field pin">
-            <label for="lkPin">조회 비밀번호 4자리</label>
-            <input type="tel" id="lkPin" placeholder="링크 만들 때 정한 숫자 4자리" inputmode="numeric" autocomplete="off" maxlength="4">
-          </div>
-          <p class="err" id="lkError" role="alert" aria-live="polite"></p>
-          <button type="button" class="submit" id="lkBtn">🔍 내 실적 조회하기</button>
-          <div class="look-out" id="lkOut" hidden aria-live="polite"></div>
-          <p class="pay-note">고객 전화번호 · 발주처 · 상세 주소는 표시되지 않습니다. 내 추천으로 들어온 건의 <b>지역 · 상태 · 금액 · 내 수당</b>만 보이고, 지사장은 팀 현황과 모집 링크도 함께 보입니다.</p>
-        </div>
-      </section>
-
-      <section class="acc" aria-label="정산 기준과 자주 묻는 질문">
-        <button type="button" class="acc-toggle" id="faqToggle" aria-expanded="false" aria-controls="faqBody">
-          <span id="faqToggleLabel">❓ 정산 기준 · 자주 묻는 질문 보기 ▾</span>
-        </button>
-        <div class="acc-body" id="faqBody" hidden>
-          <ul class="faq">
-            <li><b>지사장 수당</b><p>산하 <b>3명 이상</b> + 그 달 팀 매출 <b>1,500만 원</b>을 넘긴 뒤 <b>본사 전화 상담·승격 요청(010-4189-0001)</b>을 거쳐 승인되면 지사장이 됩니다. 지사장이 <b>직접</b> 소개한 건은 일반 파트너와 같은 <b>5%</b>이고, <b>팀원</b>이 소개한 건에 <b>팀원 5% + 지사장 5%</b>가 붙습니다(달성한 달 1일부터 소급). 달성일부터 <b>90일 유지</b>되고, 90일 안에 다시 넘기면 90일이 리셋됩니다. <b>90일이 지나면</b> 팀 오버라이드가 끝나지만 팀원 귀속은 그대로 남고, 다시 1,500만 원을 넘기면 복귀합니다.</p></li>
-            <li><b>정산 시점</b><p>시공이 끝나고 원청 대금 입금이 확인되면 <b>3영업일 이내</b>에 정산합니다. 정산 전에 카카오톡 채널로 먼저 안내드립니다.</p></li>
-            <li><b>세금</b><p>사업자(팀·법인)는 <b>세금계산서 발행 후 전액</b>, 개인은 <b>사업소득 3.3% 원천징수 후 실지급</b>입니다. 예: 160만 원 → 1,547,200원.</p></li>
-            <li><b>추천 확인</b><p>발급받은 링크(<b>?ref=내 이름_전화뒤4자리</b>)로 들어온 견적만 추천으로 인정됩니다. 링크를 거치지 않은 견적은 제외되며, 따로 증빙을 챙기실 필요는 없습니다. <b>휴대폰 번호 1개당 1회만 등록</b>되며, 이름 변경·해제는 <b>010-4189-0001</b>로 전화 주세요.</p></li>
-            <li><b>여러 현장 · 개인 참여</b><p>여러 현장은 <b>건별로 각각 5%</b>. 회사·팀이 없어도 개인으로 참여할 수 있습니다.</p></li>
-            <li><b>기사님인데 장비 없이 참여할 수 있나요?</b><p>네. <b>장비를 대지 않으셔도 됩니다.</b> 현장 위치·통제 구간·기간만 알려주시면 견적과 배치도(경찰서 제출용)까지 저희가 정리해 드립니다. 다니시는 회사의 일정이나 거래처를 빼오는 방식은 안내하지 않습니다.</p></li>
-            <li><b>2단계까지만 (3단계 없음)</b><p><b>본사 → 지사장 → 영업 파트너, 딱 2단계입니다.</b> 지사장 밑 파트너가 또 파트너를 모으는 3단계 이상은 없고, 그런 하위 모집 수당도 없습니다. 본인이 추천 링크로 직접 연결한 건과, 지사장이면 팀원이 연결한 건까지만 정산합니다. 단가·일정 안내는 본사(일등도로안전)에서 직접 전담합니다.</p></li>
+      <details class="qa-i">
+        <summary><b>지사장 승격과 팀원 수당은 어떻게 되나요?</b><em>2단계까지 · 직접 5%</em></summary>
+        <div class="qa-b">
+          <ul class="qa-ul">
+            <li><b>지사장</b> = 산하 파트너 <b>3명 이상</b> + 그 달 팀 매출 <b>1,500만 원</b> 달성 후 <b>본사 상담·승격 확인</b>(<a href="tel:01041890001">010-4189-0001</a>).</li>
+            <li>지사장이 <b>직접</b> 딴 건은 일반 파트너와 같은 <b>5%</b>, <b>팀원이 딴 건</b>에 팀원 5% + 지사장 <b>5%</b>가 붙습니다(달성한 달 1일부터 소급).</li>
+            <li><b>90일 유지</b> — 90일 안에 다시 1,500만 원을 넘기면 90일이 새로 시작되고, 지나면 일반(5%)로 내려가되 팀원 귀속은 그대로 남습니다.</li>
+            <li><b>3단계는 없습니다</b> — 본사 → 지사장 → 영업 파트너, 딱 2단계입니다.</li>
           </ul>
         </div>
-      </section>
+      </details>
+
+      <details class="qa-i">
+        <summary><b>내 링크 실적·명함·계좌는 어디서 보나요?</b><em>위 🔑 로그인 버튼으로</em></summary>
+        <div class="qa-b">
+          <p>위 <b>🔑 로그인하고 실적·수당·명함 보기</b>를 눌러 연락처와 4자리 비밀번호로 들어오면 대시보드에서 <b>내 추천 실적·수당·영업이사 명함(앞·뒷면 1장 저장)</b>을 바로 볼 수 있습니다.</p>
+          <p>대시보드 오른쪽 위 <b>⚙️ 내 정보</b>에서 <b>수당 입금 계좌(은행·계좌번호·예금주)</b>와 <b>내 이름</b>, <b>비밀번호 4자리</b>를 직접 바꿀 수 있습니다. 계좌를 넣어 두면 정산이 그 계좌로 들어갑니다.</p>
+          <p class="qa-dim">비밀번호를 잊으셨다면 로그인 창의 <b>🔑 비밀번호를 잊으셨나요?</b>로 재설정을 요청하시면 본사에서 본인 확인 후 새 비밀번호로 바꿔 드립니다.</p>
+        </div>
+      </details>
+
+      <details class="qa-i">
+        <summary><b>추천은 어떻게 인정되나요? (정산 기준)</b><em>링크로 들어온 견적만</em></summary>
+        <div class="qa-b">
+          <ul class="qa-ul">
+            <li>발급받은 링크(<b>?ref=내 이름_전화뒤4자리</b>)로 들어온 견적만 추천으로 인정됩니다. 증빙을 따로 챙기실 필요는 없습니다.</li>
+            <li><b>휴대폰 번호 1개당 1회</b>만 등록됩니다. 이름 변경·해제는 <a href="tel:01041890001">010-4189-0001</a>로 전화 주세요.</li>
+            <li>여러 현장은 <b>건별로 각각 5%</b>, 회사·팀이 없어도 개인으로 참여할 수 있습니다.</li>
+          </ul>
+        </div>
+      </details>
     </section>
+
+    <div class="quick">
+      <a class="tel-q" href="tel:01041890001">📞 전화 문의 (010-4189-0001)</a>
+      <span class="bar" aria-hidden="true"></span>
+      <a class="kakao-q" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+    </div>
 
     <footer>
       <p class="f-line">
@@ -2426,19 +2520,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       </div>
       <p class="plm-err" id="plErr" role="alert" aria-live="polite"></p>
       <button type="button" class="plm-primary" id="plLoginGo">로그인</button>
+      <button type="button" class="plm-find" id="plFindOpen">🔑 비밀번호를 잊으셨나요?</button>
       <p class="plm-alt">아직 링크가 없으신가요? <a href="https://chadan.co.kr/partner.html">파트너 신청 (30초)</a></p>
     </section>
 
     <!-- 2단계 : 파트너 전용 대시보드 (모달 내부) -->
     <section class="plm-view" id="plDashView" hidden>
       <div class="plm-dashhead">
-        <div class="plm-who">
-          <h2 class="plm-name" id="plName">파트너<em> 님</em></h2>
-          <span class="plm-badge" id="plRole">일반 파트너 · 5%</span>
+        <div class="plm-dashtop">
+          <div class="plm-who">
+            <h2 class="plm-name" id="plName">파트너<em> 님</em></h2>
+            <span class="plm-badge" id="plRole">일반 파트너 · 5%</span>
+            <span class="plm-acct" id="plAcct" hidden>계좌 미등록</span>
+          </div>
+          <button type="button" class="plm-gear" id="plSetOpen" aria-haspopup="dialog" title="내 정보 · 계좌 · 비밀번호">⚙️ <span>내 정보</span></button>
         </div>
       </div>
 
       <div class="plm-dashbody">
+        <!-- 임시 비밀번호(0000)로 들어온 경우 — 바로 새 PIN 을 정하게 안내 -->
+        <div class="pl-temp" id="plTempBanner" hidden>
+          <b>임시 비밀번호(0000)로 로그인했습니다.</b>
+          <span>보안을 위해 새 비밀번호를 설정해 주세요.</span>
+          <button type="button" id="plTempGo">비밀번호 변경</button>
+        </div>
+
         <div class="pl-lk">
           <div class="pl-lk-main">
             <span class="pl-lk-t">내 전용 추천 링크</span>
@@ -2515,7 +2621,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <dt>정산은 언제 되나요?</dt>
               <dd>건별로 시공 완료·입금 확인 후 <b>3영업일 이내</b>입니다. 같은 달 여러 건은 한 번에 정산합니다.</dd>
               <dt>수당은 어디로 받나요?</dt>
-              <dd>신청할 때 적은 계좌로 입금됩니다. <b>사업자는 세금계산서 후 전액</b>, 개인은 <b>3.3% 원천징수 후</b> 지급합니다.</dd>
+              <dd>위 <b>⚙️ 내 정보</b>에서 넣은 <b>수당 입금 계좌</b>로 보냅니다. 사업자는 세금계산서 후 전액, 개인은 3.3% 원천징수 후 지급합니다.</dd>
+              <dt>이름·계좌·비밀번호를 바꾸고 싶어요.</dt>
+              <dd>오른쪽 위 <b>⚙️ 내 정보</b>를 누르면 이름·수당 계좌·4자리 비밀번호를 바로 바꿀 수 있습니다. 이름을 바꾸면 명함도 새 이름으로 다시 만들어 집니다.</dd>
             </dl>
 
             <div class="pl-ask">
@@ -2535,6 +2643,103 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         <button type="button" class="plm-close" data-pl-close>닫기</button>
         <button type="button" class="plm-out" id="plLogout">로그아웃</button>
       </div>
+    </section>
+
+    <!-- 4단계 : ⚙️ 내 정보 · 계좌 · 비밀번호 -->
+    <section class="plm-view" id="plSetView" hidden>
+      <div class="plm-head">
+        <button type="button" class="plm-back" id="plSetBack" aria-label="대시보드로 돌아가기">←</button>
+        <h2 class="plm-title" id="plSetTitle"><span aria-hidden="true">⚙️</span> 내 정보 · 설정</h2>
+        <button type="button" class="plm-x" data-pl-close aria-label="닫기">✕</button>
+      </div>
+
+      <div class="plm-scroll pl-set-scroll">
+        <div class="pl-set-card">
+          <b class="pl-set-h">👤 내 정보</b>
+          <div class="plm-field">
+            <label for="plSetName">이름</label>
+            <input id="plSetName" type="text" maxlength="30" autocomplete="name" placeholder="예) 김반장">
+          </div>
+          <div class="plm-field">
+            <label for="plSetPhone">연락처 (로그인 아이디)</label>
+            <input id="plSetPhone" type="tel" readonly tabindex="-1">
+          </div>
+          <p class="pl-set-note">이름을 바꾸면 대시보드와 명함에 바로 반영됩니다. 추천 링크 주소는 그대로라 이미 뿌린 링크도 계속 살아 있습니다.</p>
+        </div>
+
+        <div class="pl-set-card">
+          <b class="pl-set-h">🏦 수당 입금 계좌</b>
+          <div class="plm-field">
+            <label for="plSetBank">은행</label>
+            <select id="plSetBank"></select>
+            <input id="plSetBankEtc" type="text" maxlength="20" placeholder="은행명 직접 입력" hidden>
+          </div>
+          <div class="plm-field">
+            <label for="plSetAcct">계좌번호</label>
+            <input id="plSetAcct" type="tel" inputmode="numeric" maxlength="30" placeholder="'-' 없이 숫자만" autocomplete="off">
+          </div>
+          <div class="plm-field">
+            <label for="plSetHolder">예금주</label>
+            <input id="plSetHolder" type="text" maxlength="20" placeholder="예금주 성함" autocomplete="off">
+          </div>
+          <p class="pl-set-note">수당 정산은 이 계좌로 입금됩니다. 본인 명의 계좌를 넣어 주세요.</p>
+        </div>
+
+        <div class="pl-set-card">
+          <b class="pl-set-h">🔐 본인 확인</b>
+          <div class="plm-field">
+            <label for="plSetCur">현재 비밀번호 4자리</label>
+            <input id="plSetCur" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="지금 쓰는 4자리">
+          </div>
+          <p class="pl-set-note">위 <b>내 정보 · 계좌</b>를 저장할 때 한 번 넣으면 됩니다.</p>
+          <p class="pl-set-msg" id="plSetMsg" role="status" aria-live="polite"></p>
+          <button type="button" class="pl-set-go" id="plSetSave">내 정보 · 계좌 저장</button>
+        </div>
+
+        <div class="pl-set-card">
+          <b class="pl-set-h">🔒 비밀번호(PIN) 변경</b>
+          <div class="plm-field">
+            <label for="plSetPinCur">현재 비밀번호 4자리</label>
+            <input id="plSetPinCur" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="지금 쓰는 4자리">
+          </div>
+          <div class="plm-field">
+            <label for="plSetPinNew">새 비밀번호 4자리</label>
+            <input id="plSetPinNew" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="새로 쓸 4자리">
+          </div>
+          <div class="plm-field">
+            <label for="plSetPinNew2">새 비밀번호 확인</label>
+            <input id="plSetPinNew2" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="한 번 더">
+          </div>
+          <p class="pl-set-note">숫자 4자리. 잊으면 로그인 창의 <b>🔑 비밀번호를 잊으셨나요?</b>로 본사에 요청할 수 있습니다.</p>
+          <p class="pl-set-msg" id="plSetPinMsg" role="status" aria-live="polite"></p>
+          <button type="button" class="pl-set-go" id="plSetPinGo">비밀번호 변경</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5단계 : 🔑 비밀번호 찾기 (로그인 전) -->
+    <section class="plm-view" id="plFindView" hidden>
+      <div class="plm-head">
+        <button type="button" class="plm-back" id="plFindBack" aria-label="로그인으로 돌아가기">←</button>
+        <h2 class="plm-title"><span aria-hidden="true">🔑</span> 비밀번호 찾기</h2>
+        <button type="button" class="plm-x" data-pl-close aria-label="닫기">✕</button>
+      </div>
+      <p class="plm-lead">가입할 때 적은 성함과 연락처를 넣으면 본사로 재설정 요청이 접수됩니다. 본인 확인 후 새 비밀번호(0000)로 바꿔 드립니다.</p>
+      <div class="plm-form">
+        <div class="plm-field">
+          <label for="plFindName">성함</label>
+          <input id="plFindName" type="text" maxlength="30" placeholder="예) 김반장" autocomplete="name">
+        </div>
+        <div class="plm-field">
+          <label for="plFindPhone">연락처</label>
+          <input id="plFindPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel">
+        </div>
+      </div>
+      <p class="plm-err" id="plFindErr" role="alert" aria-live="polite"></p>
+      <button type="button" class="plm-primary" id="plFindGo">재설정 요청 보내기</button>
+      <a class="pl-find-tel" id="plFindTel" href="tel:01041890001">📞 본사에 바로 전화 (010-4189-0001)</a>
+      <p class="pl-find-ok" id="plFindOk" role="status" aria-live="polite"></p>
+      <p class="plm-alt">비밀번호를 잊어도 링크·실적은 그대로입니다.</p>
     </section>
 
     <!-- 3단계 : 내 영업이사 명함 크게 보기 (앞·뒷면 1장 합본) -->
@@ -5323,6 +5528,7 @@ var qrcode = function() {
 
   var $ = function (id) { return document.getElementById(id); };
   var elModal = $("plModal"), elLogin = $("plLoginView"), elDash = $("plDashView");
+  var elSet = $("plSetView"), elFind = $("plFindView");
   var elPhone = $("plPhone"), elPin = $("plPin"), elErr = $("plErr"), elGo = $("plLoginGo");
   var elList = $("plList"), elSum = $("plSum"), elListTitle = $("plListTitle");
   var elListCnt = $("plListCnt"), elAll = $("plAll");
@@ -5609,12 +5815,7 @@ var qrcode = function() {
     state.data = d || {};
     state.filter = null;
     var p = d.partner || {};
-    var nameEl = $("plName");
-    if (nameEl) { nameEl.innerHTML = esc_(p.name || "파트너") + "<em> 님</em>"; }
-    var role = $("plRole");
-    if (role) {
-      role.textContent = (p.role === "지사장") ? "지사장 · 직접 5% + 팀 5%" : "일반 파트너 · 5%";
-    }
+    paintHead_(d);
 
     var ref = (d.links && d.links.ref) || "";
     window.__plRef = ref;
@@ -5653,6 +5854,8 @@ var qrcode = function() {
   }
   function showLogin_() {
     if (elDash) { elDash.hidden = true; }
+    if (elSet) { elSet.hidden = true; }
+    if (elFind) { elFind.hidden = true; }
     var cv = $("plCardView");
     if (cv) { cv.hidden = true; }
     if (elLogin) { elLogin.hidden = false; }
@@ -5665,6 +5868,8 @@ var qrcode = function() {
   }
   function showDash_() {
     if (elLogin) { elLogin.hidden = true; }
+    if (elSet) { elSet.hidden = true; }
+    if (elFind) { elFind.hidden = true; }
     var cv0 = $("plCardView");
     if (cv0) { cv0.hidden = true; }
     if (elDash) { elDash.hidden = false; }
@@ -6146,7 +6351,281 @@ var qrcode = function() {
   if ($("plcPrint")) { $("plcPrint").addEventListener("click", printCards_); }
   if ($("plcPrint2")) { $("plcPrint2").addEventListener("click", printCards_); }
 
+  /* ================= ⚙️ 내 정보 · 계좌 · 비밀번호 / 🔑 비밀번호 찾기 (2026-12-11 v5) =================
+     · 로그인한 파트너가 대시보드 오른쪽 위 ⚙️ 내 정보를 눌러 들어온다.
+     · 저장·변경은 Admin.gs 의 partner_update (현재 PIN 검증·5회 잠금) 로 바로 반영된다.
+     · 이름을 바꾸면 대시보드 머리글과 영업이사 명함을 다시 그린다. */
+  var PL_BANKS = ["KB국민은행", "신한은행", "우리은행", "하나은행", "NH농협은행", "IBK기업은행",
+    "카카오뱅크", "토스뱅크", "케이뱅크", "새마을금고", "신협", "우체국예금", "수협은행",
+    "부산은행", "광주은행", "전북은행", "대구은행", "경남은행", "제주은행", "SC제일은행", "한국씨티은행"];
+
+  function digits_(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function setMsg_(id, msg, bad) {
+    var el = $(id);
+    if (!el) { return; }
+    el.textContent = msg || "";
+    el.className = "pl-set-msg" + (bad ? " err" : "");
+  }
+  function errText_(res, fallback) {
+    if (res && res.error && /[가-힣]/.test(res.error)) { return res.error; }
+    return fallback || "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  }
+  function bad_(el) { if (el) { el.classList.add("is-bad"); try { el.focus(); } catch (e) {} } }
+
+  /* 대시보드 머리글 : 이름 · 역할 · 계좌 미등록 배지 · 임시비번 배너 */
+  function paintHead_(d) {
+    var p = (d && d.partner) || {};
+    var nameEl = $("plName");
+    if (nameEl) { nameEl.innerHTML = esc_(p.name || "파트너") + "<em> 님</em>"; }
+    var role = $("plRole");
+    if (role) {
+      role.textContent = (p.role === "지사장") ? "지사장 · 직접 5% + 팀 5%" : "일반 파트너 · 5%";
+    }
+    var acct = $("plAcct");
+    if (acct) { acct.hidden = !!p.hasAccount; }
+    var tb = $("plTempBanner");
+    if (tb) { tb.hidden = !p.tempPin; }
+  }
+
+  /* 은행 select(+직접 입력) */
+  function bankInit_() {
+    var sel = $("plSetBank");
+    if (!sel || sel.getAttribute("data-ready") === "1") { return; }
+    var html = '<option value="">은행 선택</option>', i;
+    for (i = 0; i < PL_BANKS.length; i++) {
+      html += '<option value="' + PL_BANKS[i] + '">' + PL_BANKS[i] + '</option>';
+    }
+    html += '<option value="__etc">직접 입력</option>';
+    sel.innerHTML = html;
+    sel.setAttribute("data-ready", "1");
+    sel.addEventListener("change", function () {
+      var etc = sel.value === "__etc";
+      var box = $("plSetBankEtc");
+      if (box) {
+        box.hidden = !etc;
+        if (etc) { try { box.focus(); } catch (e) {} }
+        else { box.value = ""; }
+      }
+    });
+  }
+  function bankValue_() {
+    var sel = $("plSetBank");
+    if (!sel) { return ""; }
+    if (sel.value === "__etc") { return String(($("plSetBankEtc") || {}).value || "").trim(); }
+    return String(sel.value || "").trim();
+  }
+  function setBank_(bank) {
+    bankInit_();
+    var sel = $("plSetBank"), box = $("plSetBankEtc");
+    if (!sel) { return; }
+    bank = String(bank || "").trim();
+    var hit = PL_BANKS.indexOf(bank) >= 0;
+    if (!bank) { sel.value = ""; if (box) { box.hidden = true; box.value = ""; } return; }
+    sel.value = hit ? bank : "__etc";
+    if (box) { box.hidden = hit; box.value = hit ? "" : bank; }
+  }
+
+  function showSet_() {
+    if (elLogin) { elLogin.hidden = true; }
+    if (elDash) { elDash.hidden = true; }
+    if (elFind) { elFind.hidden = true; }
+    var cv = $("plCardView"); if (cv) { cv.hidden = true; }
+    if (elSet) {
+      elSet.hidden = false;
+      var sc = elSet.querySelector(".pl-set-scroll");
+      if (sc) { sc.scrollTop = 0; }
+    }
+  }
+  function openSet_(focusPin) {
+    var d = state.data || {};
+    var p = d.partner || {};
+    var a = p.account || {};
+    if ($("plSetName")) { $("plSetName").value = p.name || ""; }
+    if ($("plSetPhone")) { $("plSetPhone").value = p.phone || state.phone || ""; }
+    setBank_(a.bank);
+    if ($("plSetAcct")) { $("plSetAcct").value = a.account || ""; }
+    if ($("plSetHolder")) { $("plSetHolder").value = a.holder || p.name || ""; }
+    setMsg_("plSetMsg", "");
+    setMsg_("plSetPinMsg", "");
+    var clears = ["plSetCur", "plSetPinCur", "plSetPinNew", "plSetPinNew2"];
+    for (var i = 0; i < clears.length; i++) {
+      var el = $(clears[i]);
+      if (el) { el.value = ""; el.classList.remove("is-bad"); }
+    }
+    showSet_();
+    if (focusPin) {
+      window.setTimeout(function () {
+        try { $(focusPin).focus(); } catch (e) {}
+        var sc = elSet ? elSet.querySelector(".pl-set-scroll") : null;
+        var card = $(focusPin) ? $(focusPin).closest(".pl-set-card") : null;
+        if (sc && card) { sc.scrollTop = Math.max(0, card.offsetTop - 8); }
+      }, 80);
+    }
+  }
+
+  /* 이름·계좌 저장 */
+  function saveInfo_() {
+    var nameEl = $("plSetName"), curEl = $("plSetCur"), btn = $("plSetSave");
+    var name = String(nameEl && nameEl.value || "").trim();
+    var cur = digits_(curEl && curEl.value);
+    var acct = String($("plSetAcct") && $("plSetAcct").value || "").replace(/[^0-9-]/g, "");
+    var holder = String($("plSetHolder") && $("plSetHolder").value || "").trim();
+    var bank = bankValue_();
+    setMsg_("plSetMsg", "");
+    [nameEl, curEl, $("plSetAcct"), $("plSetHolder")].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    if (!name) { setMsg_("plSetMsg", "이름을 입력해 주세요.", true); bad_(nameEl); return; }
+    if (cur.length !== 4) { setMsg_("plSetMsg", "현재 비밀번호 4자리를 넣어 주세요.", true); bad_(curEl); return; }
+    if (btn && btn.disabled) { return; }
+    if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+    request_({ action: "partner_update", phone: state.phone, pin: cur,
+      name: name, bank: bank, account: acct, holder: holder }, function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "내 정보 · 계좌 저장"; }
+      if (!res || !res.ok) {
+        setMsg_("plSetMsg", errText_(res), true);
+        if (res && (res.field === "pin" || res.locked) && curEl) { bad_(curEl); }
+        return;
+      }
+      var np = res.partner || {};
+      state.data = state.data || {};
+      state.data.partner = state.data.partner || {};
+      state.data.partner.name = np.name || name;
+      state.data.partner.account = np.account || { bank: bank, account: acct, holder: holder };
+      state.data.partner.hasAccount = !!np.hasAccount;
+      paintHead_(state.data);
+      rebuildCard_();
+      if ($("plSetCur")) { $("plSetCur").value = ""; }
+      setMsg_("plSetMsg", np.hasAccount
+        ? "저장되었습니다. 수당은 " + (bank || "") + " " + acct + " (예금주 " + holder + ") 로 입금됩니다."
+        : "저장되었습니다.");
+    });
+  }
+
+  /* 비밀번호(PIN) 변경 */
+  function savePin_() {
+    var curEl = $("plSetPinCur"), newEl = $("plSetPinNew"), new2El = $("plSetPinNew2"), btn = $("plSetPinGo");
+    var cur = digits_(curEl && curEl.value), np = digits_(newEl && newEl.value), np2 = digits_(new2El && new2El.value);
+    setMsg_("plSetPinMsg", "");
+    [curEl, newEl, new2El].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    if (cur.length !== 4) { setMsg_("plSetPinMsg", "현재 비밀번호 4자리를 넣어 주세요.", true); bad_(curEl); return; }
+    if (np.length !== 4) { setMsg_("plSetPinMsg", "새 비밀번호를 숫자 4자리로 정해 주세요.", true); bad_(newEl); return; }
+    if (np !== np2) { setMsg_("plSetPinMsg", "새 비밀번호 두 번이 서로 다릅니다.", true); bad_(new2El); return; }
+    if (np === cur) { setMsg_("plSetPinMsg", "지금 쓰는 비밀번호와 다르게 정해 주세요.", true); bad_(newEl); return; }
+    if (btn && btn.disabled) { return; }
+    if (btn) { btn.disabled = true; btn.textContent = "변경 중…"; }
+    request_({ action: "partner_update", phone: state.phone, pin: cur, new_pin: np }, function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "비밀번호 변경"; }
+      if (!res || !res.ok) {
+        setMsg_("plSetPinMsg", errText_(res), true);
+        if (res && (res.field === "pin" || res.locked) && curEl) { bad_(curEl); }
+        return;
+      }
+      state.pin = np;                       /* 1:1 문의 등 다음 요청은 새 PIN 으로 */
+      if (state.data && state.data.partner) { state.data.partner.tempPin = false; }
+      paintHead_(state.data || {});
+      if (curEl) { curEl.value = ""; }
+      if (newEl) { newEl.value = ""; }
+      if (new2El) { new2El.value = ""; }
+      setMsg_("plSetPinMsg", "비밀번호가 변경되었습니다. 다음 로그인부터 새 비밀번호 4자리를 쓰세요.");
+    });
+  }
+
+  /* 비밀번호 찾기 (로그인 전) */
+  function showFind_() {
+    if (elLogin) { elLogin.hidden = true; }
+    if (elDash) { elDash.hidden = true; }
+    if (elSet) { elSet.hidden = true; }
+    var cv = $("plCardView"); if (cv) { cv.hidden = true; }
+    if (elFind) { elFind.hidden = false; }
+    var ph = $("plFindPhone"), errEl = $("plFindErr"), okEl = $("plFindOk"), btn = $("plFindGo");
+    if (ph && !ph.value && elPhone && elPhone.value) { ph.value = elPhone.value; }
+    if (errEl) { errEl.textContent = ""; }
+    if (okEl) { okEl.textContent = ""; okEl.className = "pl-find-ok"; }
+    if (btn) { btn.disabled = false; btn.textContent = "재설정 요청 보내기"; }
+  }
+  function sendFind_() {
+    var nameEl = $("plFindName"), phEl = $("plFindPhone"), errEl = $("plFindErr");
+    var okEl = $("plFindOk"), btn = $("plFindGo");
+    var name = String(nameEl && nameEl.value || "").trim();
+    var phone = digits_(phEl && phEl.value);
+    if (errEl) { errEl.textContent = ""; }
+    if (okEl) { okEl.textContent = ""; }
+    [nameEl, phEl].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    if (!name) { if (errEl) { errEl.textContent = "성함을 입력해 주세요."; } bad_(nameEl); return; }
+    if (phone.length < 9) { if (errEl) { errEl.textContent = "연락처를 정확히 입력해 주세요."; } bad_(phEl); return; }
+    if (btn && btn.disabled) { return; }
+    if (btn) { btn.disabled = true; btn.textContent = "접수 중…"; }
+    request_({ action: "partner_pin_reset_req", name: name, phone: phone }, function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "재설정 요청 보내기"; }
+      if (!res || !res.ok) {
+        if (errEl) { errEl.textContent = errText_(res, "접수하지 못했습니다. 010-4189-0001 로 전화 주세요."); }
+        return;
+      }
+      if (okEl) {
+        okEl.textContent = "✅ " + (res.message || "재설정 요청이 접수되었습니다. 본사에서 본인 확인 후 새 비밀번호로 바꿔 드립니다.");
+      }
+      var ph2 = $("plFindPhone");
+      if (ph2) { ph2.value = elPhone && elPhone.value ? elPhone.value : ph2.value; }
+    });
+  }
+
+  /* 이름이 바뀌면 명함을 새 이름으로 다시 그린다 */
+  function rebuildCard_() {
+    cardReady = false;
+    cardData = null;
+    var box = $("plcInline");
+    if (box) { box.classList.remove("is-ready"); }
+    var th = $("plcThumb");
+    if (th) { th.removeAttribute("src"); }
+    var cb = $("plcCombo");
+    if (cb) { cb.removeAttribute("src"); }
+    buildCard_();
+  }
+
+  /* 이벤트 */
+  (function () {
+    var go = $("plSetOpen");
+    if (go) { go.addEventListener("click", function () { openSet_(); }); }
+    var temp = $("plTempGo");
+    if (temp) { temp.addEventListener("click", function () { openSet_("plSetPinNew"); }); }
+    var back = $("plSetBack");
+    if (back) { back.addEventListener("click", showDash_); }
+    var save = $("plSetSave");
+    if (save) { save.addEventListener("click", saveInfo_); }
+    var savePin = $("plSetPinGo");
+    if (savePin) { savePin.addEventListener("click", savePin_); }
+    var findOpen = $("plFindOpen");
+    if (findOpen) { findOpen.addEventListener("click", showFind_); }
+    var findBack = $("plFindBack");
+    if (findBack) { findBack.addEventListener("click", showLogin_); }
+    var findGo = $("plFindGo");
+    if (findGo) { findGo.addEventListener("click", sendFind_); }
+    var nums = ["plSetCur", "plSetPinCur", "plSetPinNew", "plSetPinNew2"];
+    for (var i = 0; i < nums.length; i++) {
+      (function (id) {
+        var el = $(id);
+        if (!el) { return; }
+        el.addEventListener("input", function () {
+          el.value = el.value.replace(/[^0-9]/g, "").slice(0, 4);
+          el.classList.remove("is-bad");
+        });
+      })(nums[i]);
+    }
+    var acct = $("plSetAcct");
+    if (acct) {
+      acct.addEventListener("input", function () {
+        acct.value = acct.value.replace(/[^0-9-]/g, "").slice(0, 30);
+        acct.classList.remove("is-bad");
+      });
+    }
+    var findPhone = $("plFindPhone");
+    if (findPhone) {
+      findPhone.addEventListener("input", function () { findPhone.classList.remove("is-bad"); var e2 = $("plFindErr"); if (e2) { e2.textContent = ""; } });
+    }
+  })();
+
   window.__plPaint = paint_;          /* 검증용 */
+  window.__plOpenSet = openSet_;      /* 검증용 */
+  window.__plShowFind = showFind_;    /* 검증용 */
   window.__plQr = qrUrl_;             /* 검증용 */
   window.__plCard = function () { return cardData; };   /* 검증용 */
   window.__plOpenPrefilled = openPrefilled_;            /* 검증용 */

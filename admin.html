@@ -395,6 +395,17 @@
   .pr-btn.gold{border-color:rgba(255,207,58,.5);background:rgba(255,207,58,.16);color:#ffe27a}
   .pr-btn.red{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.14);color:#ffb4b4}
   .pr-btn:disabled{opacity:.45}
+  /* v14 — 정산 계좌 · 비번 재설정 */
+  .pr-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding:8px 10px;border-radius:11px;
+    background:rgba(7,12,20,.55);border:1px solid rgba(148,163,184,.14);font-size:11px;font-weight:800;color:#9db0c6}
+  .pr-acc-t{font-size:10px;font-weight:900;color:#8fa1b8;letter-spacing:-.02em}
+  .pr-acc b{color:#eef2f8;font-variant-numeric:tabular-nums;font-size:12px;word-break:break-all}
+  .pr-acc b.none{color:#ffb4b4;font-size:11px}
+  .pr-acc-h{font-size:10.5px;font-weight:800;color:#8fa1b8}
+  .pr-acc-req{margin-left:auto;font-size:10px;font-weight:900;color:#ffe7b0;background:rgba(245,158,11,.2);
+    border:1px solid rgba(245,158,11,.4);border-radius:999px;padding:2px 8px;letter-spacing:-.02em}
+  .pr-acc-temp{font-size:10px;font-weight:900;color:#ffb4b4;background:rgba(239,68,68,.18);
+    border:1px solid rgba(239,68,68,.4);border-radius:999px;padding:2px 8px}
   .pr-note{margin:0 0 8px;font-size:11px;font-weight:700;color:#7f90a5;line-height:1.55}
   .pr-note b{color:#c8b06a}
   .pr-empty{padding:14px 12px;border:1px dashed rgba(148,163,184,.3);border-radius:13px;font-size:11.5px;font-weight:700;color:#8fa1b8;line-height:1.6;text-align:center;background:rgba(15,23,42,.5)}
@@ -1828,6 +1839,18 @@
     }
     h += '</div>';
 
+    /* v14 — 수당 정산 계좌 · 비밀번호 재설정 요청 · 임시비번 상태 */
+    h += '<div class="pr-acc">';
+    if (p.bank || p.account || p.holder) {
+      h += '<span class="pr-acc-t">🏦 정산 계좌</span><b>' + esc(p.bank || "-") + ' ' + esc(p.account || "") + '</b>'
+        + (p.holder ? '<span class="pr-acc-h">예금주 ' + esc(p.holder) + '</span>' : '');
+    } else {
+      h += '<span class="pr-acc-t">🏦 정산 계좌</span><b class="none">미등록</b>';
+    }
+    if (p.pinReset) { h += '<span class="pr-acc-req">🔑 재설정 요청 ' + esc(p.pinReset) + '</span>'; }
+    if (p.tempPin) { h += '<span class="pr-acc-temp">임시비번 0000</span>'; }
+    h += '</div>';
+
     h += '<div class="pr-links">'
       + '<div class="pr-lrow"><span>고객 영업</span><input type="text" readonly value="' + esc(dispUrl_(p.links.ref)) + '" aria-label="고객 영업용 링크"><button type="button" class="pr-cp" data-copy="' + esc(p.links.ref) + '">복사</button></div>';
     if (p.links.invite) {
@@ -1837,6 +1860,7 @@
 
     h += '<div class="pr-actions">'
       + '<button type="button" class="pr-btn" data-info="' + esc(p.code) + '">자격 · 90일 보기</button>'
+      + '<button type="button" class="pr-btn gold" data-pin="' + esc(p.code) + '">🔑 PIN 초기화 (0000)</button>'
       + '</div></article>';
     return h;
   }
@@ -1910,6 +1934,49 @@
     $("prmDo").addEventListener("click", function () { prCloseModal(); prEval(); });
   }
   function prCloseModal() { $("prModal").hidden = true; }
+
+  /* ───────── v14 : PIN 초기화 (기본 0000 · 원하는 4자리도 지정) ───────── */
+  function prOpenPin(code) {
+    var d = prState.data;
+    if (!d) { return; }
+    var p = null;
+    for (var i = 0; i < d.partners.length; i++) { if (d.partners[i].code === code) { p = d.partners[i]; } }
+    if (!p) { return; }
+    $("prmTitle").textContent = "🔑 비밀번호(PIN) 초기화";
+    var body = '<p class="mo-hint" style="font-size:13px;color:#e2e8f0"><b>' + esc(p.name) + '</b> · ' + esc(p.code || "") + '</p>';
+    if (p.pinReset) {
+      body += '<p class="pr-acc-req" style="margin:6px 0;display:inline-block">🔑 재설정 요청 ' + esc(p.pinReset) + '</p>';
+    }
+    body += '<label class="mo-field" style="margin-top:8px"><span>새 비밀번호 4자리 <i>(비우면 0000)</i></span>'
+      + '<input id="prmPin" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></label>'
+      + '<p class="mo-hint" style="margin-top:9px">· 초기화하면 <b>' + '0000' + '</b>으로 바뀌고, 파트너가 0000으로 로그인하면 <b>새 비밀번호를 정하는 안내</b>가 뜹니다.<br>'
+      + '· 파트너에게 <b>0000</b>을 알려 주세요(전화 <b>' + esc(p.phone || "") + '</b>). 재설정 요청 표시도 함께 해제됩니다.</p>';
+    $("prmBody").innerHTML = body;
+    $("prmFoot").innerHTML = '<button type="button" class="mo-cancel" id="prmCancel">닫기</button>'
+      + '<button type="button" class="mo-save" id="prmPinGo">PIN 초기화</button>';
+    $("prModal").hidden = false;
+    $("prmCancel").addEventListener("click", prCloseModal);
+    $("prmPinGo").addEventListener("click", function () {
+      var el = $("prmPin");
+      var v = String(el && el.value || "").replace(/[^0-9]/g, "");
+      if (v && v.length !== 4) { toast("4자리를 넣거나 비워 두세요", true); if (el) { el.focus(); } return; }
+      prSetPin(p.code, v || "0000");
+    });
+  }
+  function prSetPin(code, pin) {
+    var q = { action: "admin_partner_pin", pin: state.pin, code: code };
+    if (pin) { q.new_pin = pin; }
+    api(q, function (res) {
+      prCloseModal();
+      if (res && res.ok) {
+        toast("PIN 을 " + res.pin + " 으로 초기화했습니다 · 파트너에게 알려 주세요");
+        prState.at = 0;
+        prLoad(true);
+      } else {
+        toast("PIN 초기화에 실패했어요", true);
+      }
+    });
+  }
 
   function prSetRole(code, role, force) {
     var q = { action: "admin_partner_role", pin: state.pin, code: code, role: role };
@@ -2538,6 +2605,7 @@
         while (t && t !== listEl && t.nodeType === 1) {
           if (t.hasAttribute("data-copy")) { prCopy(t.getAttribute("data-copy") || "", t); return; }
           if (t.hasAttribute("data-info")) { prOpenModal(t.getAttribute("data-info")); return; }
+          if (t.hasAttribute("data-pin")) { prOpenPin(t.getAttribute("data-pin")); return; }
           t = t.parentNode;
         }
       });
