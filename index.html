@@ -10709,6 +10709,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       }
       sigBack = (sigBack > 0 ? sigBack : Math.max(lastX1, taperX1 + 16)) + 8;
       var sigY = (isSh ? SHB : bandBot) - 6;                      /* 라바콘 경계 안쪽 통제 차로 */
+      if (isFull) { sigY = Math.min(sigY, boxY + boxH2 + 8); }    /* 전면통제는 박스(도로 중앙)와 높이를 맞춘다 */
       /* 한 줄에 다 못 세우면(고속도로 간판 많은 구간) 라바콘 안쪽 차로 안에서 두 줄로 나눠 세운다 */
       var sigRowsN = 1, sigPerRow = sigN;
       if (sigN > 2 && laneH >= 52 && (sigFront - sigBack) / (sigN - 1) < sigStep) {
