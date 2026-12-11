@@ -10684,15 +10684,19 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
       s += '<circle cx="' + fx(x) + '" cy="' + fx(feetY - 18) + '" r="3.4" fill="#fcd9b6" stroke="#1f2937" stroke-width="1"/>';
       return s;
     }
-    /* 신호수(사람) 아이콘 — 장비 0대면 그리지 않는다 */
-    var sigN = HIDE_VEH_WHEN_NO_EQ && noEquip() ? 0 : (EQ.sig > 0 ? Math.min(4, EQ.sig) : 1);
+    /* 신호수(사람) 아이콘 — 고른 수만큼만 그리고, 장비 0대면 그리지 않는다.
+       위치 : 작업구간(실공사구간) 바로 앞 — 진입 방향에서 실공사구간에 닿기 직전 갓길.
+       (2026-12-11 지시 "신호수 선택 시 위치는 작업구간 바로 앞" · 국토부 「도로 공사장 교통관리지침」
+        수신호 담당자는 통제구간 진입부·작업구간 앞에서 차량을 유도한다)
+       여러 명이면 첫 사람이 작업구간 앞, 다음 사람은 진입 쪽으로 물러선다. */
+    var sigN = HIDE_VEH_WHEN_NO_EQ ? Math.min(4, EQ.sig || 0) : (EQ.sig > 0 ? Math.min(4, EQ.sig) : 1);
     var sPos = [];
     if (sigN > 0) {
-      sPos = [[taperX0 + Math.min(taperRun * 0.66, 170), SHB - 5]];
-      for (i = 1; i < sigN; i++) {
-        var sp0 = taperX1 + 24, sp1 = boxX0 - 16;
-        sPos.push([sp0 + (sp1 - sp0) * (i - 0.5) / (sigN - 1), SHB - 5]);
-      }
+      var sigFront = boxX0 - 16;                                   /* 작업구간 바로 앞 */
+      var sigBack = isSh ? Math.min(vehX0 - 12, taperX1 + 40) : (taperX1 + 18);
+      sigBack = Math.min(sigBack, sigFront - 20 * (sigN - 1));
+      var sigStep = sigN > 1 ? Math.min(56, (sigFront - sigBack) / (sigN - 1)) : 0;
+      for (i = 0; i < sigN; i++) { sPos.push([sigFront - sigStep * i, SHB - 5]); }
       sPos.forEach(function (p) { P(signaler(p[0], p[1], !!T.night)); });
     }
 
