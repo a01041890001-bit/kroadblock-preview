@@ -22,6 +22,23 @@ TEL = "01041890001"
 TEL_TXT = "010-4189-0001"
 KAKAO = "https://pf.kakao.com/_VYTeX/chat"
 
+# ── "무료로 먼저 쓰세요" 카드 아이콘 (2026-12-11) ─────────────────────────────
+# OS 이모지(🗺️ · 📑)는 폰트에 따라 작고 뭉개져서 알아보기 어렵다는 피드백 →
+# 직접 그린 SVG 아이콘(라바콘 / 서류+체크)으로 교체. 28px 에서도 형태가 살아 있게 굵기·여백을 잡았습니다.
+ICO_MAP = """<svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/>
+            <path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/>
+            <path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/>
+            <rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/>
+          </svg>"""
+
+ICO_DOC = """<svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>"""
+
 PRICES = [
     ("TMA1", "소형", "500,000", "600,000"),
     ("TMA2", "중형", "700,000", "800,000"),
@@ -377,7 +394,12 @@ html[data-theme="dark"] .setline b{color:#ffe066}
 @media (min-width:700px){ .tools{grid-template-columns:1fr 1fr} }
 .tool{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);transition:border-color .16s,transform .12s}
 .tool:hover{border-color:var(--green);transform:translateY(-2px)}
-.tool .ico{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:20px;background:rgba(61,220,132,.14);border:1px solid rgba(61,220,132,.35)}
+.tool .ico{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;font-size:20px;background:rgba(61,220,132,.14);border:1px solid rgba(61,220,132,.35)}
+.tool .ico .i-svg{width:28px;height:28px;display:block}
+.tool .ico.map{color:#facc15;background:rgba(250,204,21,.13);border-color:rgba(250,204,21,.42)}
+html[data-theme="light"] .tool .ico.map{color:#b45309;background:rgba(245,158,11,.11);border-color:rgba(217,119,6,.42)}
+.tool .ico.doc{color:#34d399;background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.40)}
+html[data-theme="light"] .tool .ico.doc{color:#047857;background:rgba(5,150,105,.10);border-color:rgba(5,150,105,.40)}
 .tool b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.035em}
 .tool span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.45}
 .tool .go{margin-left:auto;flex:0 0 auto;color:var(--green);font-weight:900;font-size:13px}
@@ -616,12 +638,12 @@ def build(region):
       <p class="sec-p">배차를 안 하셔도 됩니다. 배치도와 서류는 그대로 가져가 쓰세요.</p>
       <div class="tools">
         <a class="tool" href="/#dbp">
-          <span class="ico" aria-hidden="true">🗺️</span>
+          <span class="ico map" aria-hidden="true">{ico_map}</span>
           <span><b>경찰서 제출용 차단 배치도</b><span>도로 유형·차단 형태만 고르면 국토교통부 지침 기준 도면 · A4 인쇄/PDF</span></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
         <a class="tool" href="/free.html">
-          <span class="ico" aria-hidden="true">📑</span>
+          <span class="ico doc" aria-hidden="true">{ico_doc}</span>
           <span><b>공무팀 무료 서류</b><span>도로공사 신고서 문구 · 비목 판정 · 품목별 견적서 · 수정 가능한 원본</span></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
@@ -706,6 +728,7 @@ def build(region):
         nav=esc(region["nav"]), eyebrow=esc(region["eyebrow"]), h1=region["h1"],
         lead=region["lead"], tel=TEL, tel_txt=TEL_TXT, kakao=KAKAO,
         area=area, cases=cases, rows=rows, intro=intro, faq=faq,
+        ico_map=ICO_MAP, ico_doc=ICO_DOC,
         regionnav=region_nav(slug),
     )
 
