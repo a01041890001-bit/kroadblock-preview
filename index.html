@@ -108,6 +108,13 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- 2026-12-11 홈 화면 추가(앱 설치) — PWA 매니페스트 -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="application-name" content="도로차단">
+<meta name="apple-mobile-web-app-title" content="도로차단">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --bg:#070c14;
@@ -4738,6 +4745,55 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 
 
 <div class="kb-hazard" aria-hidden="true"></div>
+<style id="app-install-css">
+/* =========================================================================
+   📲 2026-12-11 홈 화면 추가(앱 설치) 버튼 — 히어로 좌측 상단,
+   오른쪽 「☀️ 주간 화면 · 오늘·누적」 배지와 같은 높이로 마주 보게 둡니다.
+   ========================================================================= */
+.hs-toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 12px}
+.hs-toprow .kb-vc-stack{margin:0}
+.app-install-btn{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:36px;padding:4px 14px 4px 5px;
+  border-radius:999px;border:1px solid rgba(255,210,30,.66);
+  background:linear-gradient(180deg,rgba(255,210,30,.22),rgba(6,11,19,.9));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#ffe07a;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.42),0 0 0 1px rgba(255,210,30,.08) inset;
+  transition:background .18s,border-color .18s,color .18s,transform .12s,box-shadow .18s}
+.app-install-btn img{display:block;flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.4)}
+.app-install-btn .aib-txt{display:block;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.app-install-btn:hover{border-color:rgba(255,210,30,.98);background:linear-gradient(180deg,rgba(255,210,30,.34),rgba(6,11,19,.94));box-shadow:0 8px 22px rgba(0,0,0,.46),0 0 0 1px rgba(255,210,30,.16) inset}
+.app-install-btn:active{transform:translateY(1px)}
+.app-install-btn:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
+.app-install-btn[hidden]{display:none!important}
+/* 주간(화이트) 모드 : 흰 바탕 위에서도 또렷하도록 진남색 알약 + 흰 글씨 */
+:where(html[data-theme="light"]) .app-install-btn{border:1px solid rgba(15,23,42,.62);
+  background:linear-gradient(180deg,#1b2a45,#0b1524);color:#ffffff;
+  box-shadow:0 6px 18px rgba(15,23,42,.22),0 0 0 1px rgba(255,255,255,.09) inset}
+:where(html[data-theme="light"]) .app-install-btn:hover{border-color:#0f172a;background:linear-gradient(180deg,#22334f,#0b1524);box-shadow:0 8px 22px rgba(15,23,42,.28)}
+:where(html[data-theme="light"]) .app-install-btn .aib-txt{text-shadow:none}
+:where(html[data-theme="light"]) .app-install-btn:focus-visible{outline:2px solid #b45309;outline-offset:2px}
+@media (min-width:960px){
+  /* PC·넓은 화면 : 레이아웃을 밀지 않고 배지 줄과 같은 높이(top:-33px)에 붙입니다 */
+  .hs-toprow{position:static;margin:0}
+  .hs-toprow .app-install-btn{position:absolute;top:-33px;left:0;z-index:6;min-height:34px}
+}
+/* 안내 모달 (2줄 안내 · 닫기) */
+.inst-lead{margin:0 0 10px;color:#8fa0b6;font-size:11.5px;line-height:1.6}
+.inst-steps{margin:0;padding:0;list-style:none;counter-reset:inst}
+.inst-steps li{position:relative;margin:0 0 8px;padding:10px 12px 10px 40px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035);font-size:12.5px;line-height:1.55}
+.inst-steps li:last-child{margin-bottom:0}
+.inst-steps li::before{counter-increment:inst;content:counter(inst);position:absolute;left:11px;top:9px;width:20px;height:20px;border-radius:50%;background:#ffd21e;color:#14100a;font-size:11.5px;font-weight:900;display:grid;place-items:center;line-height:1}
+.inst-steps li p{margin:3px 0 0;color:#dbe5f1}
+.inst-steps li span{color:#8fa0b6;font-size:11.5px;font-weight:700}
+.inst-steps b{color:#ffe066;font-weight:900}
+.inst-foot{margin-top:12px;display:flex;justify-content:flex-end}
+:where(html[data-theme="light"]) .inst-lead{color:#64748b}
+:where(html[data-theme="light"]) .inst-steps li{border-color:rgba(15,23,42,.1);background:#f8fafc}
+:where(html[data-theme="light"]) .inst-steps li p{color:#1f2937}
+:where(html[data-theme="light"]) .inst-steps li span{color:#64748b}
+:where(html[data-theme="light"]) .inst-steps b{color:#b45309}
+</style>
 <header class="kb-top">
   <div class="kb-top-in">
     <a class="kb-brand" href="#top" data-view="home" aria-label="전국 도로차단 서비스">
@@ -4782,6 +4838,9 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
     <section class="hero">
       <div class="hg-grid">
       <div class="hg-copy">
+      <div class="hs-toprow">
+      <!-- 2026-12-11 📲 앱 설치(홈 화면 추가) — 히어로 좌측 상단 단독 버튼 -->
+      <button type="button" class="app-install-btn" id="appInstallBtn" aria-label="홈 화면에 추가 (앱 설치)" title="이 사이트를 휴대폰 홈 화면에 추가 — 앱처럼 바로 열립니다"><img src="app-install-icon-96.png" alt="" width="26" height="26" decoding="async"><span class="aib-txt">앱 설치</span></button>
       <div class="kb-vc-stack">
       <button type="button" class="kb-theme-btn js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="주간(화이트) 화면으로 바꾸기" title="누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동"><span class="kt-ico" aria-hidden="true">☀️</span><span class="kt-txt">주간 화면</span></button>
       <div class="kb-vc-wrap" id="kbVcount" hidden>
@@ -4790,6 +4849,7 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
           <span class="vc-sep" aria-hidden="true">·</span>
           <span class="vc-row"><em>누적</em><b data-v="total">–</b></span>
         </span>
+      </div>
       </div>
       </div>
       <div class="hs-id">
@@ -5995,6 +6055,104 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
   dlg.addEventListener("click", function (ev) {
     if (ev.target === dlg) { close(); }
   });
+})();
+</script>
+
+<!-- 📲 앱 설치(홈 화면 추가) 안내 모달 — 버튼을 눌렀을 때 자동 설치 창이 없는 기기에서만 · 닫기 하나 -->
+<dialog class="pdn" id="installDlg" aria-labelledby="installDlgTitle">
+  <div class="pdn-h">
+    <h3 id="installDlgTitle">📲 홈 화면에 추가 (앱 설치)</h3>
+    <button type="button" class="pdn-x" data-inst-close aria-label="닫기">✕</button>
+  </div>
+  <div class="pdn-b">
+    <p class="inst-lead">휴대폰 홈 화면에 아이콘을 만들어 두면 주소를 찾지 않고 앱처럼 바로 열립니다. 기기에 따라 방법이 조금 다릅니다.</p>
+    <ol class="inst-steps">
+      <li><b>Android</b> <span>(크롬·삼성인터넷)</span><p>오른쪽 위 메뉴 <b>⋮</b> → <b>홈 화면에 추가 / 앱 설치</b></p></li>
+      <li><b>iPhone</b> <span>(사파리)</span><p>화면 아래 <b>공유 ⬆️</b> → <b>홈 화면에 추가</b></p></li>
+    </ol>
+    <div class="inst-foot"><button type="button" class="btn btn-primary btn-sm" data-inst-close>닫기</button></div>
+  </div>
+</dialog>
+
+<script>
+/* ============ 📲 홈 화면 추가(앱 설치) ============
+   1) 안드로이드 크롬·삼성인터넷 : beforeinstallprompt 를 잡아 두었다가 버튼을 누르면 바로 설치 창
+   2) 그 외(iPhone 사파리 등) : 버튼을 누르면 위 모달로 2줄 안내
+   3) 이미 앱(standalone)으로 열려 있으면 버튼을 숨김 */
+(function () {
+  "use strict";
+  var btn = document.getElementById("appInstallBtn");
+  var dlg = document.getElementById("installDlg");
+  var deferred = null;
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) { return true; }
+    } catch (e) {}
+    try { if (window.navigator.standalone === true) { return true; } } catch (e) {}
+    return false;
+  }
+  function hideBtn() {
+    if (!btn) { return; }
+    btn.hidden = true;
+    btn.setAttribute("aria-hidden", "true");
+  }
+  function openDlg() {
+    if (!dlg) { return; }
+    if (typeof dlg.showModal === "function") { dlg.showModal(); } else { dlg.setAttribute("open", ""); }
+  }
+  function closeDlg() {
+    if (!dlg) { return; }
+    if (typeof dlg.close === "function") { dlg.close(); } else { dlg.removeAttribute("open"); }
+  }
+
+  /* 서비스 워커 : 설치 조건 충족용 · 캐시 없이 네트워크 그대로(sw.js) */
+  try {
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", function () {
+        try { navigator.serviceWorker.register("./sw.js").catch(function () {}); } catch (e) {}
+      });
+    }
+  } catch (e) {}
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    try { e.preventDefault(); } catch (x) {}
+    deferred = e;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferred = null;
+    hideBtn();
+  });
+
+  if (!btn) { return; }
+  if (isStandalone()) { hideBtn(); }
+
+  btn.addEventListener("click", function () {
+    if (deferred && typeof deferred.prompt === "function") {
+      var ev = deferred;
+      deferred = null;
+      try { ev.prompt(); } catch (e) { openDlg(); return; }
+      if (ev.userChoice && typeof ev.userChoice.then === "function") {
+        ev.userChoice.then(function (c) {
+          if (c && c.outcome === "accepted") { hideBtn(); }
+        }).catch(function () {});
+      }
+      return;
+    }
+    openDlg();
+  });
+
+  if (dlg) {
+    Array.prototype.forEach.call(dlg.querySelectorAll("[data-inst-close]"), function (b) {
+      b.addEventListener("click", closeDlg);
+    });
+    dlg.addEventListener("click", function (ev) {
+      if (ev.target === dlg) { closeDlg(); }
+    });
+  }
+
+  /* 앱으로 설치된 뒤 브라우저 탭으로 다시 열렸을 때도 상태를 다시 확인 */
+  window.addEventListener("pageshow", function () { if (isStandalone()) { hideBtn(); } });
 })();
 </script>
 
