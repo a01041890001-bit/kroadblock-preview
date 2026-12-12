@@ -384,10 +384,6 @@ tbody th{font-weight:900}
 td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .price-note{margin:0;padding:11px 14px 13px;border-top:1px solid var(--line);font-size:11px;font-weight:700;line-height:1.55;color:var(--dim)}
 .price-note b{color:var(--txt)}
-.setline{margin:12px 0 0;padding:11px 13px;border-radius:12px;border:1px dashed rgba(245,158,11,.55);background:rgba(245,158,11,.08);font-size:11.5px;font-weight:800;line-height:1.55;color:#7c2d12}
-html[data-theme="dark"] .setline{color:#ffe6a1}
-.setline b{color:#b45309}
-html[data-theme="dark"] .setline b{color:#ffe066}
 
 /* free tools */
 .tools{display:grid;gap:10px}
@@ -628,7 +624,6 @@ def build(region):
         </table>
         <p class="price-note">야간 배차 시 <b>야간 벌룬 조명 기본 1~2기 무료 지원</b>(현장 협의) · 안전펜스·표지판은 별도 협의 · 현장 여건과 통제 구간 길이에 따라 대수가 달라집니다.</p>
       </div>
-      <p class="setline">🎁 고속도로 5대 세트(하루·1일) = TMA1 3대 + TMA3 1대 + PLCS 1대 → 정상 <b>330만 원</b>, 세트 할인 <b>320만 원</b> (야간 380만 → <b>370만</b>)</p>
     </div>
   </section>
 
