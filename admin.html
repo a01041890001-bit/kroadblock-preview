@@ -1843,7 +1843,7 @@
             + ' (프로모션 · 1,500만 원 조건 유예) · 이번 달 팀 매출 <b>' + won_(p.teamConfirmed) + '</b>원'
           : ' · 이번 달 팀 매출 <b class="' + (p.teamConfirmed >= (p.promotion.needTeam || 15000000) ? "y" : "r") + '">' + won_(p.teamConfirmed) + '</b>원'
             + ' / <b>' + man_(p.promotion.needTeam || 15000000) + '원</b> (' + (p.promotion.progress || 0) + '%)')
-        : (PRO ? ' · 산하 0/3명 · 3명부터 지사장 (프로모션)' : ' · 본사 직속'))
+        : (PRO ? ' · 3명부터 지사장 (프로모션 · 금액 조건 없음)' : ' · 본사 직속'))
       + '</p>';
     if (p.subCount || isBr) {
       h += '<div class="pr-prog' + ((PRO ? (p.subCount >= (p.promotion.needSubs || 3)) : (p.teamConfirmed >= (p.promotion.needTeam || 15000000))) ? " full" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p.promotion.progress || 0)) + '%"></i></div>';
