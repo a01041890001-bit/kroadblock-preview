@@ -5314,9 +5314,12 @@ html[data-theme="dark"] .pl-row-money span.on{color:#ffe066}
 .plf-out-row button.is-done{background:#16a34a;color:#fff}
 .plf-out-foot{display:flex;align-items:center;gap:10px;margin-top:10px}
 .plf-out-foot img{flex:0 0 auto;width:72px;height:72px;border-radius:8px;background:#fff;border:1px solid #e2e8f0}
-.plf-out-txt{min-width:0}
+.plf-out-txt{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .plf-out-txt b{display:block;font-size:11px;font-weight:900;letter-spacing:-.02em;color:#15803d}
 .plf-out-txt p{margin:3px 0 0;font-size:10.5px;font-weight:600;line-height:1.5;letter-spacing:-.03em;color:#4b5563;word-break:keep-all}
+/* 2026-12-12 : 완료 안내 문구(추천인 소개 포함)는 QR 줄 아래 전체 폭으로 — 좁은 칼럼에서 잘리지 않게 */
+.plf-out-note{margin:9px 0 0;font-size:12px;font-weight:700;line-height:1.55;letter-spacing:-.03em;color:#374151;word-break:keep-all}
+.plf-out-note b{color:#15803d;font-weight:900}
 .plf-dash{
   width:100%;height:44px;margin-top:10px;border-radius:12px;border:1.5px solid #0f172a;
   background:#0f172a;color:#ffd21e;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.04em;
@@ -5358,6 +5361,8 @@ html[data-theme="dark"] .plf-out-row input{background:#0e1a2a;border-color:rgba(
 html[data-theme="dark"] .plf-out-row button{background:rgba(255,255,255,.05);border-color:rgba(34,197,94,.6);color:#6ee7b7}
 html[data-theme="dark"] .plf-out-txt b{color:#6ee7b7}
 html[data-theme="dark"] .plf-out-txt p{color:#9dabc0}
+html[data-theme="dark"] .plf-out-note{color:#c9d5e4}
+html[data-theme="dark"] .plf-out-note b{color:#6ee7b7}
 html[data-theme="dark"] .plf-dash{background:#ffd21e;border-color:#ffd21e;color:#14100a}
 html[data-theme="dark"] .pl-sep{color:#7f8ea3}
 html[data-theme="dark"] .pl-sep::before,html[data-theme="dark"] .pl-sep::after{background:rgba(255,255,255,.12)}
@@ -6894,12 +6899,12 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
             <button type="button" id="plfCopy">복사</button>
           </div>
           <div class="plf-out-foot">
-            <img id="plfQr" alt="내 추천 링크 QR 코드" width="84" height="84">
             <div class="plf-out-txt">
               <b>내 QR</b>
-              <p id="plfOutNote">이 링크·QR로 들어온 현장만 5%로 잡힙니다. 영업이사 명함에도 그대로 들어갑니다.</p>
+              <img id="plfQr" alt="내 추천 링크 QR 코드" width="84" height="84">
             </div>
           </div>
+          <p class="plf-out-note" id="plfOutNote">이 링크·QR로 들어온 현장만 5%로 잡힙니다. 영업이사 명함에도 그대로 들어갑니다.</p>
           <button type="button" class="plf-dash" id="plfDash">🪪 내 명함 · 실적 보기</button>
         </div>
 
@@ -19825,9 +19830,15 @@ var qrcode = function() {
             : "✅ 링크가 만들어졌습니다";
         }
         if (fNote) {
-          fNote.innerHTML = res.duplicate
+          /* 2026-12-12 : 누가 소개했는지(서버 res.branch / branchName)를 완료 안내에 그대로 보여 준다 */
+          var refLine = res.branch
+            ? "추천인 <b>" + esc_(res.branchName || String(res.branch).split("_")[0]) + " 님(" + esc_(res.branch) + ") 소개로 파트너 등록되었습니다.</b> 팀으로 자동 귀속됩니다.<br>"
+            : (res.branchIgnored
+              ? "<b>추천인 코드를 확인하지 못해 직접 가입으로 처리되었습니다.</b><br>"
+              : "<b>직접 가입 (추천인 없음)</b><br>");
+          fNote.innerHTML = refLine + (res.duplicate
             ? "이 번호로 이미 만든 링크입니다. 위 링크가 <b>" + esc_(res.name || name) + "</b> 님 링크예요. 이름 변경·해제는 010-4189-0001."
-            : "이 링크·QR로 들어온 현장만 5%로 잡힙니다. 영업이사 명함에도 그대로 들어갑니다.";
+            : "이 링크·QR로 들어온 현장만 5%로 잡힙니다. 영업이사 명함에도 그대로 들어갑니다.");
         }
         copy_(url, fCopy);
       });
