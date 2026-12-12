@@ -687,7 +687,7 @@
   <div id="panePartner" hidden>
     <div class="pt-sub-h">🏢 지사장 · 파트너 정산 <span id="prMonth"></span></div>
     <div class="pr-bar" id="prBar"></div>
-    <p class="pr-note" id="prNote">산하 <b>3명 이상</b> + 그 달 팀(지사장+산하) 확정 매출 <b>1,500만 원</b>을 넘긴 순간 지사장이 됩니다. 지사장이 <b>직접</b> 딴 건은 일반 파트너와 같은 <b>5%</b>, <b>팀원이 딴 건</b>에만 <b>팀원 5% + 지사장 오버라이드 5%</b>가 붙습니다(달성한 달 1일~말일 팀원 매출은 소급). 달성일부터 <b>90일 유지</b>(다시 달성하면 90일 리셋), 90일이 지나면 오버라이드가 끝나고 산하 귀속은 그대로 남습니다.</p>
+    <p class="pr-note" id="prNote"><b>초기 공격적 마케팅 기준(~2027년 12월까지 우선 유지)</b> — 산하 <b>3명 이상</b>만 모이면 <b>바로 지사장</b>이고, 팀원이 일으킨 <b>모든 확정 매출</b>(100만·200만 원 무관 · 날짜 무관)에 <b>지사장 5% 오버라이드</b>가 적립됩니다. 지사장이 <b>직접</b> 딴 건은 일반 파트너와 같은 <b>5%</b>, 3단계 방지(건당 최대 10%)는 그대로입니다. <span id="prNoteFuture">1,500만 원 하한·90일 유지 판정은 프로모션 동안 <b>유예</b> 중이며, 추후 사전 공지 후 <b>매월 1일~말일 팀 확정 매출 1,500만 원을 달성한 달만</b> 팀원 매출 5%로 전환됩니다.</span></p>
     <div class="pr-list" id="prList"></div>
 
     <div class="pt-sub-h" style="margin-top:16px">🤝 고객 귀속 상세 <span>추천 링크로 들어온 상담</span></div>
@@ -1776,14 +1776,17 @@
     var d = prState.data;
     if (!d) { list.innerHTML = '<div class="pr-empty">불러오는 중…</div>'; return; }
     var s = d.summary || {};
+    var PRO = !!((d.criteria || {}).promo);
     var bad = 0;
     for (var i = 0; i < d.partners.length; i++) { if (d.partners[i].phase === "강등") { bad++; } }
+    if (PRO) { bad = 0; }   /* 프로모션 동안에는 90일 유예 — 강등 대상 없음 */
     if (month) { month.textContent = d.month ? d.month.replace("-", ".") + " 기준" : ""; }
     bar.innerHTML =
       '<span class="pr-chip">지사장<b>' + (s.branchCount || 0) + '</b></span>'
       + '<span class="pr-chip">일반 파트너<b>' + (s.normalCount || 0) + '</b></span>'
       + (bad ? '<span class="pr-chip r">강등대상<b>' + bad + '</b></span>' : '')
       + '<span class="pr-chip">확정 정산<b>' + won_(s.total) + '원</b></span>'
+      + (PRO ? '<span class="pr-chip">프로모션<b>~' + esc(((d.criteria || {}).promoUntil || "2027-12-31").slice(2).replace("-", ".")) + '</b></span>' : '')
       + '<button type="button" class="pr-btn gold" id="prEvalBtn" style="margin-left:auto">판정 실행</button>';
     var eb = $("prEvalBtn");
     if (eb) { eb.addEventListener("click", prEval); }
@@ -1800,6 +1803,10 @@
     if (bad) {
       out += '<div class="pr-empty" style="text-align:left;border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.08);color:#e9b6b6">'
         + '⚠️ <b>' + bad + '명</b>이 90일 유지를 넘겼습니다. <b>판정 실행</b>을 누르면 일반(5%)로 내려가고, 산하 귀속은 그대로 남습니다.</div>';
+    }
+    if (PRO) {
+      out += '<div class="pr-empty" style="text-align:left;border-color:rgba(250,204,21,.35);background:rgba(250,204,21,.07);color:#f6e2a8">'
+        + '🚀 <b>초기 공격적 마케팅 기간(~' + esc((d.criteria || {}).promoUntil || "2027-12-31") + ' 우선 유지)</b> — 산하 <b>3명 이상</b>만 모이면 지사장이고, 팀원이 딴 매출은 <b>금액·날짜 구분 없이 전부 5%</b> 오버라이드로 적립됩니다. 1,500만 원 하한·90일 판정은 <b>유예</b> 중입니다.</div>';
     }
 
     if (!d.partners.length) {
@@ -1828,19 +1835,29 @@
       + (p.code ? '<span class="pr-code">' + esc(p.code) + '</span>' : '')
       + prStatusBadge(p) + '</div>';
     if (p.branchName) { h += '<p class="pr-line">소속 지사장 <b>' + esc(p.branchName) + '</b></p>'; }
+    var PRO = !!(p.promotion && p.promotion.promo);
     h += '<p class="pr-line">산하 <b>' + p.subCount + '</b>명'
       + (p.subCount || isBr
-        ? ' · 이번 달 팀 매출 <b class="' + (p.teamConfirmed >= (p.promotion.needTeam || 15000000) ? "y" : "r") + '">' + won_(p.teamConfirmed) + '</b>원'
-          + ' / <b>' + man_(p.promotion.needTeam || 15000000) + '원</b> (' + (p.promotion.progress || 0) + '%)'
+        ? (PRO
+          ? ' · 지사장 조건 <b class="' + ((p.subCount >= (p.promotion.needSubs || 3)) ? "y" : "r") + '">3명 중 ' + p.subCount + '명</b>'
+            + ' (프로모션 · 1,500만 원 조건 유예) · 이번 달 팀 매출 <b>' + won_(p.teamConfirmed) + '</b>원'
+          : ' · 이번 달 팀 매출 <b class="' + (p.teamConfirmed >= (p.promotion.needTeam || 15000000) ? "y" : "r") + '">' + won_(p.teamConfirmed) + '</b>원'
+            + ' / <b>' + man_(p.promotion.needTeam || 15000000) + '원</b> (' + (p.promotion.progress || 0) + '%)')
         : ' · 본사 직속')
       + '</p>';
     if (p.subCount || isBr) {
-      h += '<div class="pr-prog' + (p.teamConfirmed >= (p.promotion.needTeam || 15000000) ? " full" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p.promotion.progress || 0)) + '%"></i></div>';
-      h += '<p class="pr-line">' + (isBr
-        ? '유지 <b class="y">D-' + p.remainingDays + '</b> · 마지막 달성 <b>' + esc(p.lastActivation || "-") + '</b> → <b>' + esc(p.windowEnd || "-") + '</b>까지'
-        : (p.phase === "강등"
-          ? '90일 경과 · 지금 일반 5% · 마지막 달성 ' + esc(p.lastActivation || "-")
-          : (p.phase === "대기" ? '산하 3명 충족 · 팀 매출 1,500만 원을 넘기면 그 달부터 팀원 매출 5% 오버라이드' : '산하 3명부터 지사장 자격'))) + '</p>';
+      h += '<div class="pr-prog' + ((PRO ? (p.subCount >= (p.promotion.needSubs || 3)) : (p.teamConfirmed >= (p.promotion.needTeam || 15000000))) ? " full" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p.promotion.progress || 0)) + '%"></i></div>';
+      h += '<p class="pr-line">' + (PRO
+        ? (isBr
+          ? '지사장 자격 <b class="y">활성</b> · 팀원 매출 전부 5% 오버라이드 (프로모션 ~' + esc(p.promotion.promoUntil || "2027-12-31") + ')'
+          : (p.phase === "준비" || p.subCount
+            ? '산하 <b>' + p.subCount + '/3</b>명 · <b>3명만 모이면 바로 지사장</b> (금액·날짜 조건 없음)'
+            : '산하 3명부터 지사장 자격 (프로모션 · 금액 조건 없음)'))
+        : (isBr
+          ? '유지 <b class="y">D-' + p.remainingDays + '</b> · 마지막 달성 <b>' + esc(p.lastActivation || "-") + '</b> → <b>' + esc(p.windowEnd || "-") + '</b>까지'
+          : (p.phase === "강등"
+            ? '90일 경과 · 지금 일반 5% · 마지막 달성 ' + esc(p.lastActivation || "-")
+            : (p.phase === "대기" ? '산하 3명 충족 · 팀 매출 1,500만 원을 넘기면 그 달부터 팀원 매출 5% 오버라이드' : '산하 3명부터 지사장 자격')))) + '</p>';
     }
 
     if (p.subCount || isBr) {
@@ -1930,19 +1947,24 @@
     for (var i = 0; i < d.partners.length; i++) { if (d.partners[i].code === code) { p = d.partners[i]; } }
     if (!p) { return; }
     var c = d.criteria || {};
+    var PRO = !!(c.promo || (p.promotion && p.promotion.promo));
     var subOk = p.subCount >= (c.branchMinSubs || 3);
     var teamOk = p.teamConfirmed >= (c.branchMinTeam || 15000000);
-    $("prmTitle").textContent = "🏢 지사장 자격 · 90일 유지";
+    $("prmTitle").textContent = PRO ? "🏢 지사장 자격 (초기 프로모션)" : "🏢 지사장 자격 · 90일 유지";
     var body = '<p class="mo-hint" style="font-size:13px;color:#e2e8f0"><b>' + esc(p.name) + '</b> · ' + esc(p.code) + '</p>'
       + '<div class="pr-check">'
       + '<div><i class="' + (subOk ? "y" : "n") + '">' + (subOk ? "✓" : "!") + '</i><span>산하 파트너 <b>' + p.subCount + '명</b> / 3명 이상</span></div>'
-      + '<div><i class="' + (teamOk ? "y" : "n") + '">' + (teamOk ? "✓" : "!") + '</i><span>이번 달 팀 매출 <b>' + won_(p.teamConfirmed) + '원</b> / 1,500만 원 (' + (p.promotion.progress || 0) + '%)</span></div>'
+      + (PRO
+        ? '<div><i class="y">✓</i><span>1,500만 원 조건 <b>프로모션 유예 중</b> — 금액·날짜 조건 없음 (이번 달 팀 매출 ' + won_(p.teamConfirmed) + '원)</span></div>'
+        : '<div><i class="' + (teamOk ? "y" : "n") + '">' + (teamOk ? "✓" : "!") + '</i><span>이번 달 팀 매출 <b>' + won_(p.teamConfirmed) + '원</b> / 1,500만 원 (' + (p.promotion.progress || 0) + '%)</span></div>')
       + '</div>'
       + '<div class="pr-set" style="margin-top:10px">'
       + '<div class="t"><span>현재 상태</span><b>' + esc(p.statusLabel || "-") + '</b></div>'
-      + '<div class="t"><span>마지막 달성일</span><b>' + esc(p.lastActivation || "-") + '</b></div>'
-      + '<div class="t"><span>유지 종료일</span><b>' + esc(p.windowEnd || "-") + '</b></div>'
-      + '<div class="t"><span>잔여</span><b>' + (p.phase === "활성" ? "D-" + p.remainingDays : (p.phase === "강등" ? "90일 경과" : "대기")) + '</b></div>'
+      + (PRO
+        ? '<div class="t"><span>프로모션 유지</span><b>~' + esc((p.promotion && p.promotion.promoUntil) || c.promoUntil || "2027-12-31") + '</b></div>'
+        : '<div class="t"><span>마지막 달성일</span><b>' + esc(p.lastActivation || "-") + '</b></div>'
+          + '<div class="t"><span>유지 종료일</span><b>' + esc(p.windowEnd || "-") + '</b></div>'
+          + '<div class="t"><span>잔여</span><b>' + (p.phase === "활성" ? "D-" + p.remainingDays : (p.phase === "강등" ? "90일 경과" : "대기")) + '</b></div>')
       + '</div>';
     if (p.subs && p.subs.length) {
       body += '<div class="pr-set" style="margin-top:8px"><div class="t"><span>산하 파트너 ' + p.subs.length + '명</span><b>이번 달 매출</b></div>';
@@ -1952,9 +1974,13 @@
       }
       body += '</div>';
     }
-    body += '<p class="mo-hint" style="margin-top:9px">· 산하 3명 + 그 달 팀 매출 1,500만 원을 넘긴 순간 지사장이 되고, 지사장 <b>직접 매출은 5%</b>·<b>팀원 매출은 팀원 5% + 지사장 5%</b>로 정산합니다(달성한 달 팀원 매출은 1일부터 소급).<br>'
-      + '· 달성일부터 <b>90일 유지</b>, 90일 안에 다시 넘기면 90일이 새로 시작됩니다.<br>'
-      + '· 90일이 지나면 팀 오버라이드가 끝나고 <b>산하 귀속은 그대로</b> 남습니다(다시 넘기면 복귀).</p>';
+    body += (PRO
+      ? '<p class="mo-hint" style="margin-top:9px">· <b>초기 공격적 마케팅 기준(~' + esc(c.promoUntil || "2027-12-31") + ' 우선 유지)</b> — 산하 <b>3명 이상</b>만 모이면 지사장이고, 팀원이 일으킨 <b>모든 확정 매출</b>(금액·날짜 무관)에 지사장 <b>5% 오버라이드</b>가 붙습니다.<br>'
+        + '· 지사장 <b>직접 매출은 5%</b>(일반 파트너와 같음), 건당 <b>최대 10%</b>(팀원 5% + 지사장 5%)입니다.<br>'
+        + '· 1,500만 원 하한·90일 유지 판정은 프로모션 동안 <b>유예</b>이며, 추후 사전 공지 후 <b>매월 1일~말일 팀 확정 매출 1,500만 원을 달성한 달만</b> 팀원 매출 5%로 전환됩니다.</p>'
+      : '<p class="mo-hint" style="margin-top:9px">· 산하 3명 + 그 달 팀 매출 1,500만 원을 넘긴 순간 지사장이 되고, 지사장 <b>직접 매출은 5%</b>·<b>팀원 매출은 팀원 5% + 지사장 5%</b>로 정산합니다(달성한 달 팀원 매출은 1일부터 소급).<br>'
+        + '· 달성일부터 <b>90일 유지</b>, 90일 안에 다시 넘기면 90일이 새로 시작됩니다.<br>'
+        + '· 90일이 지나면 팀 오버라이드가 끝나고 <b>산하 귀속은 그대로</b> 남습니다(다시 넘기면 복귀).</p>');
     $("prmBody").innerHTML = body;
     $("prmFoot").innerHTML = '<button type="button" class="mo-cancel" id="prmCancel">닫기</button>'
       + '<button type="button" class="mo-save" id="prmDo">지금 판정 실행</button>';
@@ -2028,7 +2054,11 @@
   }
 
   function prEval() {
-    if (!confirm("90일 유지가 끝난 지사장은 일반(5%)로 내리고, 이번 달 1,500만 원을 넘긴 파트너는 지사장으로 올립니다. 실행할까요?")) { return; }
+    var isPro = !!(((prState.data || {}).criteria || {}).promo);
+    var ask = isPro
+      ? "지금은 초기 마케팅 프로모션 기간입니다.\n\n산하 3명 이상인 파트너를 지사장으로 올립니다. (1,500만 원·90일 조건은 유예 — 강등은 하지 않습니다)\n실행할까요?"
+      : "90일 유지가 끝난 지사장은 일반(5%)로 내리고, 이번 달 1,500만 원을 넘긴 파트너는 지사장으로 올립니다. 실행할까요?";
+    if (!confirm(ask)) { return; }
     api({ action: "admin_partner_eval", pin: state.pin }, function (res) {
       if (res && res.ok) {
         var n = (res.changedCount || 0) + (res.promotedCount || 0);

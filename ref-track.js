@@ -100,12 +100,29 @@
     } catch (e) { return href; }
   }
 
+  /* 팀 귀속 코드 — ?branch=가 우선, 없으면 추천 링크(?ref= · 저장된 추천인)를 그대로 이어받는다 (2026-12-12).
+     · 이 코드로 들어와 파트너 등록하면 그 사람의 산하 팀원으로 자동 귀속된다(partner_register 의 branch). */
+  function branchCode() {
+    var b = "";
+    try { b = norm(new URLSearchParams(location.search || "").get("branch")); } catch (e) { b = ""; }
+    if (b) { return b; }
+    return ref || "";
+  }
+  function branchFrom() {
+    var b = "";
+    try { b = norm(new URLSearchParams(location.search || "").get("branch")); } catch (e) { b = ""; }
+    if (b) { return "branch"; }
+    return ref ? "ref" : "";
+  }
+
   window.KRB_REF = ref;
   window.KRB = {
     get: function () { return ref; },
     name: refName,
     days: TERM_DAYS,
     link: withRef,
+    teamCode: branchCode,
+    teamFrom: branchFrom,
     save: function (v) { var x = norm(v); if (x) { ref = x; persist(x); } return ref; }
   };
 
