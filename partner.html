@@ -1155,6 +1155,8 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       </div>
 
       <form class="plf" id="plfForm" novalidate>
+        <!-- 2026-12-12 : 추천 링크(?ref= · ?branch=)로 들어오면 팀 귀속 안내 -->
+        <p class="pl-br" id="plBranchNote" hidden></p>
         <div class="plf-grid">
           <div class="plf-field">
             <label for="plfName">성함</label>
@@ -1431,6 +1433,8 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
      이 링크로 들어와 등록하면 소속 지사장을 자동으로 저장한다(최초 귀속). */
   var BRANCH = "";
   try { BRANCH = String(new URL(location.href).searchParams.get("branch") || "").replace(/\s+/g, " ").trim(); } catch (e0) { BRANCH = ""; }
+  /* 2026-12-12 : ?branch= 가 없으면 추천 링크(?ref= · window.KRB_REF · localStorage)의 코드를 팀 코드로 이어받는다 */
+  if (!BRANCH) { try { BRANCH = (window.KRB && window.KRB.teamCode) ? window.KRB.teamCode() : ""; } catch (e1) { BRANCH = ""; } }
   var brNote = $("spBranchNote");
   var brInput = $("spBranch");
   function decU(s) {
@@ -1483,7 +1487,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
   }
 
   /* 초대 링크면 지사장 이름을 서버에서 확인해 안내문을 채운다 */
-  if (BRANCH) {
+  if (BRANCH && brNote) {
     if (brInput) { brInput.value = BRANCH; }
     showBranchNote("ok", "", { code: BRANCH, role: "" });
     apiJsonp({ action: "partner_branch_info", branch: BRANCH }, function (res) {
@@ -2553,6 +2557,118 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 </script>
 <!-- pl-v3-start -->
+<style id="pl-v5-css">
+/* ===== 파트너 대시보드 v5 시안 (2026-12-12) — 팀원 초대 · 카톡 멘트 · 현장 직접 소개 ===== */
+/* 링크 만들기 폼 위 : 추천 링크로 들어왔을 때 팀 귀속 안내 (흰 카드용) */
+.pl-br{margin:0 0 10px;padding:9px 11px;border-radius:12px;border:1px solid rgba(217,119,6,.28);background:#fffbeb;color:#92400e}
+.pl-br[hidden]{display:none}
+.pl-br > b{display:block;font-size:12px;font-weight:900;letter-spacing:-.03em;color:#b45309;word-break:keep-all}
+.pl-br i{font-style:normal;font-weight:900;color:#b45309;white-space:nowrap}.pl-br span{display:block;margin-top:3px;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-.03em;color:#92400e;word-break:keep-all}
+.pl-br span b{display:inline;font-size:inherit;font-weight:900;color:#b45309}
+.pl-br.warn{border-color:rgba(239,68,68,.3);background:#fff5f5}
+.pl-br.warn > b{color:#b91c1c}
+.pl-br.warn span{color:#991b1b}
+
+/* 대시보드 : 링크 아래 한 줄 액션 */
+.pl-act{display:grid;gap:6px;margin:0 0 4px}
+.pl-act-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pl-act-b{
+  display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:38px;padding:0 8px;
+  border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#334155;
+  font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.04em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .14s,background .14s,color .14s;
+}
+.pl-act-b[hidden]{display:none}
+.pl-act-b > span{display:flex;align-items:center;gap:5px;min-width:0}
+.pl-act-b i{font-style:normal;font-size:11px;line-height:1}
+.pl-act-b:hover{border-color:#d97706;color:#b45309}
+.pl-act-b:active{transform:translateY(1px)}
+.pl-act-b.is-done{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+/* 링크 제목 줄 오른쪽 : 팀원 초대 링크 (아주 간결하게) */
+.pl-lk-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.pl-team{
+  flex:0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;
+  border:1px solid #e2e8f0;background:#fff;color:#b45309;
+  font-family:inherit;font-size:9.5px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pl-team[hidden]{display:none}
+.pl-team:hover{border-color:#d97706;background:#fffbeb}
+.pl-team:active{transform:translateY(1px)}
+.pl-team.is-done{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+
+/* ➕ 현장 직접 소개 — 새 창(모달) */
+.pld{position:fixed;inset:0;z-index:9200;display:flex;align-items:flex-end;justify-content:center}
+.pld[hidden]{display:none}
+.pld-bg{position:absolute;inset:0;background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.pld-sheet{
+  position:relative;width:100%;max-width:440px;max-height:92vh;display:flex;flex-direction:column;
+  background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -18px 50px rgba(15,23,42,.28);
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  animation:plm-up .24s cubic-bezier(.16,1,.3,1);
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (min-width:520px){.pld{align-items:center}.pld-sheet{border-radius:20px;max-height:88vh}}
+.pld-head{display:flex;align-items:center;gap:7px;padding:16px 16px 0}
+.pld-h{flex:1 1 auto;min-width:0;margin:0;font-size:16px;font-weight:900;letter-spacing:-.045em;color:#0f172a}
+.pld-tag{flex:0 0 auto;display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;font-size:9.5px;font-weight:900;letter-spacing:-.02em}
+.pld-x{flex:0 0 28px;width:28px;height:28px;margin-left:2px;border:0;border-radius:50%;background:#f1f5f9;color:#64748b;font-family:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer}
+.pld-body{padding:12px 16px 0;display:grid;gap:10px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pld-f{display:grid;gap:5px}
+.pld-f label{font-size:11.5px;font-weight:800;letter-spacing:-.03em;color:#334155}
+.pld-f input,.pld-f textarea{
+  width:100%;border:1px solid #e2e8f0;border-radius:11px;background:#f8fafc;color:#0f172a;
+  font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.01em;
+  -webkit-appearance:none;appearance:none;
+}
+.pld-f input{height:46px;padding:0 12px}
+.pld-f textarea{min-height:58px;padding:10px 12px;font-size:14px;line-height:1.45;resize:none}
+.pld-f input::placeholder,.pld-f textarea::placeholder{color:#94a3b8;font-weight:600;font-size:13px;letter-spacing:-.02em}
+.pld-f input:focus,.pld-f textarea:focus{outline:none;border-color:#f59e0b;background:#fff;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.pld-f input.is-bad,.pld-f textarea.is-bad{border-color:#ef4444;background:#fff5f5}
+.pld-note{margin:0;padding:8px 10px;border-radius:10px;border:1px solid #eef2f7;background:#f8fafc;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:-.03em;color:#64748b;word-break:keep-all}
+.pld-note b{color:#b45309;font-weight:900}
+.pld-err{margin:0;font-size:11px;font-weight:800;letter-spacing:-.02em;color:#dc2626}
+.pld-err:empty{display:none}
+.pld-ok[hidden]{display:none}
+.pld-done{display:grid;gap:3px;padding:9px 11px;border-radius:11px;border:1px solid #bbf7d0;background:#f0fdf4}
+.pld-done b{font-size:11.5px;font-weight:900;letter-spacing:-.03em;color:#15803d}
+.pld-done span{font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:#166534;word-break:keep-all}
+.pld-done em{font-style:normal;font-size:9.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#15803d;opacity:.85;word-break:keep-all}
+.pld-foot{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;padding:12px 16px 0}
+.pld-save,.pld-close{height:48px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.04em;cursor:pointer}
+.pld-save{border:1px solid #d97706;background:linear-gradient(180deg,#fbbf24,#f59e0b 62%,#ea8c0b);color:#1a1206;box-shadow:0 8px 18px rgba(245,158,11,.24)}
+.pld-save:active{transform:translateY(1px)}
+.pld-close{border:1px solid #e2e8f0;background:#fff;color:#64748b}
+.pld-toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:9300;max-width:86vw;
+  padding:10px 14px;border-radius:11px;background:rgba(15,23,42,.96);color:#e8eef7;
+  border:1px solid rgba(148,163,184,.32);box-shadow:0 12px 30px rgba(0,0,0,.4);
+  font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.4;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+}
+.pld-toast.on{opacity:1;transform:translate(-50%,0)}
+/* 야간 */
+html[data-theme="dark"] .pl-br{background:rgba(255,210,30,.10);border-color:rgba(255,210,30,.30)}
+html[data-theme="dark"] .pl-br > b{color:#ffe066}
+html[data-theme="dark"] .pl-br i{color:#ffe066}
+html[data-theme="dark"] .pl-br span{color:#e6d9a8}
+html[data-theme="dark"] .pl-br span b{color:#ffe066}
+html[data-theme="dark"] .pl-act-b{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+html[data-theme="dark"] .pl-team{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16);color:#ffe066}
+html[data-theme="dark"] .pl-team.is-done{background:rgba(22,163,74,.14);border-color:rgba(34,197,94,.5);color:#86efac}
+html[data-theme="dark"] .pl-act-b.is-done{background:rgba(22,163,74,.14);border-color:rgba(34,197,94,.5);color:#86efac}
+html[data-theme="dark"] .pld-sheet{background:#0f172a}
+html[data-theme="dark"] .pld-h{color:#f8fafc}
+html[data-theme="dark"] .pld-tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#94a3b8}
+html[data-theme="dark"] .pld-x{background:rgba(255,255,255,.08);color:#94a3b8}
+html[data-theme="dark"] .pld-f label{color:#cbd5e1}
+html[data-theme="dark"] .pld-f input,html[data-theme="dark"] .pld-f textarea{background:#131f33;border-color:rgba(255,255,255,.14);color:#f8fafc}
+html[data-theme="dark"] .pld-f input:focus,html[data-theme="dark"] .pld-f textarea:focus{background:#16243a;border-color:#f59e0b}
+html[data-theme="dark"] .pld-note{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:#94a3b8}
+html[data-theme="dark"] .pld-note b{color:#ffe066}
+html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:#94a3b8}
+</style>
 <!-- ===== 5% 파트너 로그인 · 대시보드 모달 (라이브 v4) ===== -->
 <div class="plm" id="plModal" hidden>
   <div class="plm-bg" data-pl-close></div>
@@ -2604,7 +2720,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
         <div class="pl-lk">
           <div class="pl-lk-main">
-            <span class="pl-lk-t">내 전용 추천 링크</span>
+            <div class="pl-lk-head">
+              <span class="pl-lk-t">내 전용 추천 링크</span>
+              <button type="button" class="pl-team" id="plTeamInv" hidden title="이 링크로 등록한 지인은 내 산하 팀원이 됩니다">👥 팀원 초대 링크</button>
+            </div>
             <div class="pl-lk-row">
               <input id="plLink" type="text" readonly value="" aria-label="내 전용 추천 링크">
               <button type="button" class="pl-lk-copy" id="plCopy">복사</button>
@@ -2647,6 +2766,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
         <!-- 여기부터만 내부 스크롤 : 목록 + Q&A -->
         <div class="plm-scroll">
+        <!-- 2026-12-12 v5 시안 : 목록 위 한 줄 액션 — 카톡 멘트 · 현장 직접 소개 -->
+        <div class="pl-act" id="plAct">
+          <div class="pl-act-row">
+            <button type="button" class="pl-act-b" id="plMsgCopy"><i aria-hidden="true">💬</i> 카톡 멘트 복사</button>
+            <button type="button" class="pl-act-b" id="plDirectOpen"><i aria-hidden="true">➕</i> 현장 직접 소개하기</button>
+          </div>
+        </div>
+
         <div class="pl-listwrap">
         <div class="pl-list-h">
           <b id="plListTitle">내 추천인 목록</b>
@@ -2823,6 +2950,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       <p class="plc-msg" id="plcMsg" role="status" aria-live="polite"></p>
     </section>
 
+  </div>
+</div>
+
+<!-- 2026-12-12 v5 시안 : ➕ 현장 직접 소개 (새 창 모달 · 실제 저장 안 함) -->
+<div class="pld" id="plDirect" hidden>
+  <div class="pld-bg" data-pld-close></div>
+  <div class="pld-sheet" role="dialog" aria-modal="true" aria-labelledby="pldTitle">
+    <div class="pld-head">
+      <h2 class="pld-h" id="pldTitle"><span aria-hidden="true">➕</span> 현장 직접 소개</h2>
+      <span class="pld-tag">시안</span>
+      <button type="button" class="pld-x" data-pld-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pld-body">
+      <div class="pld-f">
+        <label for="pldBiz">업체명 / 담당자</label>
+        <input id="pldBiz" type="text" maxlength="40" autocomplete="off" placeholder="예) 우광건설 김반장">
+      </div>
+      <div class="pld-f">
+        <label for="pldTel">연락처</label>
+        <input id="pldTel" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000">
+      </div>
+      <div class="pld-f">
+        <label for="pldSite">현장 위치 / 내용</label>
+        <textarea id="pldSite" rows="2" maxlength="200" placeholder="예) 익산시 마동 국도변 차단 2일"></textarea>
+      </div>
+      <p class="pld-note">최초 접수 기준으로 중복을 확인한 뒤 <b>내 추천 실적</b>으로 귀속됩니다.</p>
+      <p class="pld-err" id="pldErr" role="alert" aria-live="polite"></p>
+      <div class="pld-ok" id="pldOk" hidden aria-live="polite"></div>
+    </div>
+    <div class="pld-foot">
+      <button type="button" class="pld-save" id="pldSave">저장(접수)</button>
+      <button type="button" class="pld-close" data-pld-close>닫기</button>
+    </div>
   </div>
 </div>
 
@@ -6242,7 +6402,13 @@ var qrcode = function() {
       var label = fGo.textContent;
       fGo.disabled = true;
       fGo.textContent = "⏳ 링크 만드는 중…";
-      request_({ action: "partner_register", name: name, phone: phoneDigits, pin: pin }, function (res) {
+      /* 2026-12-12 : ?branch= 또는 추천 링크(?ref= / 저장된 추천인)가 있으면 팀 귀속 코드로 함께 보낸다 */
+      var regPayload = { action: "partner_register", name: name, phone: phoneDigits, pin: pin };
+      var teamCode = "";
+      try { teamCode = (window.KRB && window.KRB.teamCode) ? window.KRB.teamCode() : ""; } catch (eB) { teamCode = ""; }
+      if (teamCode) { regPayload.branch = teamCode; }
+      window.__plBranch = teamCode;
+      request_(regPayload, function (res) {
         fGo.disabled = false;
         fGo.textContent = label;
         if (!res || !res.ok) {
@@ -6686,6 +6852,7 @@ var qrcode = function() {
   window.__plQr = qrUrl_;             /* 검증용 */
   window.__plCard = function () { return cardData; };   /* 검증용 */
   window.__plOpenPrefilled = openPrefilled_;            /* 검증용 */
+  window.__plData = function () { return state.data || null; };   /* v5 검증·확장용 */
 })();
 
 /* ===== /p · #partner · ?p=1 — '영업 파트너십 5%' 카드가 첫 화면 최상단 =====
@@ -6715,6 +6882,252 @@ var qrcode = function() {
 })();
 
 </script>
+<script id="pl-v5-js">
+/* =============================================================================
+   파트너 대시보드 v5 시안 (2026-12-12)
+   · 👥 팀원 초대 링크 복사  — ?branch=내코드 링크. 이 링크로 등록한 지인은 내 산하 팀원
+   · 💬 카톡 멘트 복사      — 내 추천 링크(?ref=)가 들어간 15초 안내 멘트를 클립보드로
+   · ➕ 현장 직접 소개하기  — 3칸 입력 + 저장(접수)·닫기 새 창 모달 (시안: 실제 저장 안 함)
+   · 추천 링크(?ref= · ?branch=)로 들어오면 링크 만들기 폼 위에 팀 귀속 안내를 띄운다
+   ========================================================================== */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc_(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  function dec_(s) {
+    try { return decodeURIComponent(String(s == null ? "" : s)); } catch (e) { return String(s == null ? "" : s); }
+  }
+
+  /* ---------- 토스트 (이 스크립트만의 것 · 2.2초) ---------- */
+  var tEl = null, tTimer = 0;
+  function toast_(msg) {
+    try {
+      if (!tEl) {
+        tEl = document.createElement("div");
+        tEl.className = "pld-toast";
+        tEl.setAttribute("role", "status");
+        tEl.setAttribute("aria-live", "polite");
+        document.body.appendChild(tEl);
+      }
+      tEl.textContent = msg;
+      tEl.classList.add("on");
+      if (tTimer) { clearTimeout(tTimer); }
+      tTimer = setTimeout(function () { tEl.classList.remove("on"); }, 2200);
+    } catch (e) {}
+  }
+  function legacyCopy_(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { ta.setSelectionRange(0, t.length); } catch (e1) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copy_(t) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy_(t); });
+      }
+    } catch (e) {}
+    return Promise.resolve(legacyCopy_(t));
+  }
+  function flash_(btn) {
+    if (!btn) { return; }
+    btn.classList.add("is-done");
+    setTimeout(function () { btn.classList.remove("is-done"); }, 1600);
+  }
+
+  /* ---------- 내 정보(대시보드 데이터) ---------- */
+  function data_() { try { return (window.__plData && window.__plData()) || null; } catch (e) { return null; } }
+  function refUrl_() {
+    var raw = "";
+    try { raw = String(window.__plRef || ""); } catch (e) {}
+    if (!raw) { var el = $("plLink"); raw = el ? String(el.value || "") : ""; }
+    raw = dec_(raw).trim();
+    if (!raw) { return ""; }
+    return /^https?:\/\//i.test(raw) ? raw : ("https://" + raw.replace(/^\/+/, ""));
+  }
+  function teamUrl_() {
+    var d = data_(), p = (d && d.partner) || {};
+    if (d && d.links && d.links.invite) { return String(d.links.invite); }
+    if (p.code && !p.branch) { return "https://chadan.co.kr/partner.html?branch=" + encodeURIComponent(p.code); }
+    return "";
+  }
+  function kMsg_() {
+    var d = data_(), p = (d && d.partner) || {};
+    var nm = String(p.name || "").trim();
+    var link = refUrl_();
+    var out = [];
+    out.push(nm ? ("안녕하세요, " + nm + "입니다.") : "안녕하세요.");
+    out.push("공사현장 도로 차단·차량통제 필요하실 때 연락 주세요.");
+    out.push("TMA 차량, 라바콘·안전시설, 공무팀 배치도까지 저희가 한 번에 준비합니다.");
+    out.push("현장 위치랑 날짜만 알려주시면 바로 견적 드려요.");
+    if (link) { out.push("👉 " + link); }
+    return out.join("\n");
+  }
+
+  /* ---------- 👥 팀원 초대 ---------- */
+  var btnTeam = $("plTeamInv"), btnMsg = $("plMsgCopy"), btnOpen = $("plDirectOpen");
+  if (btnTeam) {
+    btnTeam.addEventListener("click", function () {
+      var url = teamUrl_();
+      if (!url) { toast_("팀원 초대 링크를 만들 수 없습니다 · 010-4189-0001로 문의해 주세요"); return; }
+      copy_(url).then(function (ok) {
+        if (ok) { flash_(btnTeam); toast_("팀원 초대 링크를 복사했어요 · 이 링크로 등록하면 내 산하 팀원이 됩니다"); }
+        else { toast_("복사가 막혔습니다 · 길게 눌러 직접 복사해 주세요"); }
+      });
+    });
+  }
+  /* ---------- 💬 카톡 멘트 ---------- */
+  if (btnMsg) {
+    btnMsg.addEventListener("click", function () {
+      var msg = kMsg_();
+      copy_(msg).then(function (ok) {
+        if (ok) { flash_(btnMsg); toast_("카톡 멘트를 복사했어요 · 카톡에 붙여넣기만 하세요"); }
+        else { toast_("복사가 막혔습니다 · 길게 눌러 직접 복사해 주세요"); }
+      });
+    });
+  }
+
+  /* ---------- ➕ 현장 직접 소개 (모달) ---------- */
+  var dlg = $("plDirect"), fBiz = $("pldBiz"), fTel = $("pldTel"), fSite = $("pldSite");
+  var dErr = $("pldErr"), dOk = $("pldOk"), dSave = $("pldSave");
+  function fmtTel_(v) {
+    var d = String(v || "").replace(/[^0-9]/g, "");
+    if (d.length === 11) { return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7); }
+    if (d.length === 10) { return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6); }
+    return d;
+  }
+  function dOpen_() {
+    if (!dlg) { return; }
+    if (dErr) { dErr.textContent = ""; }
+    if (dOk) { dOk.hidden = true; dOk.innerHTML = ""; }
+    [fBiz, fTel, fSite].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+    dlg.hidden = false;
+    setTimeout(function () { try { if (fBiz) { fBiz.focus(); } } catch (e) {} }, 60);
+  }
+  function dClose_() {
+    if (!dlg || dlg.hidden) { return; }
+    dlg.hidden = true;
+    if (btnOpen) { try { btnOpen.focus(); } catch (e) {} }
+  }
+  if (btnOpen) { btnOpen.addEventListener("click", dOpen_); }
+  if (dlg) {
+    dlg.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute("data-pld-close") !== null) { dClose_(); }
+    });
+  }
+  /* 대시보드 모달의 Esc(닫기)보다 먼저 잡아서, 소개 창만 닫는다 */
+  document.addEventListener("keydown", function (e) {
+    if (!dlg || dlg.hidden) { return; }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); dClose_(); }
+  }, true);
+  if (dSave) {
+    dSave.addEventListener("click", function () {
+      if (dErr) { dErr.textContent = ""; }
+      [fBiz, fTel, fSite].forEach(function (el) { if (el) { el.classList.remove("is-bad"); } });
+      var vBiz = fBiz ? String(fBiz.value || "").trim() : "";
+      var vTel = fTel ? String(fTel.value || "").replace(/[^0-9]/g, "") : "";
+      var vSite = fSite ? String(fSite.value || "").trim() : "";
+      if (!vBiz) { if (dErr) { dErr.textContent = "업체명(담당자)을 적어 주세요."; } if (fBiz) { fBiz.classList.add("is-bad"); fBiz.focus(); } return; }
+      if (vTel.length < 9) { if (dErr) { dErr.textContent = "연락처를 정확히 적어 주세요."; } if (fTel) { fTel.classList.add("is-bad"); fTel.focus(); } return; }
+      if (!vSite) { if (dErr) { dErr.textContent = "현장 위치나 내용을 적어 주세요."; } if (fSite) { fSite.classList.add("is-bad"); fSite.focus(); } return; }
+      /* 시안 — 서버(운영 시트)·Admin.gs 로는 아무것도 보내지 않는다 */
+      if (dOk) {
+        dOk.hidden = false;
+        dOk.innerHTML = '<div class="pld-done"><b>✅ 접수 내용</b>'
+          + "<span>" + esc_(vBiz) + " · " + esc_(fmtTel_(vTel)) + "</span>"
+          + "<span>" + esc_(vSite) + "</span>"
+          + "<em>시안이라 실제 저장은 하지 않았습니다. 라이브에서는 최초 접수 기준으로 중복을 확인한 뒤 내 추천 실적(5%)으로 귀속됩니다.</em></div>";
+      }
+      toast_("입력 확인 완료 · 시안이라 실제 저장은 하지 않았습니다");
+    });
+  }
+
+  /* ---------- 대시보드가 열릴 때 버튼 상태 맞추기 ---------- */
+  function sync_() {
+    var can = !!teamUrl_();
+    if (btnTeam) { btnTeam.hidden = !can; }
+  }
+  var dash = $("plDashView");
+  if (window.MutationObserver) {
+    try {
+      if (dash) { new MutationObserver(sync_).observe(dash, { attributes: true, attributeFilter: ["hidden"] }); }
+      /* paint_ 는 로그인할 때마다 #plName 을 다시 그린다 — 그때도 버튼 상태를 맞춘다 */
+      var elName = $("plName");
+      if (elName) { new MutationObserver(sync_).observe(elName, { childList: true, subtree: true, characterData: true }); }
+    } catch (e) {}
+  }
+  setTimeout(sync_, 0);
+
+  /* ---------- 추천 링크로 들어오면 팀 귀속 안내 ---------- */
+  var br = $("plBranchNote");
+  function paintBr_(name, role) {
+    if (!br) { return; }
+    var who = esc_(name || "파트너");
+    var head, body;
+    if (role === "지사장") {
+      head = "🏢 <i>" + who + " 지사장</i>의 모집 링크로 들어오셨습니다";
+      body = "등록하면 이 지사장 팀으로 <b>자동 귀속</b>됩니다. 내가 소개한 건은 <b>5%</b>입니다.";
+    } else if (role === "팀원") {
+      head = "🏢 <i>" + who + "</i> 님의 추천 링크입니다";
+      body = "이분은 팀원이라 <b>2단계까지만</b> 인정됩니다 — 등록하면 본사 직속 파트너가 됩니다.";
+    } else {
+      head = "🏢 <i>" + who + "</i> 님의 링크로 들어오셨습니다";
+      body = "등록하면 이분의 <b>산하 팀원</b>으로 자동 등록됩니다. 내가 소개한 건은 <b>5%</b>.";
+    }
+    br.className = "pl-br";
+    br.innerHTML = "<b>" + head + "</b><span>" + body + "</span>";
+    br.hidden = false;
+  }
+  function warnBr_() {
+    if (!br) { return; }
+    br.className = "pl-br warn";
+    br.innerHTML = "<b>⚠️ 추천 코드를 확인할 수 없습니다</b><span>이 링크로는 팀 귀속 없이 본사 직속 파트너로 등록됩니다. 링크를 다시 확인해 주세요.</span>";
+    br.hidden = false;
+  }
+  if (br) {
+    var code = "";
+    try { code = (window.KRB && window.KRB.teamCode) ? window.KRB.teamCode() : ""; } catch (e) { code = ""; }
+    if (!code) { br.hidden = true; }
+    else {
+      var guess = String(code).replace(/_[0-9]{4}(_[0-9]+)?$/, "");
+      paintBr_(guess, "");
+      /* 실제 이름·역할은 서버(읽기 전용 공개 API)에서 한 번 더 확인 */
+      try {
+        var seqB = 0, cb = "__plBr" + new Date().getTime() + "_" + (++seqB);
+        var sc = document.createElement("script");
+        var done = false;
+        window[cb] = function (res) {
+          if (done) { return; }
+          done = true;
+          try { delete window[cb]; } catch (e1) { window[cb] = undefined; }
+          if (sc.parentNode) { sc.parentNode.removeChild(sc); }
+          if (res && res.ok) { paintBr_(res.name || guess, res.role || ""); }
+          else if (res && res.error === "not_top") { paintBr_(res.name || guess, "팀원"); }
+          else if (res && res.error === "unknown_branch") { warnBr_(); }
+        };
+        sc.onerror = function () { done = true; };
+        sc.src = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec"
+          + "?callback=" + cb + "&action=partner_branch_info&branch=" + encodeURIComponent(code);
+        document.body.appendChild(sc);
+        setTimeout(function () { done = true; }, 12000);
+      } catch (e2) {}
+    }
+  }
+})();
+</script>
+
 <!-- pl-v3-end -->
 
 <!-- 2026-12-11 시안 : 파트너 5% 수당 슬라이더 계산 -->
