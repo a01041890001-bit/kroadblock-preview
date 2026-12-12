@@ -1786,7 +1786,7 @@
       + '<span class="pr-chip">일반 파트너<b>' + (s.normalCount || 0) + '</b></span>'
       + (bad ? '<span class="pr-chip r">강등대상<b>' + bad + '</b></span>' : '')
       + '<span class="pr-chip">확정 정산<b>' + won_(s.total) + '원</b></span>'
-      + (PRO ? '<span class="pr-chip">프로모션<b>~' + esc(((d.criteria || {}).promoUntil || "2027-12-31").slice(2).replace("-", ".")) + '</b></span>' : '')
+      + (PRO ? '<span class="pr-chip">프로모션<b>~' + esc(((d.criteria || {}).promoUntil || "2027-12-31").slice(2).replace(/-/g, ".")) + '</b></span>' : '')
       + '<button type="button" class="pr-btn gold" id="prEvalBtn" style="margin-left:auto">판정 실행</button>';
     var eb = $("prEvalBtn");
     if (eb) { eb.addEventListener("click", prEval); }
@@ -1843,7 +1843,7 @@
             + ' (프로모션 · 1,500만 원 조건 유예) · 이번 달 팀 매출 <b>' + won_(p.teamConfirmed) + '</b>원'
           : ' · 이번 달 팀 매출 <b class="' + (p.teamConfirmed >= (p.promotion.needTeam || 15000000) ? "y" : "r") + '">' + won_(p.teamConfirmed) + '</b>원'
             + ' / <b>' + man_(p.promotion.needTeam || 15000000) + '원</b> (' + (p.promotion.progress || 0) + '%)')
-        : ' · 본사 직속')
+        : (PRO ? ' · 산하 0/3명 · 3명부터 지사장 (프로모션)' : ' · 본사 직속'))
       + '</p>';
     if (p.subCount || isBr) {
       h += '<div class="pr-prog' + ((PRO ? (p.subCount >= (p.promotion.needSubs || 3)) : (p.teamConfirmed >= (p.promotion.needTeam || 15000000))) ? " full" : "") + '"><i style="width:' + Math.max(2, Math.min(100, p.promotion.progress || 0)) + '%"></i></div>';
@@ -1904,7 +1904,7 @@
     h += '</div>';
 
     h += '<div class="pr-actions">'
-      + '<button type="button" class="pr-btn" data-info="' + esc(p.code) + '">자격 · 90일 보기</button>'
+      + '<button type="button" class="pr-btn" data-info="' + esc(p.code) + '">' + ((p.promotion && p.promotion.promo) ? "자격 · 프로모션 보기" : "자격 · 90일 보기") + '</button>'
       + '<button type="button" class="pr-btn gold" data-pin="' + esc(p.code) + '">🔑 PIN 초기화 (0000)</button>'
       + '</div>'
       + '</div></article>';
