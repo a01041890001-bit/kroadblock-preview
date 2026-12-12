@@ -7820,6 +7820,9 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       <button type="button" class="modal2-x" id="origX" aria-label="닫기">✕</button>
     </div>
     <div class="omod-body">
+      <!-- 접수 폼은 지우지 않고 감싸 둔다 — 성공 화면(#origDone)과 자리만 바꾼다.
+           (2026-12-12: doneView 가 본문을 통째로 덮어써서 두 번째 원본 요청이 안 되던 버그) -->
+      <div id="origFormBox">
       <p class="omod-lead" id="origLead">지금 화면에 만든 <b>도면·서류 그대로</b>를 <b>워터마크 없는 원본 파일</b>로 만들어 카카오톡으로 보내 드립니다.</p>
       <div class="omod-sum" id="origSum"></div>
       <label class="omod-lb" for="origCompany">업체명 <b>필수</b></label>
@@ -7828,6 +7831,8 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       <input id="origPhone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
       <p class="omod-err" id="origErr" hidden role="alert"></p>
       <p class="omod-note">보내기를 누르면 <b>요청 문구가 클립보드에 복사</b>되고 <b>카카오톡 1:1 채팅</b>이 열립니다 — 그 창에 <b>붙여넣기(길게 눌러 붙여넣기)</b>만 하시면 접수됩니다. 연락처는 원본 전달에만 씁니다.</p>
+      </div>
+      <div class="omod-done" id="origDone" hidden></div>
     </div>
     <div class="omod-foot">
       <button type="button" class="btn btn-primary" id="origSend">원본 요청 보내기</button>
@@ -7946,7 +7951,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     var night = !!(window.__PMODE && window.__PMODE.isNight && window.__PMODE.isNight());
     var rb = onChip("#dhRoadGroup"), tb = onChip("#dhTypeGroup");
     return {
-      v: 1, doc: (doc === "공무서류" ? "공무서류" : "배치도"),
+      v: 1, doc: (doc === "공무서류" || doc === "견적서") ? doc : "배치도",
       r: rb ? rb.getAttribute("data-road") : "hw",
       t: tb ? tb.getAttribute("data-type") : "lane1",
       ln: L ? L.total() : 3, lo: L ? L.lo() : 1, hi: L ? L.hi() : 1,
@@ -8049,7 +8054,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
 
   /* ── 원본 보기: 문서 종류에 맞는 화면을 펼친다 ── */
   window.__ORIG_VIEW = function (doc) {
-    if (doc === "공무서류") {
+    if (doc === "공무서류" || doc === "견적서") {
       var body = $("dhBody");
       if (body && body.hidden) {
         var openBtn = document.querySelector('[data-docs-open],#dhStartBtn');
@@ -8060,7 +8065,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       /* 신고서 인쇄 DOM 을 채워만 두고 인쇄 모드(body.police-print-mode)는 바로 해제한다 —
          견적서 PDF/화면 캡처가 신고서로 바뀌지 않게 */
       if (window.__POLICE_SET) { try { window.__POLICE_SET.prepare(); window.__POLICE_SET.done(); } catch (e) {} }
-      return "공무서류";
+      return doc;
     }
     if (window.__DBP_OPEN) { try { window.__DBP_OPEN(); } catch (e) {} }
     return "배치도";
@@ -8068,6 +8073,43 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
 
   /* ── 방문자 요청 모달 ── */
   var curDoc = "배치도", askState = null;
+  var ORIG_TITLES = {
+    "배치도": "📩 이미지 저장 · 원본 요청 (경찰서 배치도)",
+    "공무서류": "📩 파일 저장 · 원본 요청 (공무팀 서류)",
+    "견적서": "📩 파일 저장 · 원본 요청 (결재 견적서)"
+  };
+  var ORIG_LEAD = {
+    "견적서": "지금 화면의 <b>결재용 견적서(A4)</b>를 <b>글자 수정이 되는 원본 파일</b>로 만들어 카카오톡으로 보내 드립니다.",
+    "공무서류": "지금 화면에 만든 <b>공무팀 서류 그대로</b>를 <b>워터마크 없는 원본 파일</b>로 만들어 카카오톡으로 보내 드립니다.",
+    "배치도": "지금 화면에 만든 <b>도면 그대로</b>를 <b>워터마크 없는 원본 파일</b>로 만들어 카카오톡으로 보내 드립니다."
+  };
+  function origDocKind(doc) {
+    return (doc === "공무서류" || doc === "견적서") ? doc : "배치도";
+  }
+  /* 접수 폼을 제자리로 돌린다 — 성공 화면(doneView)이 가린 본문·버튼을 되살린다.
+     fresh=true 면 입력값도 새로(지난 요청의 연락처가 남지 않게). */
+  function resetAskForm(fresh) {
+    var box = $("origFormBox"), done = $("origDone"), send = $("origSend");
+    if (done) { done.hidden = true; done.innerHTML = ""; }
+    if (box) { box.hidden = false; }
+    if (send) { send.hidden = false; send.style.display = ""; }
+    if (fresh) {
+      var p = $("origPhone"); if (p) { p.value = ""; }
+      var c0 = $("origCompany"); if (c0) { c0.value = v("dhClient") || ""; }
+    }
+    var e = $("origErr");
+    if (e) { e.hidden = true; e.textContent = ""; }
+  }
+  /* 결재용 견적서 요약 — 견적번호·수신처·총액까지 함께 보여 준다 */
+  function quoteSummaryHTML() {
+    var info = (window.__QDOC_INFO && window.__QDOC_INFO()) || {};
+    var rows = [];
+    if (info.no) { rows.push("<i>견적번호</i> " + info.no); }
+    rows.push("<i>현장</i> " + (info.site || v("dhPlace") || v("dhWork") || "미입력"));
+    if (info.client) { rows.push("<i>수신</i> " + info.client + (info.manager ? " · " + info.manager : "")); }
+    if (info.grand) { rows.push("<i>총액</i> " + info.grand); }
+    return rows.join("<br>");
+  }
   function summaryHTML(st) {
     var L = window.__DBP_LANES;
     var roadTxt = (st.cx ? "국도·지방도(교행)" : (st.r === "hw" ? "고속도로" : "국도·지방도"));
@@ -8096,15 +8138,18 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
   }
   function openAsk(doc) {
     if (window.__WM_HIDDEN) { return; }
-    curDoc = (doc === "공무서류") ? "공무서류" : "배치도";
+    var wasDone = !!($("origDone") && !$("origDone").hidden);
+    curDoc = origDocKind(doc);
     askState = readState(curDoc);
+    resetAskForm(wasDone);          /* 지난 성공 화면이 떠 있던 경우에만 연락처를 비운다 */
     var t = $("origTitle");
-    if (t) { t.textContent = curDoc === "공무서류" ? "📩 파일 저장 · 원본 요청 (공무팀 서류)" : "📩 이미지 저장 · 원본 요청 (경찰서 배치도)"; }
+    if (t) { t.textContent = ORIG_TITLES[curDoc] || ORIG_TITLES["배치도"]; }
+    var lead = $("origLead");
+    if (lead) { lead.innerHTML = ORIG_LEAD[curDoc] || ORIG_LEAD["배치도"]; }
     var s = $("origSum");
-    if (s) { s.innerHTML = summaryHTML(askState); }
+    if (s) { s.innerHTML = (curDoc === "견적서") ? quoteSummaryHTML() : summaryHTML(askState); }
     var c = $("origCompany");
     if (c && !c.value.trim()) { c.value = v("dhClient") || ""; }
-    var e = $("origErr"); if (e) { e.hidden = true; }
     var m = $("origModal");
     if (!m) { return; }
     m.hidden = false;
@@ -8139,21 +8184,20 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     return ok;
   }
   function doneView(res) {
-    var body = document.querySelector("#origModal .omod-body");
-    var foot = document.querySelector("#origModal .omod-foot");
-    if (!body || !foot) { return; }
-    body.innerHTML = '<div class="omod-done">'
-      + '<div class="od-ico">✅</div>'
+    var box = $("origFormBox"), done = $("origDone"), send = $("origSend");
+    if (!done || !box) { return; }
+    done.innerHTML = '<div class="od-ico">✅</div>'
       + '<h4>원본 요청이 접수되었습니다</h4>'
       + '<p>요청번호 <b>' + (res.id ? String(res.id) : "-") + '</b><br>'
       + '요청 문구가 <b>클립보드에 복사</b>되었습니다.<br>'
       + '아래 <b>카카오톡 1:1</b>을 눌러 그 창에 <b>길게 눌러 붙여넣기</b>만 하시면 됩니다.<br>'
       + '(워터마크 없는 원본은 확인 후 바로 보내 드립니다)</p>'
       + '<div class="od-k"><a class="od-kakao" href="' + KAKAO + '" target="_blank" rel="noopener">💬 카카오톡 1:1</a>'
-      + '<a class="od-tel" href="tel:01041890001">📞 010-4189-0001</a></div></div>';
-    foot.innerHTML = '<button type="button" class="btn btn-ghost" id="origClose2">닫기</button>';
-    var c2 = $("origClose2");
-    if (c2) { c2.addEventListener("click", closeAsk); }
+      + '<a class="od-tel" href="tel:01041890001">📞 010-4189-0001</a></div>';
+    box.hidden = true;
+    done.hidden = false;
+    if (send) { send.hidden = true; send.style.display = "none"; }
+    /* 푸터의 [닫기] 는 그대로 둔다 — 폼 노드를 지우지 않아 listener 가 살아 있다 */
   }
   function sendAsk() {
     if (window.__ORIG_SENDING) { return; }
@@ -8171,7 +8215,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
       try { $("origPhone").focus(); } catch (x) {}
       return;
     }
-    var label = curDoc === "공무서류" ? "공무팀 서류" : "경찰서 배치도";
+    var label = curDoc === "공무서류" ? "공무팀 서류" : (curDoc === "견적서" ? "결재용 견적서" : "경찰서 배치도");
     var txt = label + " 워터마크 없는 원본 파일 요청합니다 — [" + company + " / " + phone + "]";
     copyText(txt);
     try { window.open(KAKAO, "_blank", "noopener"); } catch (x) {}
@@ -8200,7 +8244,7 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
     if (!b) { return; }
     b.addEventListener("click", function (ev) {
       if (ev) { ev.preventDefault(); }
-      openAsk(id === "origAskDbp" ? "배치도" : "공무서류");
+      openAsk(id === "origAskDbp" ? "배치도" : (id === "origAskQuote" ? "견적서" : "공무서류"));
     });
   });
   ["origX", "origClose"].forEach(function (id) {
@@ -9842,6 +9886,24 @@ html[data-theme="dark"] .price-setline b{color:#ffe066}
   /* 원본 출력(토큰 확인) 모드에서 견적서를 펼치는 훅 — 2026-12-09 */
   window.__QDOC_OPEN = openModal;
   window.__QDOC_CLOSE = closeModal;
+  /* 결재용 견적서의 지금 값(견적번호·수신처·공사명·총액) — 원본 요청 요약에 쓴다(2026-12-12) */
+  window.__QDOC_INFO = function () {
+    var meta = document.querySelectorAll("#qsheet .qs-meta tr");
+    var g = document.querySelector("#qsheet .qs-total tr.grand td");
+    function cell(r, i) {
+      var tr = meta[r];
+      if (!tr) { return ""; }
+      var tds = tr.querySelectorAll("td");
+      return tds[i] ? String(tds[i].textContent || "").replace(/\s+/g, " ").trim() : "";
+    }
+    return {
+      no: quoteNo || "",
+      client: cell(1, 0).replace(/\s*귀중$/, ""),
+      manager: cell(1, 1),
+      site: cell(2, 0),
+      grand: g ? String(g.textContent || "").replace(/\s+/g, " ").trim() : ""
+    };
+  };
   var goSite = document.getElementById("qdocGoSite");
   if (goSite) {
     goSite.addEventListener("click", function (e) {
