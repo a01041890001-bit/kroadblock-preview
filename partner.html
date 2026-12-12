@@ -460,11 +460,15 @@ html[data-theme="dark"] .pl-ex b{color:#ffe066}
   font-size:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
   background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;
 }
-.plm-dashbody{padding:12px 16px 0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-/* 목록 + Q&A 만 내부 스크롤 (링크·합계는 늘 보이고, 하단 버튼은 모달 밖에 고정) */
-.plm-scroll{
-  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  margin:0 -16px;padding:0 16px 8px;
+/* 2026-12-12 : 대시보드 본문 전체(링크·명함·요약·액션·목록·Q&A)를 하나의 스크롤로.
+   머리글(이름·⚙️ 내 정보)과 하단 버튼(닫기·로그아웃)만 고정 — 내부 중첩 스크롤 없음. */
+.plm-dashbody{
+  padding:12px 16px 14px;display:block;min-height:0;flex:1 1 auto;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+/* 다른 화면이 쓰는 .plm-scroll 은 그대로 두고, 대시보드 안에서는 스크롤을 없앤다 */
+.plm-dashbody > .plm-scroll{
+  flex:0 0 auto;min-height:0;overflow:visible;margin:0;padding:0 0 6px;
 }
 
 /* 내 링크 + QR */
@@ -1244,13 +1248,13 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       </details>
 
       <details class="qa-i">
-        <summary><b>지사장 승격과 팀원 수당은 어떻게 되나요?</b><em>2단계까지 · 직접 5%</em></summary>
+        <summary><b>지사장 승격과 팀원 수당은 어떻게 되나요?</b><em>산하 3명 · 팀원 매출 5%</em></summary>
         <div class="qa-b">
           <ul class="qa-ul">
-            <li><b>지사장</b> = 산하 파트너 <b>3명 이상</b> + 그 달 팀 매출 <b>1,500만 원</b> 달성 후 <b>본사 상담·승격 확인</b>(<a href="tel:01041890001">010-4189-0001</a>).</li>
-            <li>지사장이 <b>직접</b> 딴 건은 일반 파트너와 같은 <b>5%</b>, <b>팀원이 딴 건</b>에 팀원 5% + 지사장 <b>5%</b>가 붙습니다(달성한 달 1일부터 소급).</li>
-            <li><b>90일 유지</b> — 90일 안에 다시 1,500만 원을 넘기면 90일이 새로 시작되고, 지나면 일반(5%)로 내려가되 팀원 귀속은 그대로 남습니다.</li>
+            <li><b>지금 (초기 공격적 마케팅 · ~2027년 12월까지 우선 유지)</b> — 산하 파트너 <b>3명 이상</b>만 모이면 <b>바로 지사장</b>입니다. 팀원이 딴 매출은 <b>100만 원이든 200만 원이든, 날짜(1일~말일)와 상관없이 전부 5%</b>가 지사장에게 오버라이드로 붙습니다.</li>
+            <li>지사장이 <b>직접</b> 딴 건은 일반 파트너와 같은 <b>5%</b>, <b>팀원이 딴 건</b>은 팀원 5% + 지사장 <b>5%</b>로 정산합니다(건당 최대 10%).</li>
             <li><b>3단계는 없습니다</b> — 본사 → 지사장 → 영업 파트너, 딱 2단계입니다.</li>
+            <li><b>앞으로 (추후 사전 공지 후 적용)</b> — 초기 마케팅이 끝나면 <b>매월 1일~말일 기준 팀(본인+산하) 확정 매출 1,500만 원을 달성한 달만</b> 팀원 매출 5%로 바뀔 수 있습니다.<br><span class="qa-dim">예) 12월 1일~말일 팀 매출 1,500만 원 달성 → 12월 팀원 매출 5% 정산 → 1월은 1일부터 다시 0원에서 시작</span></li>
           </ul>
         </div>
       </details>
@@ -1271,6 +1275,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
             <li>발급받은 링크(<b>?ref=내 이름_전화뒤4자리</b>)로 들어온 견적만 추천으로 인정됩니다. 증빙을 따로 챙기실 필요는 없습니다.</li>
             <li><b>휴대폰 번호 1개당 1회</b>만 등록됩니다. 이름 변경·해제는 <a href="tel:01041890001">010-4189-0001</a>로 전화 주세요.</li>
             <li>여러 현장은 <b>건별로 각각 5%</b>, 회사·팀이 없어도 개인으로 참여할 수 있습니다.</li>
+            <li>링크를 보내기 어려운 현장은 대시보드의 <b>➕ 현장 직접 소개하기</b>로 접수해도 <b>내 추천 실적</b>으로 잡힙니다(최초 접수 기준).</li>
           </ul>
         </div>
       </details>
@@ -1290,7 +1295,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
         <span class="dot" aria-hidden="true">·</span>
         <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널</a>
       </p>
-      <p class="f-copy">영업 파트너(추천인) 모집 · 수수료는 실제 배차·정산이 완료된 건에 한해 지급 · 본사–지사장–파트너 2단계까지만(3단계 이상 모집 수당 없음) · 지사장 직접 매출 5%는 일반 파트너와 같고, 팀원 매출 오버라이드 5%는 초기 마케팅 기준으로 향후 사전 안내 후 조정될 수 있음</p>
+      <p class="f-copy">영업 파트너(추천인) 모집 · 수수료는 실제 배차·정산이 완료된 건에 한해 지급 · 본사–지사장–파트너 2단계까지만(3단계 이상 모집 수당 없음) · 지사장 직접 매출 5%는 일반 파트너와 같고, 팀원 매출 오버라이드 5%는 <b>초기 공격적 마케팅 기준(~2027년 12월까지 우선 유지 · 산하 3명이면 금액·날짜 조건 없음)</b>이며, 추후 사전 공지 후 매월 1일~말일 팀 확정 매출 1,500만 원 달성한 달만 지급하는 기준으로 바뀔 수 있습니다</p>
       <div class="biz-info">
         <p><b>일등도로안전</b> · 대표 방철원 · 사업자등록번호 612-26-15475 · 주소 전북 익산시 선화1로 76 · 직통전화 <a href="tel:01041890001">010-4189-0001</a></p>
         <p>계약·세금계산서: 일등도로안전 (법인 전환 준비 중) · <button type="button" class="biz-open" data-pdn-open>개인정보처리방침</button></p>
@@ -1454,7 +1459,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       var head = "<b>🏢 " + who + "의 모집 링크입니다</b>";
       var body = code.role === "지사장"
         ? "등록하면 자동으로 이 지사장 팀에 들어갑니다. 내가 소개한 건은 <b>5%</b>, 지사장이 <b>5%</b>를 받습니다."
-        : "등록하면 자동으로 이 팀에 들어갑니다. 산하 3명 + 팀 월 매출 1,500만 원을 채우면 이 분이 지사장이 되고, 내가 딴 건에 지사장 5% 오버라이드가 붙습니다.";
+        : "등록하면 자동으로 이 팀에 들어갑니다. 산하 3명만 모이면 이 분이 지사장이 되고(초기 프로모션 · 금액 조건 없음), 내가 딴 매출 전부에 지사장 5% 오버라이드가 붙습니다.";
       brNote.className = "br-note";
       brNote.innerHTML = head + "<span>" + body + "</span>";
     } else if (kind === "warn") {
@@ -1650,7 +1655,7 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
       html += '<div class="lb-t" style="margin-top:8px">👥 파트너 모집용 · 이 링크로 등록하면 내 팀(지사장 준비)</div>'
         + '<div class="lb-row"><input type="text" readonly value="' + escH(show(invite)) + '" aria-label="파트너 모집용 링크">'
         + '<button type="button" data-copy="' + escH(invite) + '">복사</button></div>'
-        + '<p class="bizcard-note" style="margin-top:6px">산하 3명 + 그 달 팀 매출 1,500만 원을 넘기면 지사장 — 직접 5%, 팀원이 딴 건에 5% 오버라이드. 달성한 달 팀원 매출은 1일부터 소급됩니다.</p>';
+        + '<p class="bizcard-note" style="margin-top:6px">산하 3명만 모이면 지사장 — 직접 5%, 팀원이 딴 매출 전부에 5% 오버라이드(초기 마케팅 · ~2027년 12월까지 우선 유지).</p>';
     }
     box.innerHTML = html;
     box.hidden = false;
@@ -1769,14 +1774,18 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
     if (data.team) {
       var t = data.team;
       var target = t.teamTarget || 15000000;
-      var pct = Math.min(100, Math.round((t.teamConfirmed || 0) / target * 100));
+      var pct = t.promo ? Math.min(100, Math.round((t.subCount || 0) / (t.needSubs || 3) * 100))
+                        : Math.min(100, Math.round((t.teamConfirmed || 0) / target * 100));
       html += '<div class="look-team"><div class="lt-h">🏢 ' + (t.isBranch ? "내 팀 " : "내 산하 ") + (t.subCount || 0) + "명 · 이번 달 팀 매출 " + won(t.teamConfirmed)
-        + " / 1,500만 (" + pct + "%)" + (t.isBranch ? " · D-" + t.remainingDays : "") + "</div>";
+        + (t.promo ? " · 지사장 조건 " + (t.subCount || 0) + "/" + (t.needSubs || 3) + "명 (" + pct + "%)" : " / 1,500만 (" + pct + "%)")
+        + ((t.isBranch && !t.promo) ? " · D-" + t.remainingDays : "") + "</div>";
       html += '<div class="lt-n">' + (t.isBranch
           ? "팀 오버라이드 5% " + won(t.overrideCommission) + " · " + esc(t.lastActivation || "-") + " 달성 → " + esc(t.windowEnd || "-") + "까지 유지"
           : (t.phase === "강등"
             ? "90일 경과 · 지금 일반 5% · 다시 1,500만 원을 넘기면 복귀"
-            : "1,500만 원을 넘긴 순간 지사장 · 팀원이 딴 건에 5% 오버라이드")) + "</div>";
+            : (t.promo
+              ? "산하 " + (t.needSubs || 3) + "명만 모이면 지사장 · 팀원이 딴 매출 전부에 5% 오버라이드 (초기 마케팅 · ~" + (t.promoUntil || "2027-12-31") + ")"
+              : "1,500만 원을 넘긴 순간 지사장 · 팀원이 딴 건에 5% 오버라이드"))) + "</div>";
       if (t.subs && t.subs.length) {
         html += "<ul>";
         for (var ti = 0; ti < t.subs.length; ti++) {
@@ -2635,6 +2644,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 .pld-done b{font-size:11.5px;font-weight:900;letter-spacing:-.03em;color:#15803d}
 .pld-done span{font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:#166534;word-break:keep-all}
 .pld-done em{font-style:normal;font-size:9.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#15803d;opacity:.85;word-break:keep-all}
+/* v16 : 대시보드 초기 프로모션 안내 한 줄 */
+.pl-promo{margin:6px 2px 2px;padding:8px 11px;border-radius:10px;border:1px solid rgba(217,119,6,.22);background:#fffbeb;font-size:11px;font-weight:800;line-height:1.5;letter-spacing:-.03em;color:#92400e;word-break:keep-all}
+.pl-promo[hidden]{display:none}
+.pl-promo b{color:#b45309;font-weight:900}
+.pl-promo em{display:inline-block;margin-left:4px;font-style:normal;font-size:9.5px;font-weight:800;color:#b45309;opacity:.85}
+html[data-theme="dark"] .pl-promo{background:rgba(255,210,30,.09);border-color:rgba(255,210,30,.28);color:#e6d9a8}
+html[data-theme="dark"] .pl-promo b,html[data-theme="dark"] .pl-promo em{color:#ffe066}
+.pld-done.dup{border-color:#bfdbfe;background:#eff6ff}
+.pld-done.dup b{color:#1d4ed8}.pld-done.dup span{color:#1e40af}.pld-done.dup em{color:#1d4ed8}
 .pld-foot{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;padding:12px 16px 0}
 .pld-save,.pld-close{height:48px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.04em;cursor:pointer}
 .pld-save{border:1px solid #d97706;background:linear-gradient(180deg,#fbbf24,#f59e0b 62%,#ea8c0b);color:#1a1206;box-shadow:0 8px 18px rgba(245,158,11,.24)}
@@ -2648,6 +2666,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
 }
 .pld-toast.on{opacity:1;transform:translate(-50%,0)}
+.pld-toast.at-top{top:calc(14px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px)}
+.pld-toast.at-top.on{transform:translate(-50%,0)}
 /* 야간 */
 html[data-theme="dark"] .pl-br{background:rgba(255,210,30,.10);border-color:rgba(255,210,30,.30)}
 html[data-theme="dark"] .pl-br > b{color:#ffe066}
@@ -2953,13 +2973,12 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
   </div>
 </div>
 
-<!-- 2026-12-12 v5 시안 : ➕ 현장 직접 소개 (새 창 모달 · 실제 저장 안 함) -->
+<!-- 2026-12-12 : ➕ 현장 직접 소개 (새 창 모달 · partner_direct_lead 로 실제 접수) -->
 <div class="pld" id="plDirect" hidden>
   <div class="pld-bg" data-pld-close></div>
   <div class="pld-sheet" role="dialog" aria-modal="true" aria-labelledby="pldTitle">
     <div class="pld-head">
       <h2 class="pld-h" id="pldTitle"><span aria-hidden="true">➕</span> 현장 직접 소개</h2>
-      <span class="pld-tag">시안</span>
       <button type="button" class="pld-x" data-pld-close aria-label="닫기">✕</button>
     </div>
     <div class="pld-body">
@@ -2975,7 +2994,7 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
         <label for="pldSite">현장 위치 / 내용</label>
         <textarea id="pldSite" rows="2" maxlength="200" placeholder="예) 익산시 마동 국도변 차단 2일"></textarea>
       </div>
-      <p class="pld-note">최초 접수 기준으로 중복을 확인한 뒤 <b>내 추천 실적</b>으로 귀속됩니다.</p>
+      <p class="pld-note">최초 접수 기준으로 중복을 확인한 뒤 <b>내 추천 실적(5%)</b>으로 귀속됩니다. 이미 접수된 번호는 새로 잡히지 않습니다.</p>
       <p class="pld-err" id="pldErr" role="alert" aria-live="polite"></p>
       <div class="pld-ok" id="pldOk" hidden aria-live="polite"></div>
     </div>
@@ -5745,6 +5764,8 @@ var qrcode = function() {
 
   var $ = function (id) { return document.getElementById(id); };
   var elModal = $("plModal"), elLogin = $("plLoginView"), elDash = $("plDashView");
+  /* 2026-12-12 : 대시보드는 .plm-dashbody 하나가 스크롤 컨테이너 (머리글·하단 버튼은 고정) */
+  function dashBody_() { return elDash ? elDash.querySelector(".plm-dashbody") : null; }
   var elSet = $("plSetView"), elFind = $("plFindView");
   var elPhone = $("plPhone"), elPin = $("plPin"), elErr = $("plErr"), elGo = $("plLoginGo");
   var elList = $("plList"), elSum = $("plSum"), elListTitle = $("plListTitle");
@@ -5973,7 +5994,7 @@ var qrcode = function() {
     if (!d) { return; }
     state.filter = (state.filter === f) ? null : (f || null);
     paintList_();
-    var body = elDash.querySelector(".plm-scroll");
+    var body = dashBody_();
     if (body) {
       var lw = elDash.querySelector(".pl-listwrap");
       if (lw) {
@@ -6028,6 +6049,38 @@ var qrcode = function() {
   }
 
   /* ---------- 그리기 ---------- */
+  /* v16 : 초기 프로모션 안내 한 줄 — 산하 N명 · 팀 오버라이드 적립 (2026-12-12) */
+  function paintTeamNote_(d) {
+    if (!elSum || !elSum.parentNode) { return; }
+    var t = (d && d.team) || null;
+    var crit = (d && d.criteria) || {};
+    var promo = !!(t ? t.promo : crit.promo);
+    var el = document.getElementById("plPromoNote");
+    if (!promo) {
+      if (el) { el.hidden = true; el.innerHTML = ""; }
+      return;
+    }
+    if (!el) {
+      el = document.createElement("p");
+      el.id = "plPromoNote";
+      el.className = "pl-promo";
+      if (elSum.nextSibling) { elSum.parentNode.insertBefore(el, elSum.nextSibling); }
+      else { elSum.parentNode.appendChild(el); }
+    }
+    var sub = Number(t && t.subCount) || 0;
+    var need = Number(t && t.needSubs) || 3;
+    var msg;
+    if (t && t.isBranch) {
+      msg = "🏢 <b>지사장</b> · 산하 " + sub + "명 · 팀원 매출 전부 <b>5%</b> 오버라이드 (적립 <b>" + (Number(t.overrideCommission) || 0).toLocaleString("ko-KR") + "원</b>)";
+    } else if (sub >= need) {
+      msg = "🏢 산하 <b>" + sub + "명</b> · <b>지사장 자격 충족</b> — 팀원 매출 전부 <b>5%</b> 오버라이드";
+    } else {
+      msg = "🚀 초기 마케팅 — 산하 <b>" + sub + "/" + need + "명</b>만 모이면 지사장 · 팀원 매출 전부 <b>5%</b> (금액·날짜 조건 없음)";
+    }
+    el.innerHTML = msg + ' <em>~' + esc_((t && t.promoUntil) || crit.promoUntil || "2027-12-31") + '</em>';
+    el.hidden = false;
+  }
+
   function paint_(d) {
     state.data = d || {};
     state.filter = null;
@@ -6041,6 +6094,7 @@ var qrcode = function() {
     paintQr_(ref, p.name);
 
     paintSum_(sums_(d));
+    paintTeamNote_(d);
     paintList_();
     showDash_();
     buildCard_();          /* 로그인하자마자 내 명함 미리보기를 바로 그린다 */
@@ -6090,7 +6144,7 @@ var qrcode = function() {
     var cv0 = $("plCardView");
     if (cv0) { cv0.hidden = true; }
     if (elDash) { elDash.hidden = false; }
-    var body = elDash.querySelector(".plm-scroll");
+    var body = dashBody_();
     if (body) { body.scrollTop = 0; }
   }
 
@@ -6303,7 +6357,7 @@ var qrcode = function() {
       qaB.hidden = open;
       if (!open) {
         window.setTimeout(function () {
-          var body = elDash.querySelector(".plm-scroll");
+          var body = dashBody_();
           if (!body) { return; }
           var d = qaT.getBoundingClientRect().top - body.getBoundingClientRect().top;
           body.scrollTop += Math.max(0, d - 4);
@@ -6508,7 +6562,9 @@ var qrcode = function() {
     window.PLCard.build({
       name: p.name || "",
       tel: p.phone || state.phone || "",
-      refUrl: (state.data.links && state.data.links.ref) || ""
+      /* 명함 텍스트·QR 은 반드시 '내 전용 추천 링크(?ref=내코드)' — 서버가 links.ref 를 못 주면 코드로 직접 만든다 */
+      refUrl: (state.data.links && state.data.links.ref)
+        || (p.code ? "https://chadan.co.kr/?ref=" + encodeURIComponent(p.code) : "")
     }).then(function (r) {
       cardLoading = false; cardData = r; cardReady = true;
       paintCard_();
@@ -6853,6 +6909,15 @@ var qrcode = function() {
   window.__plCard = function () { return cardData; };   /* 검증용 */
   window.__plOpenPrefilled = openPrefilled_;            /* 검증용 */
   window.__plData = function () { return state.data || null; };   /* v5 검증·확장용 */
+  /* 2026-12-12 : 현장 직접 소개(partner_direct_lead)가 로그인 세션으로 접수할 수 있게 넘겨준다.
+     접수 뒤에는 목록을 다시 그려 새 건이 바로 보이게 한다. */
+  window.__plAuth = function () { return { phone: state.phone || "", pin: state.pin || "" }; };
+  window.__plRefresh = function () {
+    if (!state.phone || !state.pin) { return; }
+    request_({ action: "partner_me", phone: state.phone, pin: state.pin }, function (d) {
+      if (d && d.ok) { paint_(d); }
+    });
+  };
 })();
 
 /* ===== /p · #partner · ?p=1 — '영업 파트너십 5%' 카드가 첫 화면 최상단 =====
@@ -6887,12 +6952,36 @@ var qrcode = function() {
    파트너 대시보드 v5 시안 (2026-12-12)
    · 👥 팀원 초대 링크 복사  — ?branch=내코드 링크. 이 링크로 등록한 지인은 내 산하 팀원
    · 💬 카톡 멘트 복사      — 내 추천 링크(?ref=)가 들어간 15초 안내 멘트를 클립보드로
-   · ➕ 현장 직접 소개하기  — 3칸 입력 + 저장(접수)·닫기 새 창 모달 (시안: 실제 저장 안 함)
+   · ➕ 현장 직접 소개하기  — 3칸 입력 + 저장(접수)·닫기 새 창 모달 (partner_direct_lead 로 실제 접수)
    · 추천 링크(?ref= · ?branch=)로 들어오면 링크 만들기 폼 위에 팀 귀속 안내를 띄운다
    ========================================================================== */
 (function () {
   "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbw4sZbfT1CPTYzxMSzwYf8RLa99FNVnuOAo8yWx7M-1I9akd7_J74poUG71UgHkzt8L/exec";
   function $(id) { return document.getElementById(id); }
+
+  /* ---------- 서버(Apps Script) JSONP 호출 ---------- */
+  var seq_ = 0;
+  function api_(params, done) {
+    var name = "__pld" + (++seq_) + "_" + new Date().getTime();
+    var el = document.createElement("script");
+    var finished = false;
+    function cleanup() {
+      try { delete window[name]; } catch (e) { window[name] = undefined; }
+      if (el.parentNode) { el.parentNode.removeChild(el); }
+    }
+    function finish(d) { if (finished) { return; } finished = true; done(d); cleanup(); }
+    window[name] = finish;
+    el.onerror = function () { finish({ ok: false, error: "접수 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요." }); };
+    var q = "?callback=" + encodeURIComponent(name) + "&_=" + new Date().getTime();
+    for (var k in params) {
+      if (!Object.prototype.hasOwnProperty.call(params, k)) { continue; }
+      q += "&" + k + "=" + encodeURIComponent(params[k] == null ? "" : params[k]);
+    }
+    el.src = API + q;
+    document.body.appendChild(el);
+    setTimeout(function () { finish({ ok: false, error: "응답이 없습니다. 잠시 후 다시 시도해 주세요." }); }, 15000);
+  }
   function esc_(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
@@ -6914,6 +7003,7 @@ var qrcode = function() {
         document.body.appendChild(tEl);
       }
       tEl.textContent = msg;
+      if (dlg && !dlg.hidden) { tEl.classList.add("at-top"); } else { tEl.classList.remove("at-top"); }
       tEl.classList.add("on");
       if (tTimer) { clearTimeout(tTimer); }
       tTimer = setTimeout(function () { tEl.classList.remove("on"); }, 2200);
@@ -7000,6 +7090,7 @@ var qrcode = function() {
 
   /* ---------- ➕ 현장 직접 소개 (모달) ---------- */
   var dlg = $("plDirect"), fBiz = $("pldBiz"), fTel = $("pldTel"), fSite = $("pldSite");
+  var sending = false;
   var dErr = $("pldErr"), dOk = $("pldOk"), dSave = $("pldSave");
   function fmtTel_(v) {
     var d = String(v || "").replace(/[^0-9]/g, "");
@@ -7042,15 +7133,51 @@ var qrcode = function() {
       if (!vBiz) { if (dErr) { dErr.textContent = "업체명(담당자)을 적어 주세요."; } if (fBiz) { fBiz.classList.add("is-bad"); fBiz.focus(); } return; }
       if (vTel.length < 9) { if (dErr) { dErr.textContent = "연락처를 정확히 적어 주세요."; } if (fTel) { fTel.classList.add("is-bad"); fTel.focus(); } return; }
       if (!vSite) { if (dErr) { dErr.textContent = "현장 위치나 내용을 적어 주세요."; } if (fSite) { fSite.classList.add("is-bad"); fSite.focus(); } return; }
-      /* 시안 — 서버(운영 시트)·Admin.gs 로는 아무것도 보내지 않는다 */
-      if (dOk) {
-        dOk.hidden = false;
-        dOk.innerHTML = '<div class="pld-done"><b>✅ 접수 내용</b>'
-          + "<span>" + esc_(vBiz) + " · " + esc_(fmtTel_(vTel)) + "</span>"
-          + "<span>" + esc_(vSite) + "</span>"
-          + "<em>시안이라 실제 저장은 하지 않았습니다. 라이브에서는 최초 접수 기준으로 중복을 확인한 뒤 내 추천 실적(5%)으로 귀속됩니다.</em></div>";
+      var auth = null;
+      try { auth = (window.__plAuth && window.__plAuth()) || null; } catch (e) { auth = null; }
+      if (!auth || !auth.phone || !auth.pin) {
+        if (dErr) { dErr.textContent = "로그인 정보가 만료되었습니다. 대시보드를 다시 열어 주세요."; }
+        return;
       }
-      toast_("입력 확인 완료 · 시안이라 실제 저장은 하지 않았습니다");
+      if (sending) { return; }
+      sending = true;
+      dSave.disabled = true;
+      dSave.textContent = "접수 중…";
+      api_({
+        action: "partner_direct_lead", phone: auth.phone, pin: auth.pin,
+        biz: vBiz, tel: vTel, site: vSite
+      }, function (res) {
+        sending = false;
+        dSave.disabled = false;
+        dSave.textContent = "저장(접수)";
+        if (!res || !res.ok) {
+          if (dErr) {
+            dErr.textContent = (res && res.error && /[가-힣]/.test(res.error))
+              ? res.error : "접수하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+          }
+          return;
+        }
+        if (res.duplicate) {
+          if (dOk) {
+            dOk.hidden = false;
+            dOk.innerHTML = '<div class="pld-done dup"><b>ℹ️ 이미 접수된 번호</b>'
+              + "<span>" + esc_(res.tel || fmtTel_(vTel)) + "</span>"
+              + "<em>" + esc_(res.message || "추천은 최초 접수 한 번만 인정됩니다.") + "</em></div>";
+          }
+          toast_("이미 접수된 번호입니다 · 추천은 최초 접수 한 번만 인정됩니다");
+          return;
+        }
+        if (dOk) {
+          dOk.hidden = false;
+          dOk.innerHTML = '<div class="pld-done"><b>✅ 접수됐습니다</b>'
+            + "<span>" + esc_(vBiz) + " · " + esc_(fmtTel_(vTel)) + "</span>"
+            + "<span>" + esc_(vSite) + "</span>"
+            + "<em>" + esc_(res.at || "") + " 접수 · 최초 접수 기준 확인 후 내 추천 실적(5%)으로 잡힙니다.</em></div>";
+        }
+        toast_("현장 접수 완료 · 내 추천 실적으로 잡았습니다");
+        [fBiz, fTel, fSite].forEach(function (el) { if (el) { el.value = ""; } });
+        try { if (window.__plRefresh) { window.__plRefresh(); } } catch (eR) {}
+      });
     });
   }
 
@@ -7084,7 +7211,7 @@ var qrcode = function() {
       body = "이분은 팀원이라 <b>2단계까지만</b> 인정됩니다 — 등록하면 본사 직속 파트너가 됩니다.";
     } else {
       head = "🏢 <i>" + who + "</i> 님의 링크로 들어오셨습니다";
-      body = "등록하면 이분의 <b>산하 팀원</b>으로 자동 등록됩니다. 내가 소개한 건은 <b>5%</b>.";
+      body = "등록하면 이분의 <b>산하 팀원</b>으로 자동 등록됩니다. 내가 소개한 건은 <b>5%</b>. 산하 <b>3명</b>만 모이면 지사장(초기 마케팅 · 금액 조건 없음)입니다.";
     }
     br.className = "pl-br";
     br.innerHTML = "<b>" + head + "</b><span>" + body + "</span>";
