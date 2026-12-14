@@ -441,22 +441,18 @@ footer a{text-decoration:underline;text-decoration-color:var(--line-2);text-unde
 
 THEME_BOOT = """
 <script>
-/* 화면 모드 : ?theme=light|dark → 저장값 → 기본 야간(휴대폰) / PC는 시간대 자동 (메인과 같은 규칙) */
+/* 2026-12-14 테마 : 기본은 주간(화이트) — 모바일·PC 모두, 메인(index.html)과 같은 규칙.
+   · ?theme=light|dark → 저장값(세션·로컬) → 기본 light.
+   · 야간을 한 번이라도 직접 고른 사용자(세션 저장)는 그 선택을 그대로 지킵니다.
+   · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임을 막습니다. */
 (function(){
-  var root=document.documentElement,th="";
-  try{var m=/[?&]theme=(light|dark)/.exec(location.search||"");if(m){th=m[1];}}catch(e){}
-  if(!th){try{th=sessionStorage.getItem("chadan_theme")||"";}catch(e){}}
-  if(th!=="light"&&th!=="dark"){
-    var isMobile=false;
-    try{
-      var ua=navigator.userAgent||"",vw=window.innerWidth||0;
-      if(/Mobi|Android|iPhone|iPad|iPod/i.test(ua)||(vw>0&&vw<=900)){isMobile=true;}
-    }catch(e){}
-    var h=NaN;
-    try{h=parseInt(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",hour:"2-digit",hourCycle:"h23"}).format(new Date()),10);}catch(e){h=NaN;}
-    if(isNaN(h)){h=(new Date().getUTCHours()+9)%24;}
-    th=isMobile?"dark":((h>=6&&h<18)?"light":"dark");
-  }
+  var root=document.documentElement,th="",q="",saved="";
+  try{var m=/[?&]theme=(light|dark)/.exec(location.search||"");if(m){q=m[1];}}catch(e){}
+  try{saved=sessionStorage.getItem("chadan_theme")||"";}catch(e){}
+  try{if(saved!=="light"&&saved!=="dark"){saved=localStorage.getItem("chadan_theme")||saved;}}catch(e){}
+  if(q==="light"||q==="dark"){th=q;}
+  else if(saved==="light"||saved==="dark"){th=saved;}
+  else{th="light";}   /* 2026-12-14 대표 확정 — 기본은 주간(화이트). 야간을 직접 고른 사용자만 야간 유지 */
   root.setAttribute("data-theme",th);
 })();
 </script>
@@ -538,7 +534,7 @@ def build(region):
 <meta name="keywords" content="{kw}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#070c14">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">

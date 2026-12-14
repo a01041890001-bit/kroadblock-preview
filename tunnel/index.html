@@ -8,7 +8,7 @@
 <meta name="keywords" content="터널·교량 도로차단 터널·교량 싸인카 터널·교량 사인카 대여 터널·교량 TMA 도로차단 차량 교통통제 배차">
 <link rel="canonical" href="https://chadan.co.kr/tunnel/">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#070c14">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="터널 벽면세척 · 교량점검 도로차단 배차 | 싸인카·TMA | 전국 도로차단 서비스">
 <meta property="og:description" content="터널 벽면세척·교량점검 현장 도로차단 배차. 500m·300m·100m·50m 단계 표지판, X자 LED 싸인카, TMA 후방 방호, 전담 신호수. 배치도 무료. 010-4189-0001.">
@@ -26,22 +26,18 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <script>
-/* 화면 모드 : ?theme=light|dark → 저장값 → 기본 야간(휴대폰) / PC는 시간대 자동 (메인과 같은 규칙) */
+/* 2026-12-14 테마 : 기본은 주간(화이트) — 모바일·PC 모두, 메인(index.html)과 같은 규칙.
+   · ?theme=light|dark → 저장값(세션·로컬) → 기본 light.
+   · 야간을 한 번이라도 직접 고른 사용자(세션 저장)는 그 선택을 그대로 지킵니다.
+   · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임을 막습니다. */
 (function(){
-  var root=document.documentElement,th="";
-  try{var m=/[?&]theme=(light|dark)/.exec(location.search||"");if(m){th=m[1];}}catch(e){}
-  if(!th){try{th=sessionStorage.getItem("chadan_theme")||"";}catch(e){}}
-  if(th!=="light"&&th!=="dark"){
-    var isMobile=false;
-    try{
-      var ua=navigator.userAgent||"",vw=window.innerWidth||0;
-      if(/Mobi|Android|iPhone|iPad|iPod/i.test(ua)||(vw>0&&vw<=900)){isMobile=true;}
-    }catch(e){}
-    var h=NaN;
-    try{h=parseInt(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",hour:"2-digit",hourCycle:"h23"}).format(new Date()),10);}catch(e){h=NaN;}
-    if(isNaN(h)){h=(new Date().getUTCHours()+9)%24;}
-    th=isMobile?"dark":((h>=6&&h<18)?"light":"dark");
-  }
+  var root=document.documentElement,th="",q="",saved="";
+  try{var m=/[?&]theme=(light|dark)/.exec(location.search||"");if(m){q=m[1];}}catch(e){}
+  try{saved=sessionStorage.getItem("chadan_theme")||"";}catch(e){}
+  try{if(saved!=="light"&&saved!=="dark"){saved=localStorage.getItem("chadan_theme")||saved;}}catch(e){}
+  if(q==="light"||q==="dark"){th=q;}
+  else if(saved==="light"||saved==="dark"){th=saved;}
+  else{th="light";}   /* 2026-12-14 대표 확정 — 기본은 주간(화이트). 야간을 직접 고른 사용자만 야간 유지 */
   root.setAttribute("data-theme",th);
 })();
 </script>
