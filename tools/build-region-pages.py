@@ -441,9 +441,9 @@ footer a{text-decoration:underline;text-decoration-color:var(--line-2);text-unde
 
 THEME_BOOT = """
 <script>
-/* 2026-12-14 테마 : 기본은 주간(화이트) — 모바일·PC 모두, 메인(index.html)과 같은 규칙.
-   · ?theme=light|dark → 저장값(세션·로컬) → 기본 light.
-   · 야간을 한 번이라도 직접 고른 사용자(세션 저장)는 그 선택을 그대로 지킵니다.
+/* 2026-12-14 테마 : 기본은 야간(다크 네이비) — 모바일·PC 모두, 메인(index.html)과 같은 규칙(대표 확정 #47010 · #47053).
+   · ?theme=light|dark → 저장값(세션·로컬) → 기본 dark.
+   · 주간을 한 번이라도 직접 고른 사용자(세션·로컬 저장)는 그 선택을 그대로 지킵니다.
    · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임을 막습니다. */
 (function(){
   var root=document.documentElement,th="",q="",saved="";
@@ -452,7 +452,7 @@ THEME_BOOT = """
   try{if(saved!=="light"&&saved!=="dark"){saved=localStorage.getItem("chadan_theme")||saved;}}catch(e){}
   if(q==="light"||q==="dark"){th=q;}
   else if(saved==="light"||saved==="dark"){th=saved;}
-  else{th="light";}   /* 2026-12-14 대표 확정 — 기본은 주간(화이트). 야간을 직접 고른 사용자만 야간 유지 */
+  else{th="dark";}   /* 2026-12-14 대표 확정 — 첫 접속 기본은 야간(다크 네이비). 주간을 직접 고른 사용자만 주간 유지 */
   root.setAttribute("data-theme",th);
 })();
 </script>
@@ -534,7 +534,7 @@ def build(region):
 <meta name="keywords" content="{kw}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#070c14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">

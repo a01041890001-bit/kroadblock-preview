@@ -19,8 +19,8 @@ window.addEventListener("error", function (e) { try { window.__QA_LOG.push(Strin
 window.addEventListener("unhandledrejection", function (e) { try { window.__QA_LOG.push("promise: " + String((e && e.reason) || e)); } catch (x) {} });
 </script>
 <script>
-/* 2026-12-14 테마 : 기본은 주간(화이트) — 모바일·PC 모두. 2026-12-05 ~ 12-13 이던 '모바일 기본 야간 / PC 시간대 자동'은 폐지.
-   · 야간을 한 번이라도 직접 고른 사용자(세션 저장)는 그 선택을 그대로 지킵니다.
+/* 2026-12-14 테마 : 기본은 야간(다크 네이비) — 모바일·PC 모두 복귀(대표 확정 #47010 · #47053).
+   · 주간을 한 번이라도 직접 고른 사용자(세션·로컬 저장)는 그 선택을 그대로 지킵니다.
    · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임(흰 화면 번쩍임)을 막습니다.
    · ?theme=light · ?theme=dark 를 붙이거나 상단·푸터 전환 버튼을 누르면 해당 모드로 바뀝니다. */
 (function () {
@@ -31,7 +31,7 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
   try { viewMode = localStorage.getItem("chadan_view") || ""; } catch (e) {}
   if (q === "light" || q === "dark") { th = q; }
   else if (saved === "light" || saved === "dark") { th = saved; }
-  else { th = "light"; }   /* 2026-12-14 대표 확정 — 기본은 주간(화이트). 야간을 직접 고른 사용자만 야간 유지 */
+  else { th = "dark"; }   /* 2026-12-14 대표 확정 — 첫 접속 기본은 야간(다크 네이비). 주간을 직접 고른 사용자만 주간 유지 */
   root.setAttribute("data-theme", th);
 })();
 </script>
@@ -63,7 +63,7 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
 <link rel="canonical" href="https://chadan.co.kr/">
 <meta name="naver-site-verification" content="cef1e9b58093d41c1e19c03920a06b09b69b1131" />
 <meta name="google-site-verification" content="Tdpq2bN9PEuQTJHn-MwBgyVQf7zfl2pqIxCPoGgeAEI" />
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#070c14">
 <!-- 2026-12-03 보안 강화 : 외부 악성 스크립트·프레임 삽입 차단 (기존 Google Fonts · Pretendard(jsdelivr) · Leaflet(unpkg) · Google Forms 접수 · 네이버/OSM 지도 타일 · 방문자 카운터만 허용) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://search.map.kakao.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://script.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://dapi.kakao.com https://api.vworld.kr https://photon.komoot.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -15713,7 +15713,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
 
 <script>
 /* =========================================================================
-   🌓 주간·야간 전환 버튼 — 기본은 한국 시간 자동, 누르면 이번 세션에서만 바뀝니다
+   🌓 주간·야간 전환 버튼 — 기본은 야간(다크 네이비), 누르면 이번 세션에서만 바뀝니다
    ========================================================================= */
 (function () {
   var root = document.documentElement;
