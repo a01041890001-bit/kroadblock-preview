@@ -19,39 +19,19 @@ window.addEventListener("error", function (e) { try { window.__QA_LOG.push(Strin
 window.addEventListener("unhandledrejection", function (e) { try { window.__QA_LOG.push("promise: " + String((e && e.reason) || e)); } catch (x) {} });
 </script>
 <script>
-/* 2026-12-05 테마 : 모바일은 기본 야간(다크) 모드, PC(또는 PC 화면 보기)는 한국 시간 06:00~17:59 주간 · 18:00~05:59 야간 자동.
+/* 2026-12-14 테마 : 기본은 주간(화이트) — 모바일·PC 모두. 2026-12-05 ~ 12-13 이던 '모바일 기본 야간 / PC 시간대 자동'은 폐지.
+   · 야간을 한 번이라도 직접 고른 사용자(세션 저장)는 그 선택을 그대로 지킵니다.
    · 화면이 그려지기 전에 html[data-theme]을 먼저 정해 깜빡임(흰 화면 번쩍임)을 막습니다.
    · ?theme=light · ?theme=dark 를 붙이거나 상단·푸터 전환 버튼을 누르면 해당 모드로 바뀝니다. */
 (function () {
   var root = document.documentElement, th = "", q = "", saved = "", viewMode = "";
   try { var m = /[?&]theme=(light|dark)/.exec(location.search || ""); if (m) { q = m[1]; } } catch (e) {}
   try { saved = sessionStorage.getItem("chadan_theme") || ""; } catch (e) {}
+  try { if (saved !== "light" && saved !== "dark") { saved = localStorage.getItem("chadan_theme") || saved; } } catch (e) {}
   try { viewMode = localStorage.getItem("chadan_view") || ""; } catch (e) {}
   if (q === "light" || q === "dark") { th = q; }
   else if (saved === "light" || saved === "dark") { th = saved; }
-  else {
-    var isMobile = false;
-    if (viewMode !== "pc") {
-      try {
-        var ua = navigator.userAgent || "";
-        var vw = window.innerWidth || (window.screen && window.screen.width) || 0;
-        var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-        if (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (vw > 0 && vw <= 900) || coarse) {
-          isMobile = true;
-        }
-      } catch (e) {}
-    }
-    if (isMobile) {
-      th = "dark";
-    } else {
-      var h = NaN;
-      try {
-        h = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
-      } catch (e) { h = NaN; }
-      if (isNaN(h)) { h = (new Date().getUTCHours() + 9) % 24; }
-      th = (h >= 6 && h < 18) ? "light" : "dark";
-    }
-  }
+  else { th = "light"; }   /* 2026-12-14 대표 확정 — 기본은 주간(화이트). 야간을 직접 고른 사용자만 야간 유지 */
   root.setAttribute("data-theme", th);
 })();
 </script>
@@ -83,7 +63,7 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
 <link rel="canonical" href="https://chadan.co.kr/">
 <meta name="naver-site-verification" content="cef1e9b58093d41c1e19c03920a06b09b69b1131" />
 <meta name="google-site-verification" content="Tdpq2bN9PEuQTJHn-MwBgyVQf7zfl2pqIxCPoGgeAEI" />
-<meta name="theme-color" content="#070c14">
+<meta name="theme-color" content="#ffffff">
 <!-- 2026-12-03 보안 강화 : 외부 악성 스크립트·프레임 삽입 차단 (기존 Google Fonts · Pretendard(jsdelivr) · Leaflet(unpkg) · Google Forms 접수 · 네이버/OSM 지도 타일 · 방문자 카운터만 허용) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://search.map.kakao.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://script.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://dapi.kakao.com https://api.vworld.kr https://photon.komoot.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -5695,6 +5675,194 @@ html[data-theme="dark"] .plc-note b{color:#ffe066}
 .dbp-consult a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;border:1px solid #16a34a;background:#16a34a;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .dbp-consult a.is-kakao{border-color:#f59e0b;background:#fff;color:#b45309}
 </style>
+<style id="mq-style">
+/* ===== 카드 안 '접힘/펼침' 3초 체크 (다크 네이비 카드 기준 / 주간 흰색 테마 대응) ===== */
+.mq-check{margin:2px 0 13px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(148,163,184,.26);background:rgba(255,255,255,.045);
+  transition:border-color .15s ease,background .15s ease}
+.mq-check.is-hwy{border-color:rgba(56,132,255,.5);background:rgba(56,132,255,.08)}
+.mq-hd{display:block;width:100%;margin:0;padding:11px 12px;border:0;background:none;font:inherit;
+  color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mq-hd:active{background:rgba(255,255,255,.04)}
+.mq-hd-row{display:flex;align-items:center;gap:6px}
+.mq-hd-t{min-width:0;font-size:13px;font-weight:900;letter-spacing:-.035em;color:#eaf1fa;line-height:1.2}
+.mq-hd-t b{color:#ffe066}
+.mq-free{flex:0 0 auto;margin-left:auto;font-size:10px;font-weight:900;letter-spacing:-.02em;
+  padding:3px 7px;border-radius:999px;background:rgba(255,210,30,.16);
+  border:1px solid rgba(255,210,30,.42);color:#ffe066}
+.mq-arw{flex:0 0 auto;font-size:12px;line-height:1;color:#9fb0c6;
+  transition:transform .18s ease}
+.mq-check:not(.is-collapsed) .mq-arw{transform:rotate(180deg)}
+/* 고속도로 자동 반영 요약 배지 — 접힌 상태에서도 헤더에 그대로 보인다 */
+.mq-sum{display:none;align-items:flex-start;gap:6px;margin:7px 0 0;padding:6px 9px 7px;border-radius:8px;
+  background:rgba(56,132,255,.2);border:1px solid rgba(56,132,255,.55);
+  font-size:11px;font-weight:800;letter-spacing:-.01em;word-spacing:.06em;color:#d6e4ff;line-height:1.45}
+.mq-sum[hidden]{display:none}
+.mq-sum:not([hidden]){display:flex}
+.mq-sum>span[aria-hidden]{line-height:1.35}
+.mq-sum b{color:#fff;font-weight:900;letter-spacing:0;word-spacing:.12em}
+.mq-body{padding:0 12px 11px}
+.mq-check.is-collapsed .mq-body{display:none}
+.mq-check:not(.is-collapsed) .mq-body{animation:mqIn .18s ease-out both}
+@keyframes mqIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.mq-lb{margin:0 0 5px 1px;font-size:11px;font-weight:800;letter-spacing:-.015em;color:#9fb0c6;line-height:1.35}
+.mq-lb i{font-style:normal;font-weight:700;color:#7d8ea6}
+.mq-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 9px}
+.mq-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  height:40px;padding:0 3px;border-radius:10px;
+  border:1px solid rgba(148,163,184,.3);background:rgba(255,255,255,.05);color:#dbe5f2;
+  font-family:inherit;font-size:12.5px;font-weight:850;letter-spacing:-.035em;line-height:1.1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.mq-chip b{font-size:12.5px;font-weight:850;color:#dbe5f2;letter-spacing:-.035em;line-height:1.15}
+.mq-chip span{font-size:9.5px;font-weight:700;color:#93a4bb;letter-spacing:-.03em;line-height:1.15}
+.mq-chips--lane .mq-chip{height:34px;font-size:13px}
+.mq-chip.is-on{border-color:#ffd21e;background:rgba(255,210,30,.14);
+  box-shadow:inset 0 0 0 1px rgba(255,210,30,.45);color:#ffe066}
+.mq-chip.is-on b{color:#ffe066}
+.mq-chip.is-on span{color:#f0c95a}
+.mq-out{padding:9px 10px 10px;border-radius:11px;
+  border:1px solid rgba(148,163,184,.2);background:rgba(8,16,28,.55)}
+.mq-badge{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 8px;border-radius:8px;
+  background:rgba(255,210,30,.14);border:1px solid rgba(255,210,30,.4);
+  font-size:10.5px;font-weight:800;color:#ffdf7e;letter-spacing:-.02em}
+.mq-badge b{font-weight:900;color:#ffe066}
+.mq-out.is-idle .mq-badge{display:none}
+.mq-dot{width:5px;height:5px;border-radius:99px;background:#ffd21e;flex:none}
+.mq-band{display:flex;align-items:center;gap:8px;margin:7px 0 0}
+.mq-out.is-idle .mq-band{margin-top:0}
+.mq-bic{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,210,30,.16);color:#ffd21e}
+.mq-bic svg{width:13px;height:13px}
+.mq-btx{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.mq-btx b{font-size:13px;font-weight:900;letter-spacing:-.03em;color:#fff}
+.mq-btx span{margin-top:2px;font-size:10.5px;font-weight:750;color:#a8b8cc;letter-spacing:-.015em}
+.mq-band.is-base .mq-bic{background:rgba(56,132,255,.18);color:#8ab4ff}
+.mq-band.is-base .mq-btx b{color:#eaf2ff}
+.mq-band.is-warn .mq-bic{background:rgba(148,163,184,.18);color:#cbd5e1}
+.mq-band.is-warn .mq-btx b{color:#eef3fa}
+.mq-band.is-idle .mq-bic{background:rgba(148,163,184,.2);color:#c7d3e2}
+.mq-band.is-idle .mq-btx b{color:#e6edf7}
+.mq-band.is-idle .mq-btx span{color:#94a5bb}
+.mq-svc{margin:8px 0 0;padding-top:7px;border-top:1px dashed rgba(148,163,184,.22);
+  font-size:10.5px;font-weight:700;letter-spacing:-.015em;color:#93a4bb;line-height:1.4}
+.mq-svc b{color:#dbe5f2;font-weight:850}
+/* 장비 대수 스텝퍼 (#46850) — 좁은 폭에서도 3칸 그대로, 넘침 없음 */
+.mq-step{margin:9px 0 0}
+.mq-out.is-idle .mq-step{display:none}
+.mq-step-lb{display:block;margin:0 0 5px 1px;font-size:10.5px;font-weight:800;
+  letter-spacing:-.015em;color:#9fb0c6;line-height:1.3}
+.mq-step-lb i{font-style:normal;font-weight:700;color:#7d8ea6}
+.mq-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mq-st{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;
+  padding:5px 3px 6px;border-radius:9px;
+  border:1px solid rgba(148,163,184,.28);background:rgba(255,255,255,.05)}
+.mq-st-n{font-size:9.5px;font-weight:900;letter-spacing:-.045em;color:#a8b8cc;line-height:1}
+.mq-st-r{display:flex;align-items:center;justify-content:center;gap:4px}
+.mq-st-b{flex:0 0 auto;width:24px;height:24px;padding:0;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(148,163,184,.38);background:rgba(255,255,255,.08);color:#eaf1fa;
+  font-family:inherit;font-size:14px;font-weight:900;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.mq-st-b:active{background:rgba(255,210,30,.2);border-color:rgba(255,210,30,.55)}
+.mq-st-b:disabled{opacity:.3;cursor:default}
+.mq-st-b:disabled:active{background:rgba(255,255,255,.08);border-color:rgba(148,163,184,.38)}
+.mq-st-v{flex:0 0 auto;min-width:12px;text-align:center;font-size:12.5px;font-weight:900;
+  color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+
+/* 주간(흰색) 테마 */
+:where(html[data-theme="light"]) .mq-check{border-color:rgba(15,23,42,.12);background:#f8fafc}
+:where(html[data-theme="light"]) .mq-check.is-hwy{border-color:#c7d8fb;background:#f3f7ff}
+:where(html[data-theme="light"]) .mq-hd:active{background:#eef2f8}
+:where(html[data-theme="light"]) .mq-hd-t{color:#0f172a}
+:where(html[data-theme="light"]) .mq-hd-t b{color:#b45309}
+:where(html[data-theme="light"]) .mq-free{background:#fff7ed;border-color:#fed7aa;color:#b45309}
+:where(html[data-theme="light"]) .mq-arw{color:#94a3b8}
+:where(html[data-theme="light"]) .mq-sum{background:#eff4ff;border-color:#c7d8fb;color:#1d4ed8}
+:where(html[data-theme="light"]) .mq-sum b{color:#1e40af}
+:where(html[data-theme="light"]) .mq-lb{color:#64748b}
+:where(html[data-theme="light"]) .mq-lb i{color:#94a3b8}
+:where(html[data-theme="light"]) .mq-chip{border-color:#d9e2ee;background:#fff;color:#334155}
+:where(html[data-theme="light"]) .mq-chip b{color:#334155}
+:where(html[data-theme="light"]) .mq-chip span{color:#94a3b8}
+:where(html[data-theme="light"]) .mq-chip.is-on{border-color:#1d4ed8;background:#eff4ff;color:#1d4ed8;box-shadow:inset 0 0 0 1px #1d4ed8}
+:where(html[data-theme="light"]) .mq-chip.is-on b{color:#1d4ed8}
+:where(html[data-theme="light"]) .mq-chip.is-on span{color:#5f7de3}
+:where(html[data-theme="light"]) .mq-out{border-color:#e2e8f0;background:#fff}
+:where(html[data-theme="light"]) .mq-badge{background:#fff7ed;border-color:#fed7aa;color:#b45309}
+:where(html[data-theme="light"]) .mq-badge b{color:#b45309}
+:where(html[data-theme="light"]) .mq-dot{background:#f59e0b}
+:where(html[data-theme="light"]) .mq-bic{background:#fde9c8;color:#b45309}
+:where(html[data-theme="light"]) .mq-band.is-base .mq-bic{background:#e0eaff;color:#1d4ed8}
+:where(html[data-theme="light"]) .mq-band.is-warn .mq-bic{background:#e3eaf3;color:#334155}
+:where(html[data-theme="light"]) .mq-band.is-idle .mq-bic{background:#eef2f7;color:#64748b}
+:where(html[data-theme="light"]) .mq-btx b{color:#0f172a}
+:where(html[data-theme="light"]) .mq-btx span{color:#64748b}
+:where(html[data-theme="light"]) .mq-band.is-base .mq-btx b{color:#1e40af}
+:where(html[data-theme="light"]) .mq-band.is-warn .mq-btx b{color:#243b53}
+:where(html[data-theme="light"]) .mq-band.is-idle .mq-btx b{color:#334155}
+:where(html[data-theme="light"]) .mq-svc{color:#64748b;border-top-color:#e2e8f0}
+:where(html[data-theme="light"]) .mq-svc b{color:#334155}
+:where(html[data-theme="light"]) .mq-step-lb{color:#64748b}
+:where(html[data-theme="light"]) .mq-step-lb i{color:#94a3b8}
+:where(html[data-theme="light"]) .mq-st{border-color:#d9e2ee;background:#f8fafc}
+:where(html[data-theme="light"]) .mq-st-n{color:#64748b}
+:where(html[data-theme="light"]) .mq-st-b{border-color:#d3dce8;background:#fff;color:#334155}
+:where(html[data-theme="light"]) .mq-st-b:active{background:#fff7ed;border-color:#f59e0b}
+:where(html[data-theme="light"]) .mq-st-v{color:#0f172a}
+@media (max-width:359px){
+  .mq-chip b{font-size:12px}
+  .mq-chip span{font-size:9px}
+  .mq-hd-t{font-size:12.5px}
+  .mq-sum{font-size:10.5px}
+  .mq-st-b{width:22px;height:22px;font-size:13px}
+  .mq-steps{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mq-check:not(.is-collapsed) .mq-body{animation:none}
+  .mq-arw{transition:none}
+}
+
+/* ===== 주간(흰색) 히어로 배경 진하게 + '남기세요' 선명 단색 (대표 지시 #46634) =====
+   기존: opacity .62 · veil .16~.52 → 사진이 흐릿하고 '남기세요'는 투명 클립+흰 그림자로 외곽선처럼 보임
+   변경: opacity .84 · 대비/채도 올림 · veil은 상단~중단 얇게 → 싸인카·라바콘 현장이 진하게 살아남 */
+html[data-theme="light"] .hs-photo{
+  opacity:.84;
+  filter:saturate(.92) contrast(1.12) brightness(1.02);
+  background-size:auto 760px;background-position:center 100%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.55) 80%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.55) 80%,transparent 100%);
+}
+html[data-theme="light"] .hs-photo::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.09) 26%,rgba(255,255,255,.16) 46%,rgba(255,255,255,.30) 62%,rgba(255,255,255,.62) 78%,rgba(255,255,255,.95) 100%);
+}
+/* 사진 위 글자 — 흰 헤일로로 대비 (사진을 흐리지 않고 글자만 또렷하게) */
+html[data-theme="light"] #hs h1{
+  color:#0f172a;
+  text-shadow:0 1px 0 rgba(255,255,255,.97),0 2px 6px rgba(255,255,255,.92),0 0 18px rgba(255,255,255,.62);
+}
+/* '남기세요' — 투명 클립/그라데이션 제거 → 진한 호박색 단색 */
+html[data-theme="light"] #hs h1 .hl{
+  background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  color:#b45309;
+  -webkit-text-fill-color:#b45309;
+  text-shadow:0 1px 0 rgba(255,255,255,.97),0 2px 6px rgba(255,255,255,.92),0 0 18px rgba(255,255,255,.62);
+}
+html[data-theme="light"] #hs .lead{
+  color:#1e293b;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(255,255,255,.88),0 0 14px rgba(255,255,255,.6);
+}
+html[data-theme="light"] #hs .sub{
+  color:#1e293b;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.65);
+}
+html[data-theme="light"] #hs .hs-id p{
+  color:#0f172a;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.65);
+}
+html[data-theme="light"] #hs .id-rec{color:#1e293b}
+html[data-theme="light"] #hs .id-rec b{color:#15803d}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5914,6 +6082,82 @@ html[data-theme="dark"] .plc-note b{color:#ffe066}
                  placeholder="예) 서해안고속도로 서평택IC 인근 / 익산시 선화1로"
                  autocomplete="off" enterkeyhint="next" maxlength="120">
         </div>
+
+        <!-- 🎯 2026-12-14 대표 최종 확정 UX(#46823) — 상담 신청 카드 안 '접힘/펼침 3초 체크'
+             기본은 1줄 접힘 · 헤더 클릭 시 펼침 · 현장 주소(고속/국도)에 따라 자동 반응 -->
+        <section class="mq-check is-collapsed" id="mqCheck" aria-label="우리 현장 도로차단·서류 3초 체크">
+          <button type="button" class="mq-hd" id="mqHd" aria-expanded="false" aria-controls="mqBody">
+            <span class="mq-hd-row">
+              <span class="mq-hd-t">우리 현장 도로차단·서류 <b>3초 체크</b></span>
+              <span class="mq-free">무료</span>
+              <span class="mq-arw" aria-hidden="true">▾</span>
+            </span>
+            <!-- 고속도로 주소가 들어오면 접힌 채로도 반영 사실이 보이는 요약 배지 (#46823) -->
+            <span class="mq-sum" id="mqSum" hidden><span aria-hidden="true">🛣️</span><span id="mqSumT">고속도로 5대 기본 세트 자동 적용 <b>(TMA1 3 · TMA3 1 · PLCS 1)</b></span></span>
+          </button>
+
+          <div class="mq-body" id="mqBody">
+            <p class="mq-lb">차로 수 <i>· 배치도에 반영돼요</i></p>
+            <div class="mq-chips mq-chips--lane" id="mqLaneChips" role="group" aria-label="차로 수 선택">
+              <button type="button" class="mq-chip" data-lane="2" aria-pressed="false">2차로</button>
+              <button type="button" class="mq-chip" data-lane="3" aria-pressed="false">3차로</button>
+              <button type="button" class="mq-chip is-on" data-lane="4" aria-pressed="true">4차로 이상</button>
+            </div>
+
+            <p class="mq-lb">제한속도 / 구간 <i>· 차량 대수가 여기서 결정 돼요</i></p>
+            <div class="mq-chips" id="mqCondChips" role="group" aria-label="제한속도·구간 선택">
+              <button type="button" class="mq-chip" data-cond="80u" aria-pressed="false"><b>80km 이하</b><span>시내·일반·국도</span></button>
+              <button type="button" class="mq-chip" data-cond="80" aria-pressed="false"><b>80km 이상</b><span>고속·자동차전용</span></button>
+              <button type="button" class="mq-chip" data-cond="bt" aria-pressed="false"><b>교량·터널</b><span>특수구간</span></button>
+            </div>
+
+            <div class="mq-out is-idle" id="mqOut">
+              <span class="mq-badge"><i class="mq-dot" aria-hidden="true"></i>경찰서 신고 대상: <b>필수</b></span>
+              <div class="mq-band is-idle" id="mqBand">
+                <span class="mq-bic" id="mqIc" aria-hidden="true"></span>
+                <span class="mq-btx">
+                  <b id="mqMain">주소를 넣으면 자동 판정</b>
+                  <span id="mqSub">차로 수·제한속도만 골라도 됩니다</span>
+                </span>
+              </div>
+              <!-- 🎛 TMA1 · TMA3 · PLCS 대수 직접 조절 (#46850 · PLCS 미투입 현장은 0대까지) -->
+              <div class="mq-step" id="mqStep" role="group" aria-label="차량 대수 직접 조절">
+                <span class="mq-step-lb">차량 대수 <i>· 직접 조절</i></span>
+                <div class="mq-steps">
+                  <div class="mq-st">
+                    <span class="mq-st-n">TMA1</span>
+                    <div class="mq-st-r">
+                      <button type="button" class="mq-st-b" data-k="tma1" data-d="-1" aria-label="TMA1 대수 줄이기">−</button>
+                      <b class="mq-st-v" id="mqNtma1">3</b>
+                      <button type="button" class="mq-st-b" data-k="tma1" data-d="1" aria-label="TMA1 대수 늘리기">+</button>
+                    </div>
+                  </div>
+                  <div class="mq-st">
+                    <span class="mq-st-n">TMA3</span>
+                    <div class="mq-st-r">
+                      <button type="button" class="mq-st-b" data-k="tma3" data-d="-1" aria-label="TMA3 대수 줄이기">−</button>
+                      <b class="mq-st-v" id="mqNtma3">1</b>
+                      <button type="button" class="mq-st-b" data-k="tma3" data-d="1" aria-label="TMA3 대수 늘리기">+</button>
+                    </div>
+                  </div>
+                  <div class="mq-st">
+                    <span class="mq-st-n">PLCS</span>
+                    <div class="mq-st-r">
+                      <button type="button" class="mq-st-b" data-k="plcs" data-d="-1" aria-label="PLCS 대수 줄이기">−</button>
+                      <b class="mq-st-v" id="mqNplcs">1</b>
+                      <button type="button" class="mq-st-b" data-k="plcs" data-d="1" aria-label="PLCS 대수 늘리기">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mq-svc"><b>공무팀 서류</b> 배치도 · 산안비 사진대지 · 작업확인서 <b>지원</b></p>
+            </div>
+          </div>
+
+          <!-- 접수 시 함께 넘어가는 선택값 (아직 아무것도 안 고르면 비어 있음) -->
+          <input type="hidden" name="check_set" id="mqSetField" value="">
+        </section>
 
         <div class="field tel">
           <label for="sitePhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
@@ -8445,7 +8689,8 @@ html[data-theme="dark"] .plc-note b{color:#ffe066}
       site_address: addr,
       phone: phone,
       date_memo: sched || "미정 (협의)",
-      ref: val(document.getElementById("refField"))
+      ref: val(document.getElementById("refField")),
+      check_set: val(document.getElementById("mqSetField"))
     };
 
     /* Netlify Forms 로 전송 — Netlify 배포본(*.netlify.app)에서만 시도합니다.
@@ -8470,7 +8715,8 @@ html[data-theme="dark"] .plc-note b{color:#ffe066}
           "entry.1216660723": "랜딩페이지-간편견적",
           "entry.43850403": addr,
           "entry.1194472377": phone,
-          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at + " / 개인정보 수집·이용 동의",
+          "entry.874221483": (sched || "미정 (협의)") + " / 접수 " + at + " / 개인정보 수집·이용 동의"
+            + (val(document.getElementById("mqSetField")) ? " / " + val(document.getElementById("mqSetField")) : ""),
           "entry.867989702": val(document.getElementById("refField"))
         }).toString()
       }).catch(function () {});
@@ -20708,6 +20954,230 @@ var qrcode = function() {
       });
     });
     apply("all");
+  })();
+})();
+</script>
+<script>
+/* 접힘/펼침 3초 체크 (#46823) — 카드 안에서 실시간 판정 + 현장 주소 자동 반응 */
+(function () {
+  "use strict";
+  var box = document.getElementById("mqCheck");
+  if (!box) { return; }
+
+  var ICONS = {
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+    talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+  };
+  var PLAN = {
+    "80u": { kind: "base", icon: "talk", verb: "기준",
+      sub: "협의 가능 · 소장님 요청 시 1대 조율" },
+    "80":  { kind: "force", icon: "lock",
+      sub: "고속도로 기본 5대 세트 · 안전기준 고정 · 기본 세트로 견적 접수" },
+    "bt":  { kind: "warn", icon: "warn", verb: "권장",
+      sub: "협의 가능 · 시야 제한 · 경광등 지원" }
+  };
+  /* 구간별 기본 대수 — 고속도로는 5대 세트(3·1·1), 국도·일반·교량·터널은 TMA1 2대 (#46850) */
+  var DEF = {
+    "80":  { tma1: 3, tma3: 1, plcs: 1 },
+    "80u": { tma1: 2, tma3: 0, plcs: 0 },
+    "bt":  { tma1: 2, tma3: 0, plcs: 0 }
+  };
+  var MIN = 0, MAX = 9;   /* PLCS 미투입 현장은 0대까지 (#46859) */
+  var LANE_LABEL = { "2": "2차로", "3": "3차로", "4": "4차로 이상" };
+
+  var hd = document.getElementById("mqHd");
+  var bodyEl = document.getElementById("mqBody");
+  var sum = document.getElementById("mqSum");
+  var sumT = document.getElementById("mqSumT");
+  var laneChips = box.querySelectorAll("#mqLaneChips .mq-chip");
+  var condChips = box.querySelectorAll("#mqCondChips .mq-chip");
+  var out = document.getElementById("mqOut");
+  var band = document.getElementById("mqBand");
+  var ic = document.getElementById("mqIc");
+  var main = document.getElementById("mqMain");
+  var sub = document.getElementById("mqSub");
+  var setField = document.getElementById("mqSetField");
+  var addrEl = document.getElementById("siteAddr");
+  var stepBox = document.getElementById("mqStep");
+  var numEls = { tma1: document.getElementById("mqNtma1"),
+                 tma3: document.getElementById("mqNtma3"),
+                 plcs: document.getElementById("mqNplcs") };
+
+  var cur = null, lane = "4", hwyOn = false, genOn = false, autoOpen = false;
+  var n = { tma1: 2, tma3: 0, plcs: 0 };
+
+  function total() { return n.tma1 + n.tma3 + n.plcs; }
+
+  /* 결과 문장·전송값은 조절한 대수에서 바로바로 다시 만든다 */
+  function mainText() {
+    if (cur === "80") {
+      return total() > 0
+        ? "고속도로 " + total() + "대 기본 세트 · TMA1 " + n.tma1 + "대 + TMA3 " + n.tma3 + "대 + PLCS " + n.plcs + "대"
+        : "고속도로 세트 미지정 · 대수를 직접 조절하세요";
+    }
+    return "TMA 싸인카 " + n.tma1 + "대 " + PLAN[cur].verb;
+  }
+  function setText() {
+    var c = "TMA1 " + n.tma1 + " · TMA3 " + n.tma3 + " · PLCS " + n.plcs;
+    if (cur === "80") { return "고속도로 " + total() + "대 기본 세트 (" + c + ")"; }
+    if (cur === "80u") { return "일반구간 · " + c + " · " + LANE_LABEL[lane]; }
+    return "교량·터널 · " + c + " · " + LANE_LABEL[lane];
+  }
+  function applyCounts() {
+    if (!stepBox) { return; }
+    for (var k in numEls) {
+      if (!numEls[k]) { continue; }
+      numEls[k].textContent = n[k];
+      var mi = stepBox.querySelector('.mq-st-b[data-k="' + k + '"][data-d="-1"]');
+      var pl = stepBox.querySelector('.mq-st-b[data-k="' + k + '"][data-d="1"]');
+      if (mi) { mi.disabled = n[k] <= MIN; }
+      if (pl) { pl.disabled = n[k] >= MAX; }
+    }
+  }
+
+  /* ---------- 접힘 / 펼침 ---------- */
+  function isOpen() { return !box.classList.contains("is-collapsed"); }
+  function setOpen(on, auto) {
+    box.classList.toggle("is-collapsed", !on);
+    if (hd) { hd.setAttribute("aria-expanded", on ? "true" : "false"); }
+    autoOpen = !!auto && !!on;
+    updateSum();
+  }
+  if (hd) {
+    hd.addEventListener("click", function () {
+      setOpen(!isOpen(), false);   /* 사용자가 직접 열고 닫으면 그 상태를 존중 */
+    });
+  }
+
+  /* ---------- 헤더 요약 배지 (고속도로 자동 반영) ---------- */
+  function updateSum() {
+    if (!sum || !sumT) { return; }
+    if (hwyOn && cur && !isOpen()) {
+      sumT.innerHTML = (cur === "80")
+        ? (total() > 0
+            ? "고속도로 " + total() + "대 기본 세트 자동 적용 <b>(TMA1 " + n.tma1 + " · TMA3 " + n.tma3 + " · PLCS " + n.plcs + ")</b>"
+            : "고속도로 현장 · 대수 직접 조절")
+        : "고속도로 현장 · " + mainText();
+      sum.hidden = false;
+    } else {
+      sum.hidden = true;
+    }
+  }
+
+  /* ---------- 판정 결과 ---------- */
+  function render() {
+    updateSum();
+    if (!cur) {
+      if (out) { out.classList.add("is-idle"); }
+      band.className = "mq-band is-idle";
+      ic.innerHTML = ICONS.pin;
+      main.textContent = "주소를 넣으면 자동 판정";
+      sub.textContent = "차로 수·제한속도만 골라도 됩니다";
+      if (setField) { setField.value = ""; }
+      return;
+    }
+    var p = PLAN[cur];
+    if (out) { out.classList.remove("is-idle"); }
+    band.className = "mq-band" + (p.kind === "force" ? "" : " is-" + p.kind);
+    ic.innerHTML = ICONS[p.icon];
+    main.textContent = mainText();
+    sub.textContent = p.sub;
+    applyCounts();
+    if (setField) { setField.value = setText(); }
+  }
+
+  function pick(list, attr, val) {
+    for (var i = 0; i < list.length; i++) {
+      var on = list[i].getAttribute(attr) === val;
+      list[i].classList.toggle("is-on", on);
+      list[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  for (var a = 0; a < laneChips.length; a++) {
+    laneChips[a].addEventListener("click", function () {
+      lane = this.getAttribute("data-lane"); pick(laneChips, "data-lane", lane); render();
+    });
+  }
+  for (var b = 0; b < condChips.length; b++) {
+    condChips[b].addEventListener("click", function () {
+      setCond(this.getAttribute("data-cond"));
+    });
+  }
+
+  /* 구간 변경 → 그 구간의 기본 대수로 리셋 (같은 칩을 다시 눌러도 조절값은 유지) */
+  function setCond(k) {
+    if (!PLAN[k]) { return; }
+    if (k !== cur) { n = { tma1: DEF[k].tma1, tma3: DEF[k].tma3, plcs: DEF[k].plcs }; }
+    cur = k;
+    pick(condChips, "data-cond", cur);
+    render();
+  }
+
+  /* ---------- 대수 + / − 스텝퍼 (#46850 · 최소 0대 #46859) ---------- */
+  if (stepBox) {
+    stepBox.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".mq-st-b") : null;
+      if (!btn || btn.disabled) { return; }
+      var k = btn.getAttribute("data-k");
+      var d = parseInt(btn.getAttribute("data-d"), 10);
+      if (!(k in n) || !d) { return; }
+      n[k] = Math.max(MIN, Math.min(MAX, n[k] + d));
+      render();
+    });
+  }
+
+  /* ---------- 현장 주소 자동 반응 (#46823) ----------
+     고속도로 키워드 → 80km 이상 + 고속도로 기본 세트 즉시 반영(접힘 유지, 헤더 배지)
+     일반 주소(4글자 이상) → 아코디언 자동 펼침 + 80km 이하 자동 선택
+     주소를 다 지우면 → 기본 접힘 상태로 복귀 */
+  var HWY = /(고속도로|분기점|나들목|영업소|(^|[^a-z])(ic|jc)([^a-z]|$))/i;
+
+  function detect() {
+    if (!addrEl) { return; }
+    var v = (addrEl.value || "").replace(/^\s+|\s+$/g, "");
+    var hwy = v.length >= 2 && HWY.test(v);
+    var gen = !hwy && v.length >= 4;
+
+    if (!v) {                                   /* 다 지움 → 깔끔한 기본 접힘 */
+      hwyOn = false; genOn = false; cur = null; lane = "4";
+      pick(laneChips, "data-lane", lane);
+      pick(condChips, "data-cond", cur);
+      box.classList.remove("is-hwy");
+      setOpen(false, false);
+      render();
+      return;
+    }
+
+    if (hwy && !hwyOn) {                        /* 고속도로 진입 */
+      hwyOn = true; genOn = false;
+      setCond("80");
+      if (autoOpen) { setOpen(false, false); }  /* 일반도로 때문에 자동으로 열렸던 것이면 다시 접어 준다 */
+    } else if (gen && !genOn) {                 /* 일반 주소 진입 → 자동 펼침 + 80km 이하 */
+      genOn = true; hwyOn = false;
+      setCond("80u");
+      setOpen(true, true);
+    } else {
+      if (hwy) { genOn = false; } else if (gen) { hwyOn = false; }
+    }
+
+    box.classList.toggle("is-hwy", hwy);
+    render();
+  }
+  if (addrEl) { addrEl.addEventListener("input", detect); }
+
+  /* ---------- 미리보기·검증용 쿼리 ----------
+     ?mq=80u&lane=3&open=1  /  ?addr=서해안고속도로 서평택IC 인근 */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var m = q.get("mq"), l = q.get("lane"), pre = q.get("addr");
+    if (l && LANE_LABEL[l]) { lane = l; }
+    pick(laneChips, "data-lane", lane);
+    if (m && PLAN[m]) { setCond(m); }
+    if (q.get("open") === "1") { setOpen(true, false); }
+    render();
+    if (pre && addrEl) { addrEl.value = pre; detect(); }
   })();
 })();
 </script>
