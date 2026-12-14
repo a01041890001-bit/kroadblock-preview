@@ -1411,6 +1411,49 @@ a.dh-more-btn{text-decoration:none}
   border:1px solid rgba(255,210,30,.22);box-shadow:0 14px 32px rgba(0,0,0,.4);
 }
 :where(html[data-theme="light"]) #hs .qcalc-body{background:linear-gradient(168deg,#ffffff,#ffffff 72%,#ffffff);border:1px solid rgba(217,119,6,0.297);box-shadow:0 14px 32px rgba(15,23,42,0.088)}
+/* ---------- 🤔 3초 자가진단(/check/) 1줄 링크 — 계산기 내부 맨 위 ---------- */
+#hs .qcalc-body .qc-sdt{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:0 0 10px;padding:9px 10px;border-radius:10px;
+  background:rgba(255,210,30,.075);border:1px solid rgba(255,210,30,.3);
+  color:#ffe9a3;font-size:11px;font-weight:800;line-height:1.3;letter-spacing:-.04em;
+  text-decoration:none;word-break:keep-all;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s;
+}
+#hs .qcalc-body .qc-sdt:hover{background:rgba(255,210,30,.12);border-color:rgba(255,210,30,.45)}
+#hs .qcalc-body .qc-sdt:active{background:rgba(255,210,30,.18);border-color:rgba(255,210,30,.6)}
+#hs .qcalc-body .qc-sdt:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+:where(html[data-theme="light"]) #hs .qcalc-body .qc-sdt{background:#fffbeb;border:1px solid rgba(217,119,6,.3);color:#8a5306}
+:where(html[data-theme="light"]) #hs .qcalc-body .qc-sdt:hover{background:#fef3c7;border-color:rgba(217,119,6,.55)}
+:where(html[data-theme="light"]) #hs .qcalc-body .qc-sdt:active{background:#fde68a;border-color:rgba(217,119,6,.7)}
+#hs .qcalc-body .qc-sdt .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hs .qcalc-body .qc-sdt .a{flex:0 0 auto;font-weight:900;font-size:11.5px}
+@media (max-width:359px){#hs .qcalc-body .qc-sdt{font-size:9.5px;padding:8px 8px;letter-spacing:-.05em}}
+/* ---------- 🤔 계산기 바로 아래 1줄 배너 — '싸인카 꼭 불러야 할까?' → 3초 자가진단(/check/) ---------- */
+#hs .qc-sdt-hub{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:52px;margin:10px 0 4px;padding:0 14px;border-radius:14px;
+  background:linear-gradient(135deg,#132339,#0a1320 78%);
+  border:1px solid rgba(255,210,30,.3);color:#ffe9a3;
+  font-size:12px;font-weight:800;line-height:1.35;letter-spacing:-.035em;
+  text-decoration:none;word-break:keep-all;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+#hs .qc-sdt-hub:hover{background:linear-gradient(135deg,#182c48,#0d1826 78%);border-color:rgba(255,210,30,.5)}
+#hs .qc-sdt-hub:active{transform:translateY(1px);border-color:rgba(255,210,30,.62)}
+#hs .qc-sdt-hub:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+:where(html[data-theme="light"]) #hs .qc-sdt-hub{
+  background:linear-gradient(135deg,#ffffff,#fffbeb 86%);
+  border:1px solid rgba(217,119,6,.3);color:#8a5306;
+  box-shadow:0 6px 16px rgba(15,23,42,.06);
+}
+:where(html[data-theme="light"]) #hs .qc-sdt-hub:hover{background:linear-gradient(135deg,#ffffff,#fef3c7 86%);border-color:rgba(217,119,6,.5)}
+#hs .qc-sdt-hub .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hs .qc-sdt-hub .a{flex:0 0 auto;font-weight:900;font-size:11.5px;white-space:nowrap;color:#ffe066}
+:where(html[data-theme="light"]) #hs .qc-sdt-hub .a{color:#b45309}
+@media (max-width:359px){#hs .qc-sdt-hub{font-size:10.5px;padding:0 11px;letter-spacing:-.05em}#hs .qc-sdt-hub .a{font-size:10.5px}}
 #hs .qc-lbl{
   display:flex;align-items:baseline;justify-content:space-between;gap:6px;
   margin:0 0 7px;font-size:11.5px;font-weight:900;color:#a9b8ca;letter-spacing:-.02em;
@@ -4613,6 +4656,8 @@ body.docs-modal-open .docsm-bar .modal2-x{color:var(--sheet-ink)!important}
 #dbpModal .modal2-body{background:var(--sheet-bg)!important}
 #dbpModal .modal2-foot{background:#ffffff!important;border-top:1px solid var(--sheet-line)!important}
 #dbpModal .modal2-foot .btn{border-radius:11px!important;box-shadow:none!important;transform:none!important}
+#dbpModal #dbpPreviewBtn{background:var(--sheet-blue)!important;border:1px solid var(--sheet-blue)!important;color:#ffffff!important}
+#dbpModal #dbpPreviewBtn:hover{filter:brightness(1.06)}
 #dbpModal #dbpModalClose{background:#ffffff!important;border:1.5px solid var(--sheet-line2)!important;color:var(--sheet-navy)!important}
 
 /* 안내문 · 단계 알약 */
@@ -5985,6 +6030,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
           </button>
 
           <div class="qcalc-body" id="qcalcBody" hidden>
+            <a class="qc-sdt" href="/check/?from=calc" aria-label="장비를 잘 모르시면 — 도로·차로만 눌러 3초 자가진단으로 판정받기"><span class="t">🤔 장비를 잘 모르시면 — 도로·차로만 눌러 3초 판정</span><span class="a" aria-hidden="true">→</span></a>
             <p class="qc-lbl">시간대 <em>야간은 단가가 다릅니다</em></p>
             <div class="qc-seg" role="group" aria-label="시간대 선택">
               <button type="button" data-mode="day" aria-pressed="true">주간</button>
@@ -6131,6 +6177,9 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
             <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
           </div>
         </section>
+
+        <!-- 🤔 계산기 바로 아래 1줄 배너 — 장비를 모르는 현장 담당자를 3초 자가진단(/check/)으로 (2026-12-14 1순위) -->
+        <a class="qc-sdt-hub" href="/check/?from=hub" aria-label="우리 현장, 싸인카 꼭 불러야 할까? — 도로·차로만 눌러 3초 자가진단으로 판정받기"><span class="t">🤔 우리 현장, 싸인카 꼭 불러야 할까?</span><span class="a" aria-hidden="true">3초 자가진단 →</span></a>
 
         <!-- 🚀 무료 도구 카드 2개 (모바일) : 상담 신청 버튼 바로 아래 — 아래쪽의 같은 카드 섹션은 제거 (2026-12-06) -->
         <div class="dh-hub hub-mob" aria-label="무료 도구 고르기">
@@ -7350,6 +7399,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       </div>
       <div class="modal2-foot">
         <button type="button" class="btn btn-orig" id="origAskDbp">📩 이미지 저장 · 원본 요청</button>
+        <button type="button" class="btn btn-primary" id="dbpPreviewBtn">📷 이미지(PNG) 저장</button>
         <button type="button" class="btn btn-ghost" id="dbpModalClose">닫기</button>
       </div>
     </div>
@@ -8636,6 +8686,8 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
   /* 계산기가 상담 폼(#simpleForm) 안으로 들어왔으므로(2026-12-06), 계산기 숫자 칸에서 엔터를 눌러도
      상담 신청이 제출되지 않게 막습니다. */
   bodyEl.addEventListener("keydown", function (e) {
+    /* 계산기 안의 3초 자가진단 링크는 키보드 Enter로도 열려야 합니다(2026-12-14) */
+    if (e.target && e.target.closest && e.target.closest("#qcalcBody .qc-sdt")) { return; }
     if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); }
   });
 
@@ -15241,11 +15293,14 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
   var drop = document.getElementById("kbSearchDrop");
   if (!box || !inp || !drop) { return; }
   var ITEMS = [
-    { label: "🗺️ 표준 차단 배치도", sub: "도로공사·경찰서", kw: "배치도 도면 경찰서 도로공사 차로 테이퍼 라바콘 고속도로 국도", go: function () { if (window.__DBP_OPEN) { window.__DBP_OPEN(); } } },
-    { label: "📑 공무팀 무료 서류 도우미", sub: "산안비·사진대지", kw: "서류 산안비 비목 판정 사진대지 작업확인서 반입확인서 견적서", go: function () { if (window.__DOCS_OPEN) { window.__DOCS_OPEN(); } } },
-    { label: "🧮 직접 견적 계산기", sub: "장비·인력 산출", kw: "견적 계산기 TMA PLCS 싸인카 신호수 로봇신호수 수량", go: function () { var el = document.querySelector('[data-view="quote"]'); if (el) { el.click(); } } },
+    { label: "🤔 3초 자가진단", sub: "도로·차로만 눌러 판정", kw: "자가진단 3초 삼초 체크 필수 싸인카 필요할까 투입 판정 도로 차로 종류 위치", go: function () { window.location.href = "/check/?from=search"; } },
+    { label: "🗺️ 표준 차단 배치도", sub: "도로공사·경찰서", kw: "배치도 도면 경찰서 도로공사 차로 테이퍼 라바콘 고속도로 국도 터널 교량 교량작업 굴착 지하차도 TMA", go: function () { if (window.__DBP_OPEN) { window.__DBP_OPEN(); } } },
+    { label: "📑 공무팀 무료 서류 도우미", sub: "산안비·사진대지", kw: "서류 산안비 비목 판정 사진대지 작업확인서 반입확인서 견적서 신고서 도로공사신고서 별지22호 별지 제22호 교통소통대책 터널 교량", go: function () { if (window.__DOCS_OPEN) { window.__DOCS_OPEN(); } } },
+    { label: "🧮 직접 견적 계산기", sub: "장비·인력 산출", kw: "견적 계산기 TMA PLCS 싸인카 신호수 로봇신호수 수량 3초 삼초", go: function () { var el = document.querySelector('[data-view="quote"]'); if (el) { el.click(); } } },
     { label: "💰 장비·인력 단가표", sub: "주간·야간 기준", kw: "단가 가격 비용 요금 주간 야간 일당", go: function () { var el = document.querySelector('.kb-nav [data-view="pricing"]'); if (el) { el.click(); } } },
-    { label: "📸 현장 시공 사례", sub: "실제 차단 사진", kw: "시공 사례 사진 현장 고속도로 국도 야간 전면통제", go: function () { var el = document.querySelector('.kb-nav [data-view="cases"]'); if (el) { el.click(); } } },
+    { label: "📸 현장 시공 사례", sub: "실제 차단 사진", kw: "시공 사례 사진 현장 고속도로 국도 야간 전면통제 터널 교량", go: function () { var el = document.querySelector('.kb-nav [data-view="cases"]'); if (el) { el.click(); } } },
+    { label: "📍 익산 지역 배차", sub: "익산·전북 현장", kw: "익산 이리 익산시 전북 마동 영등 함열 황등 지역 현장 배차", go: function () { window.location.href = "/iksan/"; } },
+    { label: "📍 전주 지역 배차", sub: "전주·완주 현장", kw: "전주 전주시 완주 혁신도시 덕진 완산 지역 현장 배차", go: function () { window.location.href = "/jeonju/"; } },
     { label: "🤝 통합배차 지명원 PDF", sub: "협력 5개사+자사", kw: "지명원 일등도로안전 바로안전 케이안전 디비 상도 대성 PDF", go: function () { if (window.__DOCS_OPEN) { window.__DOCS_OPEN(); } window.setTimeout(function () { var rg = document.querySelector('[aria-label="전국 통합배차 협력사 지명원"]'); if (rg) { rg.scrollIntoView({ behavior: "smooth", block: "center" }); } }, 80); } },
     { label: "🚨 무료 배차 상담 신청", sub: "주소·전화번호만", kw: "배차 상담 신청 접수 문의 카톡 전화", go: function () { var a = document.getElementById("siteAddr"); if (a) { a.scrollIntoView({ behavior: "smooth", block: "center" }); a.focus(); } } }
   ];
