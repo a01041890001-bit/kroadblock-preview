@@ -1134,6 +1134,98 @@ html.pmode #hs,html.pmode #top > .hero,html.pmode .hero{visibility:hidden}
 
 </style>
 <script id="pmode-boot">(function(){try{var q=location.search||"",h=location.hash||"";if(/[?&]p=1(&|$)/.test(q)||/[?&]partner=1(&|$)/.test(q)||/^#partner$/.test(h)){document.documentElement.classList.add("pmode");setTimeout(function(){document.documentElement.classList.remove("pmode");},1800);}}catch(e){}})();</script>
+<!-- v18 🗂️ 나의 영업 DB -->
+<style id="pl-mydb-css">
+/* =============================================================================
+   🗂️ 나의 영업 DB — 파트너 대시보드(partner.html) 추가 CSS  (v18 초안 · 2026-12-15)
+   · 기존 대시보드의 흰색 카드 톤(테두리 #eef2f7 · 회색 #f8fafc · 앰버 #b45309) 그대로
+   · 야간은 partner.html 의 html[data-theme="dark"] 규칙에 맞춰 덧붙인다
+   ========================================================================== */
+
+/* ---------- 목록 위 2개 탭 ---------- */
+.pl-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;
+  border-radius:13px;background:#f1f5f9;border:1px solid #e8eef6;
+}
+.pl-tabs[hidden]{display:none}
+.pl-tab{
+  display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;height:37px;padding:0 5px;
+  border:0;border-radius:10px;background:transparent;color:#64748b;
+  font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.05em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.pl-tab .ic{font-size:11px;line-height:1}
+.pl-tab em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:-.03em;opacity:.95}
+.pl-tab[aria-selected="true"]{
+  background:#fff;color:#b45309;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.05);
+}
+.pl-tab:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+
+/* ---------- 탭 안쪽 ---------- */
+.pl-pane[hidden]{display:none}
+
+/* ---------- 🗂️ 나의 영업 DB ---------- */
+.pl-dbnote{
+  margin:10px 0 0;padding:9px 11px;border-radius:11px;background:#fbfdff;border:1px solid #e5edf7;
+  font-size:11px;font-weight:700;line-height:1.55;letter-spacing:-.03em;color:#64748b;word-break:keep-all;
+}
+.pl-dbnote b{color:#b45309;font-weight:900}
+.pl-dblist{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.pl-dblist > li{
+  min-width:0;overflow:hidden;padding:9px 11px;border-radius:12px;border:1px solid #eef2f7;background:#f8fafc;
+}
+.pl-dbtop{display:flex;align-items:baseline;gap:6px;min-width:0}
+.pl-dbname{
+  flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:#0f172a;
+}
+.pl-dbbar{flex:0 0 auto;width:1px;height:9px;background:#e2e8f0;transform:translateY(1px)}
+.pl-dbph{
+  flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;
+  letter-spacing:-.02em;color:#64748b;font-variant-numeric:tabular-nums;
+}
+.pl-dbmeta{
+  display:flex;align-items:center;gap:5px;margin-top:4px;min-width:0;overflow:hidden;
+  font-size:10.5px;font-weight:800;letter-spacing:-.03em;color:#64748b;white-space:nowrap;
+}
+.pl-dbmeta .sep{flex:0 0 auto;width:1px;height:8px;background:#e2e8f0}
+.pl-dbmeta em{font-style:normal;font-weight:900;color:#b45309}
+.pl-dbmemo{
+  margin:3px 0 0;font-size:10.5px;font-weight:700;letter-spacing:-.03em;color:#64748b;opacity:.92;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pl-dbempty{
+  margin:9px 0 0;padding:18px 12px;border-radius:12px;border:1px dashed #e2e8f0;background:transparent;
+  text-align:center;font-size:11.5px;font-weight:700;line-height:1.6;letter-spacing:-.03em;
+  color:#64748b;word-break:keep-all;
+}
+.pl-dbempty b{display:block;margin-bottom:3px;font-size:12px;font-weight:900;color:#0f172a}
+.pl-dbfoot{
+  margin:8px 2px 0;font-size:9.5px;font-weight:700;letter-spacing:-.03em;color:#94a3b8;opacity:.85;
+  word-break:keep-all;
+}
+
+/* ---------- 야간 ---------- */
+html[data-theme="dark"] .pl-tabs{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.07)}
+html[data-theme="dark"] .pl-tab{color:#94a3b8}
+html[data-theme="dark"] .pl-tab[aria-selected="true"]{
+  background:#1c2b45;color:#ffd21e;box-shadow:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] .pl-dbnote{background:rgba(255,210,30,.06);border-color:rgba(255,210,30,.16);color:#94a3b8}
+html[data-theme="dark"] .pl-dbnote b{color:#ffd21e}
+html[data-theme="dark"] .pl-dblist > li{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .pl-dbname{color:#f8fafc}
+html[data-theme="dark"] .pl-dbbar{background:rgba(255,255,255,.16)}
+html[data-theme="dark"] .pl-dbph{color:#94a3b8}
+html[data-theme="dark"] .pl-dbmeta{color:#94a3b8}
+html[data-theme="dark"] .pl-dbmeta .sep{background:rgba(255,255,255,.16)}
+html[data-theme="dark"] .pl-dbmeta em{color:#ffd21e}
+html[data-theme="dark"] .pl-dbmemo{color:#8fa2bb}
+html[data-theme="dark"] .pl-dbempty{border-color:rgba(255,255,255,.14);color:#94a3b8}
+html[data-theme="dark"] .pl-dbempty b{color:#f8fafc}
+html[data-theme="dark"] .pl-dbfoot{color:#8fa2bb}
+
+</style>
 </head>
 <body>
 <div class="hazard" aria-hidden="true"></div>
@@ -2791,6 +2883,15 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
 
         <!-- 여기부터만 내부 스크롤 : 목록 + Q&A -->
         <div class="plm-scroll">
+        <div class="pl-tabs" id="plTabs" role="tablist" aria-label="대시보드 보기">
+          <button type="button" class="pl-tab" id="plTabDeals" role="tab" aria-selected="true" aria-controls="plPaneDeals">
+            <span class="ic" aria-hidden="true">📋</span> 추천·정산 내역
+          </button>
+          <button type="button" class="pl-tab" id="plTabDb" role="tab" aria-selected="false" aria-controls="plPaneDb">
+            <span class="ic" aria-hidden="true">🗂️</span> 나의 영업 DB <em id="plDbN">(0명)</em>
+          </button>
+        </div>
+        <div class="pl-pane" id="plPaneDeals" role="tabpanel" aria-labelledby="plTabDeals">
         <!-- 2026-12-12 v5 시안 : 목록 위 한 줄 액션 — 카톡 멘트 · 현장 직접 소개 -->
         <div class="pl-act" id="plAct">
           <div class="pl-act-row">
@@ -2808,6 +2909,14 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
           </div>
         </div>
         <ul class="pl-list" id="plList"></ul>
+        </div>
+
+        </div><!-- /plPaneDeals -->
+
+        <div class="pl-pane" id="plPaneDb" role="tabpanel" aria-labelledby="plTabDb" hidden>
+          <p class="pl-dbnote">한 번 연결된 고객은 <b>평생 내 영업 DB</b>로 남아, 나중에 다시 배차를 불러도 <b>수당이 자동 정산</b>됩니다.</p>
+          <ul class="pl-dblist" id="plDbList"></ul>
+          <p class="pl-dbfoot" id="plDbFoot" hidden>누적 = 이 번호로 들어온 상담 건수 · 수당 = 배차확정·완료 건수</p>
         </div>
 
         <!-- Q&A (로그인한 파트너에게만 보임 · 늘 접힌 채로 시작) -->
@@ -6104,6 +6213,7 @@ var qrcode = function() {
     paintSum_(sums_(d));
     paintTeamNote_(d);
     paintList_();
+    if (window.plPaintDb) { try { window.plPaintDb(d); } catch (eDb) {} }   /* v18 🗂️ 나의 영업 DB */
     showDash_();
     buildCard_();          /* 로그인하자마자 내 명함 미리보기를 바로 그린다 */
   }
@@ -7314,6 +7424,111 @@ var qrcode = function() {
   }
   sync();
 })();
+</script>
+<script id="pl-mydb-js">
+/* =============================================================================
+   🗂️ 나의 영업 DB — 파트너 대시보드(partner.html) 추가 JS  (v18 초안 · 2026-12-15)
+   · 서버(v18 Admin.gs)가 내려주는 partner_me.myDb 를 그대로 그린다.
+   · myDb 가 없으면(서버가 아직 v17) 탭 자체를 숨긴다 — 반쪽 배포에서 빈 명단을
+     보여 주지 않기 위해서다. 서버 먼저 올리고, 그다음 이 화면을 올린다.
+   · 전화번호는 서버가 이미 010-****-5678 로 마스킹해서 내려준다(클라이언트 마스킹 없음).
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var elTabs = document.getElementById("plTabs");
+  var elTabDeals = document.getElementById("plTabDeals");
+  var elTabDb = document.getElementById("plTabDb");
+  var elDbN = document.getElementById("plDbN");
+  var elPaneDeals = document.getElementById("plPaneDeals");
+  var elPaneDb = document.getElementById("plPaneDb");
+  var elDbList = document.getElementById("plDbList");
+  var elDbFoot = document.getElementById("plDbFoot");
+  if (!elTabs || !elTabDeals || !elTabDb || !elPaneDeals || !elPaneDb || !elDbList) { return; }
+
+  function esc_(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  function body_() {
+    var dash = document.getElementById("plDashView");
+    return dash ? dash.querySelector(".plm-dashbody") : null;
+  }
+
+  function setTab_(which) {
+    var db = which === "db";
+    elTabDb.setAttribute("aria-selected", db ? "true" : "false");
+    elTabDeals.setAttribute("aria-selected", db ? "false" : "true");
+    elPaneDb.hidden = !db;
+    elPaneDeals.hidden = db;
+    var b = body_();
+    if (b) { try { b.scrollTop = 0; } catch (e) {} }
+  }
+  elTabDb.addEventListener("click", function () { setTab_("db"); });
+  elTabDeals.addEventListener("click", function () { setTab_("deals"); });
+
+  /* meta 줄 — 접수 0건이면 '신규 등록' */
+  function meta_(it) {
+    var out = '<span>등록 ' + esc_(it.registeredAt || "-") + "</span><i class=\"sep\"></i>";
+    if (!it.useCount) {
+      return out + "<em>신규 등록</em>";
+    }
+    out += "<span>누적 " + it.useCount + "건</span>";
+    if (it.confirmedCount > 0) { out += ' <span>·</span> <em>수당 ' + it.confirmedCount + "건</em>"; }
+    return out;
+  }
+
+  window.plPaintDb = function (d) {
+    var db = d && d.myDb;
+    if (!db || typeof db.total !== "number") {
+      elTabs.hidden = true;
+      setTab_("deals");
+      return;
+    }
+    elTabs.hidden = false;
+    var n = Number(db.total) || 0;
+    if (elDbN) { elDbN.textContent = "(" + n + "명)"; }
+
+    var items = db.items || [];
+    if (!n || !items.length) {
+      elDbList.innerHTML = '<li class="pl-dbempty"><b>아직 내 추천으로 등록된 고객이 없습니다.</b>'
+        + "내 링크로 상담·전화가 연결되면 이곳에 평생 쌓입니다.</li>";
+      if (elDbFoot) { elDbFoot.hidden = true; }
+    } else {
+      var html = "", i;
+      for (i = 0; i < items.length; i++) {
+        var it = items[i] || {};
+        html += '<li><div class="pl-dbtop">'
+          + '<b class="pl-dbname">' + esc_(it.name || "현장 고객") + "</b>"
+          + '<i class="pl-dbbar"></i>'
+          + '<span class="pl-dbph">' + esc_(it.phoneMasked || "-") + "</span>"
+          + "</div>"
+          + '<div class="pl-dbmeta">' + meta_(it) + "</div>"
+          + (it.note ? '<p class="pl-dbmemo">' + esc_(it.note) + "</p>" : "")
+          + "</li>";
+      }
+      elDbList.innerHTML = html;
+      if (elDbFoot) {
+        elDbFoot.hidden = false;
+        elDbFoot.textContent = (db.shown && db.shown < db.total)
+          ? "최근 " + db.shown + "명까지 표시 · 전체 " + db.total + "명"
+          : "누적 = 이 번호로 들어온 상담 건수 · 수당 = 배차확정·완료 건수";
+      }
+    }
+    setTab_("deals");   /* 새로 로그인하면 늘 기존 화면부터 (명함·요약과 같은 흐름) */
+  };
+
+  /* 로그인 화면으로 돌아가면 탭도 초기화 */
+  var elLogin = document.getElementById("plLoginView");
+  if (elLogin) {
+    var mo = new MutationObserver(function () {
+      if (!elLogin.hidden) { elTabs.hidden = true; }
+    });
+    mo.observe(elLogin, { attributes: true, attributeFilter: ["hidden"] });
+  }
+})();
+
 </script>
 </body>
 </html>
