@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#070c14">
-<title>🧪 [프로토타입 시안] 산안비·통행안전 정산 계산기 + 공무팀 서류 5종 | 전국 도로차단 서비스</title>
+<title>산안비·통행안전 정산 계산기 + 공무팀 서류 5종 | 전국 도로차단 서비스</title>
 <meta name="description" content="비목(건진법 통행안전 vs 산안비)부터 구분하고, 예산 총액을 역산해 품목별 정산 내역서·작업확인서·사진대지·TBM 일지·준공 체크리스트까지 A4로 바로 뽑는 공무팀 서류 도우미 (프로토타입 시안).">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -445,6 +445,19 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   .money-tb td.num,.money-tb th{white-space:nowrap}
   .money-tb td.l{word-break:keep-all}
   .money-tb input{min-width:0;padding:1px 0}
+  /* 2026-12-16 : 390px 에서 합계 금액(990,000원) 오른쪽 잘림 — 합계·소계 줄 글자를 모바일 기준으로 줄인다 */
+  .money-tb tr.total th,.money-tb tr.total td{font-size:8.6px!important;letter-spacing:-.05em}
+  .money-tb tr.sum th{font-size:8px!important}
+  .money-tb tr.sum td,.money-tb tr.total td{padding-left:2px!important;padding-right:2px!important}
+  .money-tb td.num{letter-spacing:-.055em}
+  .money-tb col:nth-child(1){width:12%!important}
+  .money-tb col:nth-child(2){width:22%!important}
+  .money-tb col:nth-child(3){width:6%!important}
+  .money-tb col:nth-child(4){width:6%!important}
+  .money-tb col:nth-child(5){width:12%!important}
+  .money-tb col:nth-child(6){width:13%!important}
+  .money-tb col:nth-child(7){width:11%!important}
+  .money-tb col:nth-child(8){width:18%!important}
   .doc-title{font-size:15px;letter-spacing:.1em}
   .ph-frame{height:76px}
   .minisum b{font-size:11.5px}
@@ -515,16 +528,9 @@ table.attend-tb th{text-align:center;white-space:nowrap}
 </head>
 <body>
 
-<div class="proto-bar" role="note">
-  <div class="inner">
-    <span class="proto-tag">🧪 프로토타입 시안</span>
-    <p>메인 페이지에 <b>아직 반영하지 않은 테스트용</b> 페이지입니다. 써 보시고 괜찮으면 본사이트에 붙입니다.</p>
-  </div>
-</div>
-
 <header class="app-header">
   <div class="inner">
-    <div class="brand"><b>전국 도로차단 서비스</b><span>산안비 정산 계산기 + 공무팀 서류 5종 (시안)</span></div>
+    <div class="brand"><b>전국 도로차단 서비스</b><span>산안비 정산 계산기 + 공무팀 서류 5종</span></div>
     <div class="hd-right">
       <a class="hd-back" href="index.html">메인</a>
       <a class="hd-call" href="tel:01041890001">📞 010-4189-0001</a>
@@ -1106,12 +1112,12 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   </section>
 
   <!-- ============================================================
-       PANE 5 — 준공 증빙 6종 체크리스트
+       PANE 5 — 준공 증빙 8종 체크리스트
        ============================================================ -->
   <section class="pane" id="pane5" role="tabpanel" aria-labelledby="tab5">
     <div class="pane-head">
       <div>
-        <h2>✅ 준공 증빙 6종 체크리스트</h2>
+        <h2>✅ 준공 증빙 8종 체크리스트</h2>
         <p>준공 정산에서 빠져 되돌아오는 서류를 순서대로 묶었습니다. 체크 상태가 인쇄물에 그대로 찍힙니다.</p>
       </div>
     </div>
@@ -1140,7 +1146,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
           <thead><tr><th style="width:8%">No</th><th style="width:34%">증빙 서류</th><th>확인 포인트</th><th style="width:12%">제출</th></tr></thead>
           <tbody id="chkSheetBody"></tbody>
         </table>
-        <p class="pneg">※ 순서대로 편철하면 검토가 빠릅니다: ①작업확인서 → ②사진대지 → ③TBM 일지 → ④세금계산서·거래명세서·이체확인증 → ⑤사업자 서류 → ⑥차량·인력 자격</p>
+        <p class="pneg">※ 순서대로 편철하면 검토가 빠릅니다: ①작업확인서 → ②사진대지 → ③TBM 일지 → ④세금계산서·거래명세서·이체확인증 → ⑤사업자 서류 → ⑥차량·인력 자격 → ⑦TMA·PLCS 제원 → ⑧반입확인서</p>
         <div class="doc-foot">
           <span>전국 도로차단 서비스 · 일등도로안전 · 010-4189-0001</span>
           <span>확인자 ______________ (인)</span>
@@ -1159,8 +1165,7 @@ table.attend-tb th{text-align:center;white-space:nowrap}
   </div>
   <p class="biz">
     <b>일등도로안전</b> · 대표 방철원 · 사업자등록번호 612-26-15475<br>
-    전북 익산시 선화1로 76 · 직통전화 010-4189-0001 · 계약·세금계산서: 일등도로안전<br>
-    🧪 이 페이지는 메인 사이트 반영 전 <b>프로토타입 시안</b>입니다. (검색 비노출)
+    전북 익산시 선화1로 76 · 직통전화 010-4189-0001 · 계약·세금계산서: 일등도로안전
   </p>
 </main>
 
@@ -1291,7 +1296,9 @@ var CHK = [
   {id:'c3', t:'TBM·안전보건교육 일지', d:'위험요인·보호구 확인, 참석자 전원 서명'},
   {id:'c4', t:'세금계산서 · 거래명세서 · 이체확인증', d:'공급가액 일치, 영수/청구 구분, 품목별 발행'},
   {id:'c5', t:'사업자등록증 · 통장사본 · 지명원', d:'최초 거래처 1회, 계좌 예금주 일치'},
-  {id:'c6', t:'차량등록증 · 보험증권 · 신호수 이수증', d:'건설업 기초안전보건교육 4시간 이수증 포함'}
+  {id:'c6', t:'차량등록증 · 보험증권 · 신호수 이수증', d:'건설업 기초안전보건교육 4시간 이수증 포함'},
+  {id:'c7', t:'TMA·PLCS 제원 · 충돌성능 성적서 · 완충장치 부착 사진', d:'차량등록증, 충돌성능 등급(60·80·100km/h) 성적서, 완충시설 부착 사진 3종 한 세트'},
+  {id:'c8', t:'자재 · 장비 반입확인서', d:'반입일시, 품목·수량, 반입자, 현장 담당 확인 — 구매(세금계산서)와 현장 설치를 연결'}
 ];
 
 /* ===================== 상태 ===================== */

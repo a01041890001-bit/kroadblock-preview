@@ -203,6 +203,16 @@
   @keyframes pop{from{opacity:.2; transform:translateY(3px)} to{opacity:1; transform:none}}
   @media (prefers-reduced-motion: reduce){ .result.pop .badge,.result.pop .eq-main,.result.pop .eq-detail{animation:none} }
 
+  /* ---------- 이 기준으로 바로 만들기 ---------- */
+  .go{margin:14px 18px 0;padding:12px 12px 13px;border:1px solid var(--line);border-radius:16px;background:#fbfdff}
+  .go-t{margin:0 0 8px;font-size:11.5px;font-weight:850;color:#475569;letter-spacing:-.03em;text-align:center}
+  .go-t b{color:var(--blue-dk)}
+  .go .btn{height:48px;font-size:13.5px;border-radius:12px}
+  .go .btn + .btn{margin-top:7px}
+  .btn--blue{background:var(--blue);color:#fff;border:1px solid var(--blue-dk);box-shadow:0 10px 22px -13px rgba(29,78,216,.8)}
+  .btn--line{background:#fff;color:var(--blue-dk);border:1.5px solid var(--blue-bd)}
+  .btn--line:hover{background:var(--blue-bg)}
+
   /* ---------- 하단 CTA ---------- */
   .cta{margin:22px 18px 0; padding-top:18px; border-top:1px solid var(--line-soft)}
   .cta-lead{margin:0; font-size:15px; line-height:1.5; font-weight:850; color:var(--ink); letter-spacing:-.04em; text-align:center}
@@ -317,6 +327,12 @@
     </div>
 
     <p class="basis"><b id="basisText">국도·80km 이하 · 차로 침범</b> 기준으로 계산했습니다.<br>현장 여건·발주처 기준에 따라 담당자가 최종 확인합니다.</p>
+  </section>
+
+  <section class="go" aria-label="이 기준으로 바로 만들기">
+    <p class="go-t">위 <b>자가진단 기준</b>을 그대로 넣어서 바로 열립니다</p>
+    <a class="btn btn--blue" id="goDbp" href="/?road=natl&amp;doc=dbp">📍 이 기준으로 배치도 바로 만들기</a>
+    <a class="btn btn--line" id="goDoc" href="/?road=natl&amp;doc=doc">📄 이 기준으로 신고서(별지 제22호) 바로 만들기</a>
   </section>
 
   <section class="cta" aria-label="상담 신청">
@@ -461,6 +477,14 @@
     basisText: document.getElementById('basisText')
   };
   var state = { road: 'natl', pos: 'lane' };
+  /* /check 판정 → 메인 배치도·신고서(?road=&doc=) 연결 (2026-12-16) */
+  var DBP_ROAD = { city: 'urban', natl: 'nat', auto: 'auto', hwy: 'hw', bt: 'nat' };
+  function goUrl(doc) {
+    var q = '?road=' + (DBP_ROAD[state.road] || 'nat') + '&doc=' + doc;
+    if (state.road === 'bt') { q += '&bridge=1'; }
+    if (state.pos === 'shoulder') { q += '&shoulder=1'; }
+    return '/' + q;
+  }
 
   function setPressed(list, attr, val) {
     list.forEach(function (btn) {
@@ -487,6 +511,11 @@
     el.eqNote.textContent = m.eqNote || road.eqNote;
 
     el.basisText.textContent = road.label + ' · ' + POS[state.pos].label;
+
+    var gd = document.getElementById('goDbp');
+    var gc = document.getElementById('goDoc');
+    if (gd) { gd.setAttribute('href', goUrl('dbp')); }
+    if (gc) { gc.setAttribute('href', goUrl('doc')); }
 
     if (animate) {
       result.classList.remove('pop');
