@@ -10864,16 +10864,18 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
     }
     P('<path d="' + band + '" fill="none" stroke="#fde047" stroke-opacity=".30" stroke-width="' + ((opt.w1 || 26) + 17) + '" stroke-linecap="round"/>');
     P('<path d="' + band + '" fill="none" stroke="#b45309" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="10 8"/>');
-    /* 연두 진행 화살표 + 연두 라벨 */
+    /* 연두 진행 화살표 + 연두 라벨 — 🇰🇷 우측통행 기준 : 진행방향 오른쪽 차로(+11) 위에 그린다
+       (2026-12-17 지시 — 예전엔 도로 바깥 왼쪽(-30)에 떠 있어 좌측통행처럼 보였다.
+        오른쪽 차로 안에 들어가게 살짝 줄이고, 라벨은 화살표 옆(진행방향 앞쪽)에 붙인다) */
     arrows.forEach(function (at) {
-      var p = bezOffOn(RT, at, -30), v = bezTanOn(RT, at);
+      var p = bezOffOn(RT, at, 9), v = bezTanOn(RT, at);
       var ang = Math.atan2(v[1], v[0]) * 180 / Math.PI;
-      P('<g transform="translate(' + fx(p[0]) + ',' + fx(p[1]) + ') rotate(' + fx(ang) + ')">' +
-        '<path d="M-21 -10 H5 V-18 L24 0 L5 18 V10 H-21 Z" fill="#a3e635" stroke="#3f6212" stroke-width="1.5" stroke-linejoin="round"/>' +
+      P('<g transform="translate(' + fx(p[0]) + ',' + fx(p[1]) + ') rotate(' + fx(ang) + ') scale(0.55)">' +
+        '<path d="M-21 -10 H5 V-18 L24 0 L5 18 V10 H-21 Z" fill="#a3e635" stroke="#3f6212" stroke-width="1.8" stroke-linejoin="round"/>' +
         '</g>');
       var lb = B.dirTxt;
       var lw = btw(lb, 9.8) + 15;
-      var lx = p[0] - lw / 2, ly = p[1] - 42;
+      var lx = p[0] + (v[0] >= 0 ? 26 : -26 - lw), ly = p[1] - 9.5;
       P('<rect x="' + fx(lx) + '" y="' + fx(ly) + '" width="' + fx(lw) + '" height="19" rx="2.5" fill="#bef264" stroke="#3f6212" stroke-width="1.2"/>');
       P('<text x="' + fx(lx + lw / 2) + '" y="' + fx(ly + 13.8) + '" text-anchor="middle" font-size="9.8" font-weight="900" fill="#14532d" letter-spacing="-.2">' + esc(lb) + '</text>');
     });
@@ -11172,7 +11174,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
            아래 선형 배치도와 좌우 진행 방향이 그대로 이어진다. */
         route: [[20, 128], [420, 182], [880, 268], [1180, 326]],
         flow: [0.12, 0.34, 0.56, 0.78],
-        zoneA: 0.46, zoneB: 0.72, arrowT: [0.40, 0.66],
+        zoneA: 0.46, zoneB: 0.72, arrowT: [0.27, 0.53],
         places: [["○○마을", 80, 86], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎육교", 880, 392], ["○○천", 300, 228], ["▶ △△방면", 1088, 368]],
         markers: [
           { t: 0.228, end: -12, dy: 26, text: "1.5km VMS" + kS },
@@ -11193,7 +11195,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
         h: MAPH2, w1: 22, w2: 17,
         title: "① 교행 구간 위성 위치도 · A/B방향 예고",
         route: [[1086, 356], [880, 336], [500, 248], [168, 182]],
-        zoneA: 0.36, zoneB: 0.64, arrowT: [0.26, 0.70], plain: true,
+        zoneA: 0.36, zoneB: 0.64, arrowT: [0.38, 0.78], plain: true,
         places: [["○○마을", 320, 118], ["△△리", 160, 300], ["□□마을", 780, 340], ["◎◎삼거리", 950, 300], ["○○천", 620, 300], ["△△방면", 1050, 170]],
         markers: [
           { t: 0.05, dx: -196, dy: -46, text: "B방향 예고 500·300·100m", tone: "b" },
@@ -11216,7 +11218,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
          아래 선형 배치도와 좌우 진행 방향이 그대로 이어진다. */
       route: [[20, 164], [430, 214], [880, 282], [1180, 330]],
       flow: [0.10, 0.33, 0.55, 0.78],
-      zoneA: 0.44, zoneB: 0.72, arrowT: [0.38, 0.64],
+      zoneA: 0.44, zoneB: 0.72, arrowT: [0.22, 0.53],
       places: [["○○마을", 90, 104], ["△△리", 40, 330], ["□□마을", 560, 392], ["◎◎교차로", 880, 392], ["○○천", 752, 164], ["▶ △△방면", 1088, 366]],
       markers: [
         { t: 0.185, end: -12, dy: 26, text: "500m 예고" + kS },
@@ -11310,13 +11312,17 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       o.push('<circle cx="' + R(signW - 2.4) + '" cy="' + R(signB - 2.2) + '" r=".9" fill="#ffd166" opacity=".95"/>');
       o.push('<circle cx="' + R(2.4) + '" cy="' + R(signB - 2.2) + '" r=".9" fill="#ffd166" opacity=".95"/>');
     } else {
+      /* 좌향 화살표 ◀◀◀(기본) / opt.arrowDir==="right" 이면 우향 ▶▶▶
+         — 🇰🇷 우측통행 기준 : 통제 차로 왼쪽(1차로 등)을 막으면 열린 차로는 오른쪽 → 우향,
+         오른쪽 차로를 막으면 열린 차로는 왼쪽 → 좌향으로 운전자가 비킬 쪽을 가리킨다. */
       var ch = Math.min(signW / 4.6, (signB - signT) * 0.60);
       var gapc = ch * 1.28;
-      var x0 = scx + gapc * 1.0 - (signW * 0.06);
+      var aDir = (opt.arrowDir === "right") ? 1 : -1;
+      var x0 = scx - aDir * (gapc * 1.0 - (signW * 0.06));
       for (var ai = 0; ai < 3; ai++) {
-        var cxx = x0 - ai * gapc;
-        var cd = 'M' + R(cxx + ch * 0.40) + ' '  + R(scy - ch / 2) + ' L' + R(cxx - ch * 0.22) + ' ' + R(scy) +
-          ' L' + R(cxx + ch * 0.40) + ' ' + R(scy + ch / 2);
+        var cxx = x0 + aDir * ai * gapc;
+        var cd = 'M' + R(cxx - aDir * ch * 0.40) + ' '  + R(scy - ch / 2) + ' L' + R(cxx + aDir * ch * 0.22) + ' ' + R(scy) +
+          ' L' + R(cxx - aDir * ch * 0.40) + ' ' + R(scy + ch / 2);
         o.push('<path d="' + cd + '" fill="none" stroke="#ffb200" stroke-width="' + R(ch * 0.42) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".30"/>');
         o.push('<path d="' + cd + '" fill="none" stroke="#ffcc00" stroke-width="' + R(ch * 0.20) + '" stroke-linecap="round" stroke-linejoin="round"/>');
         o.push('<path d="' + cd + '" fill="none" stroke="#fff6c9" stroke-width="' + R(ch * 0.08) + '" stroke-linecap="round" stroke-linejoin="round"/>');
@@ -12001,10 +12007,11 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       if (bandBot < BOT - 0.5) { dotRow(bandBot); }
     }
 
-    /* ---------- 투입 차량 (TMA 사인카) — 공용 글리프 · 차로 통제는 좌향 화살표 사인보드 ---------- */
+    /* ---------- 투입 차량 (TMA 사인카) — 공용 글리프 · 차로 통제는 비킬 쪽 화살표 사인보드
+       (우측통행 : 열린 차로가 위쪽(mergeUp=true)이면 좌향 ◀◀◀, 아래쪽이면 우향 ▶▶▶) ---------- */
     function vehIcon(x, yBot, vv, vh, label, plate) {
       return '<g data-veh="' + esc(label) + '">' +
-        tmaGlyph(idp, x, yBot - vh, vv, vh, { label: plate || label, led: "arrow" }) + '</g>';
+        tmaGlyph(idp, x, yBot - vh, vv, vh, { label: plate || label, led: "arrow", arrowDir: mergeUp ? "left" : "right" }) + '</g>';
     }
 
     /* ---------- 전방 안내 간판 · 구조물 (갓길 위 · 앞 → 테이퍼 순) ---------- */
@@ -12040,7 +12047,8 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       var s = signPost(x, feetY, top + bh - 5);
       if (merge) {
         s += '<rect x="' + fx(x0) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="1.6" fill="#e8590c" stroke="#8f3708" stroke-width="1.1"/>';
-        s += '<g transform="translate(' + fx(x) + ',' + fx(top + 8) + ')">';
+        /* 차선 감소 픽토그램 — up(mergeUp)=true 면 오른쪽 차로가 왼쪽으로 합류(기본), false 면 좌우 반전(왼쪽 차로가 오른쪽으로 합류) */
+        s += '<g transform="translate(' + fx(x) + ',' + fx(top + 8) + ')' + (up ? '' : ' scale(-1,1)') + '">';
         s += '<rect x="-9.6" y="0" width="4.4" height="26" fill="#111827"/>';
         s += '<path d="M5.2 25.6 V14.2 Q5.2 9.6 -.6 8.2" fill="none" stroke="#111827" stroke-width="2.3" stroke-linecap="round"/>';
         s += '<path d="M-.6 3.4 L-3.7 9.6 L2.5 9.6 Z" fill="#111827"/>';
@@ -12109,13 +12117,15 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       o += '<text x="' + fx(x) + '" y="' + fx(top + 40.2) + '" text-anchor="middle" font-size="6.2" font-weight="900" fill="#111827" letter-spacing="1.1">해 제</text>';
       return o;
     }
-    /* 점멸화살표 표지판 900×450mm — 검정 판 + 주황 점멸 화살표 (20m 간격) */
-    function arrowBoard(x, yMid) {
-      var w = 17, h = 8.6, top = yMid - h / 2;
+    /* 점멸화살표 표지판 900×450mm — 검정 판 + 주황 점멸 화살표 (20m 간격)
+       toRight=true 면 우향 ▶ (열린 차로가 오른쪽일 때), 아니면 좌향 ◀ — 우측통행 기준 비킬 쪽을 가리킨다 */
+    function arrowBoard(x, yMid, toRight) {
+      var w = 17, h = 8.6, top = yMid - h / 2, m = toRight ? 1 : -1;
+      function X(dx) { return fx(x + m * dx); }
       var o = '<line x1="' + fx(x) + '" y1="' + fx(top + h) + '" x2="' + fx(x) + '" y2="' + fx(top + h + 3) + '" stroke="#64748b" stroke-width="1.3"/>';
       o += '<rect x="' + fx(x - w / 2) + '" y="' + fx(top) + '" width="' + w + '" height="' + h + '" rx="1" fill="#111827" stroke="#374151" stroke-width=".7"/>';
-      o += '<path d="M' + fx(x - 6.6) + ' ' + fx(top + h / 2) + ' L' + fx(x - 1.4) + ' ' + fx(top + .9) + ' L' + fx(x - 1.4) + ' ' + fx(top + h / 2 - 1.3) +
-        ' H' + fx(x + 5.6) + ' V' + fx(top + h / 2 + 1.3) + ' H' + fx(x - 1.4) + ' V' + fx(top + h - .9) + ' Z" fill="#f97316"/>';
+      o += '<path d="M' + X(6.6) + ' ' + fx(top + h / 2) + ' L' + X(1.4) + ' ' + fx(top + .9) + ' L' + X(1.4) + ' ' + fx(top + h / 2 - 1.3) +
+        ' H' + X(-5.6) + ' V' + fx(top + h / 2 + 1.3) + ' H' + X(1.4) + ' V' + fx(top + h - .9) + ' Z" fill="#f97316"/>';
       return o;
     }
 
@@ -12193,8 +12203,9 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
     /* ---------- 변화구간 점멸화살표 표지판 4개 (900×450mm · 20m 간격) ---------- */
     if (!isSh && !isFull && taperRun > 110) {
       var abT = [0.25, 0.42, 0.58, 0.75];
+      /* 우측통행 기준 : 열린 차로가 아래쪽(mergeUp=false)이면 우향 ▶, 위쪽이면 좌향 ◀ */
       for (i = 0; i < abT.length; i++) {
-        P(arrowBoard(taperX0 + abT[i] * taperRun, yA + abT[i] * (yB - yA)));
+        P(arrowBoard(taperX0 + abT[i] * taperRun, yA + abT[i] * (yB - yA), !mergeUp));
       }
     }
 
@@ -12210,9 +12221,11 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       s += '<line x1="' + fx(bx0) + '" y1="' + fx(top + bh) + '" x2="' + fx(bx0) + '" y2="' + fx(feetY) + '" stroke="#475569" stroke-width="2"/>';
       if (kind === 1) {
         s += '<rect x="' + fx(bx0 - bw / 2) + '" y="' + fx(top) + '" width="' + bw + '" height="' + bh + '" rx="2" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/>';
+        /* 유도 화살표 3개 — 우측통행 기준 비킬 쪽(열린 차로)을 가리킨다 : mergeUp=true 면 ◀, 아니면 ▶ */
+        var dc = mergeUp ? -1 : 1;
         for (var k = 0; k < 3; k++) {
-          var cx2 = bx0 - 8 + k * 7;
-          s += '<path d="M' + fx(cx2) + ' ' + fx(top + 5) + ' l5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>';
+          var cx2 = bx0 - 8 * dc + k * 7 * dc;
+          s += '<path d="M' + fx(cx2) + ' ' + fx(top + 5) + ' l' + (5 * dc) + ' 4 l' + (-5 * dc) + ' 4" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>';
         }
       } else if (kind === 2) {
         s += '<path d="M' + fx(bx0) + ' ' + fx(top) + ' l' + (bw / 2) + ' ' + bh + ' h-' + bw + ' z" fill="#fff5f5" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>';
