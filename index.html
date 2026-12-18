@@ -5920,6 +5920,52 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
 :where(html[data-theme="light"]) .inst-steps li span{color:#64748b}
 :where(html[data-theme="light"]) .inst-steps b{color:#b45309}
 </style>
+<style id="ceo-card-css">
+/* =========================================================================
+   [시안 2026-12-18] 대표 디지털 명함 바 — 히어로 최상단, 기존 「앱 설치」 자리
+   방철원 대표 사진 + /card/ 디지털 명함. 다크 네이비 기본 · 주간 대응.
+   ========================================================================= */
+.hs-toprow{justify-content:flex-end}
+.ceo-card-bar{position:relative;display:flex;align-items:center;gap:11px;width:100%;margin:0 0 11px;padding:8px 9px 8px 8px;
+  border-radius:16px;text-decoration:none;color:#eaf1fa;letter-spacing:-.02em;overflow:hidden;
+  border:1px solid rgba(255,210,30,.5);
+  background:linear-gradient(135deg,rgba(24,42,68,.96) 0%,rgba(10,19,34,.97) 58%,rgba(8,15,28,.97) 100%);
+  box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);
+  -webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .18s,box-shadow .18s}
+.ceo-card-bar::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 160% at 0% 0%,rgba(255,210,30,.16),transparent 46%)}
+.ceo-card-bar:hover{border-color:rgba(255,210,30,.85);box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09)}
+.ceo-card-bar:active{transform:translateY(1px)}
+.ceo-card-bar:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
+.ccb-photo{position:relative;flex:0 0 auto;width:50px;height:58px;border-radius:13px;padding:2px;
+  background:linear-gradient(160deg,#ffe680,#ffc21a 55%,#e59a00);
+  box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 0 1px rgba(255,210,30,.25)}
+.ccb-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:11px;background:#1a2740}
+.ccb-tx{position:relative;display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.22;gap:2px}
+.ccb-name{font-size:14.5px;font-weight:900;letter-spacing:-.04em;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccb-name b{color:#ffdc5c;font-weight:900}
+.ccb-name i{font-style:normal;margin:0 4px;color:rgba(255,255,255,.4)}
+.ccb-sub{font-size:11.5px;font-weight:800;color:#a9bdd4;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccb-tel{display:inline-flex;align-items:center;gap:5px;margin-top:1px;font-size:12px;font-weight:900;color:#f4f8ff;letter-spacing:-.01em;white-space:nowrap}
+.ccb-tel svg{width:12px;height:12px;fill:none;stroke:#ffd21e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ccb-go{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;margin-left:auto;
+  padding:9px 11px;border-radius:12px;white-space:nowrap;
+  background:linear-gradient(180deg,#ffe36a,#ffc21a);color:#1a1305;font-size:11.5px;font-weight:900;letter-spacing:-.03em;
+  box-shadow:0 5px 14px rgba(255,180,10,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.ccb-go em{font-style:normal;font-size:12px;line-height:1;font-weight:900}
+:where(html[data-theme="light"]) .ceo-card-bar{border-color:rgba(217,119,6,.55);background:linear-gradient(135deg,#ffffff,#f8fafc);color:#0f172a;box-shadow:0 10px 26px rgba(15,23,42,.12),inset 0 1px 0 #fff}
+:where(html[data-theme="light"]) .ceo-card-bar::before{background:radial-gradient(120% 160% at 0% 0%,rgba(245,158,11,.16),transparent 46%)}
+:where(html[data-theme="light"]) .ccb-name{color:#0f172a}
+:where(html[data-theme="light"]) .ccb-name b{color:#b45309}
+:where(html[data-theme="light"]) .ccb-name i{color:rgba(15,23,42,.35)}
+:where(html[data-theme="light"]) .ccb-sub{color:#475569}
+:where(html[data-theme="light"]) .ccb-tel{color:#0f172a}
+:where(html[data-theme="light"]) .ccb-tel svg{stroke:#b45309}
+/* PC(≥960) : 왼쪽 히어로 글 칸 맨 위에 자연스럽게 한 줄로 */
+@media (min-width:960px){
+  .ceo-card-bar{max-width:388px;margin:0 0 16px}
+}
+</style>
 <header class="kb-top">
   <div class="kb-top-in">
     <a class="kb-brand" href="#top" data-view="home" aria-label="전국 도로차단 서비스">
@@ -5964,9 +6010,17 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
     <section class="hero">
       <div class="hg-grid">
       <div class="hg-copy">
+      <!-- [시안 2026-12-18] 기존 「앱 설치」 버튼 자리 → 대표 방철원 디지털 명함 바 (/card/) -->
+      <a class="ceo-card-bar" href="/card/" aria-label="일등도로안전 대표 방철원 디지털 명함 보기">
+        <span class="ccb-photo"><img src="ceo_photo.webp" alt="일등도로안전 대표 방철원" width="50" height="58" decoding="async"></span>
+        <span class="ccb-tx">
+          <span class="ccb-name"><b>일등도로안전</b><i aria-hidden="true">·</i>대표 방철원</span>
+          <span class="ccb-sub">얼굴 걸고 24시간 직접 책임 배차</span>
+          <span class="ccb-tel"><svg aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001</span>
+        </span>
+        <span class="ccb-go">디지털 명함<em aria-hidden="true">→</em></span>
+      </a>
       <div class="hs-toprow">
-      <!-- 2026-12-11 📲 앱 설치(홈 화면 추가) — 히어로 좌측 상단 단독 버튼 -->
-      <button type="button" class="app-install-btn" id="appInstallBtn" aria-label="홈 화면에 추가 (앱 설치)" title="이 사이트를 휴대폰 홈 화면에 추가 — 앱처럼 바로 열립니다"><img src="app-install-icon-96.png" alt="" width="28" height="28" decoding="async"><span class="aib-txt">앱 설치</span></button>
       <div class="kb-vc-stack">
       <button type="button" class="kb-theme-btn js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="주간(화이트) 화면으로 바꾸기" title="누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동"><span class="kt-ico" aria-hidden="true">☀️</span><span class="kt-txt">주간 화면</span></button>
       <div class="kb-vc-wrap" id="kbVcount" hidden>
@@ -6056,12 +6110,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
           <span class="kd-go" aria-hidden="true">확인 →</span>
         </a>
 
-        <!-- 📇 담당자 연락처를 휴대폰 주소록에 바로 저장 (.vcf · 추천인별 담당자 매핑) -->
-        <button type="button" class="vcard-save" id="vcardSave" aria-label="담당자 연락처를 휴대폰 주소록에 저장 (.vcf 파일)">
-          <span class="vs-ico" aria-hidden="true">📇</span>
-          <span class="vs-tx"><b>담당자 연락처 폰에 바로 저장</b><small id="vcardSub">대표 방철원 · 010-4189-0001</small></span>
-          <span class="vs-go" aria-hidden="true">저장 ↓</span>
-        </button>
+        <!-- [시안 2026-12-18] 📇 담당자 연락처 폰에 바로 저장(.vcard-save) 버튼 제거 — 3초 자가진단 바로 아래 현장 주소로 이어짐 -->
 
         <div class="field">
           <label for="siteAddr">현장 주소 <span class="req" aria-hidden="true">*</span><span class="opt">(또는 도로명)</span></label>
