@@ -105,10 +105,10 @@
   /* --- 1. 표지 --- */
   .cover { padding-top: 22px; }
   .cover-top {
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
   }
-  .brand-small { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
-  .brand-small strong { display: block; font-size: 21px; font-weight: 900; color: var(--ink); letter-spacing: -.02em; margin-top: 2px; }
+  .brand-small { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; line-height: 1.25; min-width: 0; }
+  .brand-small strong { display: block; font-size: clamp(18px, 5.2vw, 21px); font-weight: 900; color: var(--ink); letter-spacing: -.03em; line-height: 1.2; margin-top: 2px; word-break: keep-all; }
   .badge-24 {
     flex: none;
     background: var(--yellow); color: var(--black);
@@ -335,7 +335,7 @@
         <!-- 1. 표지 -->
         <section class="slide cover" aria-label="표지" aria-hidden="false">
           <div class="cover-top">
-            <div class="brand-small">전국 도로차단 서비스<strong>일등도로안전</strong></div>
+            <div class="brand-small">일등도로안전<strong>전국 도로차단 서비스</strong></div>
             <span class="badge-24">24시간 전국 배차</span>
           </div>
           <div class="photo-wrap">
