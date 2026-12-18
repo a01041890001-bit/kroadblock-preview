@@ -41,6 +41,13 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
   var root = document.documentElement;
   var mode = "";
   try { mode = localStorage.getItem("chadan_view") || ""; } catch (e) { mode = ""; }
+  /* 2026-12-18 디지털 명함(/card)·공유 링크에서 ?view=mobile 로 들어오면 예전에 「PC 화면 보기」를 눌러 둔 기기라도 무조건 휴대폰(모바일) 화면으로 엽니다. */
+  try {
+    if (/[?&]view=mobile(&|$)/.test(window.location.search || "")) {
+      mode = "mobile";
+      try { localStorage.setItem("chadan_view", "mobile"); } catch (e2) {}
+    }
+  } catch (e) {}
   if (mode === "pc") {
     root.setAttribute("data-view", "pc");
     root.className += " view-pc";
