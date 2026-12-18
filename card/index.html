@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://chadan.co.kr; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>일등도로안전 대표 방철원 · 전국 도로차단 서비스 디지털 명함</title>
+<meta name="description" content="도로차단 · TMA · 신호수 24시간 전국 배차 | 경찰서 배치도 · 공무팀 서류 무료 | 010-4189-0001">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://chadan.co.kr/card">
+<link rel="icon" href="https://chadan.co.kr/favicon-32.png">
+
+<!-- Open Graph (카카오톡 · 문자 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전국 도로차단 서비스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="일등도로안전 대표 방철원 · 전국 도로차단 서비스 디지털 명함">
+<meta property="og:description" content="도로차단 · TMA · 신호수 24시간 전국 배차 | 경찰서 배치도 · 공무팀 서류 무료 | 010-4189-0001">
+<meta property="og:image" content="https://chadan.co.kr/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="일등도로안전 대표 방철원 디지털 명함 — 도로차단 · TMA · 신호수 24시간 전국 배차, 010-4189-0001">
+<meta property="og:url" content="https://chadan.co.kr/card">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="일등도로안전 대표 방철원 · 전국 도로차단 서비스 디지털 명함">
+<meta name="twitter:description" content="도로차단 · TMA · 신호수 24시간 전국 배차 | 경찰서 배치도 · 공무팀 서류 무료 | 010-4189-0001">
+<meta name="twitter:image" content="https://chadan.co.kr/og-card.png">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --yellow: #ffc800;
+    --yellow-soft: #ffd000;
+    --black: #111111;
+    --ink: #111111;
+    --paper: #f7f7f5;
+    --muted: #6b6b66;
+    --line: #e4e4df;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(900px 500px at 50% -10%, #2a2a26 0%, transparent 60%),
+      #131311;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 18px 14px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    min-height: 100dvh;
+  }
+
+  /* ===== 명함 카드 한 장 ===== */
+  .card {
+    width: min(430px, 100%);
+    background: var(--paper);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.4);
+    display: flex;
+    flex-direction: column;
+    margin: auto 0;
+  }
+  .hazard {
+    height: 16px;
+    flex: none;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, var(--black) 18px 36px);
+  }
+
+  /* ===== 슬라이드 영역 ===== */
+  .viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .viewport:active { cursor: grabbing; }
+  .track {
+    display: flex;
+    transition: transform .45s cubic-bezier(.25,.9,.3,1);
+    will-change: transform;
+  }
+  .track.dragging { transition: none; }
+  .slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    min-height: 545px; /* 작은 화면에서도 내용이 잘리지 않게 고정 높이 대신 최소 높이 사용(2026-12-18) */
+    padding: 24px 26px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-num {
+    font-size: 12px; font-weight: 800; letter-spacing: .14em;
+    color: #b9b9b2;
+  }
+  .slide-num b { color: var(--ink); }
+
+  /* --- 1. 표지 --- */
+  .cover { padding-top: 22px; }
+  .cover-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .brand-small { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  .brand-small strong { display: block; font-size: 21px; font-weight: 900; color: var(--ink); letter-spacing: -.02em; margin-top: 2px; }
+  .badge-24 {
+    flex: none;
+    background: var(--yellow); color: var(--black);
+    font-size: 12.5px; font-weight: 900;
+    padding: 7px 11px; border-radius: 999px;
+    box-shadow: 0 3px 0 var(--black);
+  }
+  .photo-wrap {
+    margin: 18px auto 0;
+    width: 178px; height: 208px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--black);
+    box-shadow: 7px 7px 0 var(--yellow);
+    background: #ddd;
+  }
+  .photo-wrap img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%;
+    display: block; pointer-events: none;
+  }
+  .cover-name { text-align: center; margin-top: 20px; }
+  .cover-name .role {
+    display: inline-block;
+    background: var(--black); color: var(--yellow);
+    font-size: 12.5px; font-weight: 800; letter-spacing: .18em;
+    padding: 4px 12px 4px 14px; border-radius: 6px;
+  }
+  .cover-name h1 {
+    font-size: 42px; font-weight: 900; letter-spacing: .04em; line-height: 1.15; margin-top: 8px;
+  }
+  .cover-name .tagline { margin-top: 8px; font-size: 15.5px; font-weight: 600; color: var(--muted); }
+  .cover-name .tagline b { color: var(--ink); }
+  .swipe-hint {
+    margin-top: auto; padding-top: 20px;
+    text-align: center; font-size: 13px; font-weight: 700; color: #a8a8a0;
+  }
+  .swipe-hint .arrow { display: inline-block; animation: nudge 1.6s ease-in-out infinite; color: var(--black); }
+  @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .swipe-hint .arrow { animation: none; } .track { transition: none; } }
+
+  /* --- 공통 슬라이드 제목 --- */
+  .kicker {
+    margin-top: 16px;
+    display: inline-flex; align-self: flex-start;
+    background: var(--yellow); color: var(--black);
+    font-size: 12.5px; font-weight: 900; letter-spacing: .06em;
+    padding: 5px 11px; border-radius: 6px;
+  }
+  .slide h2 {
+    font-size: 30px; font-weight: 900; line-height: 1.26; letter-spacing: -.02em; margin-top: 12px;
+  }
+  .slide h2 .hl {
+    background: linear-gradient(transparent 58%, var(--yellow-soft) 58%);
+    padding: 0 2px;
+  }
+
+  /* --- 2. 서비스 --- */
+  .svc-list { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .svc {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 12px 15px;
+  }
+  .svc .ico {
+    flex: none; width: 38px; height: 38px; border-radius: 12px;
+    background: var(--black); color: var(--yellow);
+    display: grid; place-items: center;
+  }
+  .svc .ico svg { width: 23px; height: 23px; }
+  .svc b { font-size: 17px; font-weight: 800; display: block; letter-spacing: -.01em; }
+  .svc span { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+  .svc-note {
+    margin-top: auto; padding-top: 22px;
+    font-size: 14.5px; font-weight: 700; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .svc-note::before { content: ""; width: 22px; height: 5px; background: var(--yellow); border-radius: 3px; flex: none; }
+
+  /* --- 3. 무료 배치도 --- */
+  .free-big {
+    margin-top: 18px;
+    background: var(--black); color: #fff;
+    border-radius: 20px; padding: 19px 21px;
+    position: relative; overflow: hidden;
+  }
+  .free-big::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, var(--black) 14px 28px);
+  }
+  .free-big .free-word { font-size: 38px; font-weight: 900; color: var(--yellow); letter-spacing: -.01em; line-height: 1.1; }
+  .free-big p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: #d8d8d2; font-weight: 500; padding-bottom: 8px; }
+  .free-items { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .free-items span {
+    font-size: 13.5px; font-weight: 700;
+    border: 1.5px solid var(--black); border-radius: 999px; padding: 7px 13px;
+    background: #fff;
+  }
+  .cta-btn {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--yellow); color: var(--black);
+    font-size: 17px; font-weight: 900;
+    padding: 16px; border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 4px 0 var(--black);
+    min-height: 54px;
+  }
+  .cta-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--black); }
+  .cta-sub { text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+  /* --- 4. 파트너 + 연락처 --- */
+  .partner-rate {
+    margin-top: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .partner-rate .rate { font-size: 54px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+  .partner-rate .rate em { font-style: normal; color: #e0a800; }
+  .partner-rate .rate-label { font-size: 14.5px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+  .contact-list { margin-top: 15px; border-top: 1.5px solid var(--line); }
+  .contact-list a, .contact-list .row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 2px;
+    border-bottom: 1.5px solid var(--line);
+    text-decoration: none; color: var(--ink);
+    min-height: 46px;
+  }
+  .contact-list .label { flex: none; width: 62px; font-size: 12.5px; font-weight: 800; color: #a8a8a0; letter-spacing: .04em; }
+  .contact-list .value { font-size: 16px; font-weight: 700; letter-spacing: -.01em; word-break: break-all; }
+  .contact-list .value.phone { font-size: 19px; font-weight: 900; letter-spacing: .01em; }
+  .contact-list .go { margin-left: auto; color: #c4c4bc; font-weight: 900; flex: none; }
+  .partner-btn {
+    margin-top: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--black); color: var(--yellow);
+    font-size: 16.5px; font-weight: 900;
+    padding: 15px; border-radius: 16px; text-decoration: none; min-height: 54px;
+  }
+  .partner-btn:active { opacity: .85; }
+
+  /* ===== 하단 고정 영역: 점 + 전화/홈페이지 ===== */
+  .card-footer {
+    flex: none;
+    border-top: 1.5px solid var(--line);
+    background: #fff;
+    padding: 10px 18px 14px;
+  }
+  .dots-row {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-bottom: 8px;
+  }
+  .nav-arrow {
+    width: 40px; height: 40px; flex: none;
+    border: 1.5px solid var(--line); background: #fff; border-radius: 50%;
+    font-size: 17px; font-weight: 900; color: var(--ink);
+    cursor: pointer; display: grid; place-items: center;
+    font-family: inherit;
+  }
+  .nav-arrow:disabled { opacity: .28; cursor: default; }
+  .dots { display: flex; gap: 2px; }
+  .dot {
+    width: 36px; height: 40px; padding: 0;
+    border: 0; background: transparent; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .dot i {
+    display: block; width: 8px; height: 8px; border-radius: 999px;
+    background: #d5d5cd; transition: all .3s ease;
+  }
+  .dot.on i { width: 26px; background: var(--black); }
+  .footer-btns { display: flex; gap: 10px; }
+  .call-btn {
+    flex: 1.35;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--yellow); color: var(--black);
+    font-size: 17px; font-weight: 900;
+    padding: 15px 10px; border-radius: 16px; text-decoration: none;
+    box-shadow: 0 4px 0 var(--black); min-height: 54px;
+  }
+  .call-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--black); }
+  .call-btn svg { width: 20px; height: 20px; flex: none; }
+  .home-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black); color: #fff;
+    font-size: 15.5px; font-weight: 800;
+    padding: 15px 10px; border-radius: 16px; text-decoration: none; min-height: 54px;
+  }
+  .home-btn:active { opacity: .85; }
+  .footer-phone {
+    text-align: center; margin-top: 11px;
+    font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .03em;
+  }
+
+  /* ===== 고해상도 이미지 캡처용 클린 렌더 모드 (?render=1) ===== */
+  body.render {
+    background: transparent;
+    padding: 0;
+    display: block;
+    min-height: 0;
+    height: auto;
+  }
+  body.render.render-bg {
+    background:
+      radial-gradient(700px 420px at 50% -8%, #2c2c27 0%, transparent 62%),
+      #131311;
+    padding: 26px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  body.render .card { width: 430px; margin: 0; }
+  body.render .slide { min-height: 545px; }
+  body.render .dots-row,
+  body.render .swipe-hint { display: none !important; }
+</style>
+</head>
+<body>
+  <main class="card" aria-label="일등도로안전 방철원 디지털 명함">
+    <div class="hazard" aria-hidden="true"></div>
+
+    <div class="viewport" id="viewport">
+      <div class="track" id="track" style="transform: translateX(0px);">
+
+        <!-- 1. 표지 -->
+        <section class="slide cover" aria-label="표지" aria-hidden="false">
+          <div class="cover-top">
+            <div class="brand-small">전국 도로차단 서비스<strong>일등도로안전</strong></div>
+            <span class="badge-24">24시간 전국 배차</span>
+          </div>
+          <div class="photo-wrap">
+            <img src="ceo_photo.webp" alt="일등도로안전 대표 방철원" draggable="false">
+          </div>
+          <div class="cover-name">
+            <span class="role">대표</span>
+            <h1>방철원</h1>
+            <p class="tagline">도로차단 · TMA · 신호수<br><b>전국 어디든, 24시간 달려갑니다</b></p>
+          </div>
+          <p class="swipe-hint">옆으로 넘겨보세요 <span class="arrow">→</span></p>
+        </section>
+
+        <!-- 2. 서비스 -->
+        <section class="slide" aria-label="서비스" aria-hidden="true">
+          <p class="slide-num"><b>02</b> / 04 · 서비스</p>
+          <span class="kicker">24시간 전국 배차</span>
+          <h2>공사 구간,<br><span class="hl">차단부터 신호수까지</span><br>한 번에 맡기세요</h2>
+          <div class="svc-list">
+            <div class="svc">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20 9 4M20 20 15 4M12 17v-2.5M12 11.5V9M12 6.5V5"></path></svg></span>
+              <div><b>도로차단</b><span>차로 통제 · 우회 유도</span></div>
+            </div>
+            <div class="svc">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8h11v8M14 11h4l3 3v2h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle><path d="M3 18h2.2M8.8 18h6.4M18.8 18H21"></path></svg></span>
+              <div><b>싸인카 (TMA)</b><span>충격흡수차량 운영</span></div>
+            </div>
+            <div class="svc">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.3"></circle><path d="M12 8v5M12 10l-4.5-2M12 10l4.5-3M12 13l-3 7M12 13l3 7"></path></svg></span>
+              <div><b>신호수</b><span>현장 교통 유도 인력</span></div>
+            </div>
+          </div>
+          <p class="svc-note">전화 한 통이면 전국 어디든 배차합니다</p>
+        </section>
+
+        <!-- 3. 무료 배치도 -->
+        <section class="slide" aria-label="무료 자료" aria-hidden="true">
+          <p class="slide-num"><b>03</b> / 04 · 무료 자료</p>
+          <span class="kicker">돈 주고 맡기지 마세요</span>
+          <h2>경찰서 배치도 ·<br>공무팀 서류 <span class="hl">무료</span></h2>
+          <div class="free-big">
+            <p class="free-word">무료 배포!</p>
+            <p>차단 배치도부터 공무팀 서류까지,<br>홈페이지에서 바로 받아가세요.</p>
+          </div>
+          <div class="free-items">
+            <span>경찰서 차단 배치도</span>
+            <span>공무팀 서류</span>
+            <span>작성 예시</span>
+          </div>
+          <a class="cta-btn" href="https://chadan.co.kr/#docs-helper" target="_blank" rel="noopener">무료로 받기 →</a>
+          <p class="cta-sub">chadan.co.kr</p>
+        </section>
+
+        <!-- 4. 파트너 + 연락처 -->
+        <section class="slide" aria-label="파트너 · 연락처" aria-hidden="true">
+          <p class="slide-num"><b>04</b> / 04 · 파트너 · 연락처</p>
+          <span class="kicker">영업파트너 모집</span>
+          <h2>소개만 해주세요.<br>수당은 챙겨드립니다</h2>
+          <div class="partner-rate">
+            <span class="rate">5<em>%</em></span>
+            <span class="rate-label">전체 견적의<br>5% 수당</span>
+          </div>
+          <a class="partner-btn" href="https://chadan.co.kr/partner.html" target="_blank" rel="noopener">영업파트너 신청하기 →</a>
+          <div class="contact-list">
+            <a href="tel:010-4189-0001">
+              <span class="label">전화</span>
+              <span class="value phone">010-4189-0001</span>
+              <span class="go">›</span>
+            </a>
+            <a href="https://chadan.co.kr/" target="_blank" rel="noopener">
+              <span class="label">홈페이지</span>
+              <span class="value">chadan.co.kr</span>
+              <span class="go">›</span>
+            </a>
+            <a href="https://www.instagram.com/kroadblock_official/" target="_blank" rel="noopener">
+              <span class="label">인스타</span>
+              <span class="value">@kroadblock_official</span>
+              <span class="go">›</span>
+            </a>
+            <div class="row">
+              <span class="label">주소</span>
+              <span class="value">전북 익산시 선화1로 76</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <div class="dots-row">
+        <button class="nav-arrow" id="prevBtn" type="button" aria-label="이전 장" disabled>‹</button>
+        <div class="dots" id="dots" role="tablist" aria-label="명함 장 선택"></div>
+        <button class="nav-arrow" id="nextBtn" type="button" aria-label="다음 장">›</button>
+      </div>
+      <div class="footer-btns">
+        <a class="call-btn" href="tel:010-4189-0001">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"></path></svg>
+          전화 걸기
+        </a>
+        <a class="home-btn" href="https://chadan.co.kr/" target="_blank" rel="noopener">홈페이지</a>
+      </div>
+      <p class="footer-phone">010-4189-0001 · 전화 · 문자 24시간</p>
+    </div>
+
+    <div class="hazard" aria-hidden="true"></div>
+  </main>
+
+<script>
+  (function () {
+    var viewport = document.getElementById('viewport');
+    var track = document.getElementById('track');
+    var slides = track.children.length;
+    var dotsWrap = document.getElementById('dots');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var index = 0;
+    var labels = ['표지', '서비스', '무료 자료', '파트너 · 연락처'];
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('render') === '1') {
+      document.body.classList.add('render');
+      if (params.get('bg') === '1') document.body.classList.add('render-bg');
+    }
+    if (params.get('s')) {
+      var s0 = parseInt(params.get('s'), 10);
+      if (!isNaN(s0)) index = Math.max(0, Math.min(slides - 1, s0 - 1));
+    }
+
+    for (var i = 0; i < slides; i++) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot' + (i === index ? ' on' : '');
+      d.setAttribute('role', 'tab');
+      d.setAttribute('aria-label', (i + 1) + '번째 장: ' + labels[i]);
+      d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      d.innerHTML = '<i></i>';
+      (function (n) { d.addEventListener('click', function () { go(n); }); })(i);
+      dotsWrap.appendChild(d);
+    }
+    var dots = dotsWrap.children;
+
+    var hideTimer = null;
+    function syncVisibility() {
+      for (var i = 0; i < slides; i++) {
+        var active = i === index;
+        track.children[i].style.visibility = active ? 'visible' : 'hidden';
+        track.children[i].setAttribute('aria-hidden', active ? 'false' : 'true');
+        var links = track.children[i].querySelectorAll('a');
+        for (var j = 0; j < links.length; j++) links[j].tabIndex = active ? 0 : -1;
+      }
+    }
+    function render(offsetPx) {
+      var w = viewport.clientWidth;
+      track.style.transform = 'translateX(' + (-index * w + (offsetPx || 0)) + 'px)';
+      for (var i = 0; i < slides; i++) {
+        dots[i].classList.toggle('on', i === index);
+        dots[i].setAttribute('aria-selected', i === index ? 'true' : 'false');
+      }
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides - 1;
+    }
+    function go(n) {
+      index = Math.max(0, Math.min(slides - 1, n));
+      for (var i = 0; i < slides; i++) track.children[i].style.visibility = 'visible';
+      render(0);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(syncVisibility, 480);
+    }
+    prevBtn.addEventListener('click', function () { go(index - 1); });
+    nextBtn.addEventListener('click', function () { go(index + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(index - 1);
+      if (e.key === 'ArrowRight') go(index + 1);
+    });
+    window.addEventListener('resize', function () { render(0); });
+
+    /* 스와이프 / 드래그 */
+    var startX = 0, startY = 0, dx = 0, dragging = false, horizontal = null, moved = false;
+
+    viewport.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      startX = e.clientX; startY = e.clientY;
+      dx = 0; dragging = true; horizontal = null; moved = false;
+    });
+    viewport.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var mx = e.clientX - startX, my = e.clientY - startY;
+      if (horizontal === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        horizontal = Math.abs(mx) > Math.abs(my);
+        if (horizontal) {
+          clearTimeout(hideTimer);
+          for (var i = 0; i < slides; i++) track.children[i].style.visibility = 'visible';
+          track.classList.add('dragging');
+          try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+      if (!horizontal) return;
+      dx = mx;
+      if (Math.abs(dx) > 6) moved = true;
+      var eff = dx;
+      if ((index === 0 && dx > 0) || (index === slides - 1 && dx < 0)) eff = dx * 0.35;
+      render(eff);
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('dragging');
+      var threshold = Math.min(70, viewport.clientWidth * 0.18);
+      if (horizontal && dx < -threshold) go(index + 1);
+      else if (horizontal && dx > threshold) go(index - 1);
+      else { render(0); hideTimer = setTimeout(syncVisibility, 480); }
+      dx = 0; horizontal = null;
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    /* 드래그 후 링크 클릭 방지 */
+    viewport.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+
+    render(0);
+    syncVisibility();
+  })();
+</script>
+</body>
+</html>
