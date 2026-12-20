@@ -31,7 +31,7 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
   try { viewMode = localStorage.getItem("chadan_view") || ""; } catch (e) {}
   if (q === "light" || q === "dark") { th = q; }
   else if (saved === "light" || saved === "dark") { th = saved; }
-  else { th = "dark"; }   /* 2026-12-14 대표 확정 — 첫 접속 기본은 야간(다크 네이비). 주간을 직접 고른 사용자만 주간 유지 */
+  else { th = "light"; }   /* 2026-12-20 대표 확정 — Flagger Force 화이트 바탕 기본. 야간 화면은 「야간 화면」 버튼으로 전환 */
   root.setAttribute("data-theme", th);
 })();
 </script>
@@ -4386,8 +4386,8 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 /* ---------- ② 직접 견적 계산기 : 얇은 테두리 → 배경 채운 선명한 버튼 ---------- */
 #hs .qcalc{margin:12px 0 0}
 /* 라이트 테마에서는 계산기 전체가 흰 카드로 잡혀 있어, 상담 카드 안에서는 카드 겹침을 없앱니다 */
-#hs #simpleForm .qcalc{background:none!important;border:0!important;box-shadow:none!important}
-#hs #simpleForm .qcalc-toggle{
+#hs .qcalc:not(.is-sheet){background:none;border:0;box-shadow:none}
+#hs .qcalc-toggle{
   --qt-a:#7f5bfa;--qt-b:#5a37f0;--qt-line:#b9a8ff;--qt-ink:#ffffff;
   --qt-shadow:0 12px 26px -12px rgba(96,60,255,.85),inset 0 1px 0 rgba(255,255,255,.35);
   display:flex;align-items:center;justify-content:center;width:100%;
@@ -4397,17 +4397,18 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   font-size:14.5px;font-weight:900;letter-spacing:-.045em;line-height:1.3;text-align:center;
   box-shadow:var(--qt-shadow);
 }
-#hs #simpleForm .qcalc-toggle:hover{filter:brightness(1.06)}
-#hs #simpleForm .qcalc-toggle:active{filter:brightness(.95);transform:translateY(1px)}
-#hs #simpleForm .qcalc-toggle:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
-:where(html[data-theme="light"]) #hs #simpleForm .qcalc-toggle{
+#hs .qcalc-toggle:hover{filter:brightness(1.06)}
+#hs .qcalc-toggle:active{filter:brightness(.95);transform:translateY(1px)}
+#hs .qcalc-toggle:focus-visible{outline:2px solid #ffd21e;outline-offset:2px}
+:where(html[data-theme="light"]) #hs .qcalc-toggle{
   --qt-a:#7c5cff;--qt-b:#4b2be0;--qt-line:#5b3cea;--qt-ink:#ffffff;
   --qt-shadow:0 10px 22px -12px rgba(76,43,224,.7),inset 0 1px 0 rgba(255,255,255,.3);
 }
 /* PC 메인 화면에서도 상담 폼 안 같은 자리에 같은 버튼을 보여 줍니다
    (기존엔 PC에서 #hs .qcalc를 통째로 숨겼는데, 2026-12-06 순서 변경으로 폼 안으로 들어와 이 규칙이 필요해졌습니다) */
 @media (min-width:960px){
-  body.pcv-active.pcv-home #hs #simpleForm .qcalc{display:block!important}
+  /* 2026-12-20 : 계산기는 히어로 밖(무료 도구 밴드 03)으로 이동 — 홈에서는 숨김 */
+  body.pcv-active.pcv-home #hs .qcalc{display:none!important}
 }
 
 /* ---------- ③ 좁은 폰(390px 이하)에서도 두 버튼이 깨지지 않게 ---------- */
@@ -4416,7 +4417,7 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
   #hs .quick a .q-ico{font-size:17px}
   #hs .quick a .q-tx b{font-size:13.5px}
   #hs .quick a .q-tx small{font-size:10.5px}
-  #hs #simpleForm .qcalc-toggle{font-size:13.5px;padding:11px 12px}
+  #hs .qcalc-toggle{font-size:13.5px;padding:11px 12px}
 }
 @media (max-width:339px){
   #hs .quick{grid-template-columns:1fr}
@@ -4424,8 +4425,8 @@ body.dh-form-open .dh-hub-docs .dh-hub-cta{background:linear-gradient(180deg,#ff
 /* ---------- ④ PC 넓은 화면 : 폼 안에서도 같은 버튼 언어 유지 ---------- */
 @media (min-width:960px){
   #hs .quick{display:grid;margin:12px 0 0}
-  #hs #simpleForm .qcalc{margin:12px 0 0}
-  #hs #simpleForm .qcalc-toggle{max-width:none;margin:0;min-height:56px;font-size:14.5px;padding:12px 16px}
+  #hs .qcalc{margin:12px 0 0}
+  #hs .qcalc-toggle{max-width:none;margin:0;min-height:56px;font-size:14.5px;padding:12px 16px}
 }
 </style>
 <style id="dh-clean-form-20261207">
@@ -5850,6 +5851,314 @@ html[data-theme="light"] #hs .hs-id p{
 html[data-theme="light"] #hs .id-rec{color:#1e293b}
 html[data-theme="light"] #hs .id-rec b{color:#15803d}
 </style>
+<style id="flagger-20261220-css">
+/* =========================================================================
+   Flagger Force 톤 첫 화면 이식 (2026-12-20)
+   · 화이트 바탕 + 다크 네이비 2단 상단바 + 노란 CTA + 우측 현장 사진 풀블리드
+   · 접수 폼(#simpleForm)은 #dispatchModal 모달 안으로 이동 (ID·전송 로직 그대로)
+   · 견적 계산기(#qcalc)는 #hs 안에 그대로 두어 기존 스크립트·스타일 유지
+   ========================================================================= */
+.kb-hazard{display:none!important}
+html{scroll-padding-top:128px}
+section{scroll-margin-top:128px}
+#dbp{scroll-margin-top:128px}
+html.fl-modal-open,html.fl-modal-open body{overflow:hidden}
+
+/* ---------- 상단 2단 네이비 바 ---------- */
+.fl-head{position:sticky;top:0;z-index:60;background:#0B1A2B}
+.fl-wrap{width:100%;max-width:1264px;margin:0 auto;padding:0 32px}
+#hs .fl-wrap{max-width:1264px;padding:0 32px}
+.fl-topbar{background:#0F2036;border-bottom:1px solid rgba(255,255,255,.07)}
+.fl-topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:46px;font-size:12.5px;color:#C3D0DF;letter-spacing:-.01em}
+.fl-tb-info{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;white-space:nowrap}
+.fl-tb-info .ico{width:17px;height:17px;stroke:#fff;stroke-width:2;fill:none}
+.fl-tb-tx{display:flex;flex-direction:column;line-height:1.16}
+.fl-tb-pre{font-size:10.5px;font-weight:600;color:#A9B8C9;letter-spacing:0}
+.fl-tb-info b{color:#fff;font-weight:800;font-size:15.5px;letter-spacing:.01em}
+.fl-tb-right{display:flex;align-items:center;gap:18px;min-width:0}
+.fl-tb-link{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:#C3D0DF;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+.fl-tb-link:hover{color:#fff}
+.fl-tb-link .ico{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+.fl-tb-link .kt-ico{font-size:11px;line-height:1}
+.fl-vc{display:none}
+.fl-vc:not([hidden]){display:inline-flex}
+.fl-head .kb-vcount{border:0;background:none;padding:0;gap:5px;box-shadow:none;color:#8FA3BA}
+.fl-head .kb-vcount em{color:#8FA3BA;font-size:10.5px;letter-spacing:0}
+.fl-head .kb-vcount b{color:#E4EAF2;font-size:12.5px;text-shadow:none}
+.fl-head .kb-vcount .vc-sep{color:rgba(255,255,255,.3)}
+
+.fl-mainbar{background:#0B1A2B}
+.fl-mainbar-in{display:flex;align-items:center;gap:20px;height:72px;position:relative}
+.fl-brand{display:inline-flex;align-items:center;gap:11px;flex:0 0 auto;text-decoration:none}
+.fl-brand img{display:block;width:36px;height:36px;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14);flex:0 0 auto}
+.fl-brand-t{font-size:19px;font-weight:800;letter-spacing:-.035em;color:#F7B500;white-space:nowrap}
+.fl-head .kb-nav{display:none}
+
+@media (min-width:960px){
+  .fl-head .kb-nav{display:flex;align-items:center;gap:26px;margin-left:14px}
+  .fl-head .kb-nav a{position:relative;padding:8px 0;background:none!important;border-radius:0;color:#E4EAF2;font-size:15px;font-weight:600;letter-spacing:-.025em;text-decoration:none;white-space:nowrap}
+  .fl-head .kb-nav a:hover{color:#fff}
+  .fl-head .kb-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:0;background:#F7B500;box-shadow:none;transform:scaleX(0);transform-origin:left;transition:transform .16s ease}
+  .fl-head .kb-nav a:hover::after,.fl-head .kb-nav a.is-active::after{transform:scaleX(1)}
+  .fl-head .kb-nav a.is-active{color:#fff}
+  .fl-head .kb-search{width:204px;margin-left:auto;flex:0 0 auto}
+  .fl-head .kb-search input{width:100%;height:38px;padding:0 10px 0 30px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background-color:#16263C;color:#fff;font-size:12px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none}
+  .fl-head .kb-search-in{background:transparent;border:0;box-shadow:none}
+  .fl-head .kb-search-in:focus-within{background:transparent;border:0;box-shadow:none}
+  .fl-head .kb-search input::placeholder{color:#93A5BA}
+  .fl-head .kb-search input:focus{background:rgba(255,255,255,.12);border-color:#F7B500;box-shadow:0 0 0 3px rgba(247,181,0,.24)}
+  .fl-head .kb-search-ico{color:#93A5BA}
+  .fl-head .kb-search-drop{width:280px}
+}
+.fl-search-toggle{display:none}
+@media (min-width:960px) and (max-width:1160px){
+  .fl-head .kb-nav{gap:16px;margin-left:6px}
+  .fl-head .kb-nav a{font-size:14px}
+  .fl-brand-t{font-size:17px}
+  .fl-head .kb-search{width:150px}
+}
+@media (min-width:960px) and (max-width:1040px){
+  .fl-head .kb-nav{gap:13px}
+  .fl-brand-t{font-size:16px}
+  .fl-head .kb-search{display:none;position:absolute;left:0;right:0;top:100%;width:auto;max-width:none;min-width:0;margin:0;padding:10px 32px;background:#0F2036;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 14px 26px rgba(0,0,0,.35);z-index:5}
+  .fl-head.is-search-open .kb-search{display:block}
+  .fl-head .kb-search-drop{left:32px;right:32px;width:auto;top:calc(100% + 6px)}
+  .fl-search-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:auto;padding:0;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06);color:#E4EAF2;cursor:pointer}
+  .fl-search-toggle .ico{width:17px;height:17px;stroke:currentColor;stroke-width:2.2;fill:none}
+}
+.fl-head .kb-search input{background-color:#16263C;color:#fff;-webkit-appearance:none;appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:8px}
+.fl-head .kb-search input::placeholder{color:#93A5BA}
+.fl-head .kb-search-in{background:transparent;border:0;box-shadow:none}
+.fl-head .kb-search-in:focus-within{background:transparent;border:0;box-shadow:none}
+
+/* ---------- 버튼 ---------- */
+.fl-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 20px;border-radius:6px;border:1.5px solid transparent;font:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .08s ease;box-shadow:none;text-shadow:none}
+.fl-btn:active{transform:translateY(1px)}
+.fl-btn:focus-visible{outline:3px solid rgba(247,181,0,.55);outline-offset:2px}
+.fl-btn-primary{background:#F7B500;border-color:#F7B500;color:#0B1A2B}
+.fl-btn-primary:hover{background:#FFC72C;border-color:#FFC72C;color:#0B1A2B}
+.fl-btn-soft{background:#fff;border-color:#E4E9EF;color:#0B1A2B;box-shadow:0 1px 2px rgba(11,26,43,.06),0 6px 16px rgba(11,26,43,.08)}
+.fl-btn-soft:hover{border-color:#0B1A2B}
+.fl-btn-lg{height:54px;padding:0 26px;font-size:16px;border-radius:8px}
+.fl-btn-primary.fl-btn-head{flex:0 0 auto;height:44px;padding:0 22px;font-size:15px}
+
+/* ---------- #hs 공통 색 (라이트 기본 / 야간 대응) ---------- */
+#hs.fl-hs{--fl-bg:#ffffff;--fl-ink:#0B1A2B;--fl-text:#33465C;--fl-muted:#5E7086;--fl-line:#E3E8EE;--fl-soft:#F6F7F9;--fl-stat-line:#D3DAE2;--fl-bg-a72:rgba(255,255,255,.72);--fl-bg-a28:rgba(255,255,255,.28);
+  background:#ffffff;background-image:none;color:#0B1A2B;padding:0 0 44px;line-height:1.5}
+:where(html[data-theme="dark"]) #hs.fl-hs{--fl-bg:#070c14;--fl-ink:#F1F5F9;--fl-text:#C7D2E0;--fl-muted:#93A5BA;--fl-line:rgba(255,255,255,.12);--fl-soft:#0A1220;--fl-stat-line:rgba(255,255,255,.18);--fl-bg-a72:rgba(7,12,20,.72);--fl-bg-a28:rgba(7,12,20,.28);
+  background:#070c14;color:#F1F5F9}
+
+/* ---------- 히어로 ---------- */
+.fl-hero{position:relative;display:flex;align-items:stretch;min-height:calc(100vh - 118px);background:var(--fl-bg);border-bottom:1px solid var(--fl-line)}
+.fl-hero-left{position:relative;z-index:2;flex:0 0 48%;width:48%;display:flex;flex-direction:column;justify-content:flex-start;padding:78px 24px 44px max(40px,calc((100% - 1200px)/2 + 32px));background:var(--fl-bg);box-sizing:border-box}
+.fl-hero-inner{width:100%}
+#hs .fl-hero h1{margin:0 0 28px;font-size:clamp(40px,4.5vw,64px);line-height:1.08;font-weight:800;letter-spacing:-.05em;color:var(--fl-ink);word-break:keep-all}
+.fl-hero .fl-lead{margin:0 0 34px;max-width:560px;font-size:18.5px;line-height:1.62;font-weight:500;color:var(--fl-text);letter-spacing:-.025em;word-break:keep-all}
+.fl-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}
+.fl-hero-photo{position:relative;flex:0 0 52%;width:52%;margin:0;background:var(--fl-bg);overflow:hidden}
+.fl-hero-photo img{position:absolute;inset:0;top:-76px;display:block;width:100%;height:calc(100% + 76px);max-width:none;object-fit:cover;object-position:100% 50%;
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 18%,#000000 38%);
+  mask-image:linear-gradient(to right,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 18%,#000000 38%)}
+.fl-hero-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,var(--fl-bg-a72) 0%,var(--fl-bg-a28) 14%,rgba(255,255,255,0) 34%)}
+
+/* ---------- 무료 도구 괘선 밴드 + 실적 ---------- */
+#hs .fl-band{background:var(--fl-soft);border-bottom:1px solid var(--fl-line)}
+.fl-band-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0 10px}
+.fl-band-head h2{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--fl-ink)}
+.fl-band-head h2::before{content:"";width:14px;height:3px;background:#F7B500;flex:0 0 auto}
+.fl-band-head p{margin:0;font-size:12.5px;font-weight:600;color:var(--fl-muted);letter-spacing:-.01em}
+.fl-tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--fl-ink)}
+.fl-tools li{border-right:1px solid var(--fl-line);min-width:0}
+.fl-tools li:last-child{border-right:0}
+.fl-tools a.fl-tool{display:flex;flex-direction:column;height:100%;padding:15px 26px;text-decoration:none;color:inherit;background:none;border:0;border-radius:0;box-shadow:none}
+.fl-tools li:first-child a.fl-tool{padding-left:0}
+.fl-tools li:last-child a.fl-tool{padding-right:0}
+.fl-tools .num{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--fl-ink);line-height:1}
+.fl-tools .num::after{content:"";display:block;width:22px;height:3px;margin-top:8px;background:#F7B500}
+.fl-tools .t{margin:12px 0 6px;font-size:20px;font-weight:800;letter-spacing:-.035em;color:var(--fl-ink)}
+.fl-tools .d{flex:1 1 auto;margin:0;font-size:13.5px;line-height:1.6;font-weight:500;color:var(--fl-text);letter-spacing:-.02em;word-break:keep-all}
+.fl-tools .go{display:inline-flex;align-items:center;gap:4px;margin-top:14px;font-size:13.5px;font-weight:800;color:var(--fl-ink)}
+.fl-tools .go .ico{width:15px;height:15px;stroke-width:2.2;fill:none;stroke:currentColor;transition:transform .15s ease}
+.fl-tools a.fl-tool:hover .t{text-decoration:underline;text-decoration-color:#F7B500;text-decoration-thickness:3px;text-underline-offset:5px}
+.fl-tools a.fl-tool:hover .go .ico{transform:translateX(3px)}
+.fl-stats{list-style:none;margin:0;padding:10px 0 12px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--fl-stat-line)}
+.fl-stats li{display:flex;flex-direction:column;gap:1px;padding-left:26px;border-left:1px solid var(--fl-line);min-width:0}
+.fl-stats li:first-child{padding-left:0;border-left:0}
+.fl-stats b{font-size:17px;font-weight:800;letter-spacing:-.035em;color:var(--fl-ink)}
+.fl-stats span{font-size:12.5px;font-weight:600;color:var(--fl-muted);letter-spacing:-.015em}
+
+/* ---------- 첫 화면 시공 사례 줄 ---------- */
+#hs.fl-hs .hero-cases{margin:26px auto 0;max-width:none;padding:16px 18px;border-radius:14px;background:var(--fl-soft);border:1px solid var(--fl-line)}
+
+/* ---------- 직접 견적 계산기 (히어로 밖으로 나온 단독 섹션) ---------- */
+#hs.fl-hs > .qcalc{max-width:920px;margin:30px auto 0;padding:0 20px}
+#hs.fl-hs > .qcalc.is-sheet{margin:0!important;max-width:none;padding:14px 14px 96px}
+@media (min-width:960px){#hs.fl-hs > .qcalc{padding:0 32px}}
+
+/* ---------- PC 전용 창(견적 계산기) : 히어로·밴드 숨기고 계산기만 ---------- */
+body.pcv-active.pcv-quote #hs .fl-hero,
+body.pcv-active.pcv-quote #hs .fl-band,
+body.pcv-active.pcv-quote #hs .fl-cases-wrap{display:none!important}
+body.pcv-active.pcv-quote #hs.fl-hs{padding:10px 0 84px}
+body.pcv-active.pcv-quote #hs .qcalc{display:block!important;max-width:960px;margin:0 auto;padding:0 32px}
+body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
+
+/* ---------- 접수 모달 ---------- */
+.fl-modal-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,17,30,.62);overflow-y:auto}
+.fl-modal-overlay[hidden]{display:none!important}
+.fl-modal{display:flex;flex-direction:column;width:min(540px,100%);max-height:calc(100vh - 32px);background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 24px 64px rgba(8,17,30,.34);color:#0B1A2B;text-align:left;letter-spacing:-.02em;line-height:1.5;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif}
+.fl-modal-head{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 16px 22px;background:#0B1A2B;color:#fff}
+.fl-modal-head-tx{min-width:0}
+.fl-modal-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.035em;color:#fff}
+.fl-modal-head p{margin:4px 0 0;font-size:12.5px;font-weight:500;color:#A9BDD4;letter-spacing:-.01em}
+.fl-modal-x{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.24);border-radius:6px;background:transparent;color:#fff;cursor:pointer;padding:0}
+.fl-modal-x .ico{width:17px;height:17px;stroke-width:2.2;fill:none;stroke:currentColor}
+.fl-modal-x:hover{background:rgba(255,255,255,.12)}
+.fl-modal-body{padding:18px 22px 22px;overflow-y:auto;overscroll-behavior:contain}
+
+.fl-modal #simpleForm{display:block;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:#0B1A2B}
+.fl-modal #simpleForm .dh-hub,
+.fl-modal #simpleForm .privacy,
+.fl-modal #simpleForm .qcalc{display:none!important}
+
+.fl-modal .kakao-direct.sdt-top{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:11px 13px;border:1px solid #E3E8EE;border-radius:8px;background:#F6F7F9;color:#0B1A2B;text-decoration:none;box-shadow:none;transition:border-color .15s ease}
+.fl-modal .kakao-direct.sdt-top:hover{border-color:#0B1A2B}
+.fl-modal .kakao-direct.sdt-top .sdt-ico{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#F7B500;color:#0B1A2B;font-size:0;line-height:1;filter:none}
+.fl-modal .kakao-direct.sdt-top .sdt-ico .ico{width:19px;height:19px;stroke-width:2.2;fill:none;stroke:currentColor}
+.fl-modal .kakao-direct.sdt-top .kd-tx{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;line-height:1.3}
+.fl-modal .kakao-direct.sdt-top .kd-tx b{font-size:14px;font-weight:800;color:#0B1A2B;letter-spacing:-.03em;word-spacing:0}
+.fl-modal .kakao-direct.sdt-top .kd-tx small{margin-top:3px;font-size:11.5px;font-weight:600;color:#5E7086;letter-spacing:-.02em;line-height:1.4;opacity:1}
+.fl-modal .kakao-direct.sdt-top .kd-go{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;margin-left:2px;padding:0;border:0;background:none;font-size:12.5px;font-weight:800;color:#0B1A2B;white-space:nowrap;opacity:1}
+.fl-modal .kakao-direct.sdt-top .kd-go .ico{width:14px;height:14px;stroke-width:2.2;fill:none;stroke:currentColor}
+
+.fl-modal .field{display:block;margin:0 0 14px;min-width:0}
+.fl-modal .field label{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 5px;margin:0 0 6px;font-size:13.5px;font-weight:800;color:#0B1A2B;letter-spacing:-.02em}
+.fl-modal .field .req{color:#A87300;font-weight:900}
+.fl-modal .field .opt,.fl-modal .field .opt2{font-size:11.5px;font-weight:600;color:#5E7086;letter-spacing:-.02em}
+.fl-modal .field input[type="text"],
+.fl-modal .field input[type="tel"],
+.fl-modal .field input[type="date"]{display:block;width:100%;height:48px;padding:0 13px;border:1.5px solid #D3DAE3;border-radius:6px;background:#fff;font-family:inherit;font-size:15px;color:#0B1A2B;letter-spacing:-.01em;box-shadow:none;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.fl-modal .field input::placeholder{color:#93A1B2}
+.fl-modal .field input:focus{border-color:#0B1A2B;box-shadow:0 0 0 3px rgba(247,181,0,.38)}
+.fl-modal .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.fl-modal .err{margin:0 0 10px;font-size:12.5px;font-weight:700;color:#B42318}
+.fl-modal .err:empty{display:none}
+
+.fl-modal .consent{display:flex;align-items:center;gap:9px;margin:2px 0 6px;font-size:13.5px;font-weight:600;color:#0B1A2B;letter-spacing:-.02em;cursor:pointer}
+.fl-modal .consent input{position:relative;flex:0 0 auto;width:20px;height:20px;margin:0;appearance:none;-webkit-appearance:none;border:1.5px solid #B9C4D1;border-radius:4px;background:#fff;cursor:pointer}
+.fl-modal .consent input:checked{background:#F7B500;border-color:#F7B500}
+.fl-modal .consent input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #0B1A2B;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.fl-modal .consent.is-err input{border-color:#B42318}
+.fl-modal .consent b{font-weight:800}
+
+.fl-modal .pv-note{margin:0 0 12px;font-size:11.5px;line-height:1.6;color:#5E7086;letter-spacing:-.01em;word-break:keep-all}
+.fl-modal .pv-note b{color:#0B1A2B;font-weight:800}
+.fl-modal .pv-note .c-open{padding:0;border:0;background:none;font:inherit;font-weight:800;color:#0B1A2B;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+.fl-modal .submit{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:54px;margin:4px 0 12px;border:1.5px solid #F7B500;border-radius:6px;background:#F7B500;color:#0B1A2B;font-family:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;box-shadow:none;text-shadow:none;cursor:pointer}
+.fl-modal .submit:hover{background:#FFC72C;border-color:#FFC72C}
+
+.fl-modal .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 0;padding-top:14px;border-top:1px solid #E3E8EE}
+.fl-modal .quick a{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 10px;border:1.5px solid #C9D2DD;border-radius:6px;background:#fff;color:#0B1A2B;text-decoration:none;box-shadow:none}
+.fl-modal .quick a:hover{border-color:#0B1A2B}
+.fl-modal .quick a .q-ico{display:inline-flex;flex:0 0 auto;font-size:0;line-height:1;filter:none}
+.fl-modal .quick a .q-ico .ico{width:16px;height:16px;stroke-width:2;fill:none;stroke:currentColor}
+.fl-modal .quick a .q-tx{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.fl-modal .quick a .q-tx b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+
+/* 접수 완료 화면 */
+.fl-modal .done{padding:30px 4px 10px;text-align:center}
+.fl-modal .done-ico{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#F7B500;color:#0B1A2B}
+.fl-modal .done-ico svg{width:28px;height:28px;fill:none;stroke:#0B1A2B;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fl-modal .done h2{margin:0 0 8px;font-size:21px;font-weight:800;letter-spacing:-.035em;color:#0B1A2B}
+.fl-modal .done p.dsub{margin:0 0 20px;font-size:13.5px;line-height:1.6;color:#33465C;font-weight:500}
+.fl-modal .summary{margin:14px 0 18px;padding:11px 13px;border-radius:8px;background:#F6F7F9;border:1px solid #E3E8EE;text-align:left}
+.fl-modal .summary dl{display:grid;grid-template-columns:72px 1fr;gap:6px 8px;margin:0;font-size:12.5px;line-height:1.45}
+.fl-modal .summary dt{color:#5E7086;font-weight:700;letter-spacing:-.02em}
+.fl-modal .summary dd{margin:0;color:#0B1A2B;font-weight:700;letter-spacing:-.02em;word-break:break-all}
+.fl-modal .done .submit{margin:0 0 8px;height:53px;font-size:16.5px}
+.fl-modal .done .submit .dph{width:18px;height:18px;fill:none;stroke:#0B1A2B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl-modal .done .kakao-d{margin:11px 0 0;font-size:12.5px;font-weight:700}
+.fl-modal .done .kakao-d a{color:#A87300;border-bottom:1px solid rgba(247,181,0,.6)}
+.fl-modal .done .again{display:inline-block;margin:14px 0 0;font-size:12.5px;font-weight:700;color:#5E7086;border-bottom:1px solid rgba(94,112,134,.5);padding-bottom:1px}
+.fl-modal .ref-note{margin:10px 0 0;font-size:11.5px;font-weight:600;color:#5E7086}
+
+/* ---------- 반응형 (모바일) ---------- */
+@media (max-width:959px){
+  html{scroll-padding-top:104px}
+  section,#dbp{scroll-margin-top:104px}
+  .fl-wrap,#hs .fl-wrap{padding:0 18px}
+  .fl-topbar-in{height:38px;font-size:11px;gap:8px}
+  .fl-tb-pre{font-size:9px}
+  .fl-tb-info{gap:7px}
+  .fl-tb-info .ico{width:13px;height:13px}
+  .fl-tb-info b{font-size:13px}
+  .fl-tb-right{gap:11px}
+  .fl-tb-link{font-size:11px;gap:4px}
+  .fl-tb-link .ico{width:11px;height:11px}
+  .fl-tb-link .kt-ico{font-size:10px}
+  .fl-tb-card,.fl-tb-kakao,.fl-vc{display:none!important}
+  .fl-mainbar-in{height:58px;gap:10px}
+  .fl-brand{gap:8px}
+  .fl-brand img{width:30px;height:30px;border-radius:7px}
+  .fl-brand-t{font-size:15.5px}
+  .fl-search-toggle{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:auto;padding:0;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.06);color:#E4EAF2;cursor:pointer}
+  .fl-search-toggle .ico{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none}
+  .fl-btn-primary.fl-btn-head{height:38px;padding:0 13px;font-size:13px}
+  .fl-head .kb-search{display:none;position:absolute;left:0;right:0;top:100%;width:auto;max-width:none;min-width:0;margin:0;padding:10px 18px;background:#0F2036;border-top:1px solid rgba(255,255,255,.08);box-shadow:0 14px 26px rgba(0,0,0,.35);z-index:5}
+  .fl-head.is-search-open .kb-search{display:block}
+  .fl-head .kb-search input{height:40px;font-size:13px;background-color:#16263C}
+  .fl-head .kb-search-drop{left:18px;right:18px;width:auto;top:calc(100% + 6px)}
+
+  .fl-hero{display:block;min-height:0}
+  .fl-hero-left{width:100%;flex:none;padding:18px 18px 20px}
+  #hs .fl-hero h1{margin-bottom:12px;font-size:clamp(32px,9.6vw,40px);line-height:1.08}
+  .fl-hero .fl-lead{margin-bottom:14px;font-size:15px;line-height:1.55}
+  .fl-btn-lg{height:50px;padding:0 15px;font-size:15px}
+  .fl-hero-cta{gap:8px}
+  .fl-hero-cta .fl-btn{flex:1 1 100%}
+  .fl-hero-photo{width:100%;height:372px}
+  .fl-hero-photo img{top:0;height:100%;object-fit:cover;object-position:100% 50%;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 3%,#000000 7%,#000000 85%,rgba(0,0,0,.5) 94%,rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 3%,#000000 7%,#000000 85%,rgba(0,0,0,.5) 94%,rgba(0,0,0,0) 100%)}
+  .fl-hero-photo::after{display:none}
+
+  .fl-band-head{flex-direction:column;gap:4px;padding:20px 0 12px}
+  .fl-tools{grid-template-columns:1fr}
+  .fl-tools li{border-right:0;border-bottom:1px solid var(--fl-line)}
+  .fl-tools li:last-child{border-bottom:0}
+  .fl-tools a.fl-tool,.fl-tools li:first-child a.fl-tool,.fl-tools li:last-child a.fl-tool{padding:16px 0}
+  .fl-tools .t{margin:10px 0 4px;font-size:18px}
+  .fl-tools .d{font-size:13px}
+  .fl-tools .go{margin-top:10px}
+  .fl-stats{grid-template-columns:1fr;padding:4px 0 14px}
+  .fl-stats li{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 0;border-left:0;border-top:1px solid var(--fl-line)}
+  .fl-stats li:first-child{border-top:0}
+  .fl-stats b{font-size:15px}
+  #hs.fl-hs{padding-bottom:28px}
+}
+
+@media (max-width:480px){
+  .fl-modal-overlay{padding:10px;background:rgba(8,17,30,.68)}
+  .fl-modal{width:100%;max-height:calc(100vh - 20px);border-radius:10px}
+  .fl-modal-head{padding:15px 14px 13px 18px}
+  .fl-modal-head h2{font-size:17.5px}
+  .fl-modal-head p{font-size:12px}
+  .fl-modal-body{padding:14px 16px 18px}
+  .fl-modal .kakao-direct.sdt-top{gap:10px;padding:10px 11px;margin-bottom:14px}
+  .fl-modal .kakao-direct.sdt-top .kd-tx b{font-size:13px}
+  .fl-modal .kakao-direct.sdt-top .kd-tx small{font-size:11px}
+  .fl-modal .field{margin-bottom:12px}
+  .fl-modal .field-row{gap:8px}
+  .fl-modal .field-row .field label{font-size:12.5px}
+  .fl-modal .field input[type="text"],.fl-modal .field input[type="tel"],.fl-modal .field input[type="date"]{height:46px;font-size:15px}
+  .fl-modal .submit{height:52px;font-size:16px}
+  .fl-modal .quick a{height:44px}
+  .fl-modal .quick a .q-tx b{font-size:13px}
+}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -5866,11 +6175,14 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.4h3.2l1.6 4.1-2.1 1.4a12.8 12.8 0 0 0 5.9 5.9l1.4-2.1 4.1 1.6v3.2a2 2 0 0 1-2.3 2A17.6 17.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.3z"/></symbol>  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.6 2.5c-1 .7-1.8 1.3-1.8 2.5"/><path d="M12 17.5h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
 </svg>
 
 
-<div class="kb-hazard" aria-hidden="true"></div>
 <style id="app-install-css">
 /* =========================================================================
    📲 2026-12-11 홈 화면 추가(앱 설치) 버튼 — 히어로 좌측 상단,
@@ -5966,32 +6278,51 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
   .ceo-card-bar{max-width:388px;margin:0 0 16px}
 }
 </style>
-<header class="kb-top">
-  <div class="kb-top-in">
-    <a class="kb-brand" href="#top" data-view="home" aria-label="전국 도로차단 서비스">
-      <img src="brand-icon-72.png" alt="" width="32" height="32" decoding="async">
-      <span class="kb-brand-t">전국 도로차단 서비스<em>24시간 전국 통합배차</em></span>
-    </a>
-    <nav class="kb-nav" aria-label="주요 메뉴">
-      <a href="#top" data-view="home" class="is-active" aria-current="page">홈</a>
-      <a href="#cases" data-view="cases">시공 사례</a>
-      <a href="#pricing" data-view="pricing">단가표</a>
-      <a href="#docs-helper" data-view="docs">서류 도우미</a>
-      <a href="#dbp" data-view="dbp">차단 배치도</a>
-      <a href="#qcalc" data-view="quote">견적 계산기</a>
-      <a href="#kakao" data-view="kakao">카카오톡</a>
-    </nav>
-    <a class="kb-kakao pc-only" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><span>카톡 상담</span>
-    </a>
-    <div class="kb-search" id="kbSearchBox" role="search">
-      <div class="kb-search-in">
-        <svg class="kb-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input type="search" id="kbSearchInput" placeholder="배치도·산안비·단가 검색" aria-label="서비스 내 검색" autocomplete="off">
+<header class="fl-head" id="flHead">
+  <div class="fl-topbar">
+    <div class="fl-wrap fl-topbar-in">
+      <a class="fl-tb-info" href="tel:01041890001" aria-label="24시간 전국 통합배차 010-4189-0001 전화">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+        <span class="fl-tb-tx"><span class="fl-tb-pre">24시간 전국 통합배차</span><b>010-4189-0001</b></span>
+      </a>
+      <div class="fl-tb-right">
+        <span class="fl-vc" id="kbVcount" hidden>
+          <span class="kb-vcount" role="status" aria-label="방문자 수">
+            <span class="vc-row"><em>오늘</em><b data-v="today">–</b></span>
+            <span class="vc-sep" aria-hidden="true">·</span>
+            <span class="vc-row"><em>누적</em><b data-v="total">–</b></span>
+          </span>
+        </span>
+        <a class="fl-tb-link fl-tb-card" href="/card/" aria-label="일등도로안전 대표 방철원 디지털 명함 보기"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>대표 명함</span></a>
+        <a class="fl-tb-link fl-tb-kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>카톡 상담</span></a>
+        <button type="button" class="fl-tb-link js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="야간(다크) 화면으로 바꾸기" title="누르면 야간(다크) 화면으로 바뀝니다"><span class="kt-ico" aria-hidden="true">🌙</span><span class="kt-txt">야간 화면</span></button>
+        <a class="fl-tb-link" href="/admin.html" aria-label="관리자 페이지"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>관리자</span></a>
       </div>
-      <div class="kb-search-drop" id="kbSearchDrop" role="listbox" aria-label="검색 결과"></div>
     </div>
-    <a class="kb-admin" href="/admin.html" aria-label="관리자" title="관리자"><span aria-hidden="true">🔒</span></a>
+  </div>
+  <div class="fl-mainbar">
+    <div class="fl-wrap fl-mainbar-in">
+      <a class="fl-brand" href="#top" data-view="home" aria-label="전국 도로차단 서비스 메인">
+        <img src="brand-icon-72.png" alt="" width="36" height="36" decoding="async">
+        <span class="fl-brand-t">전국 도로차단 서비스</span>
+      </a>
+      <nav class="kb-nav fl-nav" aria-label="주요 메뉴">
+        <a href="#cases" data-view="cases">시공사례</a>
+        <a href="#pricing" data-view="pricing">단가표</a>
+        <a href="#docs-helper" data-view="docs">서류 도우미</a>
+        <a href="#dbp" data-view="dbp">차단 배치도</a>
+        <a href="#qcalc" data-view="quote">견적 계산기</a>
+      </nav>
+      <button type="button" class="fl-search-toggle" id="flSearchToggle" aria-label="검색 열기" aria-expanded="false" aria-controls="kbSearchBox"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <div class="kb-search" id="kbSearchBox" role="search">
+        <div class="kb-search-in">
+          <svg class="kb-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input type="search" id="kbSearchInput" placeholder="배치도·산안비·단가 검색" aria-label="서비스 내 검색" autocomplete="off">
+        </div>
+        <div class="kb-search-drop" id="kbSearchDrop" role="listbox" aria-label="검색 결과"></div>
+      </div>
+      <button type="button" class="fl-btn fl-btn-primary fl-btn-head js-open-modal" aria-haspopup="dialog" aria-controls="dispatchModal">무료 배차 상담</button>
+    </div>
   </div>
 </header>
 
@@ -6004,159 +6335,98 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
 </div>
 
 <main id="top">
-<div id="hs">
-  <div class="hs-photo" aria-hidden="true"></div>
-  <div class="wrap">
-    <section class="hero">
-      <div class="hg-grid">
-      <div class="hg-copy">
-      <!-- [시안 2026-12-18] 기존 「앱 설치」 버튼 자리 → 대표 방철원 디지털 명함 바 (/card/) -->
-      <a class="ceo-card-bar" href="/card/" aria-label="일등도로안전 대표 방철원 디지털 명함 보기">
-        <span class="ccb-photo"><img src="ceo_photo.webp" alt="일등도로안전 대표 방철원" width="50" height="58" decoding="async"></span>
-        <span class="ccb-tx">
-          <span class="ccb-name">대표 방철원</span>
-          <span class="ccb-sub">얼굴 걸고 24시간 직접 책임 배차</span>
-          <span class="ccb-tel"><svg aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001</span>
-        </span>
-        <span class="ccb-go">디지털 명함<em aria-hidden="true">→</em></span>
-      </a>
-      <div class="hs-toprow">
-      <div class="kb-vc-stack">
-      <button type="button" class="kb-theme-btn js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="주간(화이트) 화면으로 바꾸기" title="누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동"><span class="kt-ico" aria-hidden="true">☀️</span><span class="kt-txt">주간 화면</span></button>
-      <div class="kb-vc-wrap" id="kbVcount" hidden>
-        <span class="kb-vcount" role="status" aria-label="방문자 수">
-          <span class="vc-row"><em>오늘</em><b data-v="today">–</b></span>
-          <span class="vc-sep" aria-hidden="true">·</span>
-          <span class="vc-row"><em>누적</em><b data-v="total">–</b></span>
-        </span>
+<div id="hs" class="fl-hs">
+  <!-- 히어로 : 좌측 화이트 글 / 우측 현장 실사 풀블리드(왼쪽 페이드) — Flagger Force 톤 -->
+  <section class="fl-hero" aria-labelledby="flHeroTitle">
+    <div class="fl-hero-left">
+      <div class="fl-hero-inner">
+        <h1 id="flHeroTitle">전국 24시<br>도로차단·TMA<br>통합 배차 서비스</h1>
+        <p class="fl-lead">전국 어디서나 현장 주소만 남기면 필요한 싸인카·TMA·신호수를 맞춰 연락드립니다. 경찰서 차단 배치도, 공무팀 정산 서류, 견적 계산까지 한 번에 해결해 드립니다.</p>
+        <div class="fl-hero-cta">
+          <button type="button" class="fl-btn fl-btn-primary fl-btn-lg js-open-modal" aria-haspopup="dialog" aria-controls="dispatchModal">무료 배차 상담 신청</button>
+          <a class="fl-btn fl-btn-soft fl-btn-lg" href="tel:01041890001">010-4189-0001 전화</a>
+        </div>
       </div>
-      </div>
-      </div>
-      <div class="hs-id">
-        <p class="id-main"><b>도로차단 · TMA · PLCS · 신호수</b><i>|</i><span>24시간 전국 통합배차</span></p>
-        <p class="id-rec"><b>익산청·서울청·원주청 ITS 무사고 완료</b><br>협력 6개사 + 자사 배차</p>
-      </div>
-      <h1>현장 주소만 <br class="pc-br"><span class="hl">남기세요</span></h1>
-      <p class="lead">필요한 장비·인력은 저희가 맞춰 연락드립니다</p>
-      <p class="sub">도로차단 차량(싸인카·TMA)이 몇 대 필요한지 몰라도 괜찮습니다. 24시간 전국 통합 배차.</p>
+    </div>
+    <figure class="fl-hero-photo">
+      <img src="img/hero-ceo-day.png?v=20261220" alt="고속도로 갓길에서 오렌지색 신호수 조끼와 빨간색 안전모(앞면에 전국 도로차단 서비스 각인)를 쓰고 라바콘 위에 손을 짚은 채 옆모습으로 카메라를 보는 일등도로안전 대표 방철원" width="1344" height="756" fetchpriority="high" decoding="async">
+    </figure>
+  </section>
 
-      <!-- 2026-12-11 ③ 중개 앱 대비 — 한 줄로 짧게 -->
-      <p class="hero-oneshot"><b>직접 배차</b> · <b>대체 배차</b> · <b>배치도·서류 원스톱</b><span>중개 앱이 아닙니다</span></p>
-
-      <div class="hero-figs pc-only" aria-label="핵심 실적">
-        <div><b>서울·원주청</b><span>ITS 무사고 완료</span></div>
-        <div><b>24<em>시간</em></b><span>전국 9개 권역 대기</span></div>
+  <!-- 무료 도구 괘선 밴드 + 실적 -->
+  <section class="fl-band" id="free-tools" aria-label="가입 없이 쓰는 무료 도구와 실적">
+    <div class="fl-wrap">
+      <div class="fl-band-head">
+        <h2>가입 없이 바로 쓰는 무료 도구</h2>
+        <p>배치도 · 서류 · 견적까지 전부 무료</p>
       </div>
-
-      <div class="hero-cta pc-only">
-        <a class="hbtn hbtn-call" href="tel:01041890001"><svg aria-hidden="true"><use href="#i-phone"/></svg>010-4189-0001 전화 상담</a>
-        <a class="hbtn-kakao-sm" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카톡 상담</a>
-      </div>
-      <p class="hero-note pc-only">이름·사업자번호는 받지 않습니다. <b>현장 주소와 연락처만</b> 남기시면 저희가 필요한 도로차단 차량·신호수를 산정해 바로 전화드립니다.</p>
-      <ol class="hero-steps pc-only" aria-label="상담 진행 순서">
-        <li><b>01</b><span>현장 주소·연락처 입력</span></li>
-        <li><b>02</b><span>TMA·신호수 규모 산정</span></li>
-        <li><b>03</b><span>담당자 바로 전화 상담</span></li>
+      <ol class="fl-tools">
+        <li>
+          <a class="fl-tool hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
+            <span class="num">01</span>
+            <span class="t">경찰서 배치도</span>
+            <span class="d">도로 유형·차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 표준 배치도가 바로 그려집니다.</span>
+            <span class="go">배치도 만들기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="fl-tool dh-hub-docs" href="#docs-helper" aria-label="공무팀 무료 서류 만들기">
+            <span class="num">02</span>
+            <span class="t">공무팀 서류</span>
+            <span class="d">도로공사·고속도로 차단 신고서, 교통소통대책, 비목 판정, 품목별 견적서까지 한 화면에서.</span>
+            <span class="go">서류 만들기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="fl-tool fl-tool-calc" href="#qcalc" data-view="quote" aria-label="직접 견적 계산기 — 장비·일수로 예상 견적 바로 계산">
+            <span class="num">03</span>
+            <span class="t">견적 계산기</span>
+            <span class="d">장비와 일수만 넣으면 예상 견적을 바로 계산합니다. A4 인쇄·PDF 저장까지 무료.</span>
+            <span class="go">견적 계산하기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </li>
       </ol>
+      <ul class="fl-stats" aria-label="실적">
+        <li><b>서울·원주청</b><span>ITS 무사고 완료</span></li>
+        <li><b>24시간</b><span>전국 9개 권역 대기</span></li>
+        <li><b>협력 6개사</b><span>자사 배차 병행</span></li>
+      </ul>
+    </div>
+  </section>
 
-      <div class="hero-tools pc-only" aria-label="공무팀 무료 서류 · 배치도 · 견적 계산기">
-        <div class="docs-promo" role="note">
-          <span class="dp-badge">100% 무료</span>
-          <span class="dp-txt">공무팀 정산 서류 · 도로공사 지사·경찰서 <b>차단 배치도</b> 완벽 무료 배포</span>
-        </div>
-        <!-- 🚀 무료 도구 카드 2개 (PC) : 작은 알약 버튼 대신 큰 카드로 바로 보이게 (2026-12-06) -->
-        <div class="dh-hub hub-pc" aria-label="무료 도구 고르기">
-          <a class="dh-hub-card dh-hub-dbp hub-jump-dbp" href="#dbp" aria-label="경찰서 제출용 표준 차단 배치도 바로 만들기">
-            <span class="dh-hub-badge">1순위 · 현장에서 가장 많이 씀</span>
-            <span class="dh-hub-top">
-              <span class="dh-hub-ico" aria-hidden="true"><svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9.97 8.6Q10.9 4 12 3.6Q13.1 4 14.03 8.6Z" fill="currentColor"/><path d="M9.61 9.5H14.39L15.41 12H8.59Z" fill="currentColor"/><path d="M8.22 12.9H15.78L17.4 16.9H6.6Z" fill="currentColor"/><rect x="5.6" y="17.5" width="12.8" height="2.9" rx="1.45" fill="currentColor"/></svg></span>
-              <span class="dh-hub-h">경찰서 제출용<br>표준 차단 배치도</span>
-            </span>
-            <span class="dh-hub-d">도로 유형 · 차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 배치도가 바로 그려집니다. 고속도로는 도로공사 지사 제출용 교통차단계획도(교통관리도)로도 바로 씁니다.</span>
-            <span class="dh-hub-cta">배치도 바로 만들기 <b aria-hidden="true">→</b></span>
-            <span class="dh-hub-free">가입 · 결제 없이 무료 · A4 인쇄 / PDF 저장</span>
-          </a>
-          <a class="dh-hub-card dh-hub-docs" href="#chapSite" aria-label="공무팀 무료 서류 만들기">
-            <span class="dh-hub-badge">2순위 · 서류까지 필요할 때</span>
-            <span class="dh-hub-top">
-              <span class="dh-hub-ico" aria-hidden="true"><svg class="i-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.2 2.7h6.4l5.2 5.2v11.4a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7V4.4a1.7 1.7 0 0 1 1.7-1.7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.4 3v4.3a.7.7 0 0 0 .7.7h4.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7.3 12.4l2.1 2.1 3.5-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.3 18.2h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-              <span class="dh-hub-h">공무팀 무료 서류</span>
-            </span>
-            <span class="dh-hub-d">도로공사 신고서·고속도로 차단 신고서 문구 · 교통소통대책 · 비목 판정 · 품목별 견적서까지 한 화면에서.</span>
-            <span class="dh-hub-cta">서류 만들기 <b aria-hidden="true">→</b></span>
-            <span class="dh-hub-free">가입 · 로그인 없이 무료 · 수정 가능한 원본 양식 송부</span>
-          </a>
-        </div>
-        <a class="docs-link qc-link" id="qcJumpLinkPc" href="#qcalc" data-view="quote" aria-label="직접 견적 계산기 — 장비·일수로 예상 견적 바로 계산"><span>🧮 직접 견적 계산기 <span class="d-arrow" aria-hidden="true">→</span></span></a>
-      </div>
-
-      </div>
-      <div class="hg-side">
-
-      <figure class="hero-frame pc-only">
-        <img src="hero-night.jpg" alt="야간 고속도로 현장에서 TMA 차량과 라바콘으로 차로를 통제하는 시공 현장" width="1200" height="744" fetchpriority="high" decoding="async">
-        <span class="hf-tag">현장 실사</span>
-        <figcaption class="hf-badge"><b>야간 전면통제</b><span>부산 을숙도대교 · 라바콘·점멸등 유도</span></figcaption>
-      </figure>
-
-      <form class="card" id="simpleForm" name="dispatch-simple" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="dispatch-simple">
-        <p hidden><label>봇 방지: <input name="bot-field"></label></p>
-        <input type="hidden" name="ref" id="refField" value="">
-
-        <a class="kakao-direct sdt-top" href="/check/?from=top" aria-label="우리 현장, 싸인카 꼭 불러야 할까? — 공무팀 3초 자가진단으로 투입 여부·필요 대수·무료 서류 확인">
-          <span class="sdt-ico" aria-hidden="true">🤔</span>
-          <span class="kd-tx"><b>우리 현장, 싸인카 꼭 불러야 할까?</b><small>공무팀 3초 자가진단<br>투입 여부·필요 대수·무료 서류 확인</small></span>
-          <span class="kd-go" aria-hidden="true">확인 →</span>
-        </a>
-
-        <!-- [시안 2026-12-18] 📇 담당자 연락처 폰에 바로 저장(.vcard-save) 버튼 제거 — 3초 자가진단 바로 아래 현장 주소로 이어짐 -->
-
-        <div class="field">
-          <label for="siteAddr">현장 주소 <span class="req" aria-hidden="true">*</span><span class="opt">(또는 도로명)</span></label>
-          <input type="text" id="siteAddr" name="site_address" required aria-required="true"
-                 placeholder="예) 서해안고속도로 서평택IC 인근 / 익산시 선화1로"
-                 autocomplete="off" enterkeyhint="next" maxlength="120">
-        </div>
-
-        <div class="field tel">
-          <label for="sitePhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
-          <input type="tel" id="sitePhone" name="phone" required aria-required="true"
-                 placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20">
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="sDate">
-              <span class="fl">📅 희망 날짜</span>
-              <span class="opt2">(선택 · 눌러서 선택)</span>
-            </label>
-            <input type="date" id="sDate" name="hope_date" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="sMemo">
-              <span class="fl">메모</span>
-              <span class="opt2">(선택 · 예: 주간 1차로)</span>
-            </label>
-            <input type="text" id="sMemo" name="memo"
-                   placeholder="예) 주간 1차로"
-                   autocomplete="off" enterkeyhint="send" maxlength="120">
+  <div class="fl-wrap fl-cases-wrap">
+    <span id="cases" class="cases-anchor" aria-hidden="true"></span>
+<section class="hero-cases" id="heroCasesStrip" aria-label="실제 현장 시공 사례 — 좌우로 넘겨 보세요">
+        <div class="hc-head">
+          <p>📸 실제 현장 시공 사례 <span>고속도로 · 국도 · 교량 · 야간전면통제</span></p>
+          <div class="hc-more">
+            <a class="hc-full" href="#casesFull" data-view="cases">전체 시공 사례 →</a>
+            <a href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그 →</a>
           </div>
         </div>
+        <!-- 2026-12-11 ② 휴대폰용 사례 유형 필터 — 첫 화면 사례 줄을 바로 걸러 봅니다 -->
+        <div class="cfbar cfbar-m" id="caseFilterBarM" role="group" aria-label="시공 사례 유형 필터 (첫 화면)">
+          <button type="button" class="cf-btn is-on" data-cf="all" aria-pressed="true">전체 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="hw" aria-pressed="false">고속도로 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="nat" aria-pressed="false">국도·도심 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="brg" aria-pressed="false">교량·터널 <em>0</em></button>
+          <button type="button" class="cf-btn" data-cf="ngt" aria-pressed="false">야간·전면 <em>0</em></button>
+        </div>
+        <div class="hc-slider">          <button type="button" class="hc-arrow hc-prev" id="hcPrev" aria-label="이전 시공 사례"><span aria-hidden="true">‹</span></button>
+          <div class="hc-viewport" id="heroCasesViewport" tabindex="0" role="group" aria-label="시공 사례 슬라이드 — 마우스로 끌거나 좌우로 넘겨 보세요">
+            <div class="hc-track" id="heroCasesTrack" role="list"></div>
+          </div>
+          <button type="button" class="hc-arrow hc-next" id="hcNext" aria-label="다음 시공 사례"><span aria-hidden="true">›</span></button>
+        </div>
+        <div class="hc-pager" id="heroCasesPager">
+          <div class="hc-nums" id="heroCasesNums" role="tablist" aria-label="시공 사례 페이지"></div>
+          <p class="hc-count" id="heroCasesCount" aria-live="polite">1 / 4</p>
+        </div>
+      </section>
+  </div>
 
-        <p class="err" id="formErr" role="alert" aria-live="polite"></p>
-
-        <label class="consent" id="consentRow" for="privacyAgree">
-          <input type="checkbox" id="privacyAgree" name="privacy_agree" value="동의" required aria-required="true">
-          <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
-        </label>
-        <p class="pv-note">수집 항목: 연락처·현장 주소 / 목적: 견적 회신 및 배차 상담 / 보유기간: 상담 종료 후 1년 · <button type="button" class="c-open" data-pdn-open>자세히</button></p>
-
-        <button type="submit" class="submit" id="submitBtn"><span class="s-ico" aria-hidden="true">🚨</span>무료 배차 상담 신청하기</button>
-
-        <p class="pv-note">배차 확정 후 취소·일정 변경은 <b>출동 전까지 무료</b>입니다. 차량·인력이 현장에 도착한 뒤 취소되면 실비 또는 차단 비용의 약 50% 선에서 협의해 정산합니다. 변경·철수·연장은 담당자(010-4189-0001)에게 바로 연락 주세요.</p>
-
-        <section class="qcalc is-removed" id="qcalc" aria-label="직접 견적 계산기">
+  <!-- 직접 견적 계산기 (기존 #hs 스타일·스크립트 그대로 사용 — 평소엔 숨김, 견적 계산기 창에서만 표시) -->
+<section class="qcalc is-removed" id="qcalc" aria-label="직접 견적 계산기">
           <div class="pcv-head">
             <span class="eyebrow">견적 계산기</span>
             <h2>3초면 대략 예산이 나옵니다</h2>
@@ -6314,6 +6584,77 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
             <p class="qc-note">2026년 11월 기준 참고 단가 · 현장 확인 후 확정 · 1대·1일 기준(VAT 별도). 야간 벌룬은 야간 배차 시 기본 1~2기 무료 지원(협의)이며, 안전펜스·표지판은 별도 협의입니다.</p>
           </div>
         </section>
+</div>
+
+<!-- 접수 폼 모달 (기존 #simpleForm 필드·전송 로직 그대로) -->
+<div class="fl-modal-overlay" id="dispatchModal" hidden>
+  <div class="fl-modal" role="dialog" aria-modal="true" aria-labelledby="flModalTitle">
+    <div class="fl-modal-head">
+      <div class="fl-modal-head-tx">
+        <h2 id="flModalTitle">무료 배차 상담 신청</h2>
+        <p>현장 주소와 연락처만 남겨주세요. 바로 전화드립니다.</p>
+      </div>
+      <button type="button" class="fl-modal-x" data-close-modal aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="fl-modal-body">
+<form class="card" id="simpleForm" name="dispatch-simple" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="dispatch-simple">
+        <p hidden><label>봇 방지: <input name="bot-field"></label></p>
+        <input type="hidden" name="ref" id="refField" value="">
+
+        <a class="kakao-direct sdt-top" href="/check/?from=top" aria-label="우리 현장, 싸인카 꼭 불러야 할까? — 공무팀 3초 자가진단으로 투입 여부·필요 대수·무료 서류 확인">
+          <span class="sdt-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg></span>
+          <span class="kd-tx"><b>우리 현장, 싸인카 꼭 불러야 할까?</b><small>공무팀 3초 자가진단 · 투입 여부·필요 대수·무료 서류 확인</small></span>
+          <span class="kd-go" aria-hidden="true">확인 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <!-- [시안 2026-12-18] 📇 담당자 연락처 폰에 바로 저장(.vcard-save) 버튼 제거 — 3초 자가진단 바로 아래 현장 주소로 이어짐 -->
+
+        <div class="field">
+          <label for="siteAddr">현장 주소 <span class="req" aria-hidden="true">*</span><span class="opt">(또는 도로명)</span></label>
+          <input type="text" id="siteAddr" name="site_address" required aria-required="true"
+                 placeholder="예) 서해안고속도로 서평택IC 인근 / 익산시 선화1로"
+                 autocomplete="off" enterkeyhint="next" maxlength="120">
+        </div>
+
+        <div class="field tel">
+          <label for="sitePhone">전화번호 <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="sitePhone" name="phone" required aria-required="true"
+                 placeholder="010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="20">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="sDate">
+              <span class="fl">희망 날짜</span>
+              <span class="opt2">(선택)</span>
+            </label>
+            <input type="date" id="sDate" name="hope_date" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sMemo">
+              <span class="fl">메모</span>
+              <span class="opt2">(선택 · 예: 주간 1차로)</span>
+            </label>
+            <input type="text" id="sMemo" name="memo"
+                   placeholder="예) 주간 1차로"
+                   autocomplete="off" enterkeyhint="send" maxlength="120">
+          </div>
+        </div>
+
+        <p class="err" id="formErr" role="alert" aria-live="polite"></p>
+
+        <label class="consent" id="consentRow" for="privacyAgree">
+          <input type="checkbox" id="privacyAgree" name="privacy_agree" value="동의" required aria-required="true">
+          <span>개인정보 수집·이용에 동의합니다 <b>(필수)</b></span>
+        </label>
+        <p class="pv-note">수집 항목: 연락처·현장 주소 / 목적: 견적 회신 및 배차 상담 / 보유기간: 상담 종료 후 1년 · <button type="button" class="c-open" data-pdn-open>자세히</button></p>
+
+        <button type="submit" class="submit" id="submitBtn">무료 배차 상담 신청하기</button>
+
+        <p class="pv-note">배차 확정 후 취소·일정 변경은 <b>출동 전까지 무료</b>입니다. 차량·인력이 현장에 도착한 뒤 취소되면 실비 또는 차단 비용의 약 50% 선에서 협의해 정산합니다. 변경·철수·연장은 담당자(010-4189-0001)에게 바로 연락 주세요.</p>
+
+        
 
 
         <!-- 🚀 무료 도구 카드 2개 (모바일) : 상담 신청 버튼 바로 아래 — 아래쪽의 같은 카드 섹션은 제거 (2026-12-06) -->
@@ -6342,18 +6683,18 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
         <!-- ☎️ 전화 · 💬 카카오톡 : 글자 링크 → 컬러 버튼 (2026-12-06) -->
         <div class="quick" role="group" aria-label="전화 · 카카오톡 바로 상담">
           <a class="tel-q" href="tel:01041890001" aria-label="전화 바로 걸기 010-4189-0001">
-            <span class="q-ico" aria-hidden="true">📞</span>
-            <span class="q-tx"><b>전화 바로 걸기</b><small>010-4189-0001</small></span>
+            <span class="q-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <span class="q-tx"><b>010-4189-0001 전화</b></span>
           </a>
           <a class="kakao-q" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담">
-            <span class="q-ico" aria-hidden="true">💬</span>
-            <span class="q-tx"><b>카카오톡 바로 상담</b><small>1:1 채팅 열기</small></span>
+            <span class="q-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <span class="q-tx"><b>카톡 상담</b></span>
           </a>
         </div>
         <p class="privacy">이름·사업자번호는 받지 않습니다. <b>주소와 연락처만</b> 남기시면 저희가 필요한 TMA·신호수를 산정해 바로 전화드립니다.</p>
       </form>
 
-      <div class="done" id="doneBox" hidden aria-live="polite">
+<div class="done" id="doneBox" hidden aria-live="polite">
         <div class="done-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h2>상담 신청이 접수되었습니다</h2>
         <p class="dsub">확인하는 대로 직통으로 전화드립니다.<br>급하신 현장은 아래 번호로 바로 전화 주세요.</p>
@@ -6370,42 +6711,8 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
         <a class="again" href="#hs" data-view="home" id="againLink">다시 작성하기</a>
       </div>
 
-      <p class="ref-note" id="refNote" hidden role="status" aria-live="polite"></p>
-
-      </div>
-      </div>
-
-
-      <span id="cases" class="cases-anchor" aria-hidden="true"></span>
-      <section class="hero-cases" id="heroCasesStrip" aria-label="실제 현장 시공 사례 — 좌우로 넘겨 보세요">
-        <div class="hc-head">
-          <p>📸 실제 현장 시공 사례 <span>고속도로 · 국도 · 교량 · 야간전면통제</span></p>
-          <div class="hc-more">
-            <a class="hc-full" href="#casesFull" data-view="cases">전체 시공 사례 →</a>
-            <a href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그 →</a>
-          </div>
-        </div>
-        <!-- 2026-12-11 ② 휴대폰용 사례 유형 필터 — 첫 화면 사례 줄을 바로 걸러 봅니다 -->
-        <div class="cfbar cfbar-m" id="caseFilterBarM" role="group" aria-label="시공 사례 유형 필터 (첫 화면)">
-          <button type="button" class="cf-btn is-on" data-cf="all" aria-pressed="true">전체 <em>0</em></button>
-          <button type="button" class="cf-btn" data-cf="hw" aria-pressed="false">고속도로 <em>0</em></button>
-          <button type="button" class="cf-btn" data-cf="nat" aria-pressed="false">국도·도심 <em>0</em></button>
-          <button type="button" class="cf-btn" data-cf="brg" aria-pressed="false">교량·터널 <em>0</em></button>
-          <button type="button" class="cf-btn" data-cf="ngt" aria-pressed="false">야간·전면 <em>0</em></button>
-        </div>
-        <div class="hc-slider">          <button type="button" class="hc-arrow hc-prev" id="hcPrev" aria-label="이전 시공 사례"><span aria-hidden="true">‹</span></button>
-          <div class="hc-viewport" id="heroCasesViewport" tabindex="0" role="group" aria-label="시공 사례 슬라이드 — 마우스로 끌거나 좌우로 넘겨 보세요">
-            <div class="hc-track" id="heroCasesTrack" role="list"></div>
-          </div>
-          <button type="button" class="hc-arrow hc-next" id="hcNext" aria-label="다음 시공 사례"><span aria-hidden="true">›</span></button>
-        </div>
-        <div class="hc-pager" id="heroCasesPager">
-          <div class="hc-nums" id="heroCasesNums" role="tablist" aria-label="시공 사례 페이지"></div>
-          <p class="hc-count" id="heroCasesCount" aria-live="polite">1 / 4</p>
-        </div>
-      </section>
-    </section>
-
+<p class="ref-note" id="refNote" hidden role="status" aria-live="polite"></p>
+    </div>
   </div>
 </div>
 
@@ -7185,6 +7492,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       <a href="tel:01041890001">직통 010-4189-0001</a>
       <a href="https://pf.kakao.com/_VYTeX" target="_blank" rel="noopener">카카오톡 채널</a>
       <a href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="/card/">대표 디지털 명함</a>
       <a href="#top" data-view="home">무료 배차 상담 신청</a>
     </div>
   </div>
@@ -9770,7 +10078,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
     var mode = calcMode();
     var days = calcDays();
     var rows = [];
-    Array.prototype.forEach.call(document.querySelectorAll("#hs .qc-item"), function (it) {
+    Array.prototype.forEach.call(document.querySelectorAll(".qc-item"), function (it) {
       var qEl = it.querySelector("[data-qty]");
       var q = parseInt(qEl ? qEl.textContent : "0", 10) || 0;
       if (q <= 0) { return; }
@@ -14792,6 +15100,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
       try { history.pushState({ pcv: "home" }, "", "#top"); } catch (e) {}
     }
     window.setTimeout(function () {
+      if (window.__FL_OPEN_MODAL) { window.__FL_OPEN_MODAL(); return; }
       var form = document.getElementById("simpleForm");
       if (!form) { toTop(); return; }
       try { form.scrollIntoView({ behavior: "smooth", block: "center" }); }
@@ -14867,6 +15176,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
     try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
   }
   function revealForm() {
+    if (window.__FL_OPEN_MODAL) { window.__FL_OPEN_MODAL(); return; }
     if (pcWide() && typeof window.pcvRevealForm === "function" && window.pcvRevealForm()) {
       window.setTimeout(focusAddr, 180);
       return;
@@ -16212,7 +16522,7 @@ html[data-theme="light"] #hs .id-rec b{color:#15803d}
     { label: "📍 익산 지역 배차", sub: "익산·전북 현장", kw: "익산 이리 익산시 전북 마동 영등 함열 황등 지역 현장 배차", go: function () { window.location.href = "/iksan/"; } },
     { label: "📍 전주 지역 배차", sub: "전주·완주 현장", kw: "전주 전주시 완주 혁신도시 덕진 완산 지역 현장 배차", go: function () { window.location.href = "/jeonju/"; } },
     { label: "🤝 통합배차 지명원 PDF", sub: "협력 6개사+자사", kw: "지명원 일등도로안전 바로안전 케이안전 디비 상도 대성 씨에스 PDF", go: function () { if (window.__DOCS_OPEN) { window.__DOCS_OPEN(); } window.setTimeout(function () { var rg = document.querySelector('[aria-label="전국 통합배차 협력사 지명원"]'); if (rg) { rg.scrollIntoView({ behavior: "smooth", block: "center" }); } }, 80); } },
-    { label: "🚨 무료 배차 상담 신청", sub: "주소·전화번호만", kw: "배차 상담 신청 접수 문의 카톡 전화", go: function () { var a = document.getElementById("siteAddr"); if (a) { a.scrollIntoView({ behavior: "smooth", block: "center" }); a.focus(); } } }
+    { label: "🚨 무료 배차 상담 신청", sub: "주소·전화번호만", kw: "배차 상담 신청 접수 문의 카톡 전화", go: function () { if (window.__FL_OPEN_MODAL) { window.__FL_OPEN_MODAL(); return; } var a = document.getElementById("siteAddr"); if (a) { a.scrollIntoView({ behavior: "smooth", block: "center" }); a.focus(); } } }
   ];
   function renderDrop(q) {
     var s = String(q || "").trim().toLowerCase();
@@ -21721,6 +22031,96 @@ var qrcode = function() {
   window.addEventListener("hashchange", openCalc);
   window.addEventListener("load", function () { window.setTimeout(openCalc, 300); });
 })();
+</script>
+<script id="flagger-20261220-js">
+/* ===================== Flagger Force 접수 모달 · 모바일 검색 토글 (2026-12-20) =====================
+   · 노란 버튼(.js-open-modal) → #dispatchModal 열기 (배경 클릭 · ESC · × 닫기)
+   · 실제 접수는 기존 #simpleForm 스크립트가 그대로 처리 (전송·완료 화면 동일)
+   · 모바일 검색 아이콘(#flSearchToggle) → 헤더 검색창 펼치기
+   ========================================================================= */
+(function () {
+  "use strict";
+  var overlay = document.getElementById("dispatchModal");
+  if (!overlay) { return; }
+  var modalBody = overlay.querySelector(".fl-modal-body");
+  var form = document.getElementById("simpleForm");
+  var lastFocus = null;
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("fl-modal-open");
+    document.body.classList.add("fl-modal-open");
+    if (modalBody) { modalBody.scrollTop = 0; }
+    var t = document.getElementById("siteAddr");
+    if (t && form && !form.hidden) {
+      window.setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
+  }
+  function closeModal() {
+    overlay.hidden = true;
+    document.documentElement.classList.remove("fl-modal-open");
+    document.body.classList.remove("fl-modal-open");
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  window.__FL_OPEN_MODAL = openModal;
+  window.__FL_CLOSE_MODAL = closeModal;
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    var op = t.closest(".js-open-modal");
+    if (op) { e.preventDefault(); openModal(); return; }
+    if (!overlay.hidden) {
+      if (t.closest("[data-close-modal]")) { closeModal(); return; }
+      if (t === overlay) { closeModal(); return; }
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" && e.key !== "Esc") { return; }
+    if (overlay.hidden) { return; }
+    /* 개인정보 안내 창 등 다른 대화상자가 떠 있으면 그 창만 닫히게 둔다 */
+    if (document.querySelector("dialog[open]")) { return; }
+    closeModal();
+  });
+
+  /* 제출 직후 모달 본문을 맨 위로 (완료 화면이 잘려 보이지 않게) */
+  if (form) {
+    form.addEventListener("submit", function () {
+      window.setTimeout(function () { if (modalBody) { modalBody.scrollTop = 0; } }, 0);
+    });
+  }
+
+  /* 모바일 검색 토글 */
+  var head = document.getElementById("flHead");
+  var st = document.getElementById("flSearchToggle");
+  var si = document.getElementById("kbSearchInput");
+  if (head && st && si) {
+    st.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var on = head.classList.toggle("is-search-open");
+      st.setAttribute("aria-expanded", on ? "true" : "false");
+      if (on) { window.setTimeout(function () { try { si.focus(); } catch (err) {} }, 20); }
+    });
+    document.addEventListener("click", function (e) {
+      if (head.classList.contains("is-search-open") && e.target !== si && !head.contains(e.target)) {
+        head.classList.remove("is-search-open");
+        st.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* #qcalc 해시로 들어오면 계산기 펼침 보강 (기존 스크립트와 함께) */
+  function expandCalcOnHash() {
+    if (String(location.hash || "") !== "#qcalc") { return; }
+    var body = document.getElementById("qcalcBody");
+    var toggle = document.getElementById("qcalcToggle");
+    if (body && toggle && body.hidden) { toggle.click(); }
+  }
+  window.addEventListener("hashchange", expandCalcOnHash);
+  window.addEventListener("load", function () { window.setTimeout(expandCalcOnHash, 350); });
+})();
+
 </script>
 </body>
 </html>
