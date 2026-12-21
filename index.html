@@ -6162,6 +6162,140 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
 }
 
 </style>
+
+<style id="slim-preview-css">
+/* =========================================================================
+   [시안 2026-12-21] 메인 히어로만 남긴 슬림 시안 (slim_preview)
+   · 첫 화면 : 상단 2단 네이비 바 + 메인 히어로 + 1줄 슬림 푸터 — 그게 전부
+   · 아래 「무료 도구 01·02·03 / 실적 3줄」 밴드 · 시공사례 슬라이더 · 옛 3단 푸터는
+     DOM 은 그대로 둔 채 display:none (슬라이더·링크·스크립트 참조 무손실)
+   · 상단 네이비 바 메뉴(시공사례·단가표·서류 도우미·차단 배치도·견적 계산기·검색·
+     대표 명함·카톡 상담·야간 화면·관리자·무료 배차 상담)는 라이브 그대로 동작
+   ========================================================================= */
+#free-tools, #heroCasesStrip { display: none !important; }
+.site-footer { display: none !important; }
+#hs.fl-hs { padding: 0 !important; }
+
+/* 히어로가 화면을 꽉 채우고, 바로 아래 44px 슬림 푸터 — 1440×900 에서 스크롤 0 */
+.fl-hero { height: calc(100vh - var(--slim-head-h, 119px) - var(--slim-foot-h, 44px)); max-height: 760px; min-height: 560px; }
+
+/* ---------- 1줄 슬림 푸터 ---------- */
+.slim-foot { background: #ffffff; border-top: 1px solid #E3E8EE; color: #64748B;
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 12px; line-height: 1.5; letter-spacing: -.01em; }
+.slim-foot-in { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 2px 18px; max-width: 1264px; min-height: 44px; margin: 0 auto; padding: 10px 32px; box-sizing: border-box; }
+.slim-foot p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.slim-foot b { color: #33465C; font-weight: 800; }
+.slim-foot .sf-sep { color: #CBD5E1; }
+.slim-foot .sf-pdn { padding: 0; border: 0; background: none; font: inherit; color: #33465C; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.slim-foot .sf-pdn:hover { color: #0B1A2B; }
+.slim-foot .sf-c { color: #94A3B8; }
+:where(html[data-theme="dark"]) .slim-foot { background: #070c14; border-top-color: rgba(255,255,255,.12); color: #93A5BA; }
+:where(html[data-theme="dark"]) .slim-foot b, :where(html[data-theme="dark"]) .slim-foot .sf-pdn { color: #C7D2E0; }
+:where(html[data-theme="dark"]) .slim-foot .sf-sep { color: rgba(255,255,255,.22); }
+:where(html[data-theme="dark"]) .slim-foot .sf-c { color: #7C8DA3; }
+
+/* 모바일 전용 뒤로가기 바 (기본 숨김 — 959px 이하에서만 씀) */
+.slim-back { display: none; }
+
+@media (max-width: 959px) {
+  /* ① 모바일에선 원래 숨겨져 있던 5개 메뉴를 상단 네이비 바 안 한 줄 메뉴로 노출 */
+  .fl-mainbar-in { height: auto; flex-wrap: wrap; row-gap: 6px; padding-top: 8px; padding-bottom: 0; }
+  .fl-head .kb-nav { display: flex; order: 10; flex: 0 0 100%; align-items: center; gap: 15px;
+    margin: 0 -18px; padding: 0 18px 9px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  .fl-head .kb-nav::-webkit-scrollbar { display: none; }
+  .fl-head .kb-nav a { position: relative; flex: 0 0 auto; padding: 3px 0 4px; background: none; border-radius: 0;
+    color: #C3D0DF; font-size: 13px; font-weight: 600; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
+  .fl-head .kb-nav a:hover, .fl-head .kb-nav a.is-active { color: #F7B500; }
+  .fl-head .fl-search-toggle { margin-left: auto; }
+
+  /* ② 상단 바 대표 명함 · 카톡 상담 — 모바일에서도 아이콘으로 유지 (라이브는 숨김 처리) */
+  .fl-head .fl-tb-card, .fl-head .fl-tb-kakao { display: inline-flex !important; align-items: center; padding: 5px 3px; }
+  .fl-head .fl-tb-card span, .fl-head .fl-tb-kakao span { display: none; }
+  .fl-head .fl-tb-card .ico, .fl-head .fl-tb-kakao .ico { width: 15px; height: 15px; }
+  .fl-tb-right { gap: 10px; }
+
+  /* ③ 히어로 : 첫 화면(390×844) 한 화면에 딱 맞게 사진 높이만 살짝 줄임 */
+  .fl-hero { height: auto; max-height: none; min-height: 0; }
+  .fl-hero-left { padding-top: 16px; padding-bottom: 18px; }
+  .fl-hero-photo { height: 292px; }
+
+  /* ④ 홈(메인)에는 히어로만 : 원래 모바일에선 아래로 길게 이어지던 섹션들을 접음 */
+  #docs, #kakao { display: none !important; }
+  body:not(.slim-mview) #casesFull,
+  body:not(.slim-mview) #pricing { display: none !important; }
+  body:not(.slim-mview) #hs.fl-hs > .qcalc:has(#qcalcBody[hidden]) { display: none !important; }
+
+  /* ⑤ 모바일 전용 화면(시공사례 · 단가표) : 열려 있을 때만 표시 */
+  body.slim-mview .slim-back { display: flex; position: sticky; top: var(--slim-head-h, 124px); z-index: 55; align-items: center; gap: 12px;
+    padding: 9px 18px; background: rgba(255,255,255,.96); border-bottom: 1px solid #E3E8EE;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  body.slim-mview #hs { display: none !important; }
+  body.slim-mv-cases #casesFull, body.slim-mv-pricing #pricing { display: block !important; padding-top: 34px; }
+  .slim-back-btn { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px; border-radius: 8px;
+    border: 1px solid rgba(217,119,6,.48); background: rgba(217,119,6,.08); color: #B45309;
+    font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
+  .slim-back-title { font-size: 13px; font-weight: 800; color: #0F172A; letter-spacing: -.02em; }
+  .slim-back-title::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #F7B500; vertical-align: middle; }
+
+  /* ⑥ 슬림 푸터 : 모바일 2줄 */
+  .slim-foot { font-size: 11.5px; }
+  .slim-foot-in { padding: 8px 18px; min-height: 0; gap: 1px 10px; }
+  .slim-foot p { gap: 1px 6px; }
+}
+</style>
+
+
+<style id="slim-preview-v2-css">
+/* =====================================================================
+   [시안 final · 2026-12-21] 히어로 뒷배경 — Flagger Force식 "그림자 페이드"
+   · 왼쪽 흰 페이드를 넓고 부드럽게(0%→46%, 완만한 이징)
+   · 사진 상·하단도 네모지게 뚝 잘리지 않게 은은하게 페이드
+   · ::after 레이어: 왼쪽 흰 스크림 + 아래쪽·모서리 은은한 그림자(깊이감)
+   ===================================================================== */
+@media (min-width: 960px) {
+  .fl-hero-photo img {
+    -webkit-mask-image:
+      linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.06) 5%, rgba(0,0,0,.2) 12%, rgba(0,0,0,.45) 20%, rgba(0,0,0,.72) 29%, rgba(0,0,0,.92) 38%, #000 46%),
+      linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 2.5%, #000 7%, #000 92%, rgba(0,0,0,.55) 97%, rgba(0,0,0,0) 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.06) 5%, rgba(0,0,0,.2) 12%, rgba(0,0,0,.45) 20%, rgba(0,0,0,.72) 29%, rgba(0,0,0,.92) 38%, #000 46%),
+      linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 2.5%, #000 7%, #000 92%, rgba(0,0,0,.55) 97%, rgba(0,0,0,0) 100%);
+    mask-composite: intersect;
+  }
+  .fl-hero-photo::after {
+    background:
+      linear-gradient(to right, var(--fl-bg) 0%, var(--fl-bg-a72) 8%, var(--fl-bg-a28) 18%, rgba(255,255,255,0) 34%),
+      linear-gradient(to top, rgba(11,26,43,.16) 0%, rgba(11,26,43,.05) 14%, rgba(11,26,43,0) 30%),
+      radial-gradient(125% 105% at 72% 24%, rgba(255,255,255,0) 58%, rgba(11,26,43,.12) 100%);
+  }
+  :where(html[data-theme="dark"]) .fl-hero-photo::after {
+    background:
+      linear-gradient(to right, var(--fl-bg) 0%, var(--fl-bg-a72) 8%, var(--fl-bg-a28) 18%, rgba(7,12,20,0) 34%),
+      linear-gradient(to top, rgba(0,0,0,.38) 0%, rgba(0,0,0,.12) 14%, rgba(0,0,0,0) 30%),
+      radial-gradient(125% 105% at 72% 24%, rgba(0,0,0,0) 52%, rgba(0,0,0,.32) 100%);
+  }
+}
+@media (max-width: 959px) {
+  .fl-hero-photo img {
+    -webkit-mask-image:
+      linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 3%, #000 8%, #000 85%, rgba(0,0,0,.55) 95%, rgba(0,0,0,0) 100%);
+    mask-image:
+      linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 3%, #000 8%, #000 85%, rgba(0,0,0,.55) 95%, rgba(0,0,0,0) 100%);
+  }
+  .fl-hero-photo::after {
+    display: block;
+    background: linear-gradient(to top, rgba(11,26,43,.18) 0%, rgba(11,26,43,.05) 16%, rgba(11,26,43,0) 34%);
+  }
+  :where(html[data-theme="dark"]) .fl-hero-photo::after {
+    background: linear-gradient(to top, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 16%, rgba(0,0,0,0) 34%);
+  }
+}
+</style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -6329,6 +6463,13 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
   </div>
 </header>
 
+<!-- [슬림 시안] 모바일 전용 뒤로가기 바 (959px 이하 · 시공사례/단가표 화면에서만 표시) -->
+<div class="slim-back" id="slimBack" aria-label="메인으로 돌아가기">
+  <button type="button" class="slim-back-btn" id="slimBackBtn">← 메인으로</button>
+  <span class="slim-back-title" id="slimBackTitle">시공 사례</span>
+</div>
+
+
 <!-- PC 전용 창 상단 바 : 메인으로 돌아가기 (PC에서 홈이 아닐 때만 표시) -->
 <div class="pcv-bar" id="pcvBar">
   <div class="pcv-bar-in">
@@ -6352,7 +6493,7 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
       </div>
     </div>
     <figure class="fl-hero-photo">
-      <img src="img/hero-ceo-day.png?v=20261220v3" alt="고속도로 갓길에서 오렌지색 신호수 조끼와 빨간색 안전모(앞면에 전국 도로차단 서비스 각인)를 쓰고 라바콘 위에 손을 짚은 채 옆모습으로 카메라를 보는 일등도로안전 대표 방철원" width="1344" height="756" fetchpriority="high" decoding="async">
+      <img src="img/hero-ceo-day-final.png?v=20261221v4" alt="고속도로 갓길에서 오렌지색 신호수 조끼와 빨간색 안전모(앞면에 전국 도로차단 서비스 각인)를 쓰고 라바콘 위에 손을 짚은 채 옆모습으로 카메라를 보는 일등도로안전 대표 방철원" width="1344" height="756" fetchpriority="high" decoding="async">
     </figure>
   </section>
 
@@ -7505,6 +7646,108 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
     <span class="footer-modes"><button type="button" class="viewmode-btn" id="viewModeBtn" aria-pressed="false" aria-label="PC 화면으로 보기"><span class="vm-ico" aria-hidden="true">🖥️</span><span class="vm-txt">PC 화면 보기</span></button><button type="button" class="viewmode-btn theme-btn js-theme-btn" id="themeBtn" aria-pressed="false" aria-label="주간(화이트) 화면으로 바꾸기" title="누르면 주간(화이트) 화면으로 바뀝니다 · 기본은 시간대 자동"><span class="vm-ico th-ico" aria-hidden="true">☀️</span><span class="th-txt">주간 화면</span></button></span>
   </div>
 </footer>
+
+<!-- [슬림 시안] 1줄 슬림 푸터 — 사업자 정보 · 개인정보처리방침 · ⓒ 2026 -->
+<footer class="slim-foot" aria-label="사업자 정보 및 개인정보처리방침">
+  <div class="slim-foot-in">
+    <p class="sf-biz">
+      <b>일등도로안전</b>
+      <span class="sf-sep" aria-hidden="true">·</span>
+      <span>대표 방철원</span>
+      <span class="sf-sep" aria-hidden="true">·</span>
+      <span>사업자등록번호 612-26-15475</span>
+    </p>
+    <p class="sf-legal">
+      <span>전북 익산시 선화1로 76</span>
+      <span class="sf-sep" aria-hidden="true">·</span>
+      <button type="button" class="sf-pdn" data-pdn-open>개인정보처리방침</button>
+      <span class="sf-sep" aria-hidden="true">·</span>
+      <span class="sf-c">© 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script id="slim-preview-js">
+/* ===================== [슬림 시안] 모바일 화면 전환 + 높이 변수 =====================
+   · PC(≥960px) : 기존 pcv 전용 창 전환을 그대로 사용 (이 스크립트는 아무 일도 안 함)
+   · 모바일(<960px) : 상단 네이비 바 메뉴 5개가 모두 동작하도록
+       - 시공사례(#casesFull) · 단가표(#pricing) → body.slim-mview 로 전용 화면 표시 + ← 메인으로 바
+       - 서류 도우미 · 차단 배치도 → 기존 모달 스크립트가 처리 (그대로)
+       - 견적 계산기 → 기존 #qcalc 해시 스크립트가 펼침 (그대로)
+       - 로고(홈) → 메인으로
+   · --slim-head-h / --slim-foot-h : 헤더·슬림 푸터의 실제 높이를 재서 히어로 높이 계산에 사용
+   ========================================================================= */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var body = document.body;
+  var head = document.getElementById("flHead");
+  var foot = document.querySelector(".slim-foot");
+  var back = document.getElementById("slimBack");
+  var backBtn = document.getElementById("slimBackBtn");
+  var backTitle = document.getElementById("slimBackTitle");
+  var mq = window.matchMedia("(max-width: 959px)");
+  var TITLES = { cases: "시공 사례", pricing: "확정 단가표" };
+
+  function measure() {
+    try {
+      if (head) { root.style.setProperty("--slim-head-h", Math.round(head.getBoundingClientRect().height) + "px"); }
+      if (foot) { root.style.setProperty("--slim-foot-h", Math.round(foot.getBoundingClientRect().height) + "px"); }
+    } catch (e) {}
+  }
+
+  function setView(v) {
+    body.classList.remove("slim-mv-cases", "slim-mv-pricing");
+    if (v && TITLES[v]) {
+      body.classList.add("slim-mview", "slim-mv-" + v);
+      if (backTitle) { backTitle.textContent = TITLES[v]; }
+      body.setAttribute("data-slim-view", v);
+    } else {
+      body.classList.remove("slim-mview");
+      body.removeAttribute("data-slim-view");
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+    measure();
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    if (t.closest("#slimBackBtn")) {
+      e.preventDefault();
+      setView(null);
+      try { if (location.hash && location.hash !== "#top") { history.replaceState(null, "", "#top"); } } catch (x) {}
+      return;
+    }
+    if (!mq.matches) { return; }
+    var a = t.closest("a[data-view]");
+    if (!a) { return; }
+    var v = a.getAttribute("data-view");
+    if (v === "cases" || v === "pricing") {
+      e.preventDefault();
+      setView(v);
+      try { if (location.hash && location.hash !== "#top") { history.replaceState(null, "", "#top"); } } catch (x) {}
+    } else if (v === "home") {
+      if (body.classList.contains("slim-mview")) { e.preventDefault(); setView(null); }
+      /* 견적 계산기를 열어 둔 채 로고(홈)로 돌아오면, 홈이 한 화면(히어로만)으로 돌아오도록 계산기를 다시 접는다 */
+      var qb = document.getElementById("qcalcBody"), qt = document.getElementById("qcalcToggle");
+      if (qb && qt && !qb.hidden) { qt.click(); }
+    }
+  });
+
+  /* 모바일에서 #cases · #pricing 해시로 바로 들어오면 그 화면을 연다 */
+  function fromHash() {
+    if (!mq.matches) { return; }
+    var h = String(location.hash || "");
+    if (h === "#cases") { setView("cases"); }
+    else if (h === "#pricing") { setView("pricing"); }
+  }
+  window.addEventListener("hashchange", fromHash);
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", function () { measure(); window.setTimeout(measure, 350); fromHash(); });
+  measure();
+})();
+</script>
 
 <dialog class="pdn" id="privacyDlg" aria-labelledby="pdnTitle">
   <div class="pdn-h">
