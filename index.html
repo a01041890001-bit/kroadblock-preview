@@ -35,7 +35,11 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
   root.setAttribute("data-theme", th);
 })();
 </script>
-<!-- 2026-12-04 화면 모드 : 기본은 항상 휴대폰(모바일) 화면. 푸터 「PC 화면 보기」를 누른 기기만 PC(폭 1280) 화면으로 열립니다. -->
+<!-- 2026-12-21 PC↔모바일 화면 전환 : 상단 유틸리티 바 「🖥️ PC 화면 / 📱 모바일 화면」 버튼.
+     · 저장값 chadan_view : "pc" = PC(폭 1280) 화면 · "mobile" = 모바일 화면 · 없음 = 기기 화면 그대로
+     · 휴대폰에서 PC 화면 : viewport width=1280 + initial-scale → 실제 데스크톱(2열) 레이아웃을 한눈에
+     · PC에서 모바일 화면 : 390px 휴대폰 프레임(iframe) 안에서 실제 모바일(1열) 레이아웃
+     · ?view=mobile · ?view=pc 로 들어오면 그 화면으로 엽니다(디지털 명함 링크 등) -->
 <script>
 (function(){
   var root = document.documentElement;
@@ -43,26 +47,37 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
   try { mode = localStorage.getItem("chadan_view") || ""; } catch (e) { mode = ""; }
   /* 2026-12-18 디지털 명함(/card)·공유 링크에서 ?view=mobile 로 들어오면 예전에 「PC 화면 보기」를 눌러 둔 기기라도 무조건 휴대폰(모바일) 화면으로 엽니다. */
   try {
-    if (/[?&]view=mobile(&|$)/.test(window.location.search || "")) {
-      mode = "mobile";
-      try { localStorage.setItem("chadan_view", "mobile"); } catch (e2) {}
+    var qv = /[?&]view=(mobile|pc)(&|$)/.exec(window.location.search || "");
+    if (qv) {
+      mode = qv[1];
+      try { localStorage.setItem("chadan_view", mode); } catch (e2) {}
     }
   } catch (e) {}
-  if (mode === "pc") {
+  var inFrame = false;
+  try { inFrame = (window.self !== window.top); } catch (e) { inFrame = true; }
+  var vw = window.innerWidth || 0;
+  var wide = vw >= 960;   /* CSS 모바일/PC 경계(959px)와 같은 기준 */
+  var showPc = (mode === "pc") || (mode === "" && wide && !inFrame);
+
+  if (showPc) {
     root.setAttribute("data-view", "pc");
     root.className += " view-pc";
-    var vpMeta = document.getElementById("chadanViewport");
-    if (vpMeta) {
-      /* 폭 1280 레이아웃이 휴대폰 화면에 꽉 차게 보이도록 배율을 맞춥니다(새로고침 때 확대 상태가 남는 것 방지) */
-      var dw = 0;
-      try { dw = window.innerWidth || 0; } catch (e) { dw = 0; }
-      if (!dw || dw > 1280) { dw = (window.screen && window.screen.width) || 1280; }
-      if (!dw || dw > 1280) { dw = 1280; }
-      var sc = Math.max(0.2, Math.min(1, dw / 1280)).toFixed(3);
-      vpMeta.setAttribute("content", "width=1280, initial-scale=" + sc);
+    if (!wide && !inFrame) {
+      /* 휴대폰에서 PC 화면 : 폭 1280 데스크톱 레이아웃이 휴대폰 화면에 꼭 맞도록 배율을 맞춥니다(새로고침 때 확대 상태가 남는 것 방지) */
+      root.className += " view-pc-phone";
+      var vpMeta = document.getElementById("chadanViewport");
+      if (vpMeta) {
+        var dw = vw || 0;
+        if (!dw || dw > 1280) { dw = (window.screen && window.screen.width) || 1280; }
+        if (!dw || dw > 1280) { dw = 1280; }
+        var sc = Math.max(0.2, Math.min(1, dw / 1280)).toFixed(3);
+        vpMeta.setAttribute("content", "width=1280, initial-scale=" + sc);
+      }
     }
   } else {
     root.setAttribute("data-view", "mobile");
+    /* PC(넓은 화면)에서 「📱 모바일 화면」을 고른 경우 → 390px 휴대폰 프레임으로 모바일 화면을 보여줍니다 */
+    if (mode === "mobile" && wide && !inFrame) { root.setAttribute("data-mpreview", "on"); }
   }
 })();
 </script>
@@ -72,7 +87,7 @@ window.addEventListener("unhandledrejection", function (e) { try { window.__QA_L
 <meta name="google-site-verification" content="Tdpq2bN9PEuQTJHn-MwBgyVQf7zfl2pqIxCPoGgeAEI" />
 <meta name="theme-color" content="#070c14">
 <!-- 2026-12-03 보안 강화 : 외부 악성 스크립트·프레임 삽입 차단 (기존 Google Fonts · Pretendard(jsdelivr) · Leaflet(unpkg) · Google Forms 접수 · 네이버/OSM 지도 타일 · 방문자 카운터만 허용) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://search.map.kakao.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://script.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://dapi.kakao.com https://api.vworld.kr https://photon.komoot.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://search.map.kakao.com https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://docs.google.com https://script.google.com https://nominatim.openstreetmap.org https://countapi.mileshilliard.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://dapi.kakao.com https://api.vworld.kr https://photon.komoot.io; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -6296,6 +6311,51 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
 }
 </style>
 
+<style id="pcmobile-toggle-css">
+/* =========================================================================
+   2026-12-21 PC↔모바일 화면 전환 버튼 — 상단 유틸리티 바(🌙 야간 화면 · 🔒 관리자 옆)
+   · 모바일 화면 : 「🖥️ PC 화면」 / PC 화면 · PC 강제 모드 : 「📱 모바일 화면」
+   · PC에서 모바일 화면을 고르면 390px 휴대폰 프레임(iframe) 안에서 실제 모바일 1열 레이아웃
+   ========================================================================= */
+.fl-tb-link.tb-view-btn{color:#FFD75E;font-weight:700}
+.fl-tb-link.tb-view-btn:hover{color:#FFE680}
+.fl-tb-link.tb-view-btn .vt-ico{font-size:11px;line-height:1}
+@media (min-width:960px){
+  .fl-tb-link.tb-view-btn{padding:5px 11px;margin:-5px 0;border:1px solid rgba(247,181,0,.5);border-radius:999px;background:rgba(247,181,0,.1);color:#FFD75E}
+  .fl-tb-link.tb-view-btn:hover{border-color:rgba(247,181,0,.9);background:rgba(247,181,0,.18);color:#FFE680}
+}
+@media (max-width:959px){
+  /* 모바일 390px : 2단 네이비 바가 줄바꿈·넘침 없이 한 줄에 들어가도록 간격만 정밀 조정 */
+  .fl-tb-right{gap:7px}
+  .fl-tb-link.tb-view-btn{gap:3px}
+  .fl-tb-link.tb-view-btn .vt-ico{font-size:10px}
+}
+/* 휴대폰에서 PC 화면(폭 1280 배율 축소)을 볼 때 : 남는 아래 영역은 네이비 바탕으로 채워 'PC 화면 미리보기'처럼 */
+html.view-pc-phone, html.view-pc-phone body{background:#0B1A2B}
+@media (max-width:380px){
+  .fl-head .fl-tb-card{display:none!important}
+}
+@media (max-width:359px){
+  .fl-head .fl-tb-kakao{display:none!important}
+  .fl-tb-right{gap:6px}
+}
+
+/* PC(넓은 화면)에서 「📱 모바일 화면」을 고른 경우 — 390px 휴대폰 프레임 미리보기 */
+html[data-mpreview="on"], html[data-mpreview="on"] body{overflow:hidden!important}
+html[data-mpreview="on"] body > *:not(#mpvOverlay){visibility:hidden!important}
+.mpv{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#16283F 0%,#0B1A2B 46%,#070C14 100%);color:#C3D0DF;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif}
+.mpv-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;padding:0 24px;background:#0F2036;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.mpv-label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.mpv-label .mpv-ico{font-size:12px;line-height:1}
+.mpv-label em{font-style:normal;margin-left:4px;font-size:11px;font-weight:600;color:#8FA3BA}
+.mpv-back{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:8px;border:1px solid rgba(247,181,0,.55);background:rgba(247,181,0,.12);color:#FFD75E;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.mpv-back:hover{background:rgba(247,181,0,.22);border-color:rgba(247,181,0,.95);color:#FFE680}
+.mpv-back:focus-visible{outline:2px solid #F7B500;outline-offset:2px}
+.mpv-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 16px 10px}
+.mpv-phone{position:relative;flex:0 0 auto;width:390px;height:calc(100vh - 68px);max-height:844px;box-sizing:content-box;border:1px solid rgba(255,255,255,.18);border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 0 0 6px rgba(255,255,255,.05),0 30px 80px rgba(0,0,0,.55)}
+.mpv-frame{display:block;width:390px;height:100%;border:0;background:#fff}
+@media (max-height:760px){.mpv-phone{border-radius:18px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -6433,6 +6493,7 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
         <a class="fl-tb-link fl-tb-card" href="/card/" aria-label="일등도로안전 대표 방철원 디지털 명함 보기"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>대표 명함</span></a>
         <a class="fl-tb-link fl-tb-kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>카톡 상담</span></a>
         <button type="button" class="fl-tb-link js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="야간(다크) 화면으로 바꾸기" title="누르면 야간(다크) 화면으로 바뀝니다"><span class="kt-ico" aria-hidden="true">🌙</span><span class="kt-txt">야간 화면</span></button>
+        <button type="button" class="fl-tb-link tb-view-btn" id="viewModeTop" aria-pressed="false" aria-label="PC 화면으로 보기" title="PC(데스크톱 2열) 화면으로 보기"><span class="vt-ico" aria-hidden="true">🖥️</span><span class="vt-txt">PC 화면</span></button>
         <a class="fl-tb-link" href="/admin.html" aria-label="관리자 페이지"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>관리자</span></a>
       </div>
     </div>
@@ -17066,37 +17127,112 @@ body.pcv-active:not(.pcv-home) .pcv-bar{top:118px}
 
 <script>
 /* =========================================================================
-   📱 화면 모드 전환 — 기본은 휴대폰 화면, 푸터 「PC 화면 보기」를 누른 기기만 PC 화면
-   · PC 모드: viewport width=1280 + html[data-view="pc"] → 실제 PC 레이아웃
-   · 모바일 모드: width=device-width, initial-scale=1 → 휴대폰 레이아웃
-   · 선택값은 localStorage(chadan_view)에 저장되어 다음 방문에도 유지
+   📱🖥️ 2026-12-21 PC↔모바일 화면 전환 버튼 — 상단 유틸리티 바(🌙 야간 화면 · 🔒 관리자 옆)
+   · 모바일 화면에서는 「🖥️ PC 화면」, PC 화면에서는 「📱 모바일 화면」 버튼을 보여줍니다
+   · 선택값은 localStorage(chadan_view)에 저장되어 새로고침·재방문에도 유지
+   · 휴대폰 → PC : viewport width=1280 + html[data-view="pc"] (실제 데스크톱 2열 레이아웃)
+   · PC → 모바일 : 390px 휴대폰 프레임(iframe) 안에서 실제 모바일 1열 레이아웃
+   · 푸터의 기존 「PC 화면 보기」 버튼(#viewModeBtn)도 같은 방식으로 동작합니다
    ========================================================================= */
 (function(){
   var root = document.documentElement;
-  var btn = document.getElementById("viewModeBtn");
-  var ico = btn ? btn.querySelector(".vm-ico") : null;
-  var txt = btn ? btn.querySelector(".vm-txt") : null;
+  var topBtn = document.getElementById("viewModeTop");
+  var footBtn = document.getElementById("viewModeBtn");
   var isPc = function(){ return root.getAttribute("data-view") === "pc"; };
+  var inFrame = false;
+  try { inFrame = (window.self !== window.top); } catch (e) { inFrame = true; }
 
+  function save(mode){
+    try { localStorage.setItem("chadan_view", mode); } catch (e) {}
+  }
+  /* 주소에 ?view=mobile · ?view=pc 가 남아 있으면 새로고침 때 그 값이 다시 이겨 버리므로, 버튼을 누른 순간 주소에서 지웁니다 */
+  function stripViewParam(){
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has("view")) {
+        u.searchParams.delete("view");
+        history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
+      }
+    } catch (e) {}
+  }
   function paint(pc){
-    if (txt) { txt.textContent = pc ? "모바일 화면 보기" : "PC 화면 보기"; }
-    if (ico) { ico.textContent = pc ? "📱" : "🖥️"; }
-    if (btn) {
-      btn.setAttribute("aria-pressed", pc ? "true" : "false");
-      btn.setAttribute("aria-label", pc ? "휴대폰(모바일) 화면으로 보기" : "PC 화면으로 보기");
+    if (topBtn) {
+      var tIco = topBtn.querySelector(".vt-ico"), tTxt = topBtn.querySelector(".vt-txt");
+      if (tIco) { tIco.textContent = pc ? "📱" : "🖥️"; }
+      if (tTxt) { tTxt.textContent = pc ? "모바일 화면" : "PC 화면"; }
+      topBtn.setAttribute("aria-pressed", pc ? "true" : "false");
+      topBtn.setAttribute("aria-label", pc ? "모바일(휴대폰) 화면으로 보기" : "PC 화면으로 보기");
+      topBtn.setAttribute("title", pc ? "휴대폰(모바일) 390px 화면으로 보기" : "PC(데스크톱 2열) 화면으로 보기");
+    }
+    if (footBtn) {
+      var fIco = footBtn.querySelector(".vm-ico"), fTxt = footBtn.querySelector(".vm-txt");
+      if (fTxt) { fTxt.textContent = pc ? "모바일 화면 보기" : "PC 화면 보기"; }
+      if (fIco) { fIco.textContent = pc ? "📱" : "🖥️"; }
+      footBtn.setAttribute("aria-pressed", pc ? "true" : "false");
+      footBtn.setAttribute("aria-label", pc ? "휴대폰(모바일) 화면으로 보기" : "PC 화면으로 보기");
     }
   }
-
-  if (btn) {
-    btn.addEventListener("click", function(){
-      var next = !isPc();
-      try { localStorage.setItem("chadan_view", next ? "pc" : "mobile"); } catch (e) {}
-      paint(next);
-      /* viewport·레이아웃을 처음부터 다시 잡아야 실제 PC 화면/휴대폰 화면이 정확히 나옵니다(iOS Safari 포함) */
-      try { location.reload(); } catch (e) { location.href = location.href; }
-    });
+  function toggle(){
+    var next = !isPc();   /* 지금 보이는 화면의 반대 화면으로 */
+    /* 390px 모바일 미리보기 프레임(iframe) 안에서 눌렀으면 바깥(PC) 창을 PC 화면으로 되돌립니다 */
+    if (inFrame) {
+      try {
+        if (window.parent && window.parent !== window && window.parent.__chadanSetView) {
+          window.parent.__chadanSetView(next ? "pc" : "mobile", true);
+          return;
+        }
+      } catch (e) {}
+    }
+    stripViewParam();
+    save(next ? "pc" : "mobile");
+    paint(next);
+    /* viewport·레이아웃을 처음부터 다시 잡아야 실제 PC 화면/휴대폰 화면이 정확히 나옵니다(iOS Safari 포함) */
+    try { location.reload(); } catch (e) { location.href = location.href; }
   }
+  if (topBtn) { topBtn.addEventListener("click", toggle); }
+  if (footBtn) { footBtn.addEventListener("click", toggle); }
   paint(isPc());
+
+  /* PC 화면(넓은 창)에서 「📱 모바일 화면」을 고른 경우 — 390px 휴대폰 프레임 안에 실제 모바일 화면을 띄웁니다 */
+  function buildMobilePreview(){
+    if (root.getAttribute("data-mpreview") !== "on" || inFrame) { return; }
+    if (document.getElementById("mpvOverlay")) { return; }
+    var src = location.href;
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete("view");
+      u.searchParams.set("embed", "1");
+      u.hash = "";
+      src = u.toString();
+    } catch (e) {}
+    var wrap = document.createElement("div");
+    wrap.id = "mpvOverlay";
+    wrap.className = "mpv";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-label", "모바일 화면 미리보기");
+    wrap.innerHTML =
+      '<div class="mpv-bar">' +
+        '<span class="mpv-label"><span class="mpv-ico" aria-hidden="true">📱</span>모바일 화면 미리보기<em>390px · 1열</em></span>' +
+        '<button type="button" class="mpv-back" id="mpvBack"><span aria-hidden="true">🖥️</span>PC 화면으로 돌아가기</button>' +
+      '</div>' +
+      '<div class="mpv-stage"><div class="mpv-phone"><iframe id="mpvFrame" class="mpv-frame" title="모바일 화면 미리보기" src="' + src.replace(/"/g, "&quot;") + '"></iframe></div></div>';
+    document.body.appendChild(wrap);
+    var back = document.getElementById("mpvBack");
+    if (back) { back.addEventListener("click", function(){ window.__chadanSetView("pc", true); }); }
+  }
+  window.__chadanSetView = function(mode, reloadNow){
+    stripViewParam();
+    save(mode);
+    if (reloadNow) { try { location.reload(); } catch (e) { location.href = location.href; } }
+  };
+  /* 프레임(iframe) 안에서 화면 모드를 바꾸면 같은 출처의 이 창에도 storage 이벤트가 옵니다 → 바깥 화면도 바로 맞춤 */
+  window.addEventListener("storage", function(e){
+    if (e && e.key === "chadan_view") { try { location.reload(); } catch (x) { location.href = location.href; } }
+  });
+  try {
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", buildMobilePreview); }
+    else { buildMobilePreview(); }
+  } catch (e) {}
 
   /* 새로고침이 이전 화면의 확대 배율을 그대로 물려받으면 PC 화면이 확대된 채로 열립니다(모바일로 돌아올 땐 반대로 축소된 채).
      로드 직후 뷰포트를 한 번 다시 지정해 지금 모드에 맞는 배율로 정확히 잡습니다. */
