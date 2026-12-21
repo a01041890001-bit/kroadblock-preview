@@ -6356,6 +6356,53 @@ html[data-mpreview="on"] body > *:not(#mpvOverlay){visibility:hidden!important}
 .mpv-frame{display:block;width:390px;height:100%;border:0;background:#fff}
 @media (max-height:760px){.mpv-phone{border-radius:18px}}
 </style>
+<style id="partner-menu-20261221-css">
+/* =========================================================================
+   [시안 2026-12-21] 상단 바 「영업파트너」 메뉴 + 5% 영업파트너 모달
+   · PC(≥960px) : 상단 네이비 바 메뉴 클릭 → #partner(5% 모집·로그인) 모달
+   · 모바일(<960px) : 첫 화면 히어로 그대로, 아래로 스크롤하면 히어로 아래·
+     슬림 푸터 바로 위에 #partner 카드가 이어서 나옵니다
+   ========================================================================= */
+/* ---------- PC 상단 바 영업파트너 메뉴 ---------- */
+@media (min-width:960px){
+  .fl-head .kb-nav a.fl-nav-partner{color:#FFD75E}
+  .fl-head .kb-nav a.fl-nav-partner:hover{color:#FFE680}
+  .fl-head .kb-nav a.fl-nav-partner::after{background:#F7B500}
+}
+/* 모바일 상단 바는 기존 5개 메뉴 그대로(1줄 유지) — 영업파트너는 아래 스크롤에서 */
+@media (max-width:959px){
+  .fl-head .kb-nav a.fl-nav-partner{display:none!important}
+}
+
+/* ---------- 5% 영업파트너 모달 ---------- */
+.ptm-overlay{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,17,30,.66);overflow-y:auto}
+.ptm-overlay[hidden]{display:none!important}
+.ptm{display:flex;flex-direction:column;width:min(620px,100%);max-height:calc(100vh - 40px);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(8,17,30,.48);color:#0B1A2B;text-align:left}
+.ptm .fl-modal-head{padding:18px 18px 16px 24px;background:#0B1A2B}
+.ptm .fl-modal-head h2{font-size:19px;letter-spacing:-.03em}
+.ptm .fl-modal-head p{margin-top:4px;font-size:12.5px;color:#A9BDD4}
+.ptm-body{padding:16px 18px 20px;overflow-y:auto;overscroll-behavior:contain;background:#F4F6FA}
+.ptm-body #partner{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.ptm-body #partner .pl-card{padding:20px 20px 16px;box-shadow:none;border-color:rgba(217,119,6,.30)}
+html[data-theme="dark"] .ptm-body #partner .pl-card{box-shadow:none;border-color:rgba(255,210,30,.28)}
+html[data-theme="dark"] .ptm{background:#0f172a}
+html[data-theme="dark"] .ptm-body{background:#0a1220}
+html.ptm-open,html.ptm-open body{overflow:hidden}
+
+@media (max-width:959px){
+  /* 모바일에서 모달을 열 때는 아래에서 올라오는 시트 모양 */
+  .ptm-overlay{padding:0;align-items:flex-end}
+  .ptm{width:100%;max-height:92vh;border-radius:18px 18px 0 0}
+  .ptm-body{padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+  .ptm-body #partner .pl-card{padding:18px 16px 14px}
+
+  /* ---------- 모바일 : 아래로 스크롤하면 나오는 #partner (푸터 바로 위) ---------- */
+  #kakao{display:block!important;padding:var(--ptm-gap,0px) 0 22px!important;background:transparent!important}
+  #kakao .qr-banner{display:none!important}
+  #kakao #partner{margin:0!important;padding:6px 16px 0!important;max-width:none!important}
+  body.slim-mview #kakao{display:none!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -6510,6 +6557,7 @@ html[data-mpreview="on"] body > *:not(#mpvOverlay){visibility:hidden!important}
         <a href="#docs-helper" data-view="docs">서류 도우미</a>
         <a href="#dbp" data-view="dbp">차단 배치도</a>
         <a href="#qcalc" data-view="quote">견적 계산기</a>
+        <a href="#partner" class="fl-nav-partner" id="navPartner" role="button" aria-haspopup="dialog" aria-controls="partnerModal">영업파트너</a>
       </nav>
       <button type="button" class="fl-search-toggle" id="flSearchToggle" aria-label="검색 열기" aria-expanded="false" aria-controls="kbSearchBox"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
       <div class="kb-search" id="kbSearchBox" role="search">
@@ -7664,6 +7712,20 @@ html[data-mpreview="on"] body > *:not(#mpvOverlay){visibility:hidden!important}
     </div>
   </section>
 </main>
+
+<!-- [시안 2026-12-21] 5% 영업파트너 모달 — #partner(모집·내 5% 링크·로그인)를 그대로 옮겨 담는다 -->
+<div class="ptm-overlay" id="partnerModal" hidden>
+  <div class="ptm" role="dialog" aria-modal="true" aria-labelledby="ptmTitle">
+    <div class="fl-modal-head">
+      <div class="fl-modal-head-tx">
+        <h2 id="ptmTitle">영업파트너 · 5% 추천인 수당</h2>
+        <p>현장 한 건 소개하면 전체 견적의 5% · 회원가입 없이 내 링크만 받으세요</p>
+      </div>
+      <button type="button" class="fl-modal-x" data-ptm-close aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="ptm-body" id="partnerModalBody"></div>
+  </div>
+</div>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
@@ -21960,6 +22022,8 @@ var qrcode = function() {
   var q = String(location.search || ""), h = String(location.hash || "");
   var want = /[?&]p=1(&|$)/.test(q) || /[?&]partner=1(&|$)/.test(q) || /^#partner$/.test(h);
   if (!want) { return; }
+  /* [시안 2026-12-21] PC(≥960px)에서는 카드를 첫 화면으로 옮기지 않고 「영업파트너」 모달로 엽니다 */
+  if (window.matchMedia && window.matchMedia("(min-width: 960px)").matches) { return; }
 
   function place() {
     var card = document.getElementById("partner");
@@ -22503,6 +22567,111 @@ var qrcode = function() {
   window.addEventListener("load", function () { window.setTimeout(expandCalcOnHash, 350); });
 })();
 
+</script>
+<script id="partner-menu-20261221-js">
+/* =========================================================================
+   [시안 2026-12-21] 상단 바 「영업파트너」 → 5% 영업파트너 모달
+   · #partner 카드(DOM·이벤트 그대로)를 모달로 옮겼다가 닫으면 원래 자리로 돌려놓습니다
+   · PC : 메뉴 클릭 · ?p=1 · ?partner=1 · #partner 로 들어오면 모달이 열립니다
+   · 모바일 : 카드는 스크롤 위치(히어로 아래·푸터 바로 위)에 그대로 있고, 필요하면 모달로도 열립니다
+   ========================================================================= */
+(function () {
+  "use strict";
+  var overlay = document.getElementById("partnerModal");
+  var bodyEl = document.getElementById("partnerModalBody");
+  var partner = document.getElementById("partner");
+  if (!overlay || !bodyEl || !partner) { return; }
+
+  /* 원래 자리 표시자 */
+  var home = document.createElement("span");
+  home.id = "partnerHome";
+  home.hidden = true;
+  partner.parentNode.insertBefore(home, partner);
+
+  function isPc() { return !!(window.matchMedia && window.matchMedia("(min-width: 960px)").matches); }
+  function isOpen() { return !overlay.hidden; }
+
+  function openModal(ev) {
+    if (ev) { ev.preventDefault(); }
+    if (isOpen()) { return; }
+    bodyEl.appendChild(partner);
+    overlay.hidden = false;
+    document.documentElement.classList.add("ptm-open");
+    document.body.classList.add("ptm-open");
+    bodyEl.scrollTop = 0;
+    try { document.documentElement.classList.remove("pmode"); } catch (e) {}
+  }
+  function closeModal() {
+    if (!isOpen()) { return; }
+    if (home.parentNode) { home.parentNode.insertBefore(partner, home.nextSibling); }
+    overlay.hidden = true;
+    document.documentElement.classList.remove("ptm-open");
+    document.body.classList.remove("ptm-open");
+    try {
+      if (String(location.hash || "") === "#partner") {
+        history.replaceState(null, "", location.pathname + location.search + "#top");
+      }
+    } catch (e2) {}
+  }
+  window.__PARTNER_MODAL_OPEN = openModal;
+  window.__PARTNER_MODAL_CLOSE = closeModal;
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    var op = t.closest("#navPartner, [data-partner-open]");
+    if (op) { openModal(e); return; }
+    if (!isOpen()) { return; }
+    if (t.closest("[data-ptm-close]")) { closeModal(); return; }
+    if (t === overlay) { closeModal(); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen()) { return; }
+    if (e.key !== "Escape" && e.key !== "Esc") { return; }
+    if (document.querySelector("dialog[open]")) { return; }            /* 개인정보 안내창 등 */
+    var pl = document.getElementById("plModal");
+    if (pl && !pl.hidden) { return; }                                  /* 파트너 로그인 창이 먼저 닫히게 */
+    closeModal();
+  }, true);
+
+  /* 모바일 : 첫 화면(스크롤 0)은 히어로만 꽉 차고, 5% 파트너 카드는 그 바로 아래(첫 화면을 넘긴 자리)에서 시작 */
+  var rootEl = document.documentElement;
+  function fitGap() {
+    if (!isPc()) {
+      var hs = document.getElementById("hs"), head = document.getElementById("flHead");
+      if (hs && head) {
+        var gap = Math.max(0, Math.round(window.innerHeight - head.getBoundingClientRect().height - hs.getBoundingClientRect().height));
+        rootEl.style.setProperty("--ptm-gap", gap + "px");
+        return;
+      }
+    }
+    rootEl.style.removeProperty("--ptm-gap");
+  }
+  fitGap();
+  window.addEventListener("resize", fitGap);
+  window.addEventListener("load", function () { fitGap(); window.setTimeout(fitGap, 450); });
+
+  /* 주소로 바로 들어오기 : PC는 모달, 모바일 #partner는 카드 위치로 스크롤 */
+  function fromUrl() {
+    var q = String(location.search || ""), h = String(location.hash || "");
+    var want = /[?&]p=1(&|$)/.test(q) || /[?&]partner=1(&|$)/.test(q) || h === "#partner";
+    if (!want) { return; }
+    if (isPc()) {
+      openModal();
+    } else if (h === "#partner") {
+      window.setTimeout(function () {
+        var target = document.getElementById("partner");
+        if (!target) { return; }
+        try { target.scrollIntoView({ behavior: "auto", block: "start" }); } catch (x) { target.scrollIntoView(); }
+      }, 120);
+    }
+  }
+  window.addEventListener("hashchange", function () {
+    if (String(location.hash || "") === "#partner" && isPc()) { openModal(); }
+  });
+  window.addEventListener("load", function () { window.setTimeout(fromUrl, 60); });
+})();
 </script>
 </body>
 </html>
