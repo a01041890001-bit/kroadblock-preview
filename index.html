@@ -17470,8 +17470,8 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
    · 추천인(?ref= / localStorage / 쿠키)별 담당자 매핑 — ref-track.js 의 window.KRB 와 연동
    · 김웅_6000 → 영업이사 김웅 / 010-9420-6000 · 구현철_5875 → 영업이사 구현철 / 010-5800-5875
    · 그 밖의 이름_코드 → 영업이사 {이름} / 010-4189-0001 (NOTE 에 추천코드)
-   · 추천인 없음(일반 유입) → 대표 방철원 / 010-4189-0001
-   · 저장되는 상호명은 모두 「전국 도로차단 서비스」(ORG · FN) 로 통일
+   · 추천인 없음(일반 유입) → 차단 대표 방철원 / 010-4189-0001 (FN·N 모두 '차단 대표 방철원', ORG 전국 도로차단 서비스;일등도로안전)
+   · 영업이사 vCard 상호명은 「전국 도로차단 서비스」(ORG · FN) 로 통일
    ========================================================================= */
 (function () {
   "use strict";
@@ -17522,10 +17522,16 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
         file: "전국도로차단서비스_영업이사_" + nm + ".vcf"
       };
     }
-    /* 추천인 없음(네이버·카카오맵·구글 등 일반 유입) → 대표 방철원 */
+    /* 추천인 없음(네이버·카카오맵·구글 등 일반 유입) → 차단 대표 방철원
+       · 연락처 저장 이름을 '차단 대표 방철원'으로: 갤럭시·아이폰 주소록에서 '차단' 검색 시 바로 노출
+       · N 은 성(칸)을 비우고 이름 칸에 통째로 '차단 대표 방철원' (이름 순서 설정과 무관하게 같은 문구로 표시)
+       · ORG 는 회사;부서 구조(전국 도로차단 서비스;일등도로안전) */
     return {
       ref: ref, name: "방철원", tel: DEFAULT_TEL, role: "대표",
-      fn: "전국 도로차단 서비스 대표 방철원",
+      fn: "차단 대표 방철원",
+      n: "N:;차단 대표 방철원;;;",
+      org: "전국 도로차단 서비스;일등도로안전",
+      note: "전국 도로차단 서비스 · 일등도로안전 · 24시 도로차단 · 싸인카/TMA/교통통제 · 경찰서 배치도 및 공무서류 무료 지원",
       file: "전국도로차단서비스_대표_방철원.vcf"
     };
   }
@@ -17568,14 +17574,14 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 
   function buildVcard(p) {
     var url = "https://chadan.co.kr/" + (p.ref ? "?ref=" + encodeURIComponent(p.ref) : "");
-    var note = "24시 전국 도로차단 · TMA 싸인카 · 경찰서 배치도 및 공무서류 무료 지원";
+    var note = p.note || "24시 전국 도로차단 · TMA 싸인카 · 경찰서 배치도 및 공무서류 무료 지원";
     if (p.ref) { note = "추천코드 " + p.ref + " · 전국 도로차단 서비스 · " + note; }
     var lines = [
       "BEGIN:VCARD",
       "VERSION:3.0",
-      nameField(p.name),
+      p.n || nameField(p.name),
       "FN:" + esc(p.fn),
-      "ORG:전국 도로차단 서비스",
+      "ORG:" + (p.org || "전국 도로차단 서비스"),
       "TITLE:" + esc(p.role),
       "TEL;TYPE=CELL:" + esc(p.tel),
       "URL:" + esc(url),
