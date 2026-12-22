@@ -6403,6 +6403,47 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
   body.slim-mview #kakao{display:none!important}
 }
 </style>
+<style id="visitor-badge-20261223-css">
+/* =========================================================================
+   [시안 2026-12-23] 「오늘 접속 현황」 배지 — 상단 유틸리티 바 맨 오른쪽(우측 상단)
+   · PC(≥960) : ● 오늘 12명 · 누적 4,930  (알약)
+   · 모바일(≤959) : ● 오늘 12 만 (상단 바 폭이 390px에서 꽉 차 있어 — 야간·PC·관리자는 아이콘만)
+   ========================================================================= */
+.fl-head .fl-tb-right{gap:16px}
+.fl-head .fl-vc{display:none}
+.fl-head .fl-vc:not([hidden]){display:inline-flex;align-items:center}
+.fl-head .fl-vc .kb-vcount{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;
+  border:1px solid rgba(247,181,0,.42);background:rgba(247,181,0,.12);box-shadow:none;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#FFD75E;line-height:1;white-space:nowrap}
+.fl-head .kb-vcount .vc-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#F7B500;box-shadow:0 0 0 3px rgba(247,181,0,.2)}
+.fl-head .kb-vcount .vc-row{display:inline-flex;align-items:baseline;gap:3px}
+.fl-head .kb-vcount em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:0;color:#D9B45A}
+.fl-head .kb-vcount b{font-size:12.5px;font-weight:900;color:#FFFFFF;text-shadow:none;font-variant-numeric:tabular-nums;letter-spacing:0}
+.fl-head .kb-vcount .vc-u{font-style:normal;font-size:10.5px;font-weight:700;color:#D9B45A}
+.fl-head .kb-vcount .vc-sep{color:rgba(255,255,255,.28)}
+@media (max-width:959px){
+  .fl-head .fl-tb-right{gap:8px}
+  /* 390px 상단 바가 이미 꽉 차 있어 — 야간 화면 · PC 화면 · 관리자는 아이콘만 (대표 명함·카톡과 같은 방식) */
+  .fl-head #themeBtnTop .kt-txt{display:none}
+  .fl-head #viewModeTop .vt-txt{display:none}
+  .fl-head .fl-tb-admin span{display:none}
+  .fl-head .fl-tb-admin{padding:5px 3px}
+  .fl-head .fl-tb-admin .ico{width:15px;height:15px}
+  .fl-head #themeBtnTop,.fl-head #viewModeTop{padding:5px 3px}
+  .fl-head .fl-vc:not([hidden]){display:inline-flex!important}
+  .fl-head .fl-vc .kb-vcount{padding:4px 8px 4px 7px;gap:4px}
+  .fl-head .kb-vcount .vc-total,.fl-head .kb-vcount .vc-sep,.fl-head .kb-vcount .vc-u{display:none}
+  .fl-head .kb-vcount em{font-size:10px}
+  .fl-head .kb-vcount b{font-size:12px}
+  .fl-head .kb-vcount .vc-dot{width:5px;height:5px;box-shadow:none}
+}
+@media (max-width:380px){
+  .fl-head .fl-tb-right{gap:7px}
+}
+@media (max-width:359px){
+  .fl-head .fl-tb-right{gap:6px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -6530,18 +6571,19 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
         <span class="fl-tb-tx"><span class="fl-tb-pre">24시간 전국 통합배차</span><b>010-4189-0001</b></span>
       </a>
       <div class="fl-tb-right">
-        <span class="fl-vc" id="kbVcount" hidden>
-          <span class="kb-vcount" role="status" aria-label="방문자 수">
-            <span class="vc-row"><em>오늘</em><b data-v="today">–</b></span>
-            <span class="vc-sep" aria-hidden="true">·</span>
-            <span class="vc-row"><em>누적</em><b data-v="total">–</b></span>
-          </span>
-        </span>
         <a class="fl-tb-link fl-tb-card" href="/card/" aria-label="일등도로안전 대표 방철원 디지털 명함 보기"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>대표 명함</span></a>
         <a class="fl-tb-link fl-tb-kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 채팅으로 바로 상담"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>카톡 상담</span></a>
         <button type="button" class="fl-tb-link js-theme-btn" id="themeBtnTop" aria-pressed="false" aria-label="야간(다크) 화면으로 바꾸기" title="누르면 야간(다크) 화면으로 바뀝니다"><span class="kt-ico" aria-hidden="true">🌙</span><span class="kt-txt">야간 화면</span></button>
         <button type="button" class="fl-tb-link tb-view-btn" id="viewModeTop" aria-pressed="false" aria-label="PC 화면으로 보기" title="PC(데스크톱 2열) 화면으로 보기"><span class="vt-ico" aria-hidden="true">🖥️</span><span class="vt-txt">PC 화면</span></button>
-        <a class="fl-tb-link" href="/admin.html" aria-label="관리자 페이지"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>관리자</span></a>
+        <a class="fl-tb-link fl-tb-admin" href="/admin.html" aria-label="관리자 페이지"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>관리자</span></a>
+        <span class="fl-vc" id="kbVcount" hidden>
+          <span class="kb-vcount" role="status" aria-label="오늘 방문자 수">
+            <span class="vc-dot" aria-hidden="true"></span>
+            <span class="vc-row vc-today"><em>오늘</em><b data-v="today">–</b><i class="vc-u">명</i></span>
+            <span class="vc-sep" aria-hidden="true">·</span>
+            <span class="vc-row vc-total"><em>누적</em><b data-v="total">–</b></span>
+          </span>
+        </span>
       </div>
     </div>
   </div>
