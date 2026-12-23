@@ -6939,7 +6939,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
         <a href="#cases" data-view="cases">시공사례</a>
         <a href="#pricing" data-view="pricing">단가표</a>
         <a href="#docs-helper" data-view="docs">서류 도우미</a>
-        <a href="#dbp" data-view="dbp">차단 배치도</a>
+        <a class="fl-nav-hl" href="#dbp" data-view="dbp">차단 배치도</a>
         <a href="#qcalc" data-view="quote">견적 계산기</a>
         <a href="#partner" class="fl-nav-partner" id="navPartner" role="button" aria-haspopup="dialog" aria-controls="partnerModal">영업파트너</a>
       </nav>
@@ -7811,6 +7811,16 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
             <span class="dcp3-ds">별지22호 · 도공 7/8차</span>
           </button>
         </div>
+
+        <!-- [2026-12-23] 1~6번 타일 아래 「서류 작성 요청」 강조 버튼 -->
+        <button type="button" class="dcp3-req" id="docreqBtn" aria-haspopup="dialog" aria-controls="docreqOv">
+          <span class="dcp3-req-ic" aria-hidden="true">📋</span>
+          <span class="dcp3-req-tx">
+            <span class="dcp3-req-pre">직접 체크 어려우세요?</span>
+            <span class="dcp3-req-main">6종 서류 한 번에 요청하기</span>
+            <span class="dcp3-req-sub">아래 자료만 보내주시면 초안 작성 도와드립니다</span>
+          </span>
+        </button>
       </div>
 
       <!-- 기존 1~4단계 입력은 전부 접힌 채로 아래쪽에 — 여기를 열면 기존 공무팀 서류가 그대로 나옵니다 -->
@@ -24148,6 +24158,325 @@ var qrcode = function() {
   window.__DCP_OPEN = function (k, d) { open(k === "pack" ? "pack" : (k === "draft" ? "draft" : k), d); };
   window.__DCP3 = { open: open, close: close, state: readS, opt: ST };
   window.__DCP_SETDRAFT = function (d) { draft = d; render(); };
+})();
+</script>
+
+
+<style id="menu-docreq-css">
+/* =========================================================================
+   [2026-12-23] 상단 메뉴 「차단 배치도」 골드 알약 + 서류 도우미 요청 버튼·모달
+   1) 상단 메뉴 「차단 배치도」만 골드 알약 배지로 강조
+   2) 서류 도우미 1~6번 타일 아래 「6종 서류 한 번에 요청하기」 버튼 + 자료 요청 모달
+   ========================================================================= */
+
+/* ---------- 1) 상단 메뉴 「차단 배치도」 골드 알약 ---------- */
+@media (min-width:960px){
+  .fl-head .kb-nav a.fl-nav-hl{
+    padding:8px 17px !important;
+    border-radius:999px !important;
+    background:linear-gradient(180deg,#ffe878 0%,#ffc61c 58%,#f5a600 100%) !important;
+    color:#151006 !important;
+    font-weight:800 !important;
+    letter-spacing:-.03em;
+    box-shadow:0 4px 16px rgba(247,181,0,.38),inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(255,214,70,.32);
+    transition:filter .15s ease,transform .08s ease;
+  }
+  .fl-head .kb-nav a.fl-nav-hl:hover{color:#151006 !important;filter:brightness(1.05)}
+  .fl-head .kb-nav a.fl-nav-hl:active{transform:translateY(1px)}
+  .fl-head .kb-nav a.fl-nav-hl::after,
+  .fl-head .kb-nav a.fl-nav-hl.is-active::after{display:none !important}
+  .fl-head .kb-nav a.fl-nav-hl.is-active{color:#151006 !important}
+  :where(html[data-theme="light"]) .fl-head .kb-nav a.fl-nav-hl,
+  :where(html[data-theme="light"]) .fl-head .kb-nav a.fl-nav-hl:hover,
+  :where(html[data-theme="light"]) .fl-head .kb-nav a.fl-nav-hl.is-active{color:#151006 !important}
+}
+@media (max-width:959px){
+  .fl-head .kb-nav{gap:13px}
+  .fl-head .kb-nav a.fl-nav-hl{
+    padding:3px 11px 4px !important;
+    border-radius:999px !important;
+    background:linear-gradient(180deg,#ffe878 0%,#ffc61c 58%,#f5a600 100%) !important;
+    color:#151006 !important;
+    font-weight:800 !important;
+    letter-spacing:-.03em;
+    box-shadow:0 2px 9px rgba(247,181,0,.34),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .fl-head .kb-nav a.fl-nav-hl:hover,
+  .fl-head .kb-nav a.fl-nav-hl.is-active{color:#151006 !important}
+  :where(html[data-theme="light"]) .fl-head .kb-nav a.fl-nav-hl,
+  :where(html[data-theme="light"]) .fl-head .kb-nav a.fl-nav-hl:hover,
+  :where(html[data-theme="light"]) .fl-head .kb-nav a.fl-nav-hl.is-active{color:#151006 !important}
+}
+
+/* ---------- 2) 「서류 작성 요청」 버튼 (1~6번 타일 아래) ---------- */
+.dcp3-req{display:flex;align-items:center;gap:11px;width:100%;margin:11px 0 0;padding:11px 12px;border-radius:16px;border:1.5px solid #0b1a2b;background:linear-gradient(135deg,#0b1a2b 0%,#183a63 100%);color:#fff;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 9px 22px rgba(2,12,27,.2);transition:box-shadow .12s ease,transform .08s ease}
+.dcp3-req:hover{box-shadow:0 13px 26px rgba(2,12,27,.28)}
+.dcp3-req:active{transform:translateY(1px)}
+.dcp3-req:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:2px}
+.dcp3-req-ic{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(180deg,#ffe36a,#ffc21a);color:#1a1305;font-size:21px;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.dcp3-req-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0}
+.dcp3-req-pre{display:block;font-size:12px;font-weight:800;color:#c7d5e6;letter-spacing:-.03em;line-height:1.35}
+.dcp3-req-main{display:block;font-size:16.5px;font-weight:900;color:#ffd21e;letter-spacing:-.045em;line-height:1.28}
+.dcp3-req-sub{display:block;margin-top:1px;font-size:11px;font-weight:700;color:#9db1c9;letter-spacing:-.02em;line-height:1.35}
+@media (min-width:760px){
+  .dcp3-req::after{content:"보낼 자료 보기 →";flex:0 0 auto;margin-left:auto;padding:8px 15px;border-radius:999px;background:rgba(255,210,30,.14);border:1px solid rgba(255,210,30,.55);color:#ffd21e;font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+}
+/* 요청 버튼으로 통합되면서 「직접 하기 어려우시면 전화·카톡」 한 줄은 숨김(모달 하단에 전화·카톡 있음) */
+#docs-helper.dcp3-on .dcp3-help{display:none !important}
+
+/* ---------- 2b) 「보내주셔야 할 자료」 모달 ---------- */
+.rq-ov{position:fixed;inset:0;z-index:2147482900;display:flex;justify-content:center;align-items:stretch;background:rgba(4,9,16,.64);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.rq-ov[hidden]{display:none !important}
+.rq-m{position:relative;width:100%;max-width:640px;display:flex;flex-direction:column;background:#f1f5f9;overflow:hidden}
+.rq-m:focus{outline:none}
+.rq-mh{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 2px 0 14px;background:#1e293b;color:#fff}
+.rq-mh .ic{flex:0 0 auto;font-size:15px;line-height:1}
+.rq-mh b{flex:1 1 auto;min-width:0;font-size:14px;font-weight:900;letter-spacing:-.035em;color:#fff;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq-mx{flex:0 0 auto;width:46px;height:46px;border:0;background:none;color:#fff;font-size:17px;font-weight:900;cursor:pointer;border-radius:10px}
+.rq-mx:hover{background:rgba(255,255,255,.1)}
+.rq-mb{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 12px;background:#f1f5f9}
+.rq-lead{padding:10px 13px 10px;border-radius:15px;background:linear-gradient(135deg,#0b1a2b 0%,#17365d 100%);color:#fff;box-shadow:0 8px 18px rgba(2,12,27,.16)}
+.rq-lead-eb{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,210,30,.16);border:1px solid rgba(255,210,30,.5);color:#ffd21e;font-size:10px;font-weight:900;letter-spacing:-.01em;line-height:1.45}
+.rq-lead-h{margin:6px 0 0;font-size:19px;font-weight:900;letter-spacing:-.05em;line-height:1.28;color:#fff;word-break:keep-all}
+.rq-lead-h b{color:#ffd21e;font-weight:900}
+.rq-lead-s{margin:4px 0 0;font-size:11.5px;font-weight:700;line-height:1.5;color:#b6c6d9;letter-spacing:-.02em;word-break:keep-all}
+.rq-sec{margin:10px 2px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rq-sec h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.04em;color:#0f172a;line-height:1.3}
+.rq-sec small{font-size:10.5px;font-weight:800;color:#64748b;letter-spacing:-.02em;white-space:nowrap}
+.rq-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rq-row{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:11px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 3px 10px rgba(2,12,27,.05)}
+.rq-no{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#0b1a2b;color:#ffd21e;font-size:14px;font-weight:900;line-height:1}
+.rq-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0}
+.rq-tt{display:block;font-size:13px;font-weight:900;letter-spacing:-.035em;color:#0f172a;line-height:1.32;word-break:keep-all}
+.rq-ds{display:block;font-size:10.5px;font-weight:700;letter-spacing:-.02em;color:#64748b;line-height:1.38;word-break:keep-all}
+.rq-tag{flex:0 0 auto;align-self:flex-start;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:-.01em;line-height:1.55;white-space:nowrap}
+.rq-tag.must{background:#fef3c7;border:1px solid #f59e0b;color:#92400e}
+.rq-tag.opt{background:#f1f5f9;border:1px solid #cbd5e1;color:#64748b}
+.rq-pick{margin-top:5px;padding:8px 10px 9px;border-radius:11px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 3px 10px rgba(2,12,27,.05)}
+.rq-pick-h{display:flex;align-items:center;gap:9px}
+.rq-pick-h .rq-tt{font-size:13px}
+.rq-pick-h .rq-ds{font-size:10.5px}
+.rq-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.rq-chip{display:flex;align-items:center;gap:6px;min-height:35px;padding:4px 8px;border-radius:9px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;line-height:1.22;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rq-chip:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:1px}
+.rq-chip i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;background:#e2e8f0;color:#475569;font-style:normal;font-size:10.5px;font-weight:900;line-height:1}
+.rq-chip[aria-pressed="true"]{border-color:#0b1a2b;background:#0b1a2b;color:#ffd21e}
+.rq-chip[aria-pressed="true"] i{background:#ffd21e;color:#1a1305}
+.rq-chip.rq-chip-all{grid-column:1/-1;justify-content:center;border-color:#eab308;background:#fffbeb;color:#92400e;font-weight:900}
+.rq-chip.rq-chip-all[aria-pressed="true"]{border-color:#eab308;background:linear-gradient(180deg,#ffe36a,#ffc21a);color:#1a1305}
+.rq-chip.rq-chip-all[aria-pressed="true"] i{background:#1a1305;color:#ffd21e}
+.rq-legal{margin:7px 0 0;padding:7px 10px;border-radius:10px;border:1px solid rgba(180,83,9,.38);border-left:5px solid #b45309;background:#fffbeb;color:#7c2d12;font-size:11px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.rq-mf{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 11px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e2e8f0}
+.rq-mf-row{display:flex;gap:6px}
+.rq-btn{flex:1 1 0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#1e293b;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.03em;line-height:1.25;padding:5px 8px;text-align:center;text-decoration:none;cursor:pointer}
+.rq-btn:active{transform:translateY(1px)}
+.rq-btn.amb{background:linear-gradient(180deg,#ffe14a,#ffb400);border-color:#eab308;color:#1f1703}
+.rq-btn.kakao{background:#fee500;border-color:#dccf00;color:#1f1703}
+.rq-toast{position:absolute;left:50%;bottom:122px;transform:translateX(-50%);max-width:calc(100% - 30px);padding:10px 15px;border-radius:999px;background:rgba(15,23,42,.94);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:5}
+.rq-toast.is-on{opacity:1}
+@media (min-width:760px){
+  .rq-ov{align-items:center;padding:20px}
+  .rq-m{max-width:640px;height:auto;max-height:95vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .rq-mb{padding:9px 12px 10px}
+  .rq-lead{padding:9px 13px 10px}
+  .rq-lead-h{font-size:18px}
+  .rq-list{gap:4px}
+  .rq-row{padding:5px 9px}
+  .rq-sec{margin:8px 2px 5px}
+  .rq-pick{padding:7px 10px 8px}
+  .rq-chip{min-height:33px}
+  .rq-legal{margin-top:7px;padding:7px 10px}
+  .rq-mf{flex-direction:row;align-items:center;padding:10px 11px}
+  .rq-mf > #docreqCopy{flex:1.35 1 0}
+  .rq-mf-row{flex:1 1 0}
+  .rq-toast{bottom:76px}
+}
+</style>
+
+<!-- [2026-12-23] 서류 작성 요청 — 「보내주셔야 할 자료」 체크리스트 모달 -->
+<div class="rq-ov" id="docreqOv" hidden>
+  <div class="rq-m" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="docreqTitle">
+    <div class="rq-mh">
+      <span class="ic" aria-hidden="true">📋</span>
+      <b id="docreqTitle">서류 작성 요청 · 보내주셔야 할 자료</b>
+      <button type="button" class="rq-mx" id="docreqClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="rq-mb" id="docreqBody">
+      <div class="rq-lead">
+        <span class="rq-lead-eb">6종 서류 한 번에 요청</span>
+        <p class="rq-lead-h">아래 자료만 보내주시면 <b>초안 작성해 드립니다</b></p>
+        <p class="rq-lead-s">체크하기 어려우신 분은 그냥 요청하세요. 시공사·공무팀·소장님께 이 목록을 보내주시면 됩니다.</p>
+      </div>
+
+      <div class="rq-sec"><h4>보내주셔야 할 자료</h4><small>1~5번 · 필수 4가지 + 있으면 1가지</small></div>
+      <ol class="rq-list">
+        <li class="rq-row">
+          <span class="rq-no">1</span>
+          <span class="rq-tx"><span class="rq-tt">공사명 · 현장 주소</span><span class="rq-ds">지번 / 도로명 / 위성 위치(지도 캡처) 중 편한 것</span></span>
+          <span class="rq-tag must">필수</span>
+        </li>
+        <li class="rq-row">
+          <span class="rq-no">2</span>
+          <span class="rq-tx"><span class="rq-tt">공사 기간 · 작업 시간 · 통제 차로 수</span><span class="rq-ds">예) 12.26(금) 09:00~17:00 · 주간 · 1차로</span></span>
+          <span class="rq-tag must">필수</span>
+        </li>
+        <li class="rq-row">
+          <span class="rq-no">3</span>
+          <span class="rq-tx"><span class="rq-tt">발주처 · 시공사 상호 · 현장책임자</span><span class="rq-ds">소장님 성함 · 연락처</span></span>
+          <span class="rq-tag must">필수</span>
+        </li>
+        <li class="rq-row">
+          <span class="rq-no">4</span>
+          <span class="rq-tx"><span class="rq-tt">설계도면·내역서·계약서·시방서</span><span class="rq-ds">없으면 현장 사진 2~3장이면 됩니다</span></span>
+          <span class="rq-tag opt">있으면</span>
+        </li>
+        <li class="rq-row">
+          <span class="rq-no">5</span>
+          <span class="rq-tx"><span class="rq-tt">투입 장비 · 인원</span><span class="rq-ds">자체 차량·인원 또는 배차 요청 여부</span></span>
+          <span class="rq-tag must">필수</span>
+        </li>
+      </ol>
+
+      <div class="rq-pick">
+        <div class="rq-pick-h">
+          <span class="rq-no">6</span>
+          <span class="rq-tx"><span class="rq-tt">필요한 서류 체크</span><span class="rq-ds">여러 개 선택 · 모르면 「전부 다」</span></span>
+        </div>
+        <div class="rq-chips" role="group" aria-label="필요한 서류 선택">
+          <button type="button" class="rq-chip" data-rq="1" aria-pressed="true"><i>1</i>TMA 서류</button>
+          <button type="button" class="rq-chip" data-rq="2" aria-pressed="true"><i>2</i>작업계획서</button>
+          <button type="button" class="rq-chip" data-rq="3" aria-pressed="true"><i>3</i>위험성평가</button>
+          <button type="button" class="rq-chip" data-rq="4" aria-pressed="true"><i>4</i>TBM 일지</button>
+          <button type="button" class="rq-chip" data-rq="5" aria-pressed="true"><i>5</i>비목 판정·정산</button>
+          <button type="button" class="rq-chip" data-rq="6" aria-pressed="true"><i>6</i>배치도·신고서</button>
+          <button type="button" class="rq-chip rq-chip-all is-on" data-rq="all" aria-pressed="true"><i>✓</i>전부 다</button>
+        </div>
+      </div>
+
+      <p class="rq-legal"><b>초안·작성 지원</b>이며 최종 확인·날인·관공서 제출은 시공사 기준입니다.</p>
+    </div>
+    <div class="rq-mf">
+      <button type="button" class="rq-btn amb" id="docreqCopy">📋 필요한 자료 안내 문구 복사</button>
+      <div class="rq-mf-row">
+        <a class="rq-btn" href="tel:01041890001">📞 전화 연결</a>
+        <a class="rq-btn kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카톡으로 보내기</a>
+      </div>
+    </div>
+    <div class="rq-toast" id="docreqToast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+/* ===== [2026-12-23] 서류 작성 요청 모달 — 체크리스트 · 선택 · 안내문구 복사 ===== */
+(function () {
+  "use strict";
+  var btn = document.getElementById("docreqBtn");
+  var ov = document.getElementById("docreqOv");
+  if (!btn || !ov) { return; }
+  var closeBtn = document.getElementById("docreqClose");
+  var copyBtn = document.getElementById("docreqCopy");
+  var toastEl = document.getElementById("docreqToast");
+  var chips = Array.prototype.slice.call(ov.querySelectorAll(".rq-chip"));
+  var NAMES = { "1": "TMA 서류", "2": "작업계획서", "3": "위험성평가", "4": "TBM 일지", "5": "비목 판정·정산", "6": "배치도·신고서" };
+  var KEYS = ["1", "2", "3", "4", "5", "6"];
+  var allOn = true;
+  var toastT = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2400);
+  }
+  function isOn(k) {
+    var c = ov.querySelector('.rq-chip[data-rq="' + k + '"]');
+    return !!(c && c.getAttribute("aria-pressed") === "true");
+  }
+  function setOn(k, v) {
+    var c = ov.querySelector('.rq-chip[data-rq="' + k + '"]');
+    if (c) { c.setAttribute("aria-pressed", v ? "true" : "false"); }
+  }
+  function syncAll() {
+    var cnt = KEYS.filter(isOn).length;
+    allOn = cnt === KEYS.length;
+    var a = ov.querySelector('.rq-chip[data-rq="all"]');
+    if (a) { a.setAttribute("aria-pressed", allOn ? "true" : "false"); }
+  }
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var k = c.getAttribute("data-rq");
+      if (k === "all") {
+        KEYS.forEach(function (x) { setOn(x, true); });
+        allOn = true;
+      } else {
+        setOn(k, !isOn(k));
+        syncAll();
+        return;
+      }
+      syncAll();
+    });
+  });
+  function copyText() {
+    var sel = KEYS.filter(isOn);
+    var selTxt = (allOn || sel.length === KEYS.length) ? "전부 다" : (sel.length ? sel.map(function (k) { return k + " " + NAMES[k]; }).join(", ") : "미선택");
+    return [
+      "[전국 도로차단 서비스] 서류 작성 요청 — 보내주셔야 할 자료",
+      "",
+      "6종 서류 초안 작성을 위해 아래 자료를 보내주세요.",
+      "1. 공사명 · 현장 주소 (지번 / 도로명 / 위성 위치 캡처)",
+      "2. 공사 기간 · 작업 시간(주간/야간) · 통제 차로 수",
+      "3. 발주처 · 시공사 상호 · 현장책임자(소장님) 성함·연락처",
+      "4. (있으면) 설계도면·내역서·계약서/공사시방서 또는 현장 사진 2~3장",
+      "5. 투입 장비·인원 (자체 차량/인원 또는 배차 요청 여부)",
+      "6. 필요한 서류: " + selTxt,
+      "",
+      "※ 초안·작성 지원이며 최종 확인·날인·관공서 제출은 시공사 기준입니다.",
+      "문의: 010-4189-0001 · 카톡 상담 https://pf.kakao.com/_VYTeX/chat · https://chadan.co.kr"
+    ].join("\n");
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  copyBtn.addEventListener("click", function () {
+    var txt = copyText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast("복사됐습니다 — 카톡·문자에 붙여넣기 하세요"); },
+        function () { toast(legacyCopy(txt) ? "복사됐습니다 — 카톡·문자에 붙여넣기 하세요" : "복사가 막혔습니다 — 길게 눌러 복사해 주세요"); });
+    } else {
+      toast(legacyCopy(txt) ? "복사됐습니다 — 카톡·문자에 붙여넣기 하세요" : "복사가 막혔습니다 — 길게 눌러 복사해 주세요");
+    }
+  });
+  var dialogEl = ov.querySelector(".rq-m");
+  function open() {
+    ov.hidden = false;
+    document.documentElement.classList.add("docreq-open");
+    try { dialogEl.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() {
+    ov.hidden = true;
+    document.documentElement.classList.remove("docreq-open");
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  btn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  ov.addEventListener("click", function (e) { if (e.target === ov) { close(); } });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && !ov.hidden) {
+      e.stopPropagation();
+      close();
+    }
+  }, true);
+  window.__DOCREQ_OPEN = open;
+  window.__DOCREQ_CLOSE = close;
+  window.__DOCREQ_TEXT = copyText;
+  window.__DOCREQ_STATE = function () { return { all: allOn, sel: KEYS.filter(isOn) }; };
 })();
 </script>
 
