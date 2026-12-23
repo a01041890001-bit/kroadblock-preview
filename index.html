@@ -9048,6 +9048,12 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       var b = $(id);
       if (b) { b.style.display = on ? "none" : ""; }
     });
+    /* 2026-12-23 : 원본 모드로 바뀌면 이미 그려 둔 배치도·견적서·신고서 인쇄본도 즉시 다시 그린다.
+       (공무서류 원본처럼 배치도 창을 안 거치고 인쇄할 때, 로드 직후 일반 모드로 그려 둔 SVG가
+        그대로 남아 워터마크·홍보 문구가 찍히던 문제 수정) */
+    try { if (window.__DBP_RENDER) { window.__DBP_RENDER(); } } catch (e) {}
+    try { if (window.__QDOC_REFRESH) { window.__QDOC_REFRESH(); } } catch (e) {}
+    try { if (window.__POLICE_SET) { window.__POLICE_SET.prepare(); window.__POLICE_SET.done(); } } catch (e) {}
   }
   window.__ORIG_CLEAN = setClean;
 
@@ -10846,7 +10852,10 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
     h.push('  <b>공급자 (계약 상대)</b>');
     h.push('  <span class="qs-biz">일등도로안전 · 대표 방철원 · 사업자등록번호 612-26-15475</span>');
     h.push('  <span>소재지 : 전북 익산시 선화1로 76 · 담당 : 방철원 010-4189-0001</span>');
-    h.push('  <span>입금계좌 : 정식 세금계산서 · 원본 발송 시 기재 (웹 즉시 출력본에는 표기하지 않음)</span>');
+    /* 2026-12-23 : 원본 출력 모드(window.__WM_HIDDEN)에서는 「웹 즉시 출력본…」 안내 문구를 뺀다. 일반 화면은 그대로. */
+    h.push('  <span>' + (window.__WM_HIDDEN
+      ? '입금계좌 : 세금계산서 발행 시 안내'
+      : '입금계좌 : 정식 세금계산서 · 원본 발송 시 기재 (웹 즉시 출력본에는 표기하지 않음)') + '</span>');
     h.push('</div>');
 
     h.push('<div class="qs-foot">');
@@ -10898,6 +10907,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
   /* 원본 출력(토큰 확인) 모드에서 견적서를 펼치는 훅 — 2026-12-09 */
   window.__QDOC_OPEN = openModal;
   window.__QDOC_CLOSE = closeModal;
+  window.__QDOC_REFRESH = render;   /* 2026-12-23 : 원본 모드 전환 시 견적서 다시 그리기 */
   /* 결재용 견적서의 지금 값(견적번호·수신처·공사명·총액) — 원본 요청 요약에 쓴다(2026-12-12) */
   window.__QDOC_INFO = function () {
     var meta = document.querySelectorAll("#qsheet .qs-meta tr");
@@ -11541,7 +11551,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
   }
   function siteName() {
     var v = inVal("dhPlace") || inVal("siteAddr");
-    return v ? v.slice(0, 42) : "현장 미입력 (상담 시 확정)";
+    return v ? v.slice(0, 42) : (window.__WM_HIDDEN ? "현장 미입력" : "현장 미입력 (상담 시 확정)");
   }
   function dateK(iso) {
     var p = String(iso || "").split("-");
@@ -12096,7 +12106,10 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       '<stop offset="0" stop-color="#365230"/><stop offset=".45" stop-color="#486940"/><stop offset="1" stop-color="#647f49"/></linearGradient></defs>');
     /* 머리글 */
     P('<text x="24" y="34" font-size="13" font-weight="900" fill="#0f172a">' + esc(opt.title || "① 현장 위성 위치도 · K지점(이정) 표기") + '</text>');
-    P('<text x="' + (W - 24) + '" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">※ 실제 원본은 현장 주소 기반 K지점 위성배치도로 무료 제작</text>');
+    /* 2026-12-23 : 원본 출력 모드(window.__WM_HIDDEN)에서는 우측 상단 홍보 문구를 숨긴다. 일반 방문자 화면은 그대로. */
+    if (!window.__WM_HIDDEN) {
+      P('<text x="' + (W - 24) + '" y="34" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">※ 실제 원본은 현장 주소 기반 K지점 위성배치도로 무료 제작</text>');
+    }
     /* 지도 배경 */
     P('<rect x="' + MX0 + '" y="' + MY0 + '" width="' + (MX1 - MX0) + '" height="' + (MY1 - MY0) + '" fill="url(#' + idp + 'MapBg)" rx="6"/>');
     P('<g clip-path="url(#' + idp + 'MapClip)">');
@@ -12450,7 +12463,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
     }
 
     var site = siteName(), dayL = dateLabel();
-    var km = kmRaw() || "미입력 · 상담 시 확정";
+    var km = kmRaw() || (window.__WM_HIDDEN ? "미입력" : "미입력 · 상담 시 확정");
     var tmaN = eqQty("TMA1") + eqQty("TMA2") + eqQty("TMA3");
     var sigN = eqQty("신호수");
 
@@ -12684,7 +12697,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
     P('<rect x="40" y="' + banY + '" width="' + (W - 80) + '" height="34" rx="8" fill="#0f2744"/>');
     P('<text x="' + fx(CX) + '" y="' + (banY + 23) + '" text-anchor="middle" font-size="16.5" font-weight="900" fill="#ffffff" letter-spacing=".4">' + (window.__WM_HIDDEN ? '일등도로안전 · 010-4189-0001 · 원본' : '일등도로안전 · 010-4189-0001 · 시안용(무단출력금지)') + '</text>');
 
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + MAPH2) + '" width="' + W + '" height="' + (H + MAPH2) + '" role="img" aria-label="왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 표준 차단 배치도 · 위성 위치도 시안">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + MAPH2) + '" width="' + W + '" height="' + (H + MAPH2) + '" role="img" aria-label="왕복 2차로 편측 차단 · 양방향 교대 통행(교행) 표준 차단 배치도' + (window.__WM_HIDDEN ? "" : " · 위성 위치도 시안") + '">' +
       '<defs>' +
       '<pattern id="' + pfx + 'Hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="9" height="9" fill="#fff1f2"/><line x1="0" y1="0" x2="0" y2="9" stroke="#fecdd3" stroke-width="4.6"/></pattern>' +
@@ -12908,7 +12921,10 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
     P('<text x="28" y="68" font-size="12.5" font-weight="800" fill="#0f172a">현장 : ' + esc(siteName()) + '</text>');
     P('<text x="28" y="88" font-size="11.5" font-weight="700" fill="#475569">공사일자 : ' + esc(dateLabel()) + '</text>');
     if (road === "hw") {
-      var kHead = (KMH.example ? "예시 86.2k 기준(입력 시 자동 산출)" : kmRaw()) +
+      /* 2026-12-23 : 원본 출력 모드에서는 「예시 … (입력 시 자동 산출)」 대신 사실만 남긴 문구로. 일반 화면은 그대로. */
+      var kHead = (KMH.example
+        ? (window.__WM_HIDDEN ? "미입력 — 86.2k 기준(현장 확인 필요)" : "예시 86.2k 기준(입력 시 자동 산출)")
+        : kmRaw()) +
         " ｜ 1.5km VMS " + KMH.fmt(KMH.vms) + " · PLCS " + KMH.fmt(KMH.plcs) + " · 차단시점 " + KMH.fmt(KMH.taper) +
         " · 보호차량 " + KMH.fmt(KMH.protect) + " · 작업구간 " + KMH.workTxt() + " · 종점 " + KMH.fmt(KMH.wEnd) +
         (KMH.dir === "-" ? " (K− 내림차순)" : " (K+ 오름차순)");
@@ -13712,7 +13728,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 
 
     var withMap = (road === "hw" || road === "nat" || road === "auto");
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + (withMap ? MAPH2 : 0)) + '" width="' + W + '" height="' + (H + (withMap ? MAPH2 : 0)) + '" role="img" aria-label="표준 차단 배치도' + (withMap ? " · 위성 위치도 시안" : "") + '">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + (H + (withMap ? MAPH2 : 0)) + '" width="' + W + '" height="' + (H + (withMap ? MAPH2 : 0)) + '" role="img" aria-label="표준 차단 배치도' + (withMap ? (window.__WM_HIDDEN ? " · 위성 위치도" : " · 위성 위치도 시안") : "") + '">' +
       '<defs>' +
       '<pattern id="' + idp + 'Cushion" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<rect width="8" height="8" fill="#dc2626"/><rect width="4" height="8" fill="#facc15"/></pattern>' +
@@ -13758,23 +13774,27 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       L.push("<p>전방 안내 표지 : <b>A·B방향 각 500 · 300 · 100m 도로공사중 · 교대통행 안내표지</b> (일반도로 주의구간 500m · 완화구간 100m 전 최종 표지)</p>");
       L.push("<p>양방향 통행 테이퍼 : <b>도류화시설 3~6m 간격</b> · 합류 테이퍼 60km/h 85m / 80km/h 175m · 대기선(정지선) 양단 설치</p>");
       L.push("<p>로봇신호수 : <b>통제 신호수 대체 불가</b> — 임시 신호등 운영은 가능</p>");
-      L.push("<p>이정(K지점) : <b>" + (kmRaw() ? esc(kmRaw()) + " — 도면에 입력값 그대로 표기" : "미입력 (상담 시 확정)") + "</b></p>");
+      L.push("<p>이정(K지점) : <b>" + (kmRaw() ? esc(kmRaw()) + (window.__WM_HIDDEN ? "" : " — 도면에 입력값 그대로 표기") : (window.__WM_HIDDEN ? "미입력" : "미입력 (상담 시 확정)")) + "</b></p>");
       L.push("<p>기준 : 국토교통부 「도로 공사장 교통관리지침(2024.6)」 2.1.1 교대통행 · 3.2.2 양방향 통행 테이퍼 · 5.2.5 교통통제수 · 도로교통법 제69조(도로공사 신고)</p>");
       return L.join("");
     }
     L.push("<p>현장 : <b>" + esc(siteName()) + "</b> · 공사일자 : <b>" + esc(dateLabel()) + "</b></p>");
     L.push("<p>도로 구분 · 작업 형태 : <b>" + esc(R.label + " · " + typeTitle()) + "</b></p>");
-    L.push("<p>장비 구성 : <b>" + esc(EQ.text) + "</b> " + (EQ.auto ? "(견적 계산기에서 장비를 고르면 도면·서류에 그대로 표기)" : "(견적 계산기 선택값 · 1일 기준)") + "</p>");
+    L.push("<p>장비 구성 : <b>" + esc(EQ.text) + "</b>" + (window.__WM_HIDDEN ? "" : " " + (EQ.auto ? "(견적 계산기에서 장비를 고르면 도면·서류에 그대로 표기)" : "(견적 계산기 선택값 · 1일 기준)")) + "</p>");
     var sg = activeSigns();
     L.push("<p>전방 안내 간판·구조물 : <b>" + (sg.length ? esc(sg.map(function (s) { return s.kind === "robot" ? "로봇신호수" : s.label; }).join(" → ")) : "없음") + "</b>" +
       (sg.length ? " (" + sg.length + "개 · 경찰서 신고서 공사안내판 " + distSignCount() + "개 자동 반영)" : "") + "</p>");
     if (curRoad() === "hw" && !(HIDE_VEH_WHEN_NO_EQ && noEquip())) {
       L.push("<p>전방 갓길 선행차량(고속도로) : <b>1.5km VMS(TMA1 중 1대) 갓길 정차 · PLCS 1대는 0.7km 전방 차로제어신호(차단 차로 빨강 X · 통행 차로 초록 화살표)</b> — 국도는 의무 배치 아님" +
-        (eqQty("PLCS") > 0 ? "" : " (PLCS 미선택 시 도면 미표기)") + "</p>");
+        (window.__WM_HIDDEN ? "" : (eqQty("PLCS") > 0 ? "" : " (PLCS 미선택 시 도면 미표기)")) + "</p>");
     }
     if (curRoad() === "hw") {
       var kmp = window.__DBP_KM ? window.__DBP_KM.calc() : null;
-      L.push("<p>고속도로 이정(K지점) : <b>" + (kmp ? ((kmp.example ? "예시 86.2k 기준 — " : esc(kmp.raw) + " → ") +
+      /* 2026-12-23 : 원본 출력 모드에서는 「예시 86.2k 기준」 대신 사실만 남긴 문구로. 일반 화면은 그대로. */
+      var kmLead = kmp && kmp.example
+        ? (window.__WM_HIDDEN ? "미입력 — 86.2k 기준(현장 확인 필요) · " : "예시 86.2k 기준 — ")
+        : (kmp ? esc(kmp.raw) + " → " : "");
+      L.push("<p>고속도로 이정(K지점) : <b>" + (kmp ? (kmLead +
         "1.5km VMS " + kmp.fmt(kmp.vms) + " · PLCS " + kmp.fmt(kmp.plcs) + " · 차단시점 " + kmp.fmt(kmp.taper) + " · 보호차량 " + kmp.fmt(kmp.protect) +
         " · 작업구간 " + kmp.workTxt() + " · 작업종점 " + kmp.fmt(kmp.wEnd) + (kmp.dir === "-" ? " (K− 내림차순)" : " (K+ 오름차순)")) : esc(kmRaw() || "미입력")) + "</b></p>");
     }
@@ -15233,7 +15253,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       { ico: "speed", sub: (speedD.length ? speedD[0].label : "60"), cap: "속도제한 표지", ea: speedD.length ? speedD.length + "EA" : "—", pos: speedD.length ? "공사구간 전방 " + speedLabels + " 지점" : "미설치 — 배치도 간판 미선택" },
       { ico: "robot", cap: "안전로봇 신호수", ea: robotOn ? "1EA" : "—", pos: robotOn ? "공사구간 시점부 및 주요지점" : "미투입 (현장 여건에 따라 배치)" },
       { ico: "merge", cap: "차선변경(우회) 표지", ea: mergeD.length ? mergeD.length + "EA" : "—", pos: mergeD.length ? "공사구간 전방 " + mergeLabels + " 지점" : "미설치 — 배치도 간판 미선택" },
-      { ico: "sain", cap: "싸인카 (경광등)", ea: carN ? carN + "EA" : "—", pos: carN ? "공사구간 시점부 및 주요지점" : "미투입 (견적 계산기에서 대수 선택)" },
+      { ico: "sain", cap: "싸인카 (경광등)", ea: carN ? carN + "EA" : "—", pos: carN ? "공사구간 시점부 및 주요지점" : (window.__WM_HIDDEN ? "미투입" : "미투입 (견적 계산기에서 대수 선택)") },
       { ico: "signal", cap: "신호수 (수신호 담당)", ea: sigN ? sigN + "명" : "—", pos: sigN ? "통제구간 진입부 · 실공사구간 앞" : "미배치 — 신호수 0명" },
       { ico: "cone", cap: "라바콘", ea: coneN + "EA", pos: roadConeNote(r) },
       { ico: "arrow", cap: "화살표(방향지시표지)", ea: arrowN ? arrowN + "EA" : "—", pos: arrowN ? "공사구간 시점부 · 테이퍼 변화구간" : "미설치" }
