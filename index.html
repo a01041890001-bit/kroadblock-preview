@@ -6457,6 +6457,335 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
   .fl-head .fl-tb-right{gap:6px}
 }
 </style>
+<style id="dcp3-20261223">
+/* =========================================================================
+   ⚡ 서류 도우미 v3 — 초직관 번호 타일 1~6 + P0 8건 수정 (2026-12-23 · work_doc_pack_v3)
+   · 첫 화면 : 큰 번호 타일 1~6  +  「직접 입력 · 1~4단계」(접힘)
+   · 톤 : 서류 도우미 흰 서식 톤(--sheet-*) 그대로 · 남색 번호 · 앰버 포인트
+   · v3 : 법적 안내(.dh-legal-note)는 숨기지 않고 선명하게 표시
+   ========================================================================= */
+
+/* 0) v3 첫 화면에서 긴 설명만 접음 — 법적 안내(.dh-legal-note)는 보임 */
+#docs-helper.dcp3-on .dh-form-top,
+#docs-helper.dcp3-on .section-head,
+#docs-helper.dcp3-on .dh-hand{display:none!important}
+#docs-helper.dcp3-on .dh-legal-note{display:block!important;margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(180,83,9,.38);border-left:5px solid #b45309;background:#fffbeb;color:#7c2d12!important;font-size:11.5px;font-weight:700;line-height:1.6;letter-spacing:-.02em}
+#docs-helper.dcp3-on .dh-legal-note b{color:#7c2d12!important;font-weight:900}
+
+/* 1) 번호 타일 런처 (2열 · 큰 숫자 배지 + 이모지 + 제목 + 초짧은 한 줄) */
+.dcp3{margin:0 0 12px}
+.dcp3-hd{margin:2px 2px 12px}
+.dcp3-hd .eb{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sheet-blue);line-height:1.3}
+.dcp3-hd h3{margin:3px 0 0;font-size:22px;font-weight:900;letter-spacing:-.045em;color:var(--sheet-ink);line-height:1.28}
+.dcp3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dcp3-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:168px;padding:15px 14px 14px;border-radius:18px;border:1.5px solid var(--sheet-line);background:#fff;box-shadow:0 8px 22px rgba(2,12,27,.08);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:border-color .12s ease,box-shadow .12s ease,transform .08s ease}
+.dcp3-t:hover{border-color:#94a3b8;box-shadow:0 12px 26px rgba(2,12,27,.14)}
+.dcp3-t:active{transform:translateY(1px)}
+.dcp3-t:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:2px}
+.dcp3-th{display:flex;align-items:flex-start;justify-content:space-between;width:100%;margin:0 0 12px}
+.dcp3-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:15px;background:var(--sheet-navy);color:#ffd21e;font-size:25px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.dcp3-em{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;font-size:34px;line-height:1}
+.dcp3-tt{display:block;font-size:20px;font-weight:900;letter-spacing:-.05em;color:var(--sheet-ink);line-height:1.22;white-space:nowrap}
+.dcp3-ds{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#64748b;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.dcp3-t.is-warn{border-color:#f59e0b;background:linear-gradient(180deg,#fffbeb,#fff)}
+
+/* 1b) 아래 한 줄 도움말 — 전화 · 카톡 */
+.dcp3-help{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px 0 0;padding:0 2px;font-size:11.5px;font-weight:700;color:#64748b;letter-spacing:-.02em;line-height:1.3}
+.dcp3-help .q{color:#94a3b8}
+.dcp3-help a{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;border:1px solid rgba(22,163,74,.48);background:rgba(22,163,74,.07);color:#15803d;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap;letter-spacing:-.02em}
+.dcp3-help a+a{border-color:rgba(217,119,6,.55);background:rgba(217,119,6,.1);color:#b45309}
+
+/* 2) 「직접 입력 · 1~4단계」 접힘 아코디언 */
+#docs-helper .dcp3-more{margin:2px 0 0;border:1px solid var(--sheet-line);border-radius:14px;background:#fff;overflow:hidden}
+#docs-helper .dcp3-more>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:54px;padding:12px 14px;cursor:pointer;font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--sheet-ink);-webkit-tap-highlight-color:transparent}
+#docs-helper .dcp3-more>summary::-webkit-details-marker{display:none}
+#docs-helper .dcp3-more>summary:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:-2px}
+.dcp3-more .mi{flex:0 0 auto;font-size:15px;line-height:1}
+.dcp3-more .mt{flex:0 0 auto;white-space:nowrap}
+.dcp3-more .ms{flex:1 1 auto;min-width:0;text-align:right;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcp3-more .mc{flex:0 0 auto;color:#94a3b8;font-size:12px;font-weight:900;transition:transform .15s ease}
+#docs-helper .dcp3-more[open]>summary{border-bottom:1px solid #eef2f7;background:#fcfdfe}
+#docs-helper .dcp3-more[open]>summary .mc{transform:rotate(180deg)}
+#docs-helper.dcp3-on .dcp3-more:not([open]) ~ .dh-wrap,
+#docs-helper.dcp3-on .dcp3-more:not([open]) ~ .cta-lite,
+#docs-helper.dcp3-on .dcp3-more:not([open]) ~ .partners,
+#docs-helper.dcp3-on .dcp3-more:not([open]) ~ .pcv-head,
+#docs-helper.dcp3-on .dcp3-more:not([open]) ~ .dbp{display:none!important}
+#docs-helper.dcp3-on .dcp3-more[open]{margin-bottom:12px}
+
+/* 2b) 기존 「4 서류 미리보기 · 저장/출력」도 접힌 아코디언 */
+#docs-helper .dh-out > details.dcp3-step4{margin:0;border:1px solid var(--sheet-line);border-radius:14px;background:#fff;overflow:hidden}
+#docs-helper .dh-out > details.dcp3-step4>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:54px;padding:12px 14px;cursor:pointer;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--sheet-ink);-webkit-tap-highlight-color:transparent}
+#docs-helper .dh-out > details.dcp3-step4>summary::-webkit-details-marker{display:none}
+#docs-helper .dh-out > details.dcp3-step4>summary .cn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:var(--sheet-navy);color:#fff;font-size:12.5px;font-weight:900;line-height:1}
+#docs-helper .dh-out > details.dcp3-step4>summary .cs{margin-left:auto;font-size:11.5px;font-weight:700;color:#94a3b8;letter-spacing:-.02em;white-space:nowrap}
+#docs-helper .dh-out > details.dcp3-step4>summary .cv{flex:0 0 auto;color:#94a3b8;font-size:12px}
+#docs-helper .dh-out > details.dcp3-step4[open]>summary{border-bottom:1px solid #eef2f7}
+#docs-helper .dh-out > details.dcp3-step4[open]>summary .cv::before{content:"▴"}
+#docs-helper .dh-out > details.dcp3-step4:not([open])>summary .cv::before{content:"▾"}
+#docs-helper .dh-out > details.dcp3-step4>.chap-body{display:grid;gap:12px;padding:14px}
+
+@media (min-width:760px){
+  .dcp3-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .dcp3-t{min-height:170px}
+}
+
+/* ---------- 모달 (모바일=전체 화면 시트 · PC=가운데 창) ---------- */
+.dcp-ov{position:fixed;inset:0;z-index:2147482800;display:flex;justify-content:center;align-items:stretch;background:rgba(4,9,16,.62);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.dcp-m{width:100%;max-width:640px;display:flex;flex-direction:column;background:#f1f5f9;overflow:hidden;position:relative}
+.dcp-m.is-draft{max-width:940px}
+.dcp-mh{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 4px 0 15px;min-height:54px;background:#1e293b;color:#fff}
+.dcp-mh .ic{flex:0 0 auto;font-size:16px;line-height:1}
+.dcp-mh b{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;letter-spacing:-.035em;color:#fff;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcp-mx{flex:0 0 auto;width:48px;height:48px;border:0;background:none;color:#fff;font-size:17px;font-weight:900;cursor:pointer;border-radius:10px}
+.dcp-mx:hover{background:rgba(255,255,255,.1)}
+.dcp-tabs{flex:0 0 auto;display:flex;gap:5px;padding:8px 10px;background:#1e293b;overflow-x:auto;scrollbar-width:none}
+.dcp-tabs::-webkit-scrollbar{display:none}
+.dcp-tabs button{flex:1 0 auto;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#cbd5e1;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;cursor:pointer}
+.dcp-tabs button.is-on{background:#ffd21e;border-color:#ffd21e;color:#1f1703}
+.dcp-mb{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f1f5f9;padding:11px 11px 18px}
+.dcp-mf{flex:0 0 auto;display:flex;gap:7px;padding:9px 11px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e2e8f0}
+.dcp-btn{flex:1 1 0;min-height:48px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#1e293b;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.03em;cursor:pointer;padding:6px 8px;line-height:1.25;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.dcp-btn:active{transform:translateY(1px)}
+.dcp-btn.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.dcp-btn.pri:hover{background:#1e40af}
+.dcp-btn.amb{background:linear-gradient(180deg,#ffe14a,#ffb400);border-color:#eab308;color:#1f1703}
+.dcp-btn.ghost{color:#475569}
+.dcp-btn.danger{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.dcp-toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);max-width:calc(100% - 30px);padding:10px 15px;border-radius:999px;background:rgba(15,23,42,.94);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:5}
+.dcp-toast.is-on{opacity:1}
+@media (min-width:760px){
+  .dcp-ov{align-items:center;padding:20px}
+  .dcp-m{max-width:660px;height:auto;max-height:94vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .dcp-m.is-draft{max-width:960px}
+  .dcp-toast{bottom:72px}
+}
+
+/* ---------- 옵션 바 (인쇄 제외) ---------- */
+.dc3-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 2px 8px;font-size:10.5px;font-weight:800;color:#475569;letter-spacing:-.02em;line-height:1.4}
+.dc3-bar .lbl{flex:0 0 auto;color:#64748b;font-weight:900}
+.dc3-bar .src{margin-left:auto;white-space:nowrap;font-size:10px;color:#94a3b8;font-weight:800}
+.dc3-opt{appearance:none;border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:10.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;line-height:1.3;white-space:nowrap}
+.dc3-opt.is-on{background:#1e293b;border-color:#1e293b;color:#ffd21e}
+.dc3-opt:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.dc3-flow{display:flex;gap:6px;margin:0 2px 8px}
+.dc3-flow a,.dc3-flow button{flex:1 1 0;min-height:40px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#1e293b;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.03em;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:4px 6px;text-align:center;line-height:1.25}
+.dc3-flow a.pri,.dc3-flow button.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+
+/* ---------- A4 초안 시트 ---------- */
+.dcp-sheet{width:794px;max-width:100%;margin:0 auto;background:#fff;color:#0f172a;padding:28px 32px 22px;box-shadow:0 10px 28px rgba(2,12,27,.16);font-size:11px;line-height:1.5;letter-spacing:-.01em;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:2px solid #1e293b;padding-bottom:5px}
+.sh-brand{font-size:10px;font-weight:900;color:#1e293b;letter-spacing:-.02em}
+.sh-brand i{font-style:normal;color:#b45309}
+.sh-docno{font-size:8.5px;color:#64748b;font-weight:700;white-space:nowrap}
+.sh-disc{margin:7px 0 0;padding:4px 8px;border-radius:6px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:9.5px;font-weight:800;text-align:center;letter-spacing:-.02em;line-height:1.45}
+.sh-title{margin:11px 0 1px;text-align:center;font-size:20px;font-weight:900;letter-spacing:.12em;color:#0f172a;line-height:1.25}
+.sh-title small{font-size:10px;font-weight:800;letter-spacing:-.02em;color:#b45309;margin-left:4px}
+.sh-sub{margin:0 0 11px;text-align:center;font-size:9.5px;font-weight:700;color:#64748b;letter-spacing:-.02em;word-break:keep-all}
+.sh-info{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 4px}
+.sh-info th{width:17%;background:#f8fafc;color:#334155;font-size:9.5px;font-weight:800;border:1px solid #cbd5e1;padding:4px 7px;text-align:left;vertical-align:middle}
+.sh-info td{font-size:10.5px;font-weight:700;color:#0f172a;border:1px solid #cbd5e1;padding:4px 7px;vertical-align:middle;word-break:keep-all}
+.sh-h{display:flex;align-items:center;gap:6px;margin:12px 0 5px;font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:#0f172a}
+.sh-h::before{content:"";width:4px;height:12px;border-radius:2px;background:#1d4ed8;flex:0 0 auto}
+.sh-h small{font-size:9px;font-weight:700;color:#64748b;letter-spacing:-.02em}
+.sh-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.sh-tbl th{background:#1e293b;color:#fff;font-size:8.6px;font-weight:800;padding:4px 3px;border:1px solid #1e293b;text-align:center;line-height:1.3;letter-spacing:-.03em;word-break:keep-all}
+.sh-tbl td{border:1px solid #cbd5e1;padding:4px 5px;font-size:9.2px;line-height:1.45;vertical-align:middle;word-break:keep-all;color:#0f172a}
+.sh-tbl tbody tr:nth-child(even) td{background:#f8fafc}
+.sh-tbl.dense th{font-size:7.6px;padding:3px 2px}
+.sh-tbl.dense td{font-size:8.1px;padding:3px 3px;line-height:1.38}
+.sh-c{text-align:center}
+.sh-b{font-weight:900}
+.sh-need{display:inline-block;padding:0 4px;border-radius:4px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-weight:900;font-size:.94em;line-height:1.45}
+.sh-lv{display:inline-block;padding:1px 6px;border-radius:999px;font-size:8.5px;font-weight:900;line-height:1.5;background:#dcfce7;color:#166534;white-space:nowrap}
+.sh-lv.hi{background:#fee2e2;color:#b91c1c}
+.sh-lv.mid{background:#fef3c7;color:#92400e}
+.sh-list{margin:0;padding:0 0 0 15px;list-style:disc outside;font-size:9.6px;line-height:1.62;font-weight:600}
+.sh-list li::marker{color:#1d4ed8}
+.sh-list li{margin:0 0 2px}
+.sh-list b{font-weight:900}
+.sh-para{margin:0;font-size:9.6px;line-height:1.62;font-weight:600;word-break:keep-all}
+.sh-note{margin:5px 0 0;padding:4px 7px;border-radius:5px;background:#f8fafc;border:1px solid #e2e8f0;font-size:8.8px;line-height:1.55;color:#475569;font-weight:700;word-break:keep-all}
+.sh-note b{color:#0f172a;font-weight:900}
+.sh-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+.sh-sign div{border:1px solid #cbd5e1;border-radius:4px;padding:5px 8px;min-height:50px}
+.sh-sign b{display:block;font-size:8.5px;font-weight:900;color:#334155;letter-spacing:.02em}
+.sh-sign span{display:block;margin-top:2px;font-size:8.5px;color:#64748b}
+.sh-sign em{display:block;margin-top:16px;font-style:normal;font-size:8px;color:#94a3b8;text-align:right}
+.sh-foot{margin-top:12px;padding-top:6px;border-top:1px solid #cbd5e1;display:flex;justify-content:space-between;gap:10px;font-size:8.3px;color:#64748b;line-height:1.5;letter-spacing:-.02em}
+.sh-foot b{color:#92400e}
+.sh-chk{width:100%;border-collapse:collapse;table-layout:fixed}
+.sh-chk td{border:1px solid #cbd5e1;padding:4px 6px;font-size:9.4px;font-weight:600;line-height:1.45;vertical-align:middle;word-break:keep-all}
+.sh-chk .bx{width:26px;text-align:center;color:#1d4ed8;font-size:12px;font-weight:900;background:#f8fafc}
+.sh-chk .no{width:24px;text-align:center;color:#64748b;font-weight:800;background:#f8fafc}
+.dcp-zone-tag{display:flex;align-items:center;gap:6px;margin:0 2px 8px;font-size:10.5px;font-weight:800;color:#64748b;letter-spacing:-.02em;line-height:1.5}
+.dcp-zone-tag b{color:#1d4ed8}
+.dcp-zone-tag .src{margin-left:auto;white-space:nowrap;font-size:10px;color:#94a3b8;font-weight:800}
+.dcp-empty{padding:26px 12px;text-align:center;font-size:12px;font-weight:800;color:#64748b}
+
+/* ---------- TMA 서류팩 v3 ---------- */
+.pk3-alert{display:flex;gap:6px;align-items:flex-start;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-size:11px;font-weight:800;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.pk3-alert b{font-weight:900}
+.pk3-lock{display:flex;align-items:center;gap:6px;margin:0 2px 9px;font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:-.02em;line-height:1.4}
+.pk3-h{display:flex;align-items:center;gap:6px;margin:12px 0 6px;font-size:12px;font-weight:900;color:#0f172a;letter-spacing:-.02em}
+.pk3-h::before{content:"";width:4px;height:12px;border-radius:2px;background:#1d4ed8;flex:0 0 auto}
+.pk3-h small{font-size:9.5px;font-weight:700;color:#64748b}
+.pk3-list{display:grid;gap:7px}
+.pk3-row{background:#fff;border:1px solid var(--sheet-line);border-radius:14px;overflow:hidden}
+.pk3-row.warn{border-color:#fcd34d}
+.pk3-row.bad{border-color:#fca5a5}
+.pk3-row>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pk3-row>summary::-webkit-details-marker{display:none}
+.pk3-row>summary:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:-2px}
+.pk3-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:9px;background:var(--sheet-navy);color:#ffd21e;font-size:14px;font-weight:900;line-height:1}
+.pk3-row.warn .pk3-n{background:#b45309;color:#fff}
+.pk3-row.bad .pk3-n{background:#b91c1c;color:#fff}
+.pk3-t{flex:1 1 auto;min-width:0;font-size:14px;font-weight:900;letter-spacing:-.04em;color:var(--sheet-ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk3-st{flex:0 0 auto;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:-.01em;line-height:1.4;background:#dcfce7;color:#166534;white-space:nowrap}
+.pk3-st.warn{background:#fef3c7;color:#92400e}
+.pk3-st.bad{background:#fee2e2;color:#b91c1c}
+.pk3-st.mut{background:#e2e8f0;color:#475569}
+.pk3-cv{flex:0 0 auto;width:12px;text-align:center;color:#94a3b8;font-size:12px;font-weight:900;transition:transform .15s ease}
+.pk3-cv::before{content:"▾"}
+.pk3-row[open] .pk3-cv{transform:rotate(180deg)}
+.pk3-d{display:grid;gap:8px;padding:10px 12px 12px;border-top:1px solid #eef2f7;background:#fcfdfe}
+.pk3-ds{margin:0;font-size:11.5px;font-weight:700;color:#475569;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+.pk3-ds b{color:#0f172a;font-weight:900}
+.pk3-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pk3-b{min-height:42px;border-radius:10px;border:1.5px solid var(--sheet-line2);background:#fff;color:var(--sheet-navy);font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.03em;cursor:pointer;padding:4px 6px}
+.pk3-b:active{transform:translateY(1px)}
+.pk3-b.pri{background:var(--sheet-blue);border-color:var(--sheet-blue);color:#fff}
+.pk3-b:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:2px}
+
+.pk3-cars{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
+.pk3-cars th{background:#1e293b;color:#fff;font-size:8.4px;font-weight:800;padding:4px 2px;border:1px solid #1e293b;text-align:center;line-height:1.3;word-break:keep-all}
+.pk3-cars td{border:1px solid #cbd5e1;padding:4px 3px;font-size:8.8px;line-height:1.4;vertical-align:middle;text-align:center;word-break:keep-all;color:#0f172a}
+.pk3-cars td.l{text-align:left;font-weight:800}
+.pk3-cars .st{display:inline-block;padding:1px 5px;border-radius:999px;font-size:7.8px;font-weight:900;line-height:1.5;white-space:nowrap}
+.pk3-cars .st.bad{background:#fee2e2;color:#b91c1c}
+.pk3-cars .st.warn{background:#fef3c7;color:#92400e}
+.pk3-cars .st.ok{background:#dcfce7;color:#166534}
+.pk3-note{margin:5px 0 0;font-size:9px;line-height:1.5;color:#475569;font-weight:700}
+.pk3-note b{color:#b91c1c}
+
+.pk3-chk{margin-top:7px;background:#fff;border:1px solid var(--sheet-line);border-radius:12px;overflow:hidden}
+.pk3-chk>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:46px;cursor:pointer;font-size:12px;font-weight:900;color:var(--sheet-ink);letter-spacing:-.03em}
+.pk3-chk>summary::-webkit-details-marker{display:none}
+.pk3-chk>summary::after{content:"▾";margin-left:auto;color:#94a3b8;font-size:11px}
+.pk3-chk[open]>summary::after{content:"▴"}
+.pk3-chk .in{padding:0 10px 10px}
+.pk3-chk .grp{margin:8px 0 3px;font-size:10px;font-weight:900;color:#1d4ed8;letter-spacing:-.02em}
+.pk3-chk .it{display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-top:1px dashed #e2e8f0;font-size:10.5px;font-weight:700;color:#334155;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+.pk3-chk .it:first-child{border-top:0}
+.pk3-chk .it .bx{flex:0 0 auto;color:#1d4ed8;font-weight:900;font-size:12px;line-height:1.25}
+.pk3-chk .it .nm{flex:1 1 auto;min-width:0}
+.pk3-chk .it .nm small{display:block;font-size:8.8px;font-weight:600;color:#64748b;line-height:1.4}
+.pk3-sets{display:flex;flex-wrap:wrap;gap:5px;padding:9px 10px 0}
+.pk3-set{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 9px;font-family:inherit;font-size:10px;font-weight:900;color:#475569;cursor:pointer}
+.pk3-set.is-on{background:#1e293b;border-color:#1e293b;color:#ffd21e}
+
+/* ---------- 배치도·신고서 (타일 6) ---------- */
+.pl3{display:grid;gap:9px}
+.pl3-card{background:#fff;border:1px solid var(--sheet-line);border-radius:14px;padding:12px 13px}
+.pl3-card.hw{border-color:#93c5fd;background:#eff6ff}
+.pl3-h{font-size:13px;font-weight:900;letter-spacing:-.03em;color:#0f172a;margin:0 0 6px}
+.pl3-h small{font-size:10px;font-weight:700;color:#64748b;margin-left:4px}
+.pl3-opts{display:flex;gap:6px;margin:0 0 8px}
+.pl3-opts button{flex:1 1 0;min-height:42px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.03em;color:#334155;cursor:pointer}
+.pl3-opts button.is-on{background:#1e293b;border-color:#1e293b;color:#ffd21e}
+.pl3-body{font-size:11.5px;font-weight:700;color:#334155;line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.pl3-body ul{margin:0;padding-left:15px}
+.pl3-body li{margin:0 0 2px}
+.pl3-body b{color:#0f172a;font-weight:900}
+.pl3-hint{margin-top:6px;font-size:10px;font-weight:800;color:#64748b}
+.pl3-quote{margin:0 0 6px;padding:7px 9px;border-radius:8px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:10.5px;font-weight:700;color:#334155;line-height:1.55;word-break:keep-all}
+.pl3-quote b{color:#b91c1c}
+.pl3-auto{font-size:10.5px;font-weight:800;color:#0f172a;line-height:1.5}
+.pl3-auto b{color:#1d4ed8}
+.pl3-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pl3-btns button{min-height:48px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.03em;color:#1e293b;cursor:pointer;padding:5px;line-height:1.25}
+.pl3-btns button.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+
+/* ---------- 비목 판정·정산 (타일 5) ---------- */
+.bm3-hero{display:block;margin:0 0 10px;padding:11px 12px;border-radius:12px;background:#fef2f2;border:1.5px solid #f87171;border-left:6px solid #b91c1c}
+.bm3-hero-t{font-size:15px;font-weight:900;letter-spacing:-.04em;color:#7f1d1d;line-height:1.3}
+.bm3-hero-t b{color:#b91c1c}
+.bm3-hero-s{margin-top:4px;font-size:10.5px;font-weight:700;color:#7f1d1d;line-height:1.55;word-break:keep-all}
+.bm3-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.bm3-st{position:relative;padding:8px 8px 8px 10px;border-radius:9px;background:#f8fafc;border:1px solid #cbd5e1;font-size:9.5px;font-weight:800;color:#334155;line-height:1.4;letter-spacing:-.02em}
+.bm3-st b{display:block;font-size:10.5px;font-weight:900;color:#0f172a}
+.bm3-st.is-on{background:#1e293b;border-color:#1e293b;color:#cbd5e1}
+.bm3-st.is-on b{color:#ffd21e}
+.bm3-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.bm3-btns button,.bm3-btns a{min-height:48px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.03em;color:#1e293b;cursor:pointer;padding:5px 6px;line-height:1.25;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.bm3-btns button.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.bm3-btns a.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+
+/* ---------- 모바일(390px) A4 시트 축소 ---------- */
+@media (max-width:720px){
+  .dcp-sheet{width:100%;padding:15px 12px 13px;font-size:9px;line-height:1.45;box-shadow:0 6px 18px rgba(2,12,27,.14)}
+  .sh-title{font-size:14.5px;letter-spacing:.08em;margin-top:9px}
+  .sh-title small{font-size:8px}
+  .sh-disc{font-size:7.8px;padding:3px 5px}
+  .sh-info th{font-size:7.8px;padding:3px 4px;width:20%}
+  .sh-info td{font-size:8.4px;padding:3px 4px}
+  .sh-h{font-size:9.4px;margin:9px 0 4px}
+  .sh-h small{font-size:7.4px}
+  .sh-tbl th{font-size:7px;padding:3px 2px}
+  .sh-tbl td{font-size:7.7px;padding:3px 3px;line-height:1.4}
+  .sh-tbl.dense th{font-size:6.3px;padding:2px 1px}
+  .sh-tbl.dense td{font-size:6.9px;padding:2px 2px;line-height:1.36}
+  .sh-list,.sh-para,.sh-chk td{font-size:8px}
+  .sh-chk .bx{font-size:10px}
+  .sh-note{font-size:7.4px;padding:3px 5px}
+  .sh-foot{font-size:6.9px;flex-direction:column;gap:2px}
+  .sh-sign div{min-height:38px;padding:4px 5px}
+  .sh-sign b,.sh-sign span{font-size:6.9px}
+  .sh-sign em{font-size:6.4px;margin-top:12px}
+  .sh-lv{font-size:6.6px;padding:0 4px}
+  .dcp-zone-tag{font-size:9.5px}
+  .dcp-zone-tag .src{font-size:8.5px}
+  .dcp-mb{padding:9px 8px 16px}
+  .pk3-cars th{font-size:7px;padding:3px 1px}
+  .pk3-cars td{font-size:7.4px;padding:3px 1px}
+  .pk3-t{font-size:13px}
+  .bm3-hero-t{font-size:13.5px}
+  .dc3-bar{font-size:9.5px}
+  .dc3-opt{font-size:9.5px;padding:4px 8px}
+}
+
+/* ---------- 인쇄 — 열려 있는 초안 시트만 A4로 ---------- */
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body{background:#fff!important}
+  body.dcp-printing>*{display:none!important}
+  body.dcp-printing>#quoteDocModal,
+  body.dcp-printing>#quoteDocModal[hidden],
+  body.dcp-printing>#policePrint,
+  body.dcp-printing>#dbpPrint,
+  body.dcp-printing>#dbpModal,
+  body.dcp-printing>#bimokModal,
+  body.dcp-printing>#pngModal,
+  body.dcp-printing>#mapModal,
+  body.dcp-printing>#pvfModal,
+  body.dcp-printing>#lightbox{display:none!important}
+  body.dcp-printing>#dcpOv{display:block!important;position:static;background:#fff;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.dcp-printing #dcpOv .dcp-m{max-width:none!important;max-height:none!important;border-radius:0;box-shadow:none;overflow:visible;display:block}
+  body.dcp-printing #dcpOv .dcp-mh,
+  body.dcp-printing #dcpOv .dcp-tabs,
+  body.dcp-printing #dcpOv .dcp-mf,
+  body.dcp-printing #dcpOv .dcp-toast,
+  body.dcp-printing #dcpOv .dcp-zone-tag,
+  body.dcp-printing #dcpOv .dc3-bar,
+  body.dcp-printing #dcpOv .pk3-lock,
+  body.dcp-printing #dcpOv .pk3-chk>summary::after{display:none!important}
+  body.dcp-printing #dcpOv .dcp-mb{overflow:visible;padding:0;background:#fff}
+  body.dcp-printing #dcpOv .dcp-sheet{width:100%;max-width:none;box-shadow:none;padding:0;font-size:9.6px}
+  body.dcp-printing #dcpOv .pk3-row{box-shadow:none;break-inside:avoid}
+  body.dcp-printing #dcpOv .pk3-chk{break-inside:auto}
+}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -7444,6 +7773,58 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
         </span>
       </div>
 
+      <!-- ⚡ 서류 도우미 v3 — 1~6번 번호 타일 런처 (2026-12-23 · work_doc_pack_v3 · P0 8건 반영) -->
+      <div class="dcp3" id="dcp3Launch">
+        <div class="dcp3-hd">
+          <span class="eb">서류 도우미</span>
+          <h3>필요한 서류를 누르세요</h3>
+        </div>
+        <div class="dcp3-grid" role="group" aria-label="서류 바로 열기 1~6번">
+          <button type="button" class="dcp3-t" data-dcp3="1">
+            <span class="dcp3-th"><span class="dcp3-n">1</span><span class="dcp3-em" aria-hidden="true">🚛</span></span>
+            <span class="dcp3-tt">TMA 서류</span>
+            <span class="dcp3-ds">성적서·등급·검사·보험</span>
+          </button>
+          <button type="button" class="dcp3-t" data-dcp3="2">
+            <span class="dcp3-th"><span class="dcp3-n">2</span><span class="dcp3-em" aria-hidden="true">📋</span></span>
+            <span class="dcp3-tt">작업계획서</span>
+            <span class="dcp3-ds">별표4 · 배치 수치 자동</span>
+          </button>
+          <button type="button" class="dcp3-t" data-dcp3="3">
+            <span class="dcp3-th"><span class="dcp3-n">3</span><span class="dcp3-em" aria-hidden="true">⚠️</span></span>
+            <span class="dcp3-tt">위험성평가</span>
+            <span class="dcp3-ds">최신 고시 · 이행 확인</span>
+          </button>
+          <button type="button" class="dcp3-t" data-dcp3="4">
+            <span class="dcp3-th"><span class="dcp3-n">4</span><span class="dcp3-em" aria-hidden="true">📝</span></span>
+            <span class="dcp3-tt">TBM 일지</span>
+            <span class="dcp3-ds">3년 보관 · 표준 항목</span>
+          </button>
+          <button type="button" class="dcp3-t is-warn" data-dcp3="5">
+            <span class="dcp3-th"><span class="dcp3-n">5</span><span class="dcp3-em" aria-hidden="true">🧾</span></span>
+            <span class="dcp3-tt">비목 판정·정산</span>
+            <span class="dcp3-ds">도로차단은 산안비 불가</span>
+          </button>
+          <button type="button" class="dcp3-t" data-dcp3="6">
+            <span class="dcp3-th"><span class="dcp3-n">6</span><span class="dcp3-em" aria-hidden="true">🚔</span></span>
+            <span class="dcp3-tt">배치도·신고서</span>
+            <span class="dcp3-ds">별지22호 · 도공 7/8차</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 기존 1~4단계 입력은 전부 접힌 채로 아래쪽에 — 여기를 열면 기존 공무팀 서류가 그대로 나옵니다 -->
+      <details class="dcp3-more" id="dcp3More">
+        <summary><span class="mi" aria-hidden="true">✏️</span><span class="mt">직접 입력 · 1~4단계</span><span class="ms">현장 정보 · 도로 · 장비 · 서류</span><span class="mc" aria-hidden="true">▾</span></summary>
+      </details>
+
+      <!-- 한 줄 도움말 — 전화 · 카톡 -->
+      <div class="dcp3-help">
+        <span class="q">직접 하기 어려우시면</span>
+        <a href="tel:010-4189-0001" aria-label="010-4189-0001 로 바로 전화">📞 전화</a>
+        <a href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
+      </div>
+
       <div class="dh-wrap">
         <div class="dh-card">
           <details class="chap" id="chapSite">
@@ -7677,7 +8058,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
         </button>
       </div>
       </div><!-- /#dhBody : 서류 폼 접기 끝 -->
-      <p class="dh-legal-note">경찰서 도로공사 신고서와 도로점용허가의 <b>신고인·신청인은 시공사(발주처)</b>입니다. 저희는 서류 작성 지원과 절차 안내를 하며, 접수·허가의 주체가 되지 않습니다. 최종 판단은 관할 경찰서·도로관리청 기준을 따릅니다.</p>
+      <p class="dh-legal-note"><b>초안 · 작성 지원</b> — 경찰서 도로공사 신고서와 도로점용허가의 <b>신고인·신청인은 시공사(발주처)</b>입니다. 저희는 서류 작성 지원과 절차 안내를 하며, 접수·허가의 주체가 되지 않습니다. <b>최종 확인·날인·관공서 제출은 시공사 기준</b>을 따릅니다.</p>
     </div>
   </section>
 
@@ -15092,7 +15473,8 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       fcol("발광 사인보드 (개)", txt("board", "0")) + fcol("피이(PE)드럼 (개)", txt("drum", "4")) +
       fcol("경광등 (개)", txt("lamp", "2")) + fcol("신호수 (명)", txt("signal", "0")) +
       '</div></td></tr>');
-    h.push('<tr><th>기타 시설</th><td><div class="pfc-row">' + txt("etc", "예) 안전펜스(10m) 설치 · 작업보호자동차 배치") + '</div></td></tr>');
+    h.push('<tr><th>기타 시설</th><td><div class="pfc-row">' + txt("etc", "예) 안전펜스(10m) 설치 · 작업보호자동차 배치") + '</div>' +
+      '<div class="pfs-tip">※ 「도로교통법」 제69조제3항부터 제5항까지의 규정에 따른 교통안전시설, 도로법 등 국토교통부 법령에 따른 안전시설 등의 설치 여부 ※ (예시) 안전펜스(10m) 설치, <b>작업보호자동차 배치</b> 등</div></td></tr>');
     h.push('<tr><td colspan="2" class="pfs-decl">「도로교통법」 제69조제1항 및 같은 법 시행규칙 제42조에 따라 위와 같이 신고합니다.' +
       '<div class="pfs-sign"><span>' + date("signDate") + '</span><span>신고인 ' + txt("reporterName", "성명", "flex:0 1 120px") +
       ' <b style="font-size:8.5px;font-weight:800">(서명 또는 인)</b></span><span style="color:#64748b">대리인 ____________ (서명 또는 인)</span></div></td></tr>');
@@ -22839,5 +23221,935 @@ var qrcode = function() {
   window.addEventListener("load", function () { window.setTimeout(fromUrl, 60); });
 })();
 </script>
+<!-- ⚡ 서류 도우미 v3 모달 · 타일 1~6 · P0 8건 반영 (2026-12-23 · work_doc_pack_v3) -->
+<div class="dcp-ov" id="dcpOv" hidden>
+  <div class="dcp-m" id="dcpM" role="dialog" aria-modal="true" aria-labelledby="dcpMTitle">
+    <div class="dcp-mh"><span class="ic" id="dcpMIc" aria-hidden="true">🚧</span><b id="dcpMTitle">서류 도우미</b><button type="button" class="dcp-mx" id="dcpClose" aria-label="닫기">✕</button></div>
+    <div class="dcp-tabs" id="dcpTabs" role="tablist" aria-label="초안 선택" hidden>
+      <button type="button" role="tab" data-d="plan" class="is-on" aria-selected="true">① 작업계획서</button>
+      <button type="button" role="tab" data-d="rha" aria-selected="false">② 위험성평가표</button>
+      <button type="button" role="tab" data-d="tbm" aria-selected="false">③ TBM 일지</button>
+    </div>
+    <div class="dcp-mb" id="dcpBody"></div>
+    <div class="dcp-mf" id="dcpFoot"></div>
+    <div class="dcp-toast" id="dcpToast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+/* ===== 서류 도우미 v3 — 번호 타일 1~6 · P0 8건 반영 ===== */
+(function () {
+  "use strict";
+  var launch = document.getElementById("dcp3Launch");
+  var ov = document.getElementById("dcpOv");
+  var sec = document.getElementById("docs-helper");
+  if (!launch || !ov) { return; }
+  if (sec) { sec.classList.add("dcp3-on"); }
+  var M = document.getElementById("dcpM"), bodyEl = document.getElementById("dcpBody"), footEl = document.getElementById("dcpFoot");
+  var tabs = document.getElementById("dcpTabs"), titleEl = document.getElementById("dcpMTitle"), icEl = document.getElementById("dcpMIc"), toastEl = document.getElementById("dcpToast");
+  var kind = null, draft = "plan", toastT = null;
+  var ST = { rev: "7", gubun: "choe", method: "m3", pkSet: "all" };
+  var NEED = '<span class="sh-need">미입력 — 확인 필요</span>';
+  var DISC = "※ 본 서류는 현장 확인 후 업체 자체 확정·서명용 초안입니다. 최종 확인·날인·관공서 제출은 시공사 기준입니다.";
+
+  function q(sel, r) { return (r || document).querySelector(sel); }
+  function qa(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function iv(id) { var e = document.getElementById(id); return e ? String(e.value || "").replace(/\s+/g, " ").trim() : ""; }
+  function pad2(n) { n = parseInt(n, 10) || 0; return n < 10 ? "0" + n : String(n); }
+  function isoOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayISO() { return isoOf(new Date()); }
+  function dateTxt(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? (p[0] + ". " + Number(p[1]) + ". " + Number(p[2]) + ".") : ""; }
+  function dateShort(iso) { var p = String(iso || "").split("-"); return p.length === 3 ? (p[0] + p[1] + p[2]) : ""; }
+  function parseDateISO(txt) { var m = String(txt || "").match(/(20\d{2})[.\-\/]\s?(\d{1,2})[.\-\/]\s?(\d{1,2})/); return m ? (m[1] + "-" + pad2(m[2]) + "-" + pad2(m[3])) : ""; }
+  function qty(name) {
+    var el = q('.qc-item[data-name="' + name + '"] [data-qty]');
+    var n = el ? parseInt(String(el.textContent).replace(/[^0-9]/g, ""), 10) : 0;
+    return isNaN(n) ? 0 : n;
+  }
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2400); }
+  function expState(iso) {
+    if (!iso) { return { cls: "bad", label: "증권 없음" }; }
+    var t = todayISO();
+    if (iso < t) { return { cls: "bad", label: "만료 " + dateTxt(iso) }; }
+    var d = Math.ceil((new Date(iso + "T00:00:00") - new Date(t + "T00:00:00")) / 86400000);
+    if (d <= 30) { return { cls: "warn", label: "만료 임박 " + dateTxt(iso) }; }
+    return { cls: "ok", label: "유효 " + dateTxt(iso) };
+  }
+  function vneed(v) { return v ? esc(v) : NEED; }
+
+  /* ---------- 도로 유형 : 라이브 배치도 ROADP 와 같은 값 ---------- */
+  var ROADS = {
+    hw: { name: "고속도로", adv: "1.50km (1.5km · 1.0km 2단계)", advShort: "1.50km", cone: "20", coneRule: "100km/h 이상 20m · 90~70km/h 15m", speed: "100km/h 이상", limit: 100, advNote: "지침 표 3.2 고속도로 1.50km(1.5km·1.0km 2단계) + LCS 1.5km 갓길" },
+    nat: { name: "국도·지방도", adv: "0.50~1.00km (제한속도별)", advShort: "0.50~1.00km", cone: "10~15", coneRule: "70~90km/h 15m · 60km/h 이하 10m", speed: "60~80km/h", limit: 70, advNote: "지침 표 3.2 제한속도별 80→1.0km · 70→0.7km · 60→0.5km" },
+    urban: { name: "도심·시내도로", adv: "0.20~0.50km (제한속도별)", advShort: "0.20~0.50km", cone: "5~10", coneRule: "40~60km/h 10m · 30km/h 이하 5m", speed: "30~60km/h", limit: 50, advNote: "지침 표 3.2 제한속도별 70↑→0.5km · 60~50→0.35km · 40↓→0.2km" },
+    auto: { name: "자동차전용도로", adv: "1.00km (제한속도 80km/h 이상)", advShort: "1.00km", cone: "10~15", coneRule: "80~90km/h 15m · 60km/h 이하 10m", speed: "80~90km/h", limit: 80, advNote: "제한속도 80km/h 이상 1.0km (국도 지방지역 지침 표 3.2 준용)" }
+  };
+  function bufferOf(limit) { if (limit >= 110) { return 70; } if (limit >= 100) { return 50; } if (limit >= 80) { return 30; } return 20; }
+  function roadKey() {
+    var b = q("#dhRoadGroup .dh-chip.is-on");
+    var r = b ? b.getAttribute("data-road") : "hw";
+    return ROADS[r] ? r : "hw";
+  }
+
+  /* ---------- 보유 TMA 2대 실제 상태 (2026-12-23 서류 원문 확인 기준) ---------- */
+  var TMA_DB = [
+    { no: "80가1171", car: "포터 II (2016)", kg: 3360, inspect: "2025-10-05", warranty: "2026-12-13", insurance: "2026-08-28", insurer: "삼성화재", cert: "" },
+    { no: "82소0823", car: "포터 II (2019)", kg: 2975, inspect: "2026-03-14", warranty: "2025-10-02", insurance: "", insurer: "", cert: "" }
+  ];
+
+  /* ---------- 현재 화면 상태 읽기 ---------- */
+  function readS() {
+    try { if (window.__DBP_RENDER) { window.__DBP_RENDER(); } } catch (e) {}
+    var road = roadKey();
+    var R = ROADS[road] || ROADS.hw;
+    var LN = window.__DBP_LANES;
+    var laneTxt = LN ? (LN.title() + (LN.detail() ? " " + LN.detail() : "")) : "";
+    var typeEl = q("#dhTypeGroup .dh-chip.is-on");
+    var typeTxt = typeEl ? String(typeEl.textContent || "").replace(/\s+/g, " ").trim() : "";
+    var night = (window.__PMODE && window.__PMODE.isNight) ? window.__PMODE.isNight() : false;
+    var work = iv("dhWork"), place = iv("dhPlace"), tm = iv("dhTime");
+    var dateISO = parseDateISO(tm) || todayISO();
+    var tr = String(tm || "").match(/(\d{1,2})(?::|시)\s*(\d{0,2})\s*[~\-–∼]\s*(\d{1,2})(?::|시)\s*(\d{0,2})/);
+    var t1 = tr ? (pad2(Number(tr[1])) + ":" + (tr[2] || "00")) : "";
+    var t2 = tr ? (pad2(Number(tr[3])) + ":" + (tr[4] || "00")) : "";
+    var mgr = iv("dhSiteMgr") || "방철원";
+    var tel = iv("dhSiteTel") || "010-4189-0001";
+    var cones = window.__DBP_CONE_STD ? window.__DBP_CONE_STD(road) : (road === "hw" ? 50 : road === "urban" ? 25 : 35);
+    var last = window.__DBP_LAST || null;
+    if (last && last.cones) { cones = last.cones; }
+    var signArr = (window.__DBP_SIGNS && window.__DBP_SIGNS.active) ? window.__DBP_SIGNS.active() : [];
+    var signLabels = signArr.map(function (s) { return s.kind === "robot" ? "로봇신호수" : s.label; });
+    var signN = signArr.filter(function (s) { return s.kind === "dist"; }).length;
+    var tma1 = qty("TMA1"), tma2 = qty("TMA2"), tma3 = qty("TMA3"), plcs = qty("PLCS"), sig = qty("신호수");
+    var eqSum = String((q("#dhCalcItems") || {}).textContent || "").replace(/\s+/g, " ").trim();
+    var hasCalc = !!eqSum && eqSum.indexOf("미선택") < 0;
+    var tmaN = tma1 + tma2 + tma3;
+    var vehNames = [];
+    if (tma1) { vehNames.push("TMA1 " + tma1 + "대"); }
+    if (tma2) { vehNames.push("TMA2 " + tma2 + "대"); }
+    if (tma3) { vehNames.push("TMA3 " + tma3 + "대"); }
+    if (plcs) { vehNames.push("PLCS " + plcs + "대"); }
+    var etcBits = [];
+    if (vehNames.length) { etcBits.push("작업보호자동차(" + vehNames.join(" · ") + ") 배치"); }
+    else { etcBits.push("작업보호자동차 배치(계산기에서 TMA 대수 선택 필요)"); }
+    if (signArr.length) { etcBits.push("전방 안내표지 " + signArr.length + "개(" + signLabels.join(" → ") + ") 설치"); }
+    if (night) { etcBits.push("야간 벌룬·경광등 점등"); }
+    if (sig) { etcBits.push("신호수 " + sig + "명 배치"); }
+    var etcTxt = etcBits.length ? etcBits.join(" · ") : "";
+    return {
+      road: road, R: R, laneTxt: laneTxt, typeTxt: typeTxt, night: night,
+      work: work, place: place, tm: tm, dateISO: dateISO, dateTxt: dateTxt(dateISO), dateShort: dateShort(dateISO),
+      t1: t1, t2: t2, mgr: mgr, tel: tel,
+      orderer: iv("dhOrderer"), client: iv("dhClient"), manager: iv("dhManager"), managerTel: iv("dhManagerTel"), endDate: iv("dhEndDate"),
+      cones: cones, last: last, taper: last && last.taper ? last.taper : 0,
+      signArr: signArr, signLabels: signLabels, signN: signN,
+      tma1: tma1, tma2: tma2, tma3: tma3, tmaN: tmaN, plcs: plcs, sig: sig,
+      eqSum: eqSum, hasCalc: hasCalc, etcTxt: etcTxt
+    };
+  }
+
+  function head(S, doc, title, small) {
+    return '<div class="sh-top"><span class="sh-brand">일등도로안전 · <i>전국 도로차단 서비스</i></span><span class="sh-docno">' + doc + ' · 초안</span></div>' +
+      '<div class="sh-disc">' + DISC + '</div>' +
+      '<h3 class="sh-title">' + title + '<small>' + small + '</small></h3>';
+  }
+
+  /* ============================================================
+     ① 작업계획서 — 산업안전보건기준에 관한 규칙 §38·별표 4 (P0-4 · P0-5)
+     ============================================================ */
+  function sheetPlan(S, rev) {
+    var R = S.R, hw = S.road === "hw";
+    var revTxt = rev === "8" ? "8차(2027.1.1 시행)" : "7차(2023.12, 현행)";
+    var buf = bufferOf(R.limit);
+    var tmaTxt = !S.hasCalc ? NEED : (S.tmaN ? (S.tmaN + "대" + (S.tma1 ? " (TMA1 " + S.tma1 + "대)" : "")) : "0대 — 미배치");
+    var plcsTxt = !S.hasCalc ? NEED : (S.plcs ? (S.plcs + "대") : "0대 — 미배치");
+    var sigTxt = !S.hasCalc ? NEED : (S.sig ? (S.sig + "명") : "0명 — 미배치");
+    var taperTxt = S.taper ? (S.taper + "m") : NEED;
+    var signTxt = S.signArr.length ? (S.signN + "개 (" + S.signLabels.join(" · ") + ")") : NEED;
+    var coneStdTxt = S.cones + "개" + (S.hasCalc ? "" : " (도로 유형 자동 산정)");
+    var roadRef = hw ? (" · 한국도로공사 「고속도로 작업장 교통관리기준」 " + revTxt) : "";
+    var laneTxt = S.laneTxt || S.typeTxt || "";
+    var subTxt = "근거: 산업안전보건기준에 관한 규칙 제38조 · 별표 4 <개정 2025.9.1> · 도로교통법 제69조 · 국토교통부 「도로 공사장 교통관리지침」(2024.6)" + roadRef;
+
+    return '' +
+    '<div class="dcp-sheet">' +
+      head(S, "ILD-WP-" + S.dateShort + "-01", "작업계획서", "(산업안전보건기준에 관한 규칙 §38·별표 4 초안)") +
+      '<p class="sh-sub">' + esc(subTxt) + '</p>' +
+      '<table class="sh-info"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:17%"><col style="width:33%"></colgroup>' +
+        '<tr><th>공사명</th><td colspan="3">' + vneed(S.work) + '</td></tr>' +
+        '<tr><th>공사 위치</th><td colspan="3">' + vneed(S.place) + '</td></tr>' +
+        '<tr><th>작업 일시</th><td>' + vneed(S.tm) + '</td><th>작업 시간대</th><td>' + (S.night ? "🌙 야간" : "☀️ 주간") + '</td></tr>' +
+        '<tr><th>도로 구분</th><td>' + esc(R.name) + '</td><th>통제 차로(배치도)</th><td>' + vneed(laneTxt || S.typeTxt) + '</td></tr>' +
+        '<tr><th>작업 형태</th><td>' + vneed(S.typeTxt) + '</td><th>적용 기준</th><td>국토부 지침(2024.6)' + (hw ? (" · 도공 " + revTxt) : "") + '</td></tr>' +
+        '<tr><th>발주처</th><td>' + vneed(S.orderer) + '</td><th>원도급 시공사</th><td>' + vneed(S.client) + '</td></tr>' +
+        '<tr><th>시행(교통통제)</th><td>일등도로안전</td><th>현장 담당</th><td>' + esc(S.mgr) + ' · <span style="white-space:nowrap">' + esc(S.tel) + '</span></td></tr>' +
+      '</table>' +
+
+      '<div class="sh-h">1. 작업 개요</div>' +
+      '<p class="sh-para">' + vneed(S.place) + ' 구간에서 ' + esc(R.name) + ' ' + vneed(S.typeTxt) + ' 작업을 ' + vneed(S.tm) + '에 실시한다. 주의구간(전방) ' + esc(R.adv) + ' 기준으로 전방 안내표지와 도류화(라바콘 ' + esc(R.cone) + 'm 기준)를 설치하고, 통제 차로 최후방(완충구간)에 TMA 충격흡수차를 배치하여 후속 차량의 추돌을 방지한다. 통제 차로 외의 차로는 그대로 통행한다.</p>' +
+
+      '<div class="sh-h">2. 교통통제 계획 <small>선택값 자동 반영 — 배치도 · 계산기 기준</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:18%"><col style="width:82%"></colgroup>' +
+        '<thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>' +
+        '<tr><td class="sh-c sh-b">주의구간 (전방)</td><td>' + esc(R.adv) + ' — ' + esc(R.advNote) + '</td></tr>' +
+        '<tr><td class="sh-c sh-b">통제 차로</td><td>' + vneed(laneTxt || S.typeTxt) + ' · 통제 차로 외 통행 유지</td></tr>' +
+        '<tr><td class="sh-c sh-b">속도 관리</td><td>제한속도 ' + esc(R.speed) + ' 구간 · 20km/h 초과 감속 시 단계적 감속(지침 §4.2) — 현장 제한속도 확인 필요</td></tr>' +
+        '<tr><td class="sh-c sh-b">도류화 간격</td><td>라바콘 ' + esc(R.cone) + 'm (' + esc(R.coneRule) + ') · 소요량 ' + coneStdTxt + '</td></tr>' +
+        '<tr><td class="sh-c sh-b">완충구간</td><td>' + buf + 'm 이상 (지침 표 3.6 · 대표 제한속도 ' + R.limit + 'km/h 기준) — 현장 제한속도 확인 필요</td></tr>' +
+        '<tr><td class="sh-c sh-b">테이퍼 길이</td><td>' + taperTxt + ' (배치도 자동 산정)</td></tr>' +
+        '<tr><td class="sh-c sh-b">안전시설</td><td>전방 안내표지 ' + signTxt + ' · 라바콘 ' + coneStdTxt + '</td></tr>' +
+        '<tr><td class="sh-c sh-b">통행 안내</td><td>전방 표지판과 신호수 수신호로 통제 차로 합류 유도 · 작업 종료 후 역순 철거</td></tr>' +
+      '</tbody></table>' +
+
+      '<div class="sh-h">3. 장비 · 인원 배치 <small>자동 연동 — 계산기 · 배치도 기준</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:22%"><col style="width:15%"><col style="width:63%"></colgroup>' +
+        '<thead><tr><th>구분</th><th>수량</th><th>배치 · 역할</th></tr></thead><tbody>' +
+        '<tr><td class="sh-b">TMA (충격흡수차)</td><td class="sh-c">' + tmaTxt + '</td><td>완충구간 최전방 (작업구간 후방) · 엔진 정지·기어 중립·주차브레이크·조향 0°</td></tr>' +
+        '<tr><td class="sh-b">PLCS (유도차량)</td><td class="sh-c">' + plcsTxt + '</td><td>작업구간 후방 · 표지 · 라바콘 운반</td></tr>' +
+        '<tr><td class="sh-b">신호수 (유도자)</td><td class="sh-c">' + sigTxt + '</td><td>전방 60~90m 1명' + (hw ? ' · 고속도로 전방 500m 부근 추가 1명' : '') + ' · 수신호·깃발·호루라기·무전기</td></tr>' +
+        '<tr><td class="sh-b">안전시설</td><td class="sh-c">1식</td><td>라바콘 ' + coneStdTxt + ' · 전방 안내표지 ' + signTxt + '</td></tr>' +
+        '<tr><td class="sh-b">작업 인원</td><td class="sh-c">' + NEED + '</td><td>차단 설치 · 표지 운반 · 철거 (현장 확인)</td></tr>' +
+      '</tbody></table>' +
+      '<p class="sh-para" style="margin-top:3px"><b>※ 계산기 선택값</b> 「' + (S.hasCalc ? esc(S.eqSum) : '<span class="sh-need">장비 미선택 — 계산기에서 수량 선택 필요</span>') + '」 기준 — 차단 배치도와 함께 최종 확인</p>' +
+
+      '<div class="sh-h">4. 별표 4 위험 예방대책 <small>추락 · 낙하 · 전도 · 협착 · 붕괴 (제2호 가목)</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:10%"><col style="width:90%"></colgroup>' +
+        '<thead><tr><th>위험</th><th>예방대책 (현장 조치)</th></tr></thead><tbody>' +
+        '<tr><td class="sh-c sh-b">추락</td><td>차량 적재함·TMA 상부 승강 시 사다리 사용·3점 접촉, 2m 이상 고소작업 시 안전대(그네식) 착용·설치대 고정</td></tr>' +
+        '<tr><td class="sh-c sh-b">낙하</td><td>표지·PE드럼·라바콘 운반 2인 1조, 적재함 단부 접근 금지, 안전모·장갑 착용</td></tr>' +
+        '<tr><td class="sh-c sh-b">전도</td><td>강풍 10m/s 이상 시 작업 중단, 표지·PE드럼 모래주머니 고정, 평탄한 노면에 설치</td></tr>' +
+        '<tr><td class="sh-c sh-b">협착</td><td>TMA·PLCS 후진 시 후방 신호수 전담 유도, 차량 반경 5m 내 접근 금지, 후방카메라·경광등 확인</td></tr>' +
+        '<tr><td class="sh-c sh-b">붕괴</td><td>굴착·교량·터널 구간은 흙막이·구조물 사전 점검, 균열·침하 발견 시 작업 중지·안전관리자 보고</td></tr>' +
+      '</tbody></table>' +
+      '<p class="sh-note"><b>중량물 취급(별표 4 제11호)</b> — PE드럼·표지·TMA 부품 등 중량물을 취급할 때는 위 5대 위험(추락·낙하·전도·협착·붕괴) 대책을 동일하게 적용한다.</p>' +
+
+      '<div class="sh-h">5. 차량계 하역운반기계등 운행경로 · 작업방법 <small>별표 4 제2호 나목</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:18%"><col style="width:82%"></colgroup><tbody>' +
+        '<tr><td class="sh-c sh-b">진입 경로</td><td>' + esc(R.name) + ' 전방 ' + esc(R.advShort) + ' → 갓길 진입 → 도류화 테이퍼 안쪽 → 완충구간 최후방 정차 (현장 여건에 따라 확정)</td></tr>' +
+        '<tr><td class="sh-c sh-b">하역 위치</td><td>작업구간 후방 갓길 — 라바콘 도류 밖에서 적재·하역, 차량 문은 갓길 쪽으로만 개방</td></tr>' +
+        '<tr><td class="sh-c sh-b">작업 방법</td><td>TMA는 통제 차로 최후방(완충구간)에 전진 배치, 시험 조건(엔진 정지·기어 중립·주차브레이크·조향 0°) 준수</td></tr>' +
+        '<tr><td class="sh-c sh-b">금지 사항</td><td>도류화 테이퍼·완충구간 내 차량 점유·주차 금지, 신호수는 TMA 뒤로 나가지 않음</td></tr>' +
+        '<tr><td class="sh-c sh-b">철거 순서</td><td>작업 종료 후 역순 철거(전방→후방), 철거 중에도 후미 작업보호차량·서행 신호수 배치</td></tr>' +
+      '</tbody></table>' +
+
+      '<div class="sh-h">6. 사전조사 결과 <small>규칙 §38① — 작업장 지형·지반·지층 등 사전조사 기록·보존</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:22%"><col style="width:52%"><col style="width:26%"></colgroup>' +
+        '<thead><tr><th>조사 항목</th><th>조사 결과</th><th>조사자 · 일자</th></tr></thead><tbody>' +
+        '<tr><td class="sh-b">작업장 지형 · 지반 · 지층</td><td>현장 확인 필요 (연약지반·경사·배수 상태)</td><td>________ / ____</td></tr>' +
+        '<tr><td class="sh-b">가공전선 · 지장물</td><td>현장 확인 필요 (전선 · 신호기 · 지하매설물)</td><td>________ / ____</td></tr>' +
+        '<tr><td class="sh-b">교통량 · 시인성</td><td>현장 확인 필요 (통행량 · 곡선 · 종단경사 · 야간 조도)</td><td>________ / ____</td></tr>' +
+        '<tr><td class="sh-b">작업 공간 · 보행자 동선</td><td>현장 확인 필요 (갓길 폭 · 우회로 · 보행자 통행)</td><td>________ / ____</td></tr>' +
+      '</tbody></table>' +
+
+      '<div class="sh-h">7. 작업지휘자 · 유도자(신호수) · 운전원 <small>규칙 §39① 작업지휘자 지정</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:14%"><col style="width:59%"></colgroup>' +
+        '<thead><tr><th>구분</th><th>성명</th><th>자격 · 면허</th><th>역할 · 배치 위치 · 신호방법</th></tr></thead><tbody>' +
+        '<tr><td class="sh-c sh-b">작업지휘자</td><td class="sh-c">' + esc(S.mgr) + '</td><td class="sh-c">지정 · 서명</td><td>작업 지휘 · 유도·신호 총괄, 위험 시 작업 중지 권한 (규칙 §39①)</td></tr>' +
+        '<tr><td class="sh-c sh-b">유도자 (신호수)</td><td class="sh-c">________</td><td class="sh-c">교육·자격 확인</td><td>전방 60~90m 1명' + (hw ? ' + 고속도로 전방 500m 부근 1명' : '') + ' · 수신호·깃발(야간 신호봉)·호루라기·무전기 · 반사 안전모·야광밴드</td></tr>' +
+        '<tr><td class="sh-c sh-b">운전원</td><td class="sh-c">________</td><td class="sh-c">________</td><td>TMA·PLCS 운전 — 차량 규격에 맞는 면허 종별·자격정지 여부 확인, TMA 운전교육 이수 확인</td></tr>' +
+      '</tbody></table>' +
+      '<p class="sh-note"><b>작업지휘자 지정 대상</b> — 규칙 §39①: 제38조① 제2호(차량계 하역운반기계등)·제11호(중량물 취급) 작업을 할 때 작업지휘자를 지정한다.</p>' +
+
+      '<div class="sh-h">8. 근로자 주지 확인 · 변경 시 재작성 <small>규칙 §38② · 고용노동부 해석(2026.7.20)</small></div>' +
+      '<ul class="sh-list">' +
+        '<li><b>근로자 주지(§38②)</b> — 이 작업계획서의 내용을 해당 근로자에게 작업 전 TBM에서 알리고, 참석자 명단·서명으로 확인한다. (대상 ____명 · 주지 일시 ' + esc(S.dateTxt) + ' ' + (S.t1 || "____") + ')</li>' +
+        '<li><b>변경 시 재작성</b> — 작업장소·운행경로·작업 조건·작업방법·장비·인원이 변경되면 이 작업계획서를 수정 또는 재작성하고 재승인을 받는다(고용노동부 법령해석 2026.7.20).</li>' +
+        '<li><b>작업 중지 기준</b> — 강풍(풍속 10m/s 이상)·강우·시정 불량 시 작업을 중단하고 안전관리자에게 보고한다 (현장·발주처 기준).</li>' +
+      '</ul>' +
+
+      '<div class="sh-sign">' +
+        '<div><b>작성 · 수급인 사업주(작성자)</b><span>' + esc(S.mgr) + ' · 작성일 ' + esc(S.dateTxt) + '</span><em>서명 · 날인</em></div>' +
+        '<div><b>검토 · 도급인 관리감독자</b><span>협의일 ____. ____. ____.</span><em>서명 · 날인</em></div>' +
+        '<div><b>승인 · 도급인 사업주(원도급)</b><span>&nbsp;</span><em>서명 · 날인</em></div>' +
+      '</div>' +
+      '<div class="sh-foot"><span>근거: 산업안전보건기준에 관한 규칙 제38조·별표 4 &lt;개정 2025.9.1&gt; · 제39조 · 도로교통법 제69조 · 국토교통부 「도로 공사장 교통관리지침」(2024.6)' + (hw ? (' · 한국도로공사 「고속도로 작업장 교통관리기준」 ' + revTxt) : '') + '</span><span><b>' + DISC + '</b></span></div>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     ② 위험성평가표 — 고용노동부고시 제2026-73호(2026.11.4 전부개정) (P0-6)
+     ============================================================ */
+  var RHA_ROWS = [
+    { no: 1, proc: "교통통제 · 차단 설치", factor: "후속 차량이 전방 표지를 미인지하고 돌입", harm: "추돌 · 사망", p: "상", s: "대", pn: 5, sn: 4, lv: "높음", act: "전방 {adv} 경고표지 · LED 표지 배치, TMA 완충차 최후방 배치, 배치도와 실물 위치 대조", prio: "공학적 대책", own: "신호수", cur: "전방 안내표지 설치 · TBM 실시" },
+    { no: 2, proc: "TMA · 작업차량 후진 · 이동", factor: "장비 후진 시 작업자 협착", harm: "골절 · 중상", p: "중", s: "대", pn: 3, sn: 4, lv: "높음", act: "후방 신호수 1명 전담, 작업자 동선을 차량 진행방향과 분리, 후방카메라 · 경광등 확인", prio: "관리적 대책", own: "장비운전원", cur: "후방카메라 · 경광등 점검" },
+    { no: 3, proc: "표지 · 라바콘 설치 · 철거", factor: "자재 낙하 · 표지 전도로 작업자 부딪힘", harm: "타박상 · 염좌", p: "중", s: "중", pn: 3, sn: 2, lv: "보통", act: "2인 1조 작업, 안전모 · 장갑 · 안전화 착용, 차량 반대편(갓길 쪽)에서 설치", prio: "관리적 대책 · 개별 보호구", own: "작업반장", cur: "안전모 · 장갑 · 안전화 지급" },
+    { no: 4, proc: "야간 · 강풍 · 강우 시 작업", factor: "시인성 저하로 차량 이탈 · 표지 전도", harm: "중상", p: "중", s: "대", pn: 3, sn: 4, lv: "높음", act: "LED 표지 · 조명 2대, 풍속 10m/s 이상 시 작업 중단, TMA 고정핀 확인", prio: "공학적 대책", own: "안전관리자", cur: "LED 표지 · 조명 배치" },
+    { no: 5, proc: "고온 · 한랭 등 작업환경", factor: "탈진 · 동상 등 건강장해", harm: "경상", p: "중", s: "중", pn: 3, sn: 2, lv: "보통", act: "2시간 간격 휴식 · 온수 비치, 1인 작업 금지, 컨디션을 TBM에서 확인", prio: "관리적 대책", own: "작업반장", cur: "TBM 건강 확인" },
+    { no: 6, proc: "작업 종료 후 철거", factor: "철거 중 표지 잔류 · 무방비 노출", harm: "2차 사고", p: "중", s: "대", pn: 3, sn: 4, lv: "높음", act: "철거는 역순(전방→후방), 마지막까지 신호수 배치, 인수인계 확인", prio: "관리적 대책", own: "현장 담당", cur: "철거 순서 TBM 교육" }
+  ];
+  var RHA_G = { choe: "최초", jeonggi: "정기(매년 1회 이상)", susi: "수시", sangsi: "상시(월·주·일)" };
+  var RHA_M = { m3: "빈도·강도 (3×3)", m5: "빈도·강도 (5×4)", m3s: "위험성 3단계 (상·중·하)", chk: "체크리스트", ops: "핵심요인 기술 (OPS)" };
+
+  function rhaBar() {
+    var g = ["choe", "jeonggi", "susi", "sangsi"], m = ["m3", "m5", "m3s", "chk", "ops"];
+    return '<div class="dc3-bar"><span class="lbl">평가 구분</span>' +
+      g.map(function (k) { return '<button type="button" class="dc3-opt' + (ST.gubun === k ? " is-on" : "") + '" data-opt="gubun" data-val="' + k + '">' + RHA_G[k] + '</button>'; }).join("") +
+      '<span class="lbl" style="margin-left:6px">기법</span>' +
+      m.map(function (k) { return '<button type="button" class="dc3-opt' + (ST.method === k ? " is-on" : "") + '" data-opt="method" data-val="' + k + '">' + RHA_M[k].replace(/ \(.*$/, "") + '</button>'; }).join("") +
+      '</div>';
+  }
+  function rhaLevel(r) { return r.lv === "높음" ? "상" : (r.lv === "보통" ? "중" : "하"); }
+  function rhaScore(r) { var s = r.pn * r.sn; return s; }
+  function sheetRha(S) {
+    var method = ST.method;
+    var conf = '<div class="sh-note" style="margin:0 0 7px"><b>평가 기법</b> ' + RHA_M[method] + ' · <b>평가 구분</b> ' + RHA_G[ST.gubun] + ' — 기법·구분은 위 버튼에서 바꾸면 표에 바로 반영됩니다.</div>';
+    var thead, tbody;
+    if (method === "m3") {
+      thead = '<colgroup><col style="width:3%"><col style="width:10%"><col style="width:16%"><col style="width:8%"><col style="width:4.5%"><col style="width:4.5%"><col style="width:6%"><col style="width:29%"><col style="width:6.5%"><col style="width:5.5%"><col style="width:7%"></colgroup>' +
+        '<thead><tr><th>No</th><th>공정 · 작업</th><th>유해 · 위험요인</th><th>예상 재해</th><th>가능성</th><th>중대성</th><th>위험성</th><th>개선대책 (우선순위)</th><th>완료기한</th><th>담당</th><th>이행확인</th></tr></thead>';
+      tbody = RHA_ROWS.map(function (r) {
+        var lv = r.lv === "높음" ? "hi" : (r.lv === "보통" ? "mid" : "");
+        return '<tr><td class="sh-c">' + r.no + '</td><td class="sh-b">' + r.proc + '</td><td>' + r.factor + '</td><td class="sh-c">' + r.harm + '</td><td class="sh-c">' + r.p + '</td><td class="sh-c">' + r.s + '</td><td class="sh-c"><span class="sh-lv ' + lv + '">' + r.lv + '</span></td><td>[' + r.prio + '] ' + r.act.replace("{adv}", S.R.advShort) + '</td><td class="sh-c">____</td><td class="sh-c">' + r.own + '</td><td class="sh-c">______</td></tr>';
+      }).join("");
+    } else if (method === "m5") {
+      thead = '<colgroup><col style="width:3%"><col style="width:10%"><col style="width:16%"><col style="width:8%"><col style="width:5%"><col style="width:4.5%"><col style="width:6%"><col style="width:29%"><col style="width:6.5%"><col style="width:5.5%"><col style="width:7%"></colgroup>' +
+        '<thead><tr><th>No</th><th>공정 · 작업</th><th>유해 · 위험요인</th><th>예상 재해</th><th>빈도(1~5)</th><th>강도(1~4)</th><th>위험성(점수)</th><th>개선대책 (우선순위)</th><th>완료기한</th><th>담당</th><th>이행확인</th></tr></thead>';
+      tbody = RHA_ROWS.map(function (r) {
+        var sc = rhaScore(r); var lv = sc >= 12 ? "hi" : (sc >= 6 ? "mid" : "");
+        return '<tr><td class="sh-c">' + r.no + '</td><td class="sh-b">' + r.proc + '</td><td>' + r.factor + '</td><td class="sh-c">' + r.harm + '</td><td class="sh-c">' + r.pn + '</td><td class="sh-c">' + r.sn + '</td><td class="sh-c"><span class="sh-lv ' + lv + '">' + sc + '점</span></td><td>[' + r.prio + '] ' + r.act.replace("{adv}", S.R.advShort) + '</td><td class="sh-c">____</td><td class="sh-c">' + r.own + '</td><td class="sh-c">______</td></tr>';
+      }).join("");
+    } else if (method === "m3s") {
+      thead = '<colgroup><col style="width:3%"><col style="width:12%"><col style="width:20%"><col style="width:9%"><col style="width:8%"><col style="width:31%"><col style="width:6%"><col style="width:5%"><col style="width:6%"></colgroup>' +
+        '<thead><tr><th>No</th><th>공정 · 작업</th><th>유해 · 위험요인</th><th>예상 재해</th><th>위험성 수준</th><th>개선대책 (우선순위)</th><th>완료기한</th><th>담당</th><th>이행확인</th></tr></thead>';
+      tbody = RHA_ROWS.map(function (r) {
+        var lv3 = rhaLevel(r); var lv = lv3 === "상" ? "hi" : (lv3 === "중" ? "mid" : "");
+        return '<tr><td class="sh-c">' + r.no + '</td><td class="sh-b">' + r.proc + '</td><td>' + r.factor + '</td><td class="sh-c">' + r.harm + '</td><td class="sh-c"><span class="sh-lv ' + lv + '">' + lv3 + '</span></td><td>[' + r.prio + '] ' + r.act.replace("{adv}", S.R.advShort) + '</td><td class="sh-c">____</td><td class="sh-c">' + r.own + '</td><td class="sh-c">______</td></tr>';
+      }).join("");
+    } else if (method === "chk") {
+      thead = '<colgroup><col style="width:4%"><col style="width:29%"><col style="width:9%"><col style="width:32%"><col style="width:8%"><col style="width:18%"></colgroup>' +
+        '<thead><tr><th>No</th><th>점검 항목 (유해 · 위험요인)</th><th>예 / 아니오</th><th>개선대책 (우선순위)</th><th>담당</th><th>이행확인 (완료일·확인자·결과)</th></tr></thead>';
+      tbody = RHA_ROWS.map(function (r) {
+        return '<tr><td class="sh-c">' + r.no + '</td><td class="sh-b">' + r.factor + '</td><td class="sh-c">□ 예 □ 아니오</td><td>[' + r.prio + '] ' + r.act.replace("{adv}", S.R.advShort) + '</td><td class="sh-c">' + r.own + '</td><td class="sh-c">____ · ____ · ____</td></tr>';
+      }).join("");
+    } else {
+      thead = '<colgroup><col style="width:4%"><col style="width:18%"><col style="width:17%"><col style="width:19%"><col style="width:22%"><col style="width:8%"><col style="width:12%"></colgroup>' +
+        '<thead><tr><th>No</th><th>유해 · 위험요인 (공정)</th><th>누가 어떻게 다치는가</th><th>현재 조치</th><th>더 필요한 조치 (우선순위)</th><th>담당</th><th>이행확인</th></tr></thead>';
+      tbody = RHA_ROWS.map(function (r) {
+        return '<tr><td class="sh-c">' + r.no + '</td><td class="sh-b">' + r.proc + ' — ' + r.factor + '</td><td>' + r.harm + '</td><td>' + r.cur + '</td><td>[' + r.prio + '] ' + r.act.replace("{adv}", S.R.advShort) + '</td><td class="sh-c">' + r.own + '</td><td class="sh-c">______</td></tr>';
+      }).join("");
+    }
+    var gTxt = ["choe", "jeonggi", "susi", "sangsi"].map(function (k) { return (ST.gubun === k ? "☑ " : "□ ") + RHA_G[k]; }).join("  ");
+    var mTxt = ["m3", "m5", "m3s", "chk", "ops"].map(function (k) { return (ST.method === k ? "☑ " : "□ ") + RHA_M[k]; }).join("  ");
+    var legend = method === "m3"
+      ? "가능성(상·중·하) × 중대성(대·중·소) — 높음은 즉시 조치, 보통은 작업 전 조치 완료, 낮음은 현 상태 관리."
+      : (method === "m5" ? "빈도(1~5) × 강도(1~4) — 12점 이상 높음(즉시 조치), 6점 이상 보통(작업 전 조치), 6점 미만 낮음(모니터링)."
+        : (method === "m3s" ? "위험성 수준 3단계 — 상은 즉시 개선, 중은 개선, 하는 현 상태 관리."
+          : (method === "chk" ? "체크리스트법 — 점검 항목별 예/아니오 확인 후 '아니오' 항목은 개선대책을 수립·이행한다."
+            : "핵심요인 기술(OPS)법 — ① 유해·위험요인 ② 누가 어떻게 다치는가 ③ 현재 조치 ④ 더 필요한 조치 순으로 적는다.")));
+
+    return '' +
+    '<div class="dcp-sheet">' +
+      head(S, "ILD-RA-" + S.dateShort + "-01", "위험성평가표", "(초안 · 고용노동부고시 제2026-73호)") +
+      '<p class="sh-sub">산업안전보건법 제36조 · 같은 법 시행규칙 제37조~제37조의4 · 고용노동부고시 제2026-73호(2026.11.4 전부개정)</p>' +
+      conf +
+      '<table class="sh-info"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:17%"><col style="width:33%"></colgroup>' +
+        '<tr><th>평가 일자</th><td>' + esc(S.dateTxt) + '</td><th>실시 시기</th><td>' + esc(S.dateISO.slice(0, 4)) + '년도</td></tr>' +
+        '<tr><th>평가 구분</th><td colspan="3">' + esc(gTxt) + '</td></tr>' +
+        '<tr><th>평가 기법</th><td colspan="3">' + esc(mTxt) + '</td></tr>' +
+        '<tr><th>담당자 (평가자)</th><td>' + esc(S.mgr) + ' (현장 담당)</td><th>아차사고</th><td>□ 확인 결과 평가에 포함 (고시 §10③)</td></tr>' +
+        '<tr><th>공사명</th><td colspan="3">' + vneed(S.work) + '</td></tr>' +
+        '<tr><th>작업 장소</th><td colspan="3">' + vneed(S.place) + '</td></tr>' +
+        '<tr><th>도로 · 차단 형태</th><td colspan="3">' + esc(S.R.name) + ' · ' + vneed(S.laneTxt || S.typeTxt) + '</td></tr>' +
+      '</table>' +
+      '<div class="sh-h">참여 근로자 · 근로자대표 <small>성명 기재 · 서명 (시행규칙 §37의4①2)</small></div>' +
+      '<table class="sh-tbl dense"><colgroup><col style="width:18%"><col style="width:22%"><col style="width:28%"><col style="width:32%"></colgroup>' +
+        '<thead><tr><th>구분</th><th>성명</th><th>소속 · 직무</th><th>서명</th></tr></thead><tbody>' +
+        '<tr><td class="sh-c sh-b">참여 근로자 1</td><td></td><td></td><td></td></tr>' +
+        '<tr><td class="sh-c sh-b">참여 근로자 2</td><td></td><td></td><td></td></tr>' +
+        '<tr><td class="sh-c sh-b">참여 근로자 3</td><td></td><td></td><td></td></tr>' +
+        '<tr><td class="sh-c sh-b">근로자대표</td><td></td><td></td><td></td></tr>' +
+      '</tbody></table>' +
+      '<div class="sh-h">유해 · 위험요인 · 위험성 결정 · 개선대책 및 이행 결과 <small>' + RHA_M[method] + '</small></div>' +
+      '<table class="sh-tbl dense">' + thead + '<tbody>' + tbody + '</tbody></table>' +
+      '<p class="sh-para" style="margin-top:4px">※ ' + esc(legend) + ' 이행확인 칸 = 확인일 · 확인자 · 결과.</p>' +
+      '<p class="sh-note"><b>개선대책 우선순위(고시 §12①)</b> ① 위험한 작업의 폐지·변경, 유해·위험물질 대체, 설계·계획 단계 제거·저감 ② 공학적 대책 ③ 관리적 대책 ④ 개별 보호구. 이행 후 허용 가능한 수준인지 확인한다.</p>' +
+      '<p class="sh-note"><b>기록 · 보존 3년</b> — ① 실시 시기 및 담당자 ② 참여 근로자 및 근로자대표 ③ 유해·위험요인·위험성 결정·개선대책 및 이행 결과를 기록하고 <b>3년 보존</b>한다(시행규칙 §37의4②).</p>' +
+      '<p class="sh-note"><b>근로자 공유(법 §36④ · 규칙 §37의3)</b> — 실시 전 일정, 실시 후 유해·위험요인·위험성 수준 결정 결과·개선대책 수립 내용 및 이행 결과를 근로자에게 알린다. <b>정기평가</b>는 최초평가 연도 다음 해부터 매년 1회 이상(규칙 §37②), <b>상시평가</b>는 매월 1회 이상 근로자 참여 평가 + 매주 관리자 공유·점검 + 매 작업일 TBM(고시 §16①3호).</p>' +
+      '<div class="sh-sign">' +
+        '<div><b>작성 · 평가자</b><span>' + esc(S.mgr) + '</span><em>서명 · 날인</em></div>' +
+        '<div><b>검토 · 안전관리자</b><span>&nbsp;</span><em>서명 · 날인</em></div>' +
+        '<div><b>승인 · 대표</b><span>&nbsp;</span><em>서명 · 날인</em></div>' +
+      '</div>' +
+      '<div class="sh-foot"><span>근거: 산업안전보건법 제36조 · 시행규칙 제37조~제37조의4 · 고용노동부고시 제2026-73호(2026.11.4 전부개정) · 중대재해처벌법</span><span><b>' + DISC + '</b></span></div>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     ③ TBM 일지 — KOSHA 서식2 · 보관 3년/중처법 5년 (P0-7)
+     ============================================================ */
+  function sheetTbm(S) {
+    var advS = S.R.advShort;
+    var chk = [
+      "개인보호구(안전모 · 반사조끼 · 안전화 · 장갑) 착용 상태 확인",
+      "교통통제 배치도와 실제 표지 · 라바콘 위치 일치 확인 (전방 " + advS + " 기준)",
+      "TMA 경광등 · 화살표판 작동, 완충구간 설치 위치 확인",
+      "신호수 무전기 · 호루라기 · 깃발 상태 및 배치 위치(전방 60~90m) 확인",
+      "장비(PLCS · TMA) 후방카메라 · 경보기 작동 확인",
+      "응급구호함 · 구급약 · 비상연락망(119 · 현장 담당) 확인",
+      "기상 · 시정 확인 (강풍 · 강우 시 작업 중단 — 풍속 10m/s, 현장·발주처 기준)"
+    ];
+    var chkTr = chk.map(function (c, i) {
+      return '<tr><td class="no">' + (i + 1) + '</td><td class="bx">□</td><td>' + c + '</td><td class="sh-c" style="width:13%">□ 예 □ 아니오</td></tr>';
+    }).join("");
+    var risks = [
+      ["후속 차량 추돌", "전방 " + advS + " 안내표지 · TMA 완충차 배치, 신호수는 TMA 뒤로 나가지 않음"],
+      ["장비 후진 · 접촉", "후방 신호수 전담 유도, 차량 반경 5m 내 접근 금지, 후방카메라 확인"],
+      ["표지 · 라바콘 설치·철거 중 접촉", "2인 1조, 갓길 쪽에서 설치, 작업 종료 후 역순 철거"]
+    ];
+    var riskTr = risks.map(function (r, i) {
+      return '<tr><td class="sh-c">' + ["①", "②", "③"][i] + '</td><td class="sh-b">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+    }).join("");
+    var blankSigns = "";
+    for (var i = 0; i < 8; i++) { blankSigns += '<tr><td class="sh-c">' + (i + 1) + '</td><td></td><td></td><td></td></tr>'; }
+    var t1 = S.t1 || "__:__";
+    return '' +
+    '<div class="dcp-sheet">' +
+      head(S, "ILD-TBM-" + S.dateShort + "-01", "TBM 일지", "(작업 전 안전점검회의 · 초안)") +
+      '<p class="sh-sub">Tool Box Meeting — 작업 전 10분 · 고용노동부·안전보건공단 「작업 전 안전점검회의(TBM) 가이드」(2023.2) 서식2 기준</p>' +
+      '<table class="sh-info"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup>' +
+        '<tr><th>일시</th><td>' + esc(S.dateTxt) + ' ' + esc(t1) + ' ~ ______</td><th>작업 날짜 동일</th><td>□ 예 &nbsp; □ 아니오</td></tr>' +
+        '<tr><th>장소</th><td>________________________________</td><th>참석 인원</th><td>______ 명</td></tr>' +
+        '<tr><th>TBM 리더 (진행자)</th><td>소속: 일등도로안전 · 직책: ______ · 성명: ' + esc(S.mgr) + '</td><th>참석자 서명</th><td>아래 9번 참석자 확인</td></tr>' +
+        '<tr><th>공사명</th><td colspan="3">' + vneed(S.work) + '</td></tr>' +
+        '<tr><th>작업 장소</th><td colspan="3">' + vneed(S.place) + '</td></tr>' +
+        '<tr><th>오늘 작업</th><td colspan="3">' + esc(S.R.name) + ' · ' + vneed(S.laneTxt || S.typeTxt) + ' — TMA 완충차 · 표지 · 라바콘 설치' + (S.night ? ' (야간)' : ' (주간)') + '</td></tr>' +
+      '</table>' +
+
+      '<div class="sh-h">1. 위험성평가 실시 여부 · 아차사고</div>' +
+      '<p class="sh-para">위험성평가 실시 여부: &nbsp;□ 예 &nbsp;□ 아니오 &nbsp;(실시일: 20____년 ____월 ____일 · 평가 구분: □ 최초 □ 정기 □ 수시 □ 상시) &nbsp;&nbsp; 아차사고 확인: □ 있음 □ 없음</p>' +
+
+      '<div class="sh-h">2. 잠재 위험요인 · 대책 <small>제거 → 대체 → 통제 순서 고려</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:7%"><col style="width:29%"><col style="width:64%"></colgroup>' +
+        '<thead><tr><th>No</th><th>잠재 위험요인</th><th>대책 (제거 → 대체 → 통제)</th></tr></thead><tbody>' + riskTr + '</tbody></table>' +
+
+      '<div class="sh-h">3. 중점 위험요인 1개 선정 <small>잠재 위험요인 ①~③ 중 가장 중요한 1개</small></div>' +
+      '<p class="sh-para">선정: □ ① &nbsp; □ ② &nbsp; □ ③ &nbsp;&nbsp; 중점 대책: ____________________________________________________________________</p>' +
+
+      '<div class="sh-h">4. TBM 리더 확인 <small>소속 · 직책 · 성명 · 서명 (관리감독자·강사 자격자)</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:22%"><col style="width:22%"><col style="width:22%"><col style="width:34%"></colgroup>' +
+        '<thead><tr><th>소속</th><th>직책</th><th>성명</th><th>서명</th></tr></thead>' +
+        '<tbody><tr><td class="sh-c">일등도로안전</td><td class="sh-c">________</td><td class="sh-c sh-b">' + esc(S.mgr) + '</td><td></td></tr></tbody></table>' +
+
+      '<div class="sh-h">5. 작업 전 안전조치 확인 <small>위험요소별 조치 여부 — ‘아니오’인 경우 조치 내용</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:38%"><col style="width:20%"><col style="width:42%"></colgroup>' +
+        '<thead><tr><th>위험요소 (2. 잠재 위험요인)</th><th>조치 여부</th><th>‘아니오’인 경우 조치 내용</th></tr></thead><tbody>' +
+        '<tr><td class="sh-b">① 후속 차량 추돌</td><td class="sh-c">□ 예 □ 아니오</td><td></td></tr>' +
+        '<tr><td class="sh-b">② 장비 후진 · 접촉</td><td class="sh-c">□ 예 □ 아니오</td><td></td></tr>' +
+        '<tr><td class="sh-b">③ 표지 · 라바콘 설치·철거 중 접촉</td><td class="sh-c">□ 예 □ 아니오</td><td></td></tr>' +
+      '</tbody></table>' +
+
+      '<div class="sh-h">6. 작업 전 일일 안전점검 <small>확인 시 □ 에 체크 · 예/아니오</small></div>' +
+      '<table class="sh-chk"><colgroup><col style="width:5%"><col style="width:7%"><col style="width:75%"><col style="width:13%"></colgroup><tbody>' + chkTr + '</tbody></table>' +
+
+      '<div class="sh-h">7. 개인별 건강 · 음주 · 보호구 확인</div>' +
+      '<p class="sh-para">□ 건강 이상 없음 &nbsp; □ 음주 없음(전날 포함) &nbsp; □ 안전모 · 반사조끼 · 안전화 · 장갑 착용 확인(짝 확인) &nbsp; □ 비상대피 요령 공유 &nbsp; — 이상자: ______________ (조치: ______________)</p>' +
+
+      '<div class="sh-h">8. 작업 후 종료 미팅 <small>중점 대책의 실효성 확인</small></div>' +
+      '<p class="sh-para">□ 실효성 있음 &nbsp; □ 보완 필요 &nbsp; — 보완사항: ______________________________________________________________________</p>' +
+
+      '<div class="sh-h">9. 참석자 확인 <small>참석자 성명 · 서명 (본인 직접 기재)</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:6%"><col style="width:16%"><col style="width:34%"><col style="width:44%"></colgroup>' +
+        '<thead><tr><th>No</th><th>성명</th><th>소속 · 직무</th><th>서명 (날인)</th></tr></thead><tbody>' + blankSigns + '</tbody></table>' +
+      '<p class="sh-para" style="margin-top:3px">총 참석 ______명 &nbsp;·&nbsp; 미참석자 ______명 (사유: ________________________________________________)</p>' +
+
+      '<p class="sh-note"><b>보관기간</b> — 위험성평가 기록과 함께 <b>3년 보관</b>(산업안전보건법 시행규칙 §37의4②). <b>중대재해처벌법 적용 사업장은 5년 보관</b>(중대재해처벌법 시행령 §13).</p>' +
+      '<p class="sh-note"><b>운영</b> — TBM은 관리감독자 등 강사 자격자가 주관한다(안전보건교육규정 §4). TBM 단위 기록도 인정되며(고용노동부 지침 2024.4.15), 전원 자필 서명을 기본으로 한다. 상시평가 선택 시 매 작업일 TBM이 법정 요건이다(고시 §16①3호).</p>' +
+      '<div class="sh-foot"><span>실시: 작업 전 10분 이상 · 리더(진행자) ' + esc(S.mgr) + ' (' + esc(S.tel) + ')</span><span><b>' + DISC + '</b></span></div>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     1번 TMA 서류팩 — P0-1 · P0-2 · P0-3
+     ============================================================ */
+  function reqGradeTxt(S) {
+    if (S.road === "hw") {
+      return ST.rev === "8"
+        ? "도공 8차(2027.1.1 시행): 본선 단시간·이동작업 최후미 TMA3(또는 견인식 싸인카+TMA2) · 변화구간 설치·철거 TMA2 이상(120km/h 구간 TMA3)"
+        : "도공 7차(2023.12, 현행): 고속도로 본선 고등급 TMA 적용";
+    }
+    if (S.road === "nat" || S.road === "auto") { return "제한속도 80km/h 이상 일반도로 단시간 작업: TMA2(80km/h) 이상 · 그 외 TMA1 이상"; }
+    return "도심·시내도로: TMA1(60km/h) 이상 — 현장 제한속도 기준 확인";
+  }
+  var PK3_ROWS = [
+    { cls: "warn", title: "TMA 성능시험 성적서(충돌시험 · 등급)", st: "확인 중", stc: "warn", desc: "공인시험기관(한국도로공사 도로교통연구원 · 한국교통안전공단 등) 발급. 등급 <b>TMA1 60 / TMA2 80 / TMA3 100km/h</b> · 장착차량 총중량 조건(10t 이상 원칙, TMA1은 5t 가능) 확인. <b>제조사 품질보증서는 성적서를 대신하지 못합니다.</b>" },
+    { cls: "bad", title: "TMA 제원표 · 품질보증서", st: "갱신 필요", stc: "bad", desc: "제조사 (주)두리안컴퍼니 <b>AEROSOFT REAR 60-2(AR60-2)</b> · 품질보증서 보증기간 만료(80가1171 2026-12-13 / 82소0823 2025-10-02). 모델명의 60-2는 60km/h 등급을 시사하지만 <b>성적서 원문</b>으로 확인 필요." },
+    { cls: "", title: "자동차등록증", st: "보유 확인", stc: "", desc: "차량 소유자 · 차대번호 · 총중량 확인용. 80가1171 포터 II <b>3,360kg</b> · 82소0823 포터 II <b>2,975kg</b>." },
+    { cls: "bad", title: "자동차 검사증(정기검사 유효)", st: "갱신 필요", stc: "bad", desc: "80가1171 <b>2025-10-05 만료</b> · 82소0823 <b>2026-03-14 만료</b>. 자동차관리법 제43조 정기검사 후 제출." },
+    { cls: "bad", title: "책임 · 종합보험 증권(담보별)", st: "갱신 필요", stc: "bad", desc: "대인배상Ⅰ(법정) · <b>대인배상Ⅱ(무한)</b> · <b>대물배상 10억</b> · 자기신체사고 · 무보험차상해 · 자기차량손해. 80가1171 <b>2026-08-28 만료</b>(삼성화재) · 82소0823 <b>증권 없음</b>. 보험기간이 작업기간 전체를 덮어야 함." },
+    { cls: "warn", title: "운전원 면허 · 자격", st: "확인 필요", stc: "warn", desc: "차량 규격에 맞는 면허 종별(1종 대형 고정 아님) · 면허증 사본 · <b>자격정지 여부 확인자료(감독 승인)</b> · 발주처 연령 조건. 건설업 기초안전보건교육 이수증(4시간, 유효기간 없음) · TMA 운전교육 이수 · 도로안전통제원/신호수 자격(민간자격)." },
+    { cls: "warn", title: "카탈로그 · 차량 사진 · 사업자등록증", st: "확인 필요", stc: "warn", desc: "제품 카탈로그 · 제원 · 차량 사진(정 · 측 · 후면) · 사업자등록증 · 임대차계약 또는 보유증명." },
+    { cls: "warn", title: "작업 전 안전 서류 세트", st: "타일 2~6", stc: "mut", desc: "작업계획서(산안보건규칙 §38·별표4) · 위험성평가표 · TBM 일지 · 차단 배치도 · 별지 제22호 신고서 · 교통안전시설 Check List · 장비 반입신청서 · 안전점검표(CM단 반입관리)." }
+  ];
+  function pk3CarsHTML() {
+    var rows = TMA_DB.map(function (c) {
+      var ins = c.insurance ? expState(c.insurance) : { cls: "bad", label: "증권 없음" };
+      var insp = expState(c.inspect), war = expState(c.warranty);
+      var kgBad = c.kg < 5000;
+      return '<tr>' +
+        '<td class="l">' + c.no + '<br><span style="font-weight:700;color:#64748b">' + c.car + '</span></td>' +
+        '<td><b>' + c.kg.toLocaleString() + 'kg</b>' + (kgBad ? '<br><span class="st bad">5,000kg 미달</span>' : '') + '</td>' +
+        '<td><span class="st ' + insp.cls + '">' + insp.label + '</span></td>' +
+        '<td><span class="st ' + ins.cls + '">' + ins.label + '</span></td>' +
+        '<td><span class="st ' + war.cls + '">' + war.label + '</span></td>' +
+        '<td><span class="st warn">확인 안 됨</span></td>' +
+      '</tr>';
+    }).join("");
+    return '<div class="pk3-h">보유 TMA 2대 — 실제 상태 <small>2026-12-23 서류 원문 기준 · 만기일 자동 계산</small></div>' +
+      '<table class="pk3-cars"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:14%"></colgroup>' +
+        '<thead><tr><th>차량</th><th>총중량</th><th>자동차검사</th><th>보험</th><th>제조사 보증</th><th>성적서(등급)</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table>' +
+        '<p class="pk3-note"><b>⚠ 장착차량 중량</b> — 포터 II 3,360kg / 2,975kg은 TMA1 최소 장착차량 기준 <b>5,000kg에 미달</b>합니다. 성적서의 시험 장착차량 중량 조건을 제조사·시험기관 원문으로 확인해야 합니다.</p>';
+  }
+  function pk3ChkHTML() {
+    var A = [
+      ["A1", "TMA 성능시험 성적서(등급·시험기관·장착차량 중량)", "확인 중"],
+      ["A2", "TMA 제원표(모델·시리얼·장착차량 총중량 10t↑ / TMA1 5t↑)", "확인 중"],
+      ["A3", "자동차등록증", "보유 확인"],
+      ["A4", "제조사 품질보증서", "갱신 필요"],
+      ["A5", "자동차 검사증(정기검사 유효)", "갱신 필요"],
+      ["A6", "책임·종합보험 증권 — 대인배상Ⅰ(법정)·대인배상Ⅱ(무한)·대물배상 10억·자기신체사고·무보험차상해·자기차량손해", "갱신 필요"],
+      ["A7", "운전원 면허(차량 규격에 맞는 종별 — 1종 대형 고정 아님) · 면허증 사본 · 자격정지 여부 확인자료(감독 승인)", "확인 필요"],
+      ["A8", "운전원 연령·경력 등 발주처 조건", "확인 필요"],
+      ["A9", "건설업 기초안전보건교육 이수증(4시간 · 유효기간 없음)", "확인 필요"],
+      ["A10", "TMA 운전교육 이수 확인(발주처 요구 시)", "확인 필요"],
+      ["A11", "도로안전통제원 · 신호수 자격/교육(민간자격 — 현장·발주처 요구)", "확인 필요"]
+    ];
+    var B = [
+      ["B1", "작업계획서(산업안전보건기준에 관한 규칙 §38·별표4)", "타일 2"],
+      ["B2", "위험성평가표(고용노동부고시 제2026-73호)", "타일 3"],
+      ["B3", "TBM 일지(작업 전 안전점검회의)", "타일 4"],
+      ["B4", "차단 배치도 · 별지 제22호서식 도로공사 신고서", "타일 6"],
+      ["B5", "교통안전시설 Check List · 장비 반입신청서 · 안전점검표(CM단 반입관리)", "확인 필요"],
+      ["B6", "제품 카탈로그 · 차량 사진(정·측·후면)", "확인 필요"],
+      ["B7", "사업자등록증 · 임대차계약 또는 보유증명", "확인 필요"]
+    ];
+    var O = {
+      "dok": ["도공(고속도로) — 고속도로순찰대(지구대) 별지 제22호 신고 + 관할 지사 협의: 교통차단계획서·교통관리계획서·교통 통제·제한 협의 결과서·교통차단계획도", "도공 7차(현행) / 8차(2027.1.1 시행) TMA 등급 기준 확인"],
+      "nat": ["국토청(국도) — 교통안전시설 Check List · 교통소통대책 · 신호수 전방 60~90m 배치 · TMA 등급 확인", "과업지시서 요구 서류(보험증권 사본·운전면허 확인자료 감독 승인) 확인"],
+      "loc": ["지자체(도심) — 도로점용허가 · 교통소통대책 · 산안비 목적 외 사용 금지(라바콘·외부 신호수 등)", "점용허가증 등 시행 근거 서류"],
+      "cm": ["원청 공무팀·CM단 — 장비 반입 서류: 등록증·검사증·보험증권·면허·제원·작업계획·TBM·안전점검표", "기성 정산 증빙: 세금계산서 · 거래명세서 · 작업확인서 · 사진대지 · 사용내역서(별지 제1호서식)"]
+    };
+    function stcls(s) { return s === "갱신 필요" ? "bad" : (s === "보유 확인" ? "" : ((s === "확인 중" || s === "확인 필요") ? "warn" : "mut")); }
+    function items(arr) {
+      return arr.map(function (it) {
+        return '<div class="it"><span class="bx">□</span><span class="nm">' + it[1] + '<small>' + it[0] + '</small></span><span class="pk3-st ' + stcls(it[2]) + '">' + it[2] + '</span></div>';
+      }).join("");
+    }
+    var curKey = roadKey();
+    var setKey = ST.pkSet === "all" ? (curKey === "hw" ? "dok" : (curKey === "nat" || curKey === "auto" ? "nat" : "loc")) : ST.pkSet;
+    var oArr = O[setKey] || O.nat;
+    return '<details class="pk3-chk" id="pk3Chk"><summary>📋 요구 서류 체크리스트 <small style="font-weight:700;color:#64748b;margin-left:4px">필수 A · 필수 B · 발주처별</small></summary>' +
+      '<div class="in">' +
+        '<div class="pk3-sets" role="group" aria-label="발주처별 추가 서류 세트">' +
+          ["dok", "nat", "loc", "cm"].map(function (k) {
+            var nm = { dok: "도공(고속도로)", nat: "국토청(국도)", loc: "지자체(도심)", cm: "원청·CM단" }[k];
+            return '<button type="button" class="pk3-set' + (setKey === k ? " is-on" : "") + '" data-pkset="' + k + '">' + nm + '</button>';
+          }).join("") +
+        '</div>' +
+        '<div class="grp">필수 A — 차량 · 보험 · 운전원</div>' + items(A) +
+        '<div class="grp">필수 B — 작업 전 안전</div>' + items(B) +
+        '<div class="grp">발주처별 — ' + { dok: "도공(고속도로)", nat: "국토청(국도)", loc: "지자체(도심)", cm: "원청·CM단" }[setKey] + '</div>' +
+        oArr.map(function (t) { return '<div class="it"><span class="bx">□</span><span class="nm">' + t + '</span></div>'; }).join("") +
+      '</div></details>';
+  }
+  function packHTML(S) {
+    var rows = PK3_ROWS.map(function (r, i) {
+      return '<details class="pk3-row ' + r.cls + '" data-pk="' + (i + 1) + '">' +
+        '<summary>' +
+          '<span class="pk3-n" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="pk3-t">' + r.title + '</span>' +
+          '<span class="pk3-st ' + r.stc + '">' + r.st + '</span>' +
+          '<span class="pk3-cv" aria-hidden="true"></span>' +
+        '</summary>' +
+        '<div class="pk3-d">' +
+          '<p class="pk3-ds">' + r.desc + '</p>' +
+          '<div class="pk3-btns">' +
+            '<button type="button" class="pk3-b" data-pkact="print" data-pkname="' + r.title + '">🖨 인쇄</button>' +
+            '<button type="button" class="pk3-b pri" data-pkact="req" data-pkname="' + r.title + '">📩 요청</button>' +
+          '</div>' +
+        '</div>' +
+      '</details>';
+    }).join("");
+    return '<div class="dcp-sheet" style="padding:16px 14px 14px">' +
+      '<div class="pk3-alert"><span>⚠</span><span><b>보유 TMA 2대는 성적서 · 검사 · 보험 · 보증기간의 확인·갱신이 필요합니다.</b> 이 상태로 제출하면 감리단에서 반려됩니다 — 「확인 중 · 갱신 필요」 배지는 사실과 다르게 「준비됨」으로 표시하지 않습니다.</span></div>' +
+      '<div class="pk3-lock"><span aria-hidden="true">🔒</span>차량번호 · 면허번호 · 보험정보는 가려서 표시합니다 · 실제 제출용 원본은 그대로</div>' +
+      '<div class="pk3-h">대표 서류 <small>감리단 · 발주처 1순위 — 성적서(등급) + 제원</small></div>' +
+      '<div class="pk3-list">' + rows + '</div>' +
+      '<p class="pk3-note"><b>현재 선택 기준 필요 등급</b> — ' + esc(reqGradeTxt(S)) + ' (' + esc(S.R.name) + ' · ' + esc(S.laneTxt || S.typeTxt) + ')</p>' +
+      pk3CarsHTML() +
+      pk3ChkHTML() +
+      '<p class="pk3-note">※ 근거: 「차량방호 안전시설 실물충돌시험 업무편람」(2024.12) 표 6.1~6.3 · 공공구매 공고(성적서 TMA 등급 제출) · 국토안전관리원 과업지시서(2026). 상태 배지는 자동차검사·보험·보증 만기일을 오늘 날짜와 비교해 자동 표시합니다.</p>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     5번 비목 판정 · 정산 — P0-8
+     ============================================================ */
+  var BM3_ROWS = [
+    ["TMA · 작업보호차량", "건진법 안전관리비 §60①4 / 공사비(설계내역서 TMA 사용료 반영)", "교통관리지침 §5.2 · 감사원 지적(설계내역서 TMA 사용료 반영)", false],
+    ["PLCS · 점멸화살표 · 전광판", "건진법 안전관리비 / 공사비", "안전관리 업무수행지침 별표7 4호", false],
+    ["라바콘 · PE드럼 · 점멸등", "건진법 안전관리비", "별표7 4호 · 고용부 회시", false],
+    ["공사안내표지판 · 주의/규제표지", "건진법 안전관리비", "별표7 4호", false],
+    ["안전펜스 · PE펜스(도로 경계)", "건진법 안전관리비", "별표7 4호", false],
+    ["신호수(공사장 밖 교통정리)", "건진법 안전관리비 §60①4", "시행규칙 §60①4 · 고용부 회시", false],
+    ["사인카(작업차량 경고등)", "공사비 / 건진법 안전관리비", "교통관리지침 §5.2.6", false],
+    ["야간 조명(벌룬 · 투광)", "공사비(야간작업)", "안전시설 아님", false],
+    ["장비유도원 · 신호자(현장 안, 전담)", "산업안전보건관리비 §7①1다목", "고시·회시(전담 시 · 50억 미만 현장은 안전관리자 선임 없어도 가능 · 교통정리·민원 겸업 시 전액 불가)", true],
+    ["보호구(안전모 · 조끼 · 안전화)", "산업안전보건관리비 §7①3호", "고시 제2025-11호", true],
+    ["TBM · 안전보건교육", "산업안전보건관리비 §7①5호", "고시 · 시행규칙 §37의3", true],
+    ["안전난간 · 추락방호망(현장 안)", "산업안전보건관리비 §7①2호", "고시 제2025-11호", true],
+    ["위험성평가 등 소요비용", "산업안전보건관리비 §7①9호", "고시 §7①9호(총액 15% 이내)", true],
+    ["Check List · 배치도 · 신고서", "공사비(용역)", "도로교통법 §69", false],
+    ["도로점용허가 · 원상회복", "공사비", "도로법", false]
+  ];
+  function bimokHTML(S) {
+    var tr = BM3_ROWS.map(function (r) {
+      return '<tr><td class="sh-b">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="sh-c"><span class="sh-lv ' + (r[3] ? '' : 'hi') + '">' + (r[3] ? '가능' : '불가') + '</span></td></tr>';
+    }).join("");
+    return '<div class="dcp-sheet">' +
+      '<div class="sh-top"><span class="sh-brand">일등도로안전 · <i>전국 도로차단 서비스</i></span><span class="sh-docno">비목 판정 · 정산 흐름</span></div>' +
+      '<div class="bm3-hero">' +
+        '<div class="bm3-hero-t">TMA · 라바콘 · 외부 신호수는 <b>원칙적으로 산안비 불가</b></div>' +
+        '<div class="bm3-hero-s">도로 통행용 시설은 「건설기술진흥법」 제63조 · 같은 법 시행규칙 제60조①4 <b>통행안전관리대책(건진법 안전관리비)</b> 또는 <b>공사비</b>로 정산합니다. 근로자 보호(현장 안)만 산업안전보건관리비(고시 제2025-11호 §7①)입니다.</div>' +
+      '</div>' +
+      '<div class="bm3-flow" role="list" aria-label="비목 판정·정산 순서">' +
+        '<div class="bm3-st is-on" role="listitem"><b>① 비목 판정</b>이 표 먼저</div>' +
+        '<div class="bm3-st" role="listitem"><b>② 정산내역서(을지)</b> + 증빙</div>' +
+        '<div class="bm3-st" role="listitem"><b>③ 별지 제1호서식</b> 사용내역서(월별)</div>' +
+      '</div>' +
+      '<div class="sh-h">1. 비목 판정표 <small>15개 품목 · 고용노동부고시 제2025-11호(2025.2.12 시행) · 건진법 §63</small></div>' +
+      '<table class="sh-tbl dense"><colgroup><col style="width:24%"><col style="width:26%"><col style="width:38%"><col style="width:12%"></colgroup>' +
+        '<thead><tr><th>품목</th><th>정산 비목</th><th>근거</th><th>산안비</th></tr></thead><tbody>' + tr + '</tbody></table>' +
+      '<p class="sh-note"><b>판정 순서</b> — ① 원가계산서에 어느 비목으로 계상됐나 → ② 지키는 대상이 <b>근로자</b>인가 <b>통행 차량</b>인가 → ③ 실적(일지·사진·인원)으로 남는가. 셋 중 하나라도 어긋나면 산안비가 아니라 건진법 안전관리비 또는 공사비로 보냅니다.</p>' +
+      '<p class="sh-note"><b>비목별 2장 분리 발행</b> — ① 건진법 §60①4 통행안전관리대책(TMA·PLCS·라바콘·표지판·외부 신호수) ② 산업안전보건관리비(현장 안 보호구·장비유도원·TBM·위험성평가). 한 장에 섞으면 감리단 정산에서 반려됩니다.</p>' +
+
+      '<div class="sh-h">2. 정산 내역서 · 증빙 <small>공무팀 정산 순서</small></div>' +
+      '<p class="sh-para"><b>정산내역서(을지)</b>는 원청의 별지 제1호서식에 붙이는 항목별 사용내역입니다. 아래 버튼으로 기존 정산내역서·작업확인서·사진대지·증빙 체크리스트로 이어집니다.</p>' +
+      '<p class="sh-note"><b>정산 필수 증빙</b> — 세금계산서(홈택스 제3자 발급사실 조회 포함) · 거래명세서 · 이체확인증 · 작업확인서·배치일지 · 사진대지(촬영일시·이정·전/중/후) · 사용내역서(별지 제1호서식) · 출역일보·노무비명세서·급여대장·4대보험(신호자 임금 청구 시) · 장비 제원·등록증·검사증·보험증권·면허·교육이수증.</p>' +
+      '<p class="sh-note"><b>확인 · 보존</b> — 공사 시작 후 6개월마다 1회 이상 발주자·감리자 확인(고시 §9①). 공사금액 4천만 원 이상은 <b>매월 사용명세서 작성, 공사 종료 후 1년 보존</b>(산업안전보건법 시행규칙 §89②). 별지 제1호서식 작성·현장 비치는 <b>원청(발주자·원도급)</b> 몫입니다.</p>' +
+
+      '<div class="bm3-btns">' +
+        '<button type="button" class="pri" data-bmact="sheet1">📄 별지 제1호서식 사용내역서</button>' +
+        '<button type="button" data-bmact="step4">🧮 정산내역서(을지) · 증빙 열기</button>' +
+      '</div>' +
+      '<div class="sh-foot"><span>근거: 건설업 산업안전보건관리비 계상 및 사용기준 [고용노동부고시 제2025-11호, 2025.2.12 시행] §7①·② · §10① 별지 제1호서식 · 건설기술진흥법 §63 · 시행규칙 §60①4·④ · 산업안전보건법 시행규칙 §89② · 「건설안전관리비 계상 및 집행 실무 매뉴얼」(국토부·국토안전관리원, 2026.6.30)</span><span><b>' + DISC + '</b></span></div>' +
+    '</div>';
+  }
+
+  /* 별지 제1호서식 — 산업안전보건관리비 사용내역서 (A4 초안) */
+  var SANBI9 = [
+    ["1", "안전·보건관리자 임금 등"], ["2", "안전시설비 등"], ["3", "보호구 등"], ["4", "안전보건진단비 등"],
+    ["5", "안전보건교육비 등"], ["6", "근로자 건강장해예방비 등"], ["7", "건설재해예방전문지도기관 기술지도비"],
+    ["8", "본사 전담조직 근로자 임금 등"], ["9", "위험성평가 등에 따른 소요비용"]
+  ];
+  function sheet1HTML(S) {
+    var r9 = SANBI9.map(function (r) {
+      return '<tr><td class="sh-c">' + r[0] + '</td><td class="sh-b">' + r[1] + '</td><td class="sh-c">—</td><td class="sh-c">—</td><td class="sh-c">—</td><td></td></tr>';
+    }).join("");
+    var det = "";
+    for (var i = 0; i < 5; i++) { det += '<tr><td></td><td></td><td></td><td class="sh-c"></td><td class="sh-c"></td><td class="sh-c"></td><td class="sh-c"></td><td class="sh-c"></td><td></td></tr>'; }
+    var warn = "";
+    if (S.hasCalc && (S.tmaN > 0 || S.plcs > 0 || S.sig > 0)) {
+      warn = '<div class="bm3-hero" style="margin:0 0 8px"><div class="bm3-hero-t" style="font-size:12.5px">선택한 장비(TMA · PLCS · 신호수)는 <b>산안비 사용 불가</b> 품목입니다</div><div class="bm3-hero-s">건진법 안전관리비(§60①4 통행안전관리대책) 또는 공사비로 정산하세요. 이 사용내역서에는 현장 안 근로자 보호(보호구·TBM·안전시설·위험성평가 등)만 적습니다.</div></div>';
+    }
+    return '<div class="dcp-sheet">' +
+      '<p class="sh-sub" style="text-align:left;margin:0 0 2px;font-weight:900;color:#334155">■ 「건설업 산업안전보건관리비 계상 및 사용기준」 [별지 제1호서식] (고용노동부고시 제2025-11호)</p>' +
+      head(S, "ILD-SB-" + S.dateShort + "-01", "산업안전보건관리비 사용내역서", "(월별 · 을지 초안)") +
+      '<p class="sh-sub">공사금액 4천만 원 이상 — 매월 작성 · 현장 비치 (산업안전보건법 시행규칙 §89②)</p>' +
+      warn +
+      '<table class="sh-info"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:17%"><col style="width:33%"></colgroup>' +
+        '<tr><th>공사명</th><td colspan="3">' + vneed(S.work) + '</td></tr>' +
+        '<tr><th>현장 위치</th><td colspan="3">' + vneed(S.place) + '</td></tr>' +
+        '<tr><th>발주처</th><td>' + vneed(S.orderer) + '</td><th>시공사(원도급)</th><td>' + vneed(S.client) + '</td></tr>' +
+        '<tr><th>사용 연월</th><td>20___년 ___월</td><th>공사금액</th><td>____________ 원 (VAT 별도)</td></tr>' +
+        '<tr><th>계상액</th><td>____________ 원 (VAT 별도 · 별표1 요율)</td><th>작성자 · 확인자</th><td>작성 ________ &nbsp; 확인 ________</td></tr>' +
+      '</table>' +
+      '<div class="sh-h">1. 항목별 월별 사용금액 <small>9개 항목 · 계상액 · 이번 달 · 누계</small></div>' +
+      '<table class="sh-tbl"><colgroup><col style="width:5%"><col style="width:39%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup>' +
+        '<thead><tr><th>No</th><th>항목</th><th>계상액</th><th>이번 달 사용액</th><th>누계</th><th>비고</th></tr></thead>' +
+        '<tbody>' + r9 + '</tbody></table>' +
+      '<p class="sh-note">※ 「건설업 산업안전보건관리비 계상 및 사용기준」 고시 제2025-11호 §7① 사용 가능 항목 — ① 안전·보건관리자 임금 등 ② 안전시설비 등 ③ 보호구 등 ④ 안전보건진단비 등 ⑤ 안전보건교육비 등 ⑥ 근로자 건강장해예방비 등 ⑦ 기술지도비 ⑧ 본사 전담조직 근로자 임금 등(총액 5% 이내) ⑨ 위험성평가 등에 따른 소요비용(총액 15% 이내). 계상액은 VAT 별도.</p>' +
+      '<div class="sh-h">2. 항목별 사용내역 <small>사용일 · 단위 · 수량 · 단가 · 노무비/자재비 · 지급내역</small></div>' +
+      '<table class="sh-tbl dense"><colgroup><col style="width:10%"><col style="width:7%"><col style="width:24%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:13%"></colgroup>' +
+        '<thead><tr><th>사용일</th><th>항목 No</th><th>사용내역</th><th>단위</th><th>수량</th><th>단가</th><th>노무비</th><th>자재비</th><th>지급내역</th></tr></thead>' +
+        '<tbody>' + det + '</tbody></table>' +
+      '<div class="sh-sign">' +
+        '<div><b>작성자 · 수급인 담당</b><span>' + esc(S.mgr) + ' · ' + esc(S.dateTxt) + '</span><em>서명 · 날인</em></div>' +
+        '<div><b>확인자 · 원도급 공무담당</b><span>&nbsp;</span><em>서명 · 날인</em></div>' +
+        '<div><b>확인 · 발주자 · 감리자</b><span>6개월마다 1회 이상</span><em>서명 · 날인</em></div>' +
+      '</div>' +
+      '<div class="sh-foot"><span>근거: 고용노동부고시 제2025-11호 §7①·② · §9① · §10① 별지 제1호서식 · 산업안전보건법 시행규칙 §89② · 건설기술진흥법 §63 · 시행규칙 §60①4·④</span><span><b>' + DISC + '</b></span></div>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     6번 배치도 · 신고서 — 별지 제22호 + 도공 7차(현행) / 8차 옵션
+     ============================================================ */
+  var REV_TXT = {
+    "7": '<ul>' +
+      '<li><b>현행 적용 기준</b> — 한국도로공사 「고속도로 작업장 교통관리기준」 <b>제7차(2023.12)</b></li>' +
+      '<li>주의구간 <b>1.5km</b> · PLCS 차로제어신호 배치 · 고등급 TMA 적용 · 야간 조명</li>' +
+      '</ul>',
+    "8": '<ul>' +
+      '<li><b>시행 예정(2027.1.1)</b> — 「고속도로 작업장 교통관리기준」 <b>제8차</b></li>' +
+      '<li>본선 단시간·이동작업 최후미 <b>TMA3</b>(또는 견인식 싸인카 + TMA2) · 이동작업 작업보호자동차 <b>2대</b></li>' +
+      '<li>변화구간 설치·철거 <b>TMA2 이상</b>(120km/h 구간 TMA3) · 도류화 <b>통합형(결합형) 화살표지 20m 간격</b></li>' +
+      '<li><b>1.5km 이상 정체 시 안전관리차량 1대 추가</b> · 120km/h 구간 100→80→60 단계 감속(고정식 LCS 예외)</li>' +
+      '<li>로봇신호수·인지매트 없음 · 신규 교통관리도 1-12·1-13·1-15·1-16(연결로 2차로·노즈부)</li>' +
+      '</ul>'
+  };
+  function policeHTML(S) {
+    var rev = ST.rev;
+    return '<div class="dcp-sheet" style="padding:14px 12px">' +
+      '<div class="sh-top"><span class="sh-brand">일등도로안전 · <i>전국 도로차단 서비스</i></span><span class="sh-docno">배치도 · 별지 제22호 신고서</span></div>' +
+      '<div class="pl3" style="margin-top:10px">' +
+        '<div class="pl3-card">' +
+          '<div class="pl3-h">적용 기준 — 한국도로공사 「고속도로 작업장 교통관리기준」</div>' +
+          '<div class="pl3-opts" role="group" aria-label="고속도로 기준 선택">' +
+            '<button type="button" data-rev="7" class="' + (rev === "7" ? "is-on" : "") + '">7차 (2023.12 · 현행)</button>' +
+            '<button type="button" data-rev="8" class="' + (rev === "8" ? "is-on" : "") + '">8차 (2027.1.1 시행)</button>' +
+          '</div>' +
+          '<div class="pl3-body">' + REV_TXT[rev] + '</div>' +
+          '<div class="pl3-hint">2026-12-23 현재 적용 기준은 7차입니다. 8차는 2027.1.1 시행 — 현재 선택: ' + esc(S.R.name) + (S.road === "hw" ? "" : " (고속도로 현장에 적용)") + '</div>' +
+        '</div>' +
+        '<div class="pl3-card">' +
+          '<div class="pl3-h">별지 제22호서식 도로공사 신고서 <small>&lt;개정 2024.1.31&gt; 유지</small></div>' +
+          '<div class="pl3-body"><ul>' +
+            '<li>신고: 공사 시행 <b>3일 전</b> 관할 경찰서장 (긴급 시 안전조치 후 지체 없이 사후 신고) — 도로교통법 §69</li>' +
+            '<li>처리기간: <b>즉시(근무시간 기준 3시간 이내)</b> · 첨부 4종(교통관리·교통안전시설 설치 계획 / 현장 위치도·세부 도면 / 도로점용 허가증 등 / 위임장·대리인 신분증 사본)</li>' +
+            '<li>안전시설 8종 + <b>기타 시설</b> + 신고인(원칙: 원도급 시공사) · 신고 구분 □사전 □사후</li>' +
+          '</ul></div>' +
+        '</div>' +
+        '<div class="pl3-card">' +
+          '<div class="pl3-h">기타 시설 — 공식 안내문 <small>「도로교통법」 §69③~⑤</small></div>' +
+          '<p class="pl3-quote">※ 「도로교통법」 제69조제3항부터 제5항까지의 규정에 따른 교통안전시설, 도로법 등 국토교통부 법령에 따른 안전시설 등의 설치 여부 ※ (예시) 안전펜스(10m) 설치, <b>작업보호자동차 배치</b> 등</p>' +
+          '<div class="pl3-auto">현재 선택 자동 문구: <b>' + (S.etcTxt ? esc(S.etcTxt) : "장비 미선택 — 계산기에서 TMA·PLCS·신호수 수량을 고르면 자동 기입") + '</b></div>' +
+        '</div>' +
+        '<div class="pl3-card hw">' +
+          '<div class="pl3-h">고속도로는 지사 협의까지 <small>한국도로공사</small></div>' +
+          '<div class="pl3-body">고속도로는 <b>고속도로순찰대(지구대)</b>에 별지 제22호 신고와 함께 <b>한국도로공사 관할 지사</b>에 <b>교통차단계획서 · 교통관리계획서 · 교통 통제·제한 협의 결과서 · 교통차단계획도</b>를 제출·협의합니다. 지사에 따라 교통관리도·교통안전시설 설치계획도로 부릅니다.</div>' +
+        '</div>' +
+        '<div class="pl3-btns">' +
+          '<button type="button" class="pri" data-plact="sheet">📄 별지 제22호 신고서 열기</button>' +
+          '<button type="button" data-plact="dbp">🗺️ 차단 배치도 열기</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- 모달 제어 ---------- */
+  var DMETA = {
+    pack: ["🚛", "TMA 서류팩"],
+    plan: ["📋", "작업계획서 초안"],
+    rha: ["⚠️", "위험성평가표 초안"],
+    tbm: ["📝", "TBM 일지 초안"],
+    bimok: ["🧾", "비목 판정·정산"],
+    sheet1: ["📄", "별지 제1호서식 사용내역서"],
+    police: ["🚔", "배치도·신고서"]
+  };
+  function planBar(S) {
+    var hw = S.road === "hw";
+    return '<div class="dc3-bar"><span class="lbl">자동 채움</span><span>1단계 현장 · 도로/차단 · 계산기 · 배치도</span>' +
+      (hw ? '<span class="lbl" style="margin-left:6px">고속도로 기준</span>' +
+        '<button type="button" class="dc3-opt' + (ST.rev === "7" ? " is-on" : "") + '" data-opt="rev" data-val="7">도공 7차(현행)</button>' +
+        '<button type="button" class="dc3-opt' + (ST.rev === "8" ? " is-on" : "") + '" data-opt="rev" data-val="8">도공 8차(2027.1)</button>' : '') +
+      '<span class="src">A4 794px · 인쇄용</span></div>';
+  }
+  function render() {
+    var S = readS();
+    var isDraft = (kind === "draft");
+    M.classList.toggle("is-draft", isDraft || kind === "bimok" || kind === "sheet1" || kind === "police" || kind === "pack");
+    tabs.hidden = !isDraft;
+    if (kind === "draft") {
+      icEl.textContent = DMETA[draft][0]; titleEl.textContent = DMETA[draft][1];
+      qa("button", tabs).forEach(function (b) { var on = b.getAttribute("data-d") === draft; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      if (draft === "plan") { bodyEl.innerHTML = planBar(S) + sheetPlan(S, ST.rev); footEl.innerHTML = draftFoot(); }
+      else if (draft === "rha") { bodyEl.innerHTML = rhaBar() + sheetRha(S); footEl.innerHTML = draftFoot(); }
+      else { bodyEl.innerHTML = sheetTbm(S); footEl.innerHTML = draftFoot(); }
+    } else if (kind === "pack") {
+      icEl.textContent = DMETA.pack[0]; titleEl.textContent = DMETA.pack[1];
+      bodyEl.innerHTML = packHTML(S);
+      footEl.innerHTML = '<button type="button" class="dcp-btn ghost" data-act="copy">📋 요청 문구 복사</button><button type="button" class="dcp-btn pri" data-act="print">🖨 인쇄 · PDF</button>';
+    } else if (kind === "bimok") {
+      icEl.textContent = DMETA.bimok[0]; titleEl.textContent = DMETA.bimok[1];
+      bodyEl.innerHTML = bimokHTML(S);
+      footEl.innerHTML = '<button type="button" class="dcp-btn ghost" data-act="close">닫기</button><button type="button" class="dcp-btn pri" data-act="sheet1">📄 별지 제1호서식</button>';
+    } else if (kind === "sheet1") {
+      icEl.textContent = DMETA.sheet1[0]; titleEl.textContent = DMETA.sheet1[1];
+      bodyEl.innerHTML = sheet1HTML(S);
+      footEl.innerHTML = '<button type="button" class="dcp-btn ghost" data-act="bimok">↩ 비목 판정표로</button><button type="button" class="dcp-btn pri" data-act="print">🖨 인쇄 · PDF 저장</button>';
+    } else if (kind === "police") {
+      icEl.textContent = DMETA.police[0]; titleEl.textContent = DMETA.police[1];
+      bodyEl.innerHTML = policeHTML(S);
+      footEl.innerHTML = '<button type="button" class="dcp-btn ghost" data-act="close">닫기</button><button type="button" class="dcp-btn pri" data-act="policeSheet">📄 별지 제22호 신고서</button>';
+    }
+    bodyEl.scrollTop = 0;
+  }
+  function draftFoot() {
+    return '<button type="button" class="dcp-btn ghost" data-act="req">📩 수정 원본 요청</button>' +
+           '<button type="button" class="dcp-btn pri" data-act="print">🖨 인쇄 · PDF 저장</button>';
+  }
+  function open(k, d) {
+    kind = k;
+    if (k === "draft" && d) { draft = d; }
+    render();
+    ov.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+  }
+  function close() { ov.hidden = true; document.documentElement.style.overflow = ""; }
+  function doPrint() {
+    /* 다른 인쇄 모드(body.dbp-open·police-print-mode 등)가 켜져 있으면 그 인쇄 규칙이 이 모달을 가린다 — 잠시 빼고 되돌린다 */
+    var cl = ["dbp-open", "police-print-mode", "dbp-print-mode", "pf-print-mode", "bmk-print-mode", "qsheet-open", "qdoc-open"];
+    var saved = [];
+    cl.forEach(function (c) { if (document.body.classList.contains(c)) { saved.push(c); document.body.classList.remove(c); } });
+    document.body.classList.add("dcp-printing");
+    var done = false;
+    function fin() {
+      if (done) { return; }
+      done = true;
+      document.body.classList.remove("dcp-printing");
+      saved.forEach(function (c) { document.body.classList.add(c); });
+      window.removeEventListener("afterprint", fin);
+    }
+    window.addEventListener("afterprint", fin);
+    try { window.print(); } catch (x) {}
+    setTimeout(fin, 30000);
+  }
+
+  function openExisting5() {
+    close();
+    var more = document.getElementById("dcp3More");
+    if (more) { more.open = true; }
+    var s4 = document.getElementById("dcp3Step4");
+    if (s4) { s4.open = true; }
+    window.setTimeout(function () {
+      var el = document.getElementById("dhOutPanel");
+      if (el && el.scrollIntoView) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) { el.scrollIntoView(); } }
+    }, 80);
+  }
+  function openPoliceSheet() {
+    close();
+    var g = document.querySelector('[data-goto="police"]');
+    if (g) { g.click(); return; }
+    if (window.__DBP_OPEN) { window.__DBP_OPEN(); }
+  }
+  function openDbp() {
+    close();
+    if (window.__DBP_OPEN) { window.__DBP_OPEN(); return; }
+    var g = document.querySelector('[data-goto="dbp"]');
+    if (g) { g.click(); }
+  }
+
+  launch.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-dcp3]") : null;
+    if (!b) { return; }
+    var k = b.getAttribute("data-dcp3");
+    if (k === "1") { open("pack"); }
+    else if (k === "2") { open("draft", "plan"); }
+    else if (k === "3") { open("draft", "rha"); }
+    else if (k === "4") { open("draft", "tbm"); }
+    else if (k === "5") { open("bimok"); }
+    else if (k === "6") { open("police"); }
+  });
+  document.getElementById("dcpClose").addEventListener("click", close);
+  ov.addEventListener("click", function (e) { if (e.target === ov) { close(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) { close(); } });
+  tabs.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-d]") : null;
+    if (b) { draft = b.getAttribute("data-d"); render(); }
+  });
+  footEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!b) { return; }
+    var act = b.getAttribute("data-act");
+    if (act === "print") { doPrint(); }
+    else if (act === "close") { close(); }
+    else if (act === "sheet1") { open("sheet1"); }
+    else if (act === "bimok") { open("bimok"); }
+    else if (act === "policeSheet") { openPoliceSheet(); }
+    else if (act === "copy") {
+      var msg = "[TMA 서류팩 요청] 현장 제출용으로 TMA 성능시험 성적서(등급)·제원표·자동차등록증·자동차 검사증·책임·종합보험 증권(대인Ⅰ·Ⅱ·대물10억·자기신체·무보험차상해)·운전원 면허·자격정지 확인자료·건설업 기초안전보건교육 이수증·차량 사진(정·측·후면)·제품 카탈로그의 최신본을 요청드립니다.";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(msg).then(function () { toast("요청 문구를 복사했습니다"); }, function () { toast("복사 권한이 없어 미리보기만 열립니다"); }); }
+        else { toast("요청 문구 준비 완료"); }
+      } catch (x) { toast("요청 문구 준비 완료"); }
+    }
+    else if (act === "req") { toast("실제 요청 · 발송은 아직 연결되지 않았습니다"); }
+  });
+  bodyEl.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) { return; }
+    var pk = t.closest("[data-pkact]");
+    if (pk) {
+      var act = pk.getAttribute("data-pkact");
+      var nm = pk.getAttribute("data-pkname") || "";
+      if (act === "print") { doPrint(); }
+      else { toast("「" + nm + "」 최신본 요청 — 실제 발송은 아직 연결되지 않았습니다"); }
+      return;
+    }
+    var opt = t.closest("[data-opt]");
+    if (opt) {
+      var key = opt.getAttribute("data-opt"), val = opt.getAttribute("data-val");
+      if (key === "gubun") { ST.gubun = val; }
+      else if (key === "method") { ST.method = val; }
+      else if (key === "rev") { ST.rev = val; }
+      render();
+      return;
+    }
+    var pset = t.closest("[data-pkset]");
+    if (pset) { ST.pkSet = pset.getAttribute("data-pkset"); render(); return; }
+    var bm = t.closest("[data-bmact]");
+    if (bm) {
+      var bmact = bm.getAttribute("data-bmact");
+      if (bmact === "sheet1") { open("sheet1"); }
+      else if (bmact === "step4") { openExisting5(); }
+      return;
+    }
+    var rev = t.closest("[data-rev]");
+    if (rev) { ST.rev = rev.getAttribute("data-rev"); render(); return; }
+    var pl = t.closest("[data-plact]");
+    if (pl) {
+      var pa = pl.getAttribute("data-plact");
+      if (pa === "sheet") { openPoliceSheet(); }
+      else if (pa === "dbp") { openDbp(); }
+      return;
+    }
+  });
+
+  /* 기존 「4 서류 미리보기 · 저장/출력」(.dh-out)을 접힌 아코디언으로 */
+  function wrapStep4() {
+    var out = document.getElementById("dhOutPanel");
+    if (!out) { return; }
+    var head = out.querySelector(":scope > .step-head");
+    if (!head) { return; }
+    var det = document.createElement("details");
+    det.className = "dcp3-step4";
+    det.id = "dcp3Step4";
+    var sum = document.createElement("summary");
+    sum.innerHTML = '<span class="cn">4</span>서류 미리보기 · 저장/출력<span class="cs" id="dcp3Step4S">견적서 · 정산내역서</span><span class="cv" aria-hidden="true"></span>';
+    var body = document.createElement("div");
+    body.className = "chap-body";
+    var sibs = [], n = head.nextSibling;
+    while (n) { sibs.push(n); n = n.nextSibling; }
+    out.removeChild(head);
+    sibs.forEach(function (s) { body.appendChild(s); });
+    det.appendChild(sum);
+    det.appendChild(body);
+    out.appendChild(det);
+  }
+  wrapStep4();
+
+  /* 데모(?dcp3Demo=1 · ?dcp2Demo=1 · ?dcpDemo=1) : 1단계 현장 정보 예시값 채움 */
+  if (/[?&](dcp3Demo|dcp2Demo|dcpDemo)=1/.test(location.search)) {
+    var demo = { dhWork: "국도 21호선 포장 보수", dhPlace: "국도 21호선 익산~군산 △△교차로", dhTime: "2026. 12. 23.(수) 09:00 ~ 17:00", dhOrderer: "익산국토관리사무소", dhClient: "○○건설(주)" };
+    Object.keys(demo).forEach(function (id) { var el = document.getElementById(id); if (el) { el.value = demo[id]; } });
+  }
+  window.__DCP3_MORE = function (v) { var m = document.getElementById("dcp3More"); if (m) { m.open = !!v; } };
+  window.__DCP_OPEN = function (k, d) { open(k === "pack" ? "pack" : (k === "draft" ? "draft" : k), d); };
+  window.__DCP3 = { open: open, close: close, state: readS, opt: ST };
+  window.__DCP_SETDRAFT = function (d) { draft = d; render(); };
+})();
+</script>
+
 </body>
 </html>
