@@ -1055,6 +1055,19 @@ body.docs-modal-open .docsm-bar strong{font-size:13.5px;font-weight:900;color:#f
 :where(html[data-theme="light"]) .pngm-tip{color:#b45309;background:rgba(217,119,6,0.076);border-top:1px solid rgba(15,23,42,0.068)}
 .pngm-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);flex:0 0 auto}
 .pngm-btns .btn{flex:1 1 160px}.qdoc-open:hover{background:rgba(255,210,30,.15);border-color:rgba(255,210,30,.7)}
+/* 2026-12-23 카톡 등 인앱 브라우저용 「길게 눌러 사진 저장」 전체화면 안내 */
+.pngg{position:fixed;inset:0;z-index:420;display:flex;flex-direction:column;background:#050b14;color:#fff}
+.pngg[hidden]{display:none}
+.pngg-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#0b1728;border-bottom:1px solid rgba(255,255,255,.12);flex:0 0 auto}
+.pngg-bar strong{font-size:14px;font-weight:900;letter-spacing:-.02em}
+.pngg-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 8px}
+.pngg-tip{margin:0 0 8px;font-size:13.5px;font-weight:900;line-height:1.55;text-align:center;color:#fde68a}
+.pngg-body img{display:block;width:100%;max-width:100%;height:auto;background:#fff;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.pngg-btns{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 14px;border-top:1px solid rgba(255,255,255,.12);flex:0 0 auto}
+.pngg-btns .btn{flex:1 1 140px;padding:12px 8px;font-size:13.5px;letter-spacing:-.03em;white-space:nowrap}
+:where(html[data-theme="light"]) .pngg{background:#ffffff;color:#0f172a}
+:where(html[data-theme="light"]) .pngg-bar{background:#f8fafc;border-bottom-color:rgba(15,23,42,.12)}
+:where(html[data-theme="light"]) .pngg-tip{color:#b45309}
 :where(html[data-theme="light"]) .qdoc-open:hover{background:rgba(217,119,6,0.128);border-color:rgba(217,119,6,0.75)}
 .qdoc{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;padding:12px;background:rgba(3,6,11,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 :where(html[data-theme="light"]) .qdoc{background:rgba(255,255,255,0.93)}
@@ -8744,6 +8757,21 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       <button type="button" class="btn btn-ghost" id="pngmClose2">닫기</button>
     </div>
   </div>
+  <!-- 2026-12-23 카톡 등 인앱 브라우저: 저장 버튼 → 이 안내 화면(이미지를 1초 길게 눌러 저장) -->
+  <div class="pngg" id="pngGuide" role="dialog" aria-modal="true" aria-labelledby="pnggTitle" hidden>
+    <div class="pngg-bar">
+      <strong id="pnggTitle">📷 사진 저장 — 이미지를 길게 눌러 주세요</strong>
+      <button type="button" class="pngm-x" id="pnggCloseX" aria-label="닫기">✕</button>
+    </div>
+    <div class="pngg-body">
+      <p class="pngg-tip" id="pnggTip">👇 이미지를 <b>1초 길게 눌러</b> <b>“사진 저장”</b>을 고르세요. 갤러리에 바로 저장됩니다.</p>
+      <img id="pnggImg" alt="표준 차단 배치도 저장용 이미지 (길게 눌러 저장)">
+    </div>
+    <div class="pngg-btns">
+      <button type="button" class="btn btn-primary" id="pnggExt">🌐 외부 브라우저로 열기</button>
+      <button type="button" class="btn btn-ghost" id="pnggClose">닫기</button>
+    </div>
+  </div>
 </div>
 
 <div class="qdoc" id="quoteDocModal" role="dialog" aria-modal="true" aria-labelledby="quoteDocTitle" hidden>
@@ -14014,6 +14042,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
     if (!pngModal) { return; }
     render();
     lastPng.url = ""; lastPng.name = "";
+    if (pngGuide) { pngGuide.hidden = true; }
     if (pngImg) { pngImg.removeAttribute("src"); pngImg.style.display = "none"; }
     if (pngLoading) { pngLoading.style.display = "block"; pngLoading.textContent = "고해상도 이미지를 만드는 중… 잠시만 기다려 주세요"; }
     pngModal.hidden = false;
@@ -14034,8 +14063,48 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 
   function closePngPreview() {
     if (!pngModal) { return; }
+    if (pngGuide) { pngGuide.hidden = true; }
     pngModal.hidden = true;
     document.body.style.overflow = "";
+  }
+
+  /* 카톡 등 인앱 브라우저 판별 (2026-12-23) — 인앱 웹뷰는 blob/data 다운로드(a.download)를 막아 두어
+     누르면 "카톡이 지원하지 않는 형식" 오류가 뜬다 → a.download 대신 「길게 눌러 사진 저장」 안내를 띄운다 */
+  function isInAppBrowser() {
+    var ua = String(navigator.userAgent || "");
+    return /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|BAND\//i.test(ua) ||
+      (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
+  }
+  var pngGuide = document.getElementById("pngGuide");
+  var pnggImg = document.getElementById("pnggImg");
+  function openPngGuide() {
+    if (!pngGuide || !lastPng.url) { return; }
+    if (pnggImg) { pnggImg.src = lastPng.url; }
+    pngGuide.hidden = false;
+    try {
+      var gb = pngGuide.querySelector(".pngg-body");
+      if (gb) { gb.scrollTop = 0; }
+    } catch (e) {}
+  }
+  function closePngGuide() {
+    if (pngGuide) { pngGuide.hidden = true; }
+  }
+  /* 외부 브라우저로 열기 — 카톡 인앱은 공식 스킴으로 기본(외부) 브라우저에 현재 페이지를 띄운다 */
+  function openInExternalBrowser() {
+    var ua = String(navigator.userAgent || "");
+    var url = String(location.href || "https://chadan.co.kr/");
+    try {
+      if (/KAKAOTALK/i.test(ua)) {
+        location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+        return;
+      }
+      if (/Android/i.test(ua)) {
+        var bare = url.replace(/^https?:\/\//, "").split("#")[0];
+        location.href = "intent://" + bare + "#Intent;scheme=" + (/^http:\/\//i.test(url) ? "http" : "https") + ";action=android.intent.action.VIEW;end";
+        return;
+      }
+      window.open(url, "_blank", "noopener");
+    } catch (e) {}
   }
 
   function savePng() {
@@ -14048,24 +14117,31 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       for (var i = 0; i < n; i++) { u8[i] = bin.charCodeAt(i); }
       blob = new Blob([u8], { type: "image/png" });
     } catch (e) { blob = null; }
-    /* 1) 휴대폰(안드로이드·iOS)만 공유시트(사진에 저장/카톡 전송) — PC·공유 미지원 브라우저는 바로 파일 저장
+    var ua = String(navigator.userAgent || "");
+    var inApp = isInAppBrowser();
+    var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    /* 인앱 브라우저는 a.download(blob·data URL)를 절대 실행하지 않는다 → 길게 눌러 저장 안내 */
+    function fallbackSave() {
+      if (inApp) { openPngGuide(); }
+      else { downloadPng(blob, name); }
+    }
+    /* 1) 휴대폰(안드로이드·iOS)은 공유시트(사진에 저장/카톡 전송) 먼저 시도 — PC·공유 미지원 브라우저는 바로 파일 저장
        (PC 크롬에서 공유시트가 안 떠 채 아무 일도 안 일어나는 문제를 막는다) */
-    var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(String(navigator.userAgent || ""));
     if (blob && isPhone && navigator.canShare) {
       try {
         var file = new File([blob], name, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
           navigator.share({ files: [file], title: "표준 차단 배치도" }).catch(function (err) {
-            /* 사용자가 공유를 취소한 경우(AbortError)만 그냥 끝낸다. 그 외는 파일 저장으로 넘긴다. */
+            /* 사용자가 공유를 취소한 경우(AbortError)만 그냥 끝낸다. 그 외는 인앱=길게 눌러 저장 / 일반=파일 저장으로 넘긴다. */
             if (err && err.name === "AbortError") { return; }
-            downloadPng(blob, name);
+            fallbackSave();
           });
           return;
         }
       } catch (e2) {}
     }
-    /* 2) 일반 다운로드 */
-    downloadPng(blob, name);
+    /* 2) 일반 다운로드 / 인앱은 길게 눌러 저장 안내 */
+    fallbackSave();
   }
   function downloadPng(blob, name) {
     if (blob) {
@@ -14097,8 +14173,19 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
     if (pngCloseBtn2) { pngCloseBtn2.addEventListener("click", closePngPreview); }
     pngModal.addEventListener("click", function (e) { if (e.target === pngModal) { closePngPreview(); } });
     document.addEventListener("keydown", function (e) {
-      if ((e.key === "Escape" || e.key === "Esc") && !pngModal.hidden) { closePngPreview(); }
+      if ((e.key === "Escape" || e.key === "Esc") && !pngModal.hidden) {
+        if (pngGuide && !pngGuide.hidden) { closePngGuide(); return; }
+        closePngPreview();
+      }
     });
+  }
+  if (pngGuide) {
+    var pnggCloseBtn = document.getElementById("pnggClose");
+    var pnggCloseX = document.getElementById("pnggCloseX");
+    var pnggExtBtn = document.getElementById("pnggExt");
+    if (pnggCloseBtn) { pnggCloseBtn.addEventListener("click", function (e) { e.preventDefault(); closePngGuide(); }); }
+    if (pnggCloseX) { pnggCloseX.addEventListener("click", function (e) { e.preventDefault(); closePngGuide(); }); }
+    if (pnggExtBtn) { pnggExtBtn.addEventListener("click", function (e) { e.preventDefault(); openInExternalBrowser(); }); }
   }
   window.addEventListener("afterprint", function () {
     document.body.classList.remove("dbp-print-mode");
