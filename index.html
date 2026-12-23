@@ -6634,6 +6634,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 .pk3-row{background:#fff;border:1px solid var(--sheet-line);border-radius:14px;overflow:hidden}
 .pk3-row.warn{border-color:#fcd34d}
 .pk3-row.bad{border-color:#fca5a5}
+.pk3-row.ok{border-color:#86efac}
 .pk3-row>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pk3-row>summary::-webkit-details-marker{display:none}
 .pk3-row>summary:focus-visible{outline:2px solid var(--sheet-blue);outline-offset:-2px}
@@ -6645,6 +6646,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 .pk3-st.warn{background:#fef3c7;color:#92400e}
 .pk3-st.bad{background:#fee2e2;color:#b91c1c}
 .pk3-st.mut{background:#e2e8f0;color:#475569}
+.pk3-st.ok{background:#dcfce7;color:#166534}
 .pk3-cv{flex:0 0 auto;width:12px;text-align:center;color:#94a3b8;font-size:12px;font-weight:900;transition:transform .15s ease}
 .pk3-cv::before{content:"▾"}
 .pk3-row[open] .pk3-cv{transform:rotate(180deg)}
@@ -6661,7 +6663,7 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 .pk3-cars th{background:#1e293b;color:#fff;font-size:8.4px;font-weight:800;padding:4px 2px;border:1px solid #1e293b;text-align:center;line-height:1.3;word-break:keep-all}
 .pk3-cars td{border:1px solid #cbd5e1;padding:4px 3px;font-size:8.8px;line-height:1.4;vertical-align:middle;text-align:center;word-break:keep-all;color:#0f172a}
 .pk3-cars td.l{text-align:left;font-weight:800}
-.pk3-cars .st{display:inline-block;padding:1px 5px;border-radius:999px;font-size:7.8px;font-weight:900;line-height:1.5;white-space:nowrap}
+.pk3-cars .st{display:inline-block;padding:1px 5px;border-radius:999px;font-size:7.8px;font-weight:900;line-height:1.5;white-space:normal;word-break:keep-all}
 .pk3-cars .st.bad{background:#fee2e2;color:#b91c1c}
 .pk3-cars .st.warn{background:#fef3c7;color:#92400e}
 .pk3-cars .st.ok{background:#dcfce7;color:#166534}
@@ -23301,10 +23303,11 @@ var qrcode = function() {
     return ROADS[r] ? r : "hw";
   }
 
-  /* ---------- 보유 TMA 2대 실제 상태 (2026-12-23 서류 원문 확인 기준) ---------- */
+  /* ---------- 보유 TMA 3대 실제 상태 (2026-12-23 서류 원문 확인 기준) ---------- */
   var TMA_DB = [
-    { no: "80가1171", car: "포터 II (2016)", kg: 3360, inspect: "2025-10-05", warranty: "2026-12-13", insurance: "2026-08-28", insurer: "삼성화재", cert: "" },
-    { no: "82소0823", car: "포터 II (2019)", kg: 2975, inspect: "2026-03-14", warranty: "2025-10-02", insurance: "", insurer: "", cert: "" }
+    { no: "80가1171", car: "포터 II (2016)", kg: 3360, inspect: "2025-10-05", warranty: "2026-12-13", insurance: "2027-08-28", insurer: "삼성화재", cert: "" },
+    { no: "82소0823", car: "포터 II (2019)", kg: 2975, inspect: "2026-03-14", warranty: "2025-10-02", insurance: "2027-08-28", insurer: "삼성화재", cert: "" },
+    { no: "817다1220", car: "포터 II (2019)", kg: null, inspect: "", warranty: "", insurance: "2027-08-28", insurer: "삼성화재", cert: "" }
   ];
 
   /* ---------- 현재 화면 상태 읽기 ---------- */
@@ -23682,33 +23685,34 @@ var qrcode = function() {
   }
   var PK3_ROWS = [
     { cls: "warn", title: "TMA 성능시험 성적서(충돌시험 · 등급)", st: "확인 중", stc: "warn", desc: "공인시험기관(한국도로공사 도로교통연구원 · 한국교통안전공단 등) 발급. 등급 <b>TMA1 60 / TMA2 80 / TMA3 100km/h</b> · 장착차량 총중량 조건(10t 이상 원칙, TMA1은 5t 가능) 확인. <b>제조사 품질보증서는 성적서를 대신하지 못합니다.</b>" },
-    { cls: "bad", title: "TMA 제원표 · 품질보증서", st: "갱신 필요", stc: "bad", desc: "제조사 (주)두리안컴퍼니 <b>AEROSOFT REAR 60-2(AR60-2)</b> · 품질보증서 보증기간 만료(80가1171 2026-12-13 / 82소0823 2025-10-02). 모델명의 60-2는 60km/h 등급을 시사하지만 <b>성적서 원문</b>으로 확인 필요." },
-    { cls: "", title: "자동차등록증", st: "보유 확인", stc: "", desc: "차량 소유자 · 차대번호 · 총중량 확인용. 80가1171 포터 II <b>3,360kg</b> · 82소0823 포터 II <b>2,975kg</b>." },
-    { cls: "bad", title: "자동차 검사증(정기검사 유효)", st: "갱신 필요", stc: "bad", desc: "80가1171 <b>2025-10-05 만료</b> · 82소0823 <b>2026-03-14 만료</b>. 자동차관리법 제43조 정기검사 후 제출." },
-    { cls: "bad", title: "책임 · 종합보험 증권(담보별)", st: "갱신 필요", stc: "bad", desc: "대인배상Ⅰ(법정) · <b>대인배상Ⅱ(무한)</b> · <b>대물배상 10억</b> · 자기신체사고 · 무보험차상해 · 자기차량손해. 80가1171 <b>2026-08-28 만료</b>(삼성화재) · 82소0823 <b>증권 없음</b>. 보험기간이 작업기간 전체를 덮어야 함." },
+    { cls: "bad", title: "TMA 제원표 · 품질보증서", st: "갱신 필요", stc: "bad", desc: "제조사 (주)두리안컴퍼니 <b>AEROSOFT REAR 60-2(AR60-2)</b> · 품질보증서 보증기간 만료(80가1171 2026-12-13 / 82소0823 2025-10-02 / 817다1220 확인 필요). 모델명의 60-2는 60km/h 등급을 시사하지만 <b>성적서 원문</b>으로 확인 필요." },
+    { cls: "", title: "자동차등록증", st: "보유 확인", stc: "", desc: "차량 소유자 · 차대번호 · 총중량 확인용. 80가1171 포터 II <b>3,360kg</b> · 82소0823 포터 II <b>2,975kg</b> · 817다1220 등록증은 확인 필요." },
+    { cls: "bad", title: "자동차 검사증(정기검사 유효)", st: "갱신 필요", stc: "bad", desc: "80가1171 <b>2025-10-05 만료</b> · 82소0823 <b>2026-03-14 만료</b> · 817다1220 확인 필요. 자동차관리법 제43조 정기검사 후 제출." },
+    { cls: "ok", title: "책임 · 종합보험 증권(담보별)", st: "유효 확인", stc: "ok", desc: "삼성화재 다이렉트(애니카다이렉트_개인소유업무용) <b>가입증명서 3대 확인 — 기준일 2026.12.23, 보험기간 3대 모두 2026.08.28 ~ 2027.08.28 유효</b>.<br>· <b>82소0823</b> — 계약 126R1830950000 · 대인Ⅰ 자배법 · 대인Ⅱ 무한 · <b>대물 10억</b> · 자기신체사고 사망1억·부상1,500만·장애1억 · 자차 704만 · 무보험 1인당 2억<br>· <b>80가1171</b> — 계약 126R1826790000 · 대인Ⅰ 자배법 · 대인Ⅱ 무한 · <b>대물 5억</b> · 자동차상해 사망10억·부상10억·장애10억 · 자차 351만 · 무보험 1인당 5억<br>· <b>817다1220</b> — 계약 126R1829620000 · 대인Ⅰ 자배법 · 대인Ⅱ 무한 · <b>대물 5억</b> · 자동차상해 사망1억·부상3,000만·장애1억 · 자차 704만 · 무보험 1인당 2억<br>운전자 한정은 3대 모두 만30세 이상 누구나(기본). 보험기간이 작업기간 전체를 덮어야 함." },
     { cls: "warn", title: "운전원 면허 · 자격", st: "확인 필요", stc: "warn", desc: "차량 규격에 맞는 면허 종별(1종 대형 고정 아님) · 면허증 사본 · <b>자격정지 여부 확인자료(감독 승인)</b> · 발주처 연령 조건. 건설업 기초안전보건교육 이수증(4시간, 유효기간 없음) · TMA 운전교육 이수 · 도로안전통제원/신호수 자격(민간자격)." },
     { cls: "warn", title: "카탈로그 · 차량 사진 · 사업자등록증", st: "확인 필요", stc: "warn", desc: "제품 카탈로그 · 제원 · 차량 사진(정 · 측 · 후면) · 사업자등록증 · 임대차계약 또는 보유증명." },
     { cls: "warn", title: "작업 전 안전 서류 세트", st: "타일 2~6", stc: "mut", desc: "작업계획서(산안보건규칙 §38·별표4) · 위험성평가표 · TBM 일지 · 차단 배치도 · 별지 제22호 신고서 · 교통안전시설 Check List · 장비 반입신청서 · 안전점검표(CM단 반입관리)." }
   ];
   function pk3CarsHTML() {
     var rows = TMA_DB.map(function (c) {
-      var ins = c.insurance ? expState(c.insurance) : { cls: "bad", label: "증권 없음" };
-      var insp = expState(c.inspect), war = expState(c.warranty);
-      var kgBad = c.kg < 5000;
+      var ins = c.insurance ? expState(c.insurance) : { cls: "warn", label: "확인 필요" };
+      var insp = c.inspect ? expState(c.inspect) : { cls: "warn", label: "확인 필요" };
+      var war = c.warranty ? expState(c.warranty) : { cls: "warn", label: "확인 필요" };
+      var kgCell = c.kg ? ('<b>' + c.kg.toLocaleString() + 'kg</b>' + (c.kg < 5000 ? '<br><span class="st bad">5,000kg 미달</span>' : '')) : '<span class="st warn">확인 필요</span>';
       return '<tr>' +
         '<td class="l">' + c.no + '<br><span style="font-weight:700;color:#64748b">' + c.car + '</span></td>' +
-        '<td><b>' + c.kg.toLocaleString() + 'kg</b>' + (kgBad ? '<br><span class="st bad">5,000kg 미달</span>' : '') + '</td>' +
+        '<td>' + kgCell + '</td>' +
         '<td><span class="st ' + insp.cls + '">' + insp.label + '</span></td>' +
         '<td><span class="st ' + ins.cls + '">' + ins.label + '</span></td>' +
         '<td><span class="st ' + war.cls + '">' + war.label + '</span></td>' +
         '<td><span class="st warn">확인 안 됨</span></td>' +
       '</tr>';
     }).join("");
-    return '<div class="pk3-h">보유 TMA 2대 — 실제 상태 <small>2026-12-23 서류 원문 기준 · 만기일 자동 계산</small></div>' +
+    return '<div class="pk3-h">보유 TMA 3대 — 실제 상태 <small>2026-12-23 서류 원문 기준 · 만기일 자동 계산</small></div>' +
       '<table class="pk3-cars"><colgroup><col style="width:19%"><col style="width:19%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:14%"></colgroup>' +
         '<thead><tr><th>차량</th><th>총중량</th><th>자동차검사</th><th>보험</th><th>제조사 보증</th><th>성적서(등급)</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table>' +
-        '<p class="pk3-note"><b>⚠ 장착차량 중량</b> — 포터 II 3,360kg / 2,975kg은 TMA1 최소 장착차량 기준 <b>5,000kg에 미달</b>합니다. 성적서의 시험 장착차량 중량 조건을 제조사·시험기관 원문으로 확인해야 합니다.</p>';
+        '<p class="pk3-note"><b>⚠ 장착차량 중량</b> — 포터 II 3,360kg / 2,975kg은 TMA1 최소 장착차량 기준 <b>5,000kg에 미달</b>합니다. 성적서의 시험 장착차량 중량 조건을 제조사·시험기관 원문으로 확인해야 합니다. 817다1220은 자동차등록증 원문 확인 전이라 총중량·검사·보증 상태를 「확인 필요」로 둡니다.</p>';
   }
   function pk3ChkHTML() {
     var A = [
@@ -23717,7 +23721,7 @@ var qrcode = function() {
       ["A3", "자동차등록증", "보유 확인"],
       ["A4", "제조사 품질보증서", "갱신 필요"],
       ["A5", "자동차 검사증(정기검사 유효)", "갱신 필요"],
-      ["A6", "책임·종합보험 증권 — 대인배상Ⅰ(법정)·대인배상Ⅱ(무한)·대물배상 10억·자기신체사고·무보험차상해·자기차량손해", "갱신 필요"],
+      ["A6", "책임·종합보험 증권 — 대인배상Ⅰ(법정)·대인배상Ⅱ(무한)·대물배상 5~10억·자기신체사고·자동차상해·무보험차상해·자기차량손해 (3대 모두 2026.08.28~2027.08.28)", "유효 확인"],
       ["A7", "운전원 면허(차량 규격에 맞는 종별 — 1종 대형 고정 아님) · 면허증 사본 · 자격정지 여부 확인자료(감독 승인)", "확인 필요"],
       ["A8", "운전원 연령·경력 등 발주처 조건", "확인 필요"],
       ["A9", "건설업 기초안전보건교육 이수증(4시간 · 유효기간 없음)", "확인 필요"],
@@ -23739,7 +23743,7 @@ var qrcode = function() {
       "loc": ["지자체(도심) — 도로점용허가 · 교통소통대책 · 산안비 목적 외 사용 금지(라바콘·외부 신호수 등)", "점용허가증 등 시행 근거 서류"],
       "cm": ["원청 공무팀·CM단 — 장비 반입 서류: 등록증·검사증·보험증권·면허·제원·작업계획·TBM·안전점검표", "기성 정산 증빙: 세금계산서 · 거래명세서 · 작업확인서 · 사진대지 · 사용내역서(별지 제1호서식)"]
     };
-    function stcls(s) { return s === "갱신 필요" ? "bad" : (s === "보유 확인" ? "" : ((s === "확인 중" || s === "확인 필요") ? "warn" : "mut")); }
+    function stcls(s) { return s === "갱신 필요" ? "bad" : ((s === "보유 확인" || s === "유효 확인") ? "ok" : ((s === "확인 중" || s === "확인 필요") ? "warn" : "mut")); }
     function items(arr) {
       return arr.map(function (it) {
         return '<div class="it"><span class="bx">□</span><span class="nm">' + it[1] + '<small>' + it[0] + '</small></span><span class="pk3-st ' + stcls(it[2]) + '">' + it[2] + '</span></div>';
@@ -23781,7 +23785,7 @@ var qrcode = function() {
       '</details>';
     }).join("");
     return '<div class="dcp-sheet" style="padding:16px 14px 14px">' +
-      '<div class="pk3-alert"><span>⚠</span><span><b>보유 TMA 2대는 성적서 · 검사 · 보험 · 보증기간의 확인·갱신이 필요합니다.</b> 이 상태로 제출하면 감리단에서 반려됩니다 — 「확인 중 · 갱신 필요」 배지는 사실과 다르게 「준비됨」으로 표시하지 않습니다.</span></div>' +
+      '<div class="pk3-alert"><span>⚠</span><span><b>보유 TMA 3대는 성적서 · 자동차검사 · 품질보증서의 확인·갱신이 필요합니다.</b> 책임·종합보험은 3대 모두 2027.8.28.까지 유효 확인(2026-12-23 기준)했습니다. 이 상태로 제출하면 감리단에서 반려됩니다 — 「확인 중 · 갱신 필요」 배지는 사실과 다르게 「준비됨」으로 표시하지 않습니다.</span></div>' +
       '<div class="pk3-lock"><span aria-hidden="true">🔒</span>차량번호 · 면허번호 · 보험정보는 가려서 표시합니다 · 실제 제출용 원본은 그대로</div>' +
       '<div class="pk3-h">대표 서류 <small>감리단 · 발주처 1순위 — 성적서(등급) + 제원</small></div>' +
       '<div class="pk3-list">' + rows + '</div>' +
