@@ -3617,10 +3617,10 @@ input,textarea,select,option,label,[contenteditable="true"]{
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "싸인카(TMA 차량) 대여·임대 비용은 얼마인가요?",
+          "name": "도로차단 싸인카 임대 1일 단가·TMA 방호차 비용은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "싸인카 대여 비용은 차량 등급과 주·야간, 대수, 기간에 따라 다릅니다. 1대·1일 기준으로 TMA1(소형) 주간 50만 원·야간 60만 원, TMA2(중형) 주간 70만 원·야간 80만 원, TMA3(고속도로 대형) 주간 100만 원·야간 110만 원입니다(VAT 별도). 홈페이지 단가표와 견적 계산기에서 바로 확인할 수 있고, 현장 주소와 연락처를 남기면 필요한 대수와 정확한 견적을 안내합니다."
+            "text": "도로차단 현장에 투입하는 싸인카 대여·임대 1대·1일 단가입니다(VAT 별도). 주간 기준 TMA1(소형) 50만 원, TMA2(중형) 70만 원, TMA3(고속도로 대형) 100만 원이고, 유도차 PLCS 80만 원, 전담 신호수 1인 20만 원입니다. 야간은 TMA1 60만 원, TMA2 80만 원, TMA3 110만 원, PLCS 90만 원이고 신호수는 주·야간 같습니다. 공사 현장 차로를 막고 뒤에서 지켜 주는 방호차(TMA)·유도차(PLCS) 요금이라 통제 차로 수와 작업 시간, 대수에 따라 달라집니다. 홈페이지 단가표와 견적 계산기에서 바로 확인할 수 있고, 현장 주소와 연락처를 남기면 필요한 대수와 정확한 견적을 안내합니다."
           }
         },
         {
@@ -3660,7 +3660,7 @@ input,textarea,select,option,label,[contenteditable="true"]{
           "name": "고속도로 공사 차선통제는 어떻게 배치하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "고속도로는 통행 속도가 높아 장기 공사 기준으로 5대 1세트(TMA1 3대 + TMA3 1대 + PLCS 1대, TMA1 중 1대는 전방 1.0km 갓길 VMS, PLCS는 1.5km 전방 유도)로 배치합니다. 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라지며, 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있습니다. 이 배치를 그대로 고속도로 배치도(교통차단계획도) 도면으로 뽑아 지사 제출에 쓸 수 있습니다."
+            "text": "고속도로는 1차로 차단 기준 5대 1세트(TMA1 3대 + TMA3 1대 + PLCS 1대)로 배치합니다. 한국도로공사 지사에 내는 교통차단계획도 순서는 1.5km 앞 갓길 TMA1(VMS) → 속도제한 80 → 1km 공사중 표지 → 0.7km PLCS 차로제어신호 → 속도제한 60 → 로봇신호수 → 400m 표지 → 차단 지점 테이퍼 순입니다. 차단 차로가 늘면 장비 대수도 함께 늘어나고, 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라집니다. 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있고, 이 배치를 그대로 고속도로 배치도(교통차단계획도) 도면으로 뽑아 지사 제출에 쓸 수 있습니다. 서류 도우미에서는 한국도로공사 「고속도로 작업장 교통관리기준」 7차(현행)와 8차(2027년 1월 1일 시행) 중 골라 반영할 수 있습니다."
           }
         },
         {
@@ -3709,6 +3709,14 @@ input,textarea,select,option,label,[contenteditable="true"]{
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "출동 전 배차 취소는 위약금 없이 무료입니다. 다만 차량·인력이 현장에 이미 출동·도착한 뒤 취소되는 경우에는 유류비 등 실비 또는 차단 비용의 약 50% 선에서 현장 상황에 따라 협의해 정산합니다. 일정 변경이나 현장 철수·연장이 필요할 때는 담당자(010-4189-0001)에게 바로 연락 주시면 변경된 일정 기준으로 다시 정산·안내해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경찰서 도로공사 신고서·차단 배치도와 착공계 서류 6종, 반려되지 않게 하려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "반려 1순위는 빈칸입니다. 공사 기간(시작일·종료일), 발주처, 신고인(원도급 시공사), 수신 경찰서, 주간·야간 작업 시간, 공사구간 방향(기점·종점) 중 하나라도 비어 있으면 반려되기 쉽습니다. 홈페이지 서류 도우미 v3에서 도로 종류·차로 수·통제 형태만 고르면 ① TMA 서류(성적서·등급·검사·보험) ② 작업계획서(별표4·배치 수치 자동) ③ 위험성평가(최신 고시) ④ TBM 일지(3년 보관) ⑤ 비목 판정·정산 ⑥ 배치도·신고서(별지 제22호·도공 7차/8차) 6종 초안이 이어서 만들어지고, 인쇄 전에 비었거나 어긋난 칸을 먼저 잡아 드립니다. 비목이 다른 품목을 견적서 한 장에 섞으면 감리단 정산에서 반려되므로 통행안전관리대책비와 산업안전보건관리비는 2장으로 나눠 발행합니다. 회원가입 없이 무료이고, 직접 작성이 어려우시면 공사명·현장 위치·현장 사진만 보내 주시면 저희가 만들어 드립니다."
           }
         }
       ]
@@ -8159,6 +8167,128 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
       </div>
     </div>
   </section>
+<!-- ================= 자주 묻는 질문 (2026-12-25 시안) ================= -->
+<!-- 위치 제안: </main> 바로 위( #kakao 섹션 다음 ) · 아코디언은 전부 접힌 채 시작(<details>에 open 없음) -->
+<style id="faq-css-draft">
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.faq-item>summary{list-style:none;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:15.5px;line-height:1.45;color:var(--txt);letter-spacing:-.02em}
+.faq-item>summary::-webkit-details-marker{display:none}
+.faq-item>summary::after{content:"⌄";margin-left:auto;flex:0 0 auto;color:var(--muted);font-size:15px;font-weight:900;transition:transform .15s ease}
+.faq-item[open]>summary::after{transform:rotate(180deg)}
+.faq-item>summary:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+.faq-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--yellow);color:#1a1204;font-size:12.5px;font-weight:900;margin-top:1px}
+.faq-a{padding:0 16px 16px;color:var(--muted);font-size:14px;line-height:1.75;word-break:keep-all}
+.faq-a p{margin:0 0 8px}
+.faq-a p:last-child{margin-bottom:0}
+.faq-price{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13.5px}
+.faq-price caption{caption-side:top;text-align:left;color:var(--muted);font-size:12.5px;font-weight:700;padding-bottom:6px}
+.faq-price th,.faq-price td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.faq-price thead th{color:var(--txt);font-weight:800}
+.faq-price tbody th{color:var(--txt);font-weight:800}
+.faq-price .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt);font-weight:700;white-space:nowrap}
+</style>
+<section class="section" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">자주 묻는 질문</span>
+      <h2 id="faqTitle">도로차단·싸인카 임대 1일 단가·경찰서 차단 배치도</h2>
+      <p>현장에서 가장 많이 묻는 질문 13가지를 모았습니다. 질문을 누르면 답이 펼쳐집니다.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" id="faq-1">
+        <summary><span class="faq-n">1</span>도로차단 싸인카 임대 1일 단가·TMA 방호차 비용은 얼마인가요?</summary>
+        <div class="faq-a">
+        <p>도로차단 현장에 투입하는 싸인카 대여·임대 1대·1일 단가입니다(VAT 별도). 주간·야간 단가는 아래 표와 같습니다. 공사 현장 차로를 막고 뒤에서 지켜 주는 방호차(TMA)·유도차(PLCS) 요금이라 통제 차로 수와 작업 시간, 대수에 따라 달라집니다.</p>
+        <table class="faq-price">
+          <caption>도로차단 싸인카·TMA 1일 단가 (2026년 11월 기준 참고 단가 · 1대·1일 · VAT 별도)</caption>
+          <thead><tr><th scope="col">장비·인력</th><th scope="col">규격</th><th scope="col" style="text-align:right">주간</th><th scope="col" style="text-align:right">야간</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">TMA1</th><td>소형</td><td class="num">50만 원</td><td class="num">60만 원</td></tr>
+            <tr><th scope="row">TMA2</th><td>중형</td><td class="num">70만 원</td><td class="num">80만 원</td></tr>
+            <tr><th scope="row">TMA3</th><td>고속도로 대형</td><td class="num">100만 원</td><td class="num">110만 원</td></tr>
+            <tr><th scope="row">PLCS</th><td>유도차</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
+            <tr><th scope="row">신호수</th><td>1인</td><td class="num">20만 원</td><td class="num">20만 원</td></tr>
+          </tbody>
+        </table>
+        <p>야간은 단가가 다르고, 야간 배차 시 야간 벌룬 조명은 기본 1~2기 무료 지원(협의)입니다. 홈페이지 단가표와 견적 계산기에서 바로 확인할 수 있고, 현장 주소와 연락처를 남기면 필요한 대수와 정확한 견적을 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-2">
+        <summary><span class="faq-n">2</span>도로차단 차량 요금은 어떻게 정해지나요?</summary>
+        <div class="faq-a">
+        <p>도로차단 차량 요금은 차량 종류(TMA1·TMA2·TMA3·PLCS)와 대수, 주간·야간, 작업 일수로 정해집니다. 예를 들어 국도·시내 소규모 편측 통제는 TMA1 1대와 신호수 2명 기준 3일 약 270만 원 수준입니다. 통제 구간이 길거나 고속도로 장기 공사면 대수가 늘어나므로, 현장 주소만 알려 주시면 대수를 산정해 정확한 금액을 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-3">
+        <summary><span class="faq-n">3</span>도로공사 신고서(별지 제22호서식)는 어떻게 작성하고 제출하나요?</summary>
+        <div class="faq-a">
+        <p>도로공사 신고서는 도로교통법 시행규칙 별지 제22호서식 양식으로 관할 경찰서에 제출합니다. 현장 위치와 공사 기간, 차로 통제 방법을 적고 차단 배치도를 첨부합니다. 고속도로는 경찰 고속도로순찰대(지구대)에 이 신고서를 내고, 한국도로공사 지사에는 교통차단 계획서·교통관리 계획서와 교통차단계획도(교통관리도)를 따로 냅니다. 전국 도로차단 서비스는 현장에 맞는 신고서와 배치도를 무료로 작성해 드리고, 제출·접수 절차도 함께 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-4">
+        <summary><span class="faq-n">4</span>모바일(휴대폰)에서 경찰서 도로공사 신고서와 차단 배치도를 바로 만들 수 있나요?</summary>
+        <div class="faq-a">
+        <p>네. 휴대폰 브라우저에서 chadan.co.kr에 접속해 도로 유형·차로 수·통제 형태만 고르면 표준 차단 배치도가 바로 그려지고, 경찰서 도로공사 신고서(별지 제22호서식)와 견적서를 A4로 저장·인쇄할 수 있습니다. 회원가입 없이 무료입니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-5">
+        <summary><span class="faq-n">5</span>신호수 일당과 자격 요건은 어떻게 되나요?</summary>
+        <div class="faq-a">
+        <p>신호수(도로안전통제원)는 1인 1일 20만 원(VAT 별도)이고 주·야간이 같습니다. 안전모·반사조끼·신호봉을 착용하고 배치합니다. 신호수 자격증·교육 이수 요건은 발주처와 현장 기준에 따라 다르므로 상담할 때 확인해 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-6">
+        <summary><span class="faq-n">6</span>고속도로 공사 차선통제는 어떻게 배치하나요?</summary>
+        <div class="faq-a">
+        <p>고속도로는 1차로 차단 기준 5대 1세트(TMA1 3대 + TMA3 1대 + PLCS 1대)로 배치합니다. 한국도로공사 지사에 내는 교통차단계획도 순서는 1.5km 앞 갓길 TMA1(VMS) → 속도제한 80 → 1km 공사중 표지 → 0.7km PLCS 차로제어신호 → 속도제한 60 → 로봇신호수 → 400m 표지 → 차단 지점 테이퍼 순입니다. 차단 차로가 늘면 장비 대수도 함께 늘어나고, 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라집니다. 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있고, 이 배치를 그대로 고속도로 배치도(교통차단계획도) 도면으로 뽑아 지사 제출에 쓸 수 있습니다. 서류 도우미에서는 한국도로공사 「고속도로 작업장 교통관리기준」 7차(현행)와 8차(2027년 1월 1일 시행) 중 골라 반영할 수 있습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-7">
+        <summary><span class="faq-n">7</span>고속도로 배치도(교통차단계획도)는 어디에 제출하나요?</summary>
+        <div class="faq-a">
+        <p>고속도로 공사는 한국도로공사 관할 지사에 교통차단 계획서·교통관리 계획서와 함께 교통차단계획도(지사에 따라 교통관리도 또는 교통안전시설 설치계획도)를 제출하고, 교통 통제·제한 협의 결과서로 통제 구간과 시간을 확정합니다. 현장에서 고속도로 배치도·고속도로지사 배치도·고속도로 차단 배치도로 찾으시는 도면이 같은 서류입니다. 전국 도로차단 서비스는 현장 위치·이정(K지점)·차로 통제 형태를 반영한 고속도로 배치도를 위성 위치도 + 선형 배치도 2단 구조로 무료 제작해 드립니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-8">
+        <summary><span class="faq-n">8</span>고속도로 차단 신고서·도로공사 지사 신고서도 무료로 만들어 주나요?</summary>
+        <div class="faq-a">
+        <p>네. 고속도로 현장은 두 갈래로 제출합니다. 경찰 고속도로순찰대(지구대)에는 도로교통법 시행규칙 별지 제22호서식 도로공사 신고서(고속도로 차단 신고서)를, 한국도로공사 지사에는 교통차단 계획서·교통관리 계획서·교통 통제·제한 협의 결과서와 교통차단계획도를 제출합니다. 고속도로 차단 신고서·도로공사 지사 신고서·고속도로지사 신고서로 검색하셔도 같은 서식이며, 현장 조건을 넣으면 자동으로 채워진 신고서와 배치도를 A4로 바로 인쇄할 수 있습니다. 회원가입 없이 무료입니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-9">
+        <summary><span class="faq-n">9</span>교량점검차·고소작업차 비용과 배차도 상담할 수 있나요?</summary>
+        <div class="faq-a">
+        <p>교량 점검·터널·지하차도 작업에 필요한 교량하부점검차와 고소작업차 배차를 협력사와 함께 진행합니다. 비용은 장비 종류와 작업 시간, 이동 거리에 따라 달라 표준단가·경비단가를 그대로 적용하기 어려워 현장 확인 후 안내합니다. 목포대교·여수 백야대교·창원 팔룡터널·송파·위례 지하차도 같은 교량·터널 현장 경험이 있습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-10">
+        <summary><span class="faq-n">10</span>산업안전보건관리비(산안비)로 도로차단 비용을 정산할 수 있나요?</summary>
+        <div class="faq-a">
+        <p>산안비 정산 서류(비목 판정표 3분류, 정산내역서, 사진대지)를 무료로 만들어 드립니다. 다만 고용노동부 회시 기준으로 라바콘·PE드럼·공사안내판·공사장 밖 신호수는 산안비 사용이 불가하고, TMA·PLCS는 통행안전관리대책비 또는 공사비로 정산합니다. 어떤 항목을 어느 비목에 넣어야 감리단 삭감을 피하는지 1장으로 정리해 드립니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-11">
+        <summary><span class="faq-n">11</span>야간·주말·긴급 배차와 전국 배차가 가능한가요?</summary>
+        <div class="faq-a">
+        <p>24시간 연중무휴로 전국 9개 권역(수도권, 전북, 광주·전남, 대전·세종·충남, 충북, 강원, 대구·경북, 부산·울산·경남, 제주)에 대응합니다. 야간 배차 시 야간 벌룬 조명은 기본 1~2기를 무료로 지원합니다(협의). 당일·긴급 배차는 카카오톡 채널이나 전화 010-4189-0001로 확인해 주세요.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-12">
+        <summary><span class="faq-n">12</span>배차 취소·일정 변경은 어떻게 하나요?</summary>
+        <div class="faq-a">
+        <p>출동 전 배차 취소는 위약금 없이 무료입니다. 다만 차량·인력이 현장에 이미 출동·도착한 뒤 취소되는 경우에는 유류비 등 실비 또는 차단 비용의 약 50% 선에서 현장 상황에 따라 협의해 정산합니다. 일정 변경이나 현장 철수·연장이 필요할 때는 담당자(010-4189-0001)에게 바로 연락 주시면 변경된 일정 기준으로 다시 정산·안내해 드립니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-13">
+        <summary><span class="faq-n">13</span>경찰서 도로공사 신고서·차단 배치도와 착공계 서류 6종, 반려되지 않게 하려면 어떻게 하나요?</summary>
+        <div class="faq-a">
+        <p>반려 1순위는 빈칸입니다. 공사 기간(시작일·종료일), 발주처, 신고인(원도급 시공사), 수신 경찰서, 주간·야간 작업 시간, 공사구간 방향(기점·종점) 중 하나라도 비어 있으면 반려되기 쉽습니다. 홈페이지 서류 도우미 v3에서 도로 종류·차로 수·통제 형태만 고르면 ① TMA 서류(성적서·등급·검사·보험) ② 작업계획서(별표4·배치 수치 자동) ③ 위험성평가(최신 고시) ④ TBM 일지(3년 보관) ⑤ 비목 판정·정산 ⑥ 배치도·신고서(별지 제22호·도공 7차/8차) 6종 초안이 이어서 만들어지고, 인쇄 전에 비었거나 어긋난 칸을 먼저 잡아 드립니다. 비목이 다른 품목을 견적서 한 장에 섞으면 감리단 정산에서 반려되므로 통행안전관리대책비와 산업안전보건관리비는 2장으로 나눠 발행합니다. 회원가입 없이 무료이고, 직접 작성이 어려우시면 공사명·현장 위치·현장 사진만 보내 주시면 저희가 만들어 드립니다.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- [시안 2026-12-21] 5% 영업파트너 모달 — #partner(모집·내 5% 링크·로그인)를 그대로 옮겨 담는다 -->

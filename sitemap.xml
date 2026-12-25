@@ -1,74 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  chadan.co.kr 사이트맵 수정 시안 (2026-12-25 · 라이브 원본은 아직 덮어쓰지 않았습니다)
+  원본 대비 변경점
+   1) /card/ 추가 (디지털 명함 · 실제 200 확인)
+   2) lastmod 12개를 실제 마지막 수정 커밋 날짜로 갱신
+      · /           2026-12-18 → 배포일 기준(FAQ 보강까지 같은 날 배포하면 그 날짜로. 시안은 2026-12-25)
+      · /check/     2026-12-14 → 2026-12-16 (843888b)
+      · /card/      신규 · 2026-12-18 (b1504c0)
+      · partner    2026-12-11 → 2026-12-15 (8f40463)
+      · 권역 9곳   2026-12-11 → 2026-12-14 (db0da14 · iksan 2f433ec)
+   · URL·priority·changefreq는 원본 그대로 두었습니다(권역 priority 0.7~0.8, tunnel 0.8).
+   · noindex 페이지(/p/, /free.html)와 canonical을 메인으로 돌린 simple.html, noindex 프로토타입은 넣지 않습니다.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://chadan.co.kr/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/check/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://chadan.co.kr/card/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://chadan.co.kr/partner.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/jeonju/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/iksan/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/yeosu/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/suncheon/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/mokpo/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/seoul/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/daejeon/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/busan/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://chadan.co.kr/tunnel/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
