@@ -6796,6 +6796,91 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
 }
 
 </style>
+<style id="plv-css">
+/* =============================================================================
+   v19 (2026-12-28) : 지역 지사 모집 카드 + 익명(서버 마스킹) 대시보드
+   · 기존 주간/야간 카드 톤 그대로 · 지사 모집 카드만 금색 테두리
+   ========================================================================== */
+
+/* ---------- 로그인 전 메인 : 지역 지사(지사장) 모집 카드 ---------- */
+.pl-brc{
+  display:grid;gap:11px;margin:12px 0 4px;padding:20px 18px 16px;border-radius:20px;position:relative;
+  background:linear-gradient(160deg,#fffdf7,#ffffff 60%,#fffbef);
+  border:1.5px solid #e0b44a;
+  box-shadow:0 2px 4px rgba(15,23,42,.04),0 16px 34px rgba(180,130,30,.14);
+}
+.pl-brc .pl-eyebrow{color:#8a6a24}
+.pl-brc-h{margin:0;font-size:19px;font-weight:900;line-height:1.3;letter-spacing:-.045em;color:#0f172a;word-break:keep-all}
+.pl-brc-h em{font-style:normal;color:#b8882a}
+.pl-brc-rows{list-style:none;margin:0;padding:0;display:grid}
+.pl-brc-rows li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #f1e6cc}
+.pl-brc-rows li:first-child{border-top:0;padding-top:2px}
+.pl-brc-k{flex:0 0 82px;font-size:11px;font-weight:900;letter-spacing:-.03em;color:#8a6a24;line-height:1.45;padding-top:2px;word-break:keep-all}
+.pl-brc-v{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:-.025em;color:#1e293b;line-height:1.5;word-break:keep-all}
+.pl-brc-v b{font-weight:900;color:#0f172a}
+.pl-brc-v .big{font-size:20px;font-weight:900;color:#a97b1e;letter-spacing:-.03em;margin-right:2px}
+.pl-brc-v .sub{font-size:11.5px;font-weight:800;color:#64748b}
+.pl-brc-ex{margin:0;padding:9px 11px;border-radius:11px;background:#fbf4e2;border:1px solid #ead9ae;font-size:11px;font-weight:700;line-height:1.55;letter-spacing:-.02em;color:#6b5316;word-break:keep-all}
+.pl-brc-ex b{color:#1a1304;font-weight:900}
+.pl-brc-cta{
+  display:flex;align-items:center;justify-content:center;height:50px;border-radius:13px;
+  background:linear-gradient(180deg,#12263f,#0b1a2b);color:#f6de9a;text-decoration:none;
+  font-family:inherit;font-size:14.5px;font-weight:900;letter-spacing:-.04em;border:1.5px solid #0b1a2b;
+}
+.pl-brc-cta:active{transform:translateY(1px)}
+.pl-brc-tel{margin:0;text-align:center;font-size:11px;font-weight:800;color:#475569;letter-spacing:-.02em}
+html[data-theme="dark"] .pl-brc{background:linear-gradient(160deg,rgba(30,38,58,.96),rgba(12,18,32,.97));border-color:rgba(212,175,55,.55);box-shadow:0 18px 40px rgba(0,0,0,.42)}
+html[data-theme="dark"] .pl-brc .pl-eyebrow{color:#e9c46a}
+html[data-theme="dark"] .pl-brc-h{color:#fff}
+html[data-theme="dark"] .pl-brc-h em{color:#f6de9a}
+html[data-theme="dark"] .pl-brc-rows li{border-top-color:rgba(212,175,55,.18)}
+html[data-theme="dark"] .pl-brc-k{color:#d9b860}
+html[data-theme="dark"] .pl-brc-v{color:#dbe3ee}
+html[data-theme="dark"] .pl-brc-v b{color:#fff}
+html[data-theme="dark"] .pl-brc-v .sub{color:#9fb0cc}
+html[data-theme="dark"] .pl-brc-ex{background:rgba(212,175,55,.10);border-color:rgba(212,175,55,.32);color:#e3c479}
+html[data-theme="dark"] .pl-brc-ex b{color:#ffe9a8}
+html[data-theme="dark"] .pl-brc-tel{color:#9fb0cc}
+
+/* ---------- 로그인 후 : 익명(서버 마스킹) 요약 3~4칸 ---------- */
+.plv-sums{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.plv-sum{min-width:0;padding:9px 11px 8px;border-radius:12px;border:1px solid #eef2f7;background:#f8fafc}
+.plv-sum.wide{grid-column:1 / -1}
+.plv-sum span{display:block;font-size:10.5px;font-weight:800;letter-spacing:-.03em;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plv-sum b{display:block;margin-top:2px;font-size:19px;font-weight:900;letter-spacing:-.05em;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.15}
+.plv-sum b em{font-style:normal;font-size:11px;font-weight:800;color:#64748b;margin-left:1px}
+.plv-sum.hi{background:#fffbeb;border-color:rgba(217,119,6,.24)}
+.plv-sum.hi b{color:#b45309}
+.plv-sum.hi b em{color:#b45309;opacity:.75}
+
+/* ---------- 로그인 후 : 익명 줄 (접수 #012 · 확정 · 금액 · 정산) ---------- */
+.plv-row{padding:9px 11px;border-radius:12px;border:1px solid #eef2f7;background:#fff;min-width:0}
+.plv-top{display:flex;align-items:center;gap:6px;min-width:0}
+.plv-top b{font-size:12.5px;font-weight:900;letter-spacing:-.02em;color:#0f172a;font-variant-numeric:tabular-nums}
+.plv-bot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px;min-width:0;
+  font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plv-bot b{font-size:12px;font-weight:900;color:#0f172a}
+.plv-bot span.c b{color:#b45309}
+.plv-bot span.dim b{color:#cbd5e1;font-weight:800}
+.plv-vat{margin:5px 0 0;font-size:9.5px;font-weight:700;letter-spacing:-.02em;color:#94a3b8;font-variant-numeric:tabular-nums}
+.plv-note{margin:9px 0 0;padding:9px 11px;border-radius:11px;background:#fbfdff;border:1px solid #e5edf7;
+  font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:-.03em;color:#64748b;word-break:keep-all}
+.plv-lock{margin:7px 0 0;font-size:10px;font-weight:700;line-height:1.55;letter-spacing:-.02em;color:#94a3b8;word-break:keep-all}
+.plv-note[hidden],.plv-lock[hidden]{display:none}
+
+html[data-theme="dark"] .plv-sum{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .plv-sum span{color:#94a3b8}
+html[data-theme="dark"] .plv-sum b{color:#f8fafc}
+html[data-theme="dark"] .plv-sum.hi{background:rgba(255,210,30,.09);border-color:rgba(255,210,30,.24)}
+html[data-theme="dark"] .plv-sum.hi b{color:#ffe066}
+html[data-theme="dark"] .plv-row{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .plv-top b{color:#f8fafc}
+html[data-theme="dark"] .plv-bot{color:#94a3b8}
+html[data-theme="dark"] .plv-bot b{color:#f8fafc}
+html[data-theme="dark"] .plv-bot span.c b{color:#ffd21e}
+html[data-theme="dark"] .plv-note{background:rgba(255,210,30,.06);border-color:rgba(255,210,30,.16);color:#94a3b8}
+html[data-theme="dark"] .plv-lock{color:#8fa2bb}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -8165,6 +8250,22 @@ html.ptm-open,html.ptm-open body{overflow:hidden}
           <p class="plc-note">고속도로 5대 세트 하루(1일) 정상 330만 → <b>세트 할인 320만</b> 기준</p>
         </div>
       </div>
+
+    <!-- ===== v19 (2026-12-28) : 지역 지사(지사장) 모집 카드 — 기존 5% 파트너 카드 바로 아래 ===== -->
+    <section class="pl-brc" id="plBranchRecruit" aria-labelledby="plBrcH">
+      <span class="pl-eyebrow">지역 지사(지사장) 모집 · 독립 B2B 영업대행</span>
+      <h2 class="pl-brc-h" id="plBrcH">내 지역 영업조직, <em>지역 지사</em>로 시작하세요</h2>
+      <ul class="pl-brc-rows">
+        <li><span class="pl-brc-k">가입비 · 권리금 · 로열티</span><div class="pl-brc-v"><span class="big">0원</span> <span class="sub">(선불 없음)</span></div></li>
+        <li><span class="pl-brc-k">필수 요건</span><div class="pl-brc-v">사업자등록증 보유 + 본사 승인 + <b>독립 B2B 영업대행 계약 체결</b></div></li>
+        <li><span class="pl-brc-k">수수료</span><div class="pl-brc-v">확정 매출(부가세 제외 공급가액) 기준 <b>부가세 포함 총 10% 상한</b><br>세금계산서 1:1 정산</div></li>
+        <li><span class="pl-brc-k">파트너 운영</span><div class="pl-brc-v">직접 연결한 영업 파트너는 <b>지사 사업자 소속</b>으로 직접 관리 · 정산</div></li>
+        <li><span class="pl-brc-k">보안 안내</span><div class="pl-brc-v">모든 고객 DB는 <b>본사 소유</b> · 지사 · 파트너는 <b>매출 합계 · 정산액만</b> 확인</div></li>
+      </ul>
+      <p class="pl-brc-ex">예시 · 공급가 1,000만 원 → 지사 정산 상한 <b>100만 원</b> (공급가 909,091 + 부가세 90,909)</p>
+      <a class="pl-brc-cta" href="tel:01041890001">지역 지사 상담 신청</a>
+      <p class="pl-brc-tel">010-4189-0001 · 본사 직통</p>
+    </section>
     </div>
   </section>
 <!-- ================= 자주 묻는 질문 (2026-12-25 시안) ================= -->
@@ -18518,7 +18619,6 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
           <div class="pl-lk-main">
             <div class="pl-lk-head">
               <span class="pl-lk-t">내 전용 추천 링크</span>
-              <button type="button" class="pl-team" id="plTeamInv" hidden title="이 링크로 등록한 지인은 내 산하 팀원이 됩니다">👥 팀원 초대 링크</button>
             </div>
             <div class="pl-lk-row">
               <input id="plLink" type="text" readonly value="" aria-label="내 전용 추천 링크">
@@ -18546,23 +18646,12 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
           </div>
         </div>
 
-        <!-- 요약 : 카드를 누르면 그 내역만 아래 목록에 표시 (기본 = 전체) -->
-        <div id="plSum">
-          <div class="pl-sum">
-            <button type="button" class="pl-sum-c" data-f="mine" aria-pressed="false"><span>내 추천</span><b id="plCnt">0<em>명</em></b></button>
-            <button type="button" class="pl-sum-c tm" data-f="team" aria-pressed="false"><span>팀 추천</span><b id="plTeam">0<em>명</em></b></button>
-          </div>
-          <div class="pl-sum pl-sum-money">
-            <button type="button" class="pl-sum-c" data-f="total" aria-pressed="false"><span>총 매출</span><b id="plAmt">0<em>만</em></b></button>
-            <button type="button" class="pl-sum-c hi" data-f="done" aria-pressed="false"><span>수당 완료</span><b id="plDone">0<em>만</em></b></button>
-            <button type="button" class="pl-sum-c hi" data-f="wait" aria-pressed="false"><span>수당 예정</span><b id="plWait">0<em>만</em></b></button>
-          </div>
-          <p class="pl-hint">카드를 누르면 그 내역만 아래에 표시됩니다.</p>
-        </div>
+        <!-- v19 : 요약(일반 4칸 · 지사 3칸) + 익명(서버 마스킹) 목록 -->
+        <div id="plSum"></div>
 
         <!-- 여기부터만 내부 스크롤 : 목록 + Q&A -->
         <div class="plm-scroll">
-        <!-- 2026-12-12 v5 시안 : 목록 위 한 줄 액션 — 카톡 멘트 · 현장 직접 소개 -->
+        <!-- 2026-12-12 v5 : 목록 위 한 줄 액션 — 카톡 멘트 · 현장 직접 소개 -->
         <div class="pl-act" id="plAct">
           <div class="pl-act-row">
             <button type="button" class="pl-act-b" id="plMsgCopy"><i aria-hidden="true">💬</i> 카톡 멘트 복사</button>
@@ -18572,14 +18661,15 @@ html[data-theme="dark"] .pld-close{background:rgba(255,255,255,.04);border-color
 
         <div class="pl-listwrap">
         <div class="pl-list-h">
-          <b id="plListTitle">내 추천인 목록</b>
+          <b id="plListTitle">연결 내역</b>
           <div class="pl-list-h-r">
-            <span id="plListCnt">전체 0명</span>
-            <button type="button" class="pl-chip" id="plAll" hidden>전체 보기</button>
+            <span id="plListCnt">전체 0건</span>
           </div>
         </div>
         <ul class="pl-list" id="plList"></ul>
         </div>
+        <p class="plv-note" id="plRuleNote" hidden></p>
+        <p class="plv-lock" id="plLockNote" hidden></p>
 
         <!-- Q&A (로그인한 파트너에게만 보임 · 늘 접힌 채로 시작) -->
         <div class="pl-qa">
@@ -21553,8 +21643,9 @@ var qrcode = function() {
 
   /* ---------- 숫자·문자 도우미 ---------- */
   function isFixed_(d) {
-    if (typeof d.confirmed === "boolean") { return d.confirmed; }
-    return Number(d.commission) > 0;
+    if (d && d.status === "확정") { return true; }
+    if (d && typeof d.confirmed === "boolean") { return d.confirmed; }
+    return Number(d && d.commission) > 0;
   }
   function rate_(d) {
     var r = Number(d && d.rate);
@@ -21585,204 +21676,125 @@ var qrcode = function() {
     return "pl-st mid";
   }
 
-  /* ---------- 줄 모델 : 내 건(deal) + 팀원(team) ---------- */
-  function rows_(d) {
-    var out = [], deals = (d && d.deals) || [], i;
-    for (i = 0; i < deals.length; i++) { out.push({ kind: "deal", d: deals[i] }); }
-    var subs = (d && d.team && d.team.subs) || [];
-    for (i = 0; i < subs.length; i++) { out.push({ kind: "team", d: subs[i] }); }
-    return out;
+  /* ---------- v19 (2026-12-28) : 서버가 내려준 익명 값만 그린다 ----------
+     · deals[] = { no, status('확정'|'확인 중'), amount, commission, settled }
+     · 지사장 branch = { confirmedCount, confirmedAmount, settlementTotal, settlementPaid, settlementPending, items[] }
+     · 고객사명 · 담당자 · 전화번호 · 지역 · 날짜는 서버 응답에 아예 없다. */
+  function manNum_(won) {
+    return Math.round((Number(won) || 0) / 10000).toLocaleString("ko-KR");
   }
-  function teamAmt_(row) { return Number(row.d.monthConfirmed) || 0; }
+  function manWon_(won) {
+    var v = Number(won) || 0;
+    if (!v) { return "0원"; }
+    var n = Math.round(v / 10000);
+    if (n === 0) { return v.toLocaleString("ko-KR") + "원"; }
+    return n.toLocaleString("ko-KR") + "만 원";
+  }
 
-  /* ---------- 요약 카드 ---------- */
   function sums_(d) {
     var deals = (d && d.deals) || [];
-    var team = d && d.team;
-    var subs = (team && team.subs) || [];
-    var myAmt = 0, myDone = 0, planWait = 0, fixedCnt = 0, i;
+    var branch = (d && d.branch) || null;
+    var count = 0, fixedAmt = 0, totalComm = 0, paid = 0, wait = 0, i;
     for (i = 0; i < deals.length; i++) {
-      var dl = deals[i];
-      if (isFixed_(dl)) { myAmt += Number(dl.amount) || 0; myDone += Number(dl.commission) || 0; fixedCnt++; }
-      else { planWait += Math.round((Number(dl.amount) || 0) * rate_(dl)); }
+      var dl = deals[i] || {};
+      count++;
+      if (isFixed_(dl)) {
+        var amt = Number(dl.amount) || 0;
+        var cm = Number(dl.commission) || 0;
+        fixedAmt += amt; totalComm += cm;
+        if (dl.settled) { paid += cm; } else { wait += cm; }
+      }
     }
-    var teamAmt = 0, teamDone = 0, teamFixedCnt = 0;
-    for (i = 0; i < subs.length; i++) {
-      var mc = Number(subs[i].monthConfirmed) || 0;
-      if (mc > 0) { teamFixedCnt++; }
-      teamAmt += mc; teamDone += Math.round(mc * PL_RATE);
-    }
-    var totalCount = (Number(d && d.totalCount) || deals.length);
-    var teamCount = team ? (Number(team.subCount) || subs.length) : 0;
-    var done = (typeof d.totalCommission === "number") ? d.totalCommission : (myDone + teamDone);
-    var wait = (typeof d.totalPending === "number") ? d.totalPending : planWait;
-    return {
-      deals: deals, subs: subs, totalCount: totalCount, teamCount: teamCount,
-      myAmt: myAmt, teamAmt: teamAmt, myDone: myDone,
-      done: done, wait: wait, fixedCnt: fixedCnt, teamFixedCnt: teamFixedCnt,
-      isBranch: !!(team && (team.isBranch || teamCount > 0))
-    };
+    return { deals: deals, branch: branch, isBranch: !!branch, count: count,
+             fixedAmt: fixedAmt, totalComm: totalComm, paid: paid, wait: wait };
   }
 
-  function cards_(s) {
-    var isB = s.isBranch;
-    var cards = [];
-    cards.push({ k: "mine", label: isB ? "내 추천" : "내 추천 접수", v: s.totalCount, u: "명", hi: false });
-    if (isB) { cards.push({ k: "team", label: "팀 추천", v: s.teamCount, u: "명", hi: false, tm: true }); }
-    cards.push({ k: isB ? "total" : "fixed", label: isB ? "총 매출" : "확정 매출", v: man_(s.myAmt + s.teamAmt), u: "만", hi: false });
-    cards.push({ k: "done", label: "수당 완료", v: man_(s.done), u: "만", hi: true });
-    cards.push({ k: "wait", label: isB ? "수당 예정" : "수당 정산 예정", v: man_(s.wait), u: "만", hi: true });
-    return cards;
-  }
-  function cardHtml_(c) {
-    return '<button type="button" class="pl-sum-c' + (c.hi ? " hi" : "") + (c.tm ? " tm" : "")
-      + '" data-f="' + c.k + '" aria-pressed="false">'
-      + "<span>" + esc_(c.label) + "</span><b>" + esc_(String(c.v)) + "<em>" + c.u + "</em></b></button>";
+  function sumBox_(label, val, unit, wide, hi) {
+    return '<div class="plv-sum' + (wide ? " wide" : "") + (hi ? " hi" : "") + '">'
+      + "<span>" + esc_(label) + "</span><b>" + esc_(String(val)) + "<em>" + esc_(unit) + "</em></b></div>";
   }
   function paintSum_(s) {
     if (!elSum) { return; }
-    var cards = cards_(s);
-    var top = "", money = "";
-    /* 지사장: 1줄 2칸(내 추천·팀 추천) + 2줄 3칸 / 일반: 2칸씩 두 줄 */
-    var splitAt = cards[1] && cards[1].k === "team" ? 2 : 2;
-    for (var i = 0; i < cards.length; i++) {
-      if (i < splitAt) { top += cardHtml_(cards[i]); } else { money += cardHtml_(cards[i]); }
+    if (s.isBranch) {
+      var b = s.branch || {};
+      elSum.innerHTML = '<div class="plv-sums">'
+        + sumBox_("지사 확정 건수", (Number(b.confirmedCount) || 0).toLocaleString("ko-KR"), "건", false, false)
+        + sumBox_("확정 매출 합계 (공급가)", manNum_(b.confirmedAmount), "만 원", false, false)
+        + sumBox_("지사 정산액 (10% 상한 · VAT 포함)", manNum_(b.settlementTotal), "만 원", true, true)
+        + "</div>";
+      return;
     }
-    elSum.innerHTML = '<div class="pl-sum">' + top + "</div>"
-      + '<div class="pl-sum pl-sum-money' + (money.split("<button").length - 1 === 2 ? " two" : "") + '">' + money + "</div>"
-      + '<p class="pl-hint">카드를 누르면 그 내역만 아래에 표시됩니다.</p>';
+    elSum.innerHTML = '<div class="plv-sums">'
+      + sumBox_("연결 건수", s.count.toLocaleString("ko-KR"), "건", false, false)
+      + sumBox_("확정 매출 (공급가)", manNum_(s.fixedAmt), "만 원", false, false)
+      + sumBox_("내 정산 예정", manNum_(s.wait), "만 원", false, true)
+      + sumBox_("정산 완료", manNum_(s.paid), "만 원", false, true)
+      + "</div>";
   }
 
-  /* ---------- 필터 ---------- */
-  function match_(row, f) {
-    if (!f) { return true; }
-    if (f === "mine") { return row.kind === "deal"; }
-    if (f === "team") { return row.kind === "team"; }
-    if (f === "fixed" || f === "total") {
-      return row.kind === "team" ? teamAmt_(row) > 0 : isFixed_(row.d);
-    }
-    if (f === "done") {
-      return row.kind === "team" ? teamAmt_(row) > 0 : (Number(row.d.commission) || 0) > 0;
-    }
-    if (f === "wait") {
-      return row.kind === "team" ? false : ((Number(row.d.amount) || 0) > 0 && !isFixed_(row.d));
-    }
-    return true;
-  }
-  function filterLabel_(s, f) {
-    var c = cards_(s);
-    for (var i = 0; i < c.length; i++) { if (c[i].k === f) { return c[i].label; } }
-    return "";
-  }
-  function focusMoney_(f) { return (f === "done" || f === "wait") ? "comm" : (f === "fixed" || f === "total") ? "amt" : ""; }
-
-  /* ---------- 한 줄 그리기 ---------- */
-  function dealRow_(d, focus) {
-    var amt = Number(d.amount) || 0;
+  /* ---------- 한 줄 : 익명 접수 번호 + 상태 · 확정 매출 · 정산 ---------- */
+  function dealRow_(d) {
     var fixed = isFixed_(d);
-    var comm = Number(d.commission) || 0;
-    var plan = amt > 0 && !fixed ? Math.round(amt * rate_(d)) : 0;
-    var lbl1 = fixed ? "매출" : "견적";
-    var lbl2 = fixed ? "내 수당" : "수당 예정";
-    var v1 = amt > 0 ? man_(amt) + "만" : "-";
-    var v2 = comm > 0 ? man_(comm) + "만" : (plan > 0 ? man_(plan) + "만" : "-");
-    if (amt <= 0) { lbl1 = "매출"; lbl2 = "내 수당"; }
-    return "<li>"
-      + '<div class="pl-row">'
-      + '<div class="pl-row-main">'
-      + '<div class="pl-row-top"><b>' + esc_(d.date || "") + "</b><i aria-hidden=\"true\"></i>"
-      + "<span>" + esc_(d.region || "지역 미기재") + "</span></div>"
-      + '<div class="pl-row-tags"><em class="' + stClass_(d.status) + '">' + esc_(d.status || "접수") + "</em></div>"
-      + "</div>"
-      + '<div class="pl-row-money">'
-      + "<span" + (v1 === "-" ? ' class="dim"' : (focus === "amt" ? ' class="on"' : "")) + ">" + lbl1 + " <b>" + v1 + "</b></span>"
-      + "<span" + (v2 === "-" ? ' class="dim"' : (focus === "comm" ? ' class="c on"' : ' class="c"')) + ">" + lbl2 + " <b>" + v2 + "</b></span>"
-      + "</div></div></li>";
+    var stCls = fixed ? "pl-st fix" : "pl-st mid";
+    var stTxt = fixed ? "확정" : "확인 중";
+    var amtHtml = fixed
+      ? "<span>확정 매출 <b>" + esc_(manWon_(d.amount)) + "</b></span>"
+      : '<span class="dim">확정 매출 <b>-</b></span>';
+    var cmHtml = fixed
+      ? '<span class="c">정산 <b>' + esc_(manWon_(d.commission)) + "</b> · " + (d.settled ? "완료" : "예정") + "</span>"
+      : '<span class="dim">정산 <b>-</b></span>';
+    return '<li><div class="plv-row">'
+      + '<div class="plv-top"><b>접수 ' + esc_(d.no || "") + '</b><em class="' + stCls + '">' + stTxt + "</em></div>"
+      + '<div class="plv-bot">' + amtHtml + cmHtml + "</div>"
+      + "</div></li>";
   }
-  function teamRow_(s, focus) {
-    var amt = teamAmt_({ d: s });
-    var mine = amt > 0 ? man_(Math.round(amt * PL_RATE)) + "만" : "-";
-    return "<li>"
-      + '<div class="pl-row">'
-      + '<div class="pl-row-main">'
-      + '<div class="pl-row-top"><b>' + esc_(s.name || "팀원") + "</b></div>"
-      + '<div class="pl-row-tags"><em class="pl-st team">팀원</em><em>이번 달 확정</em></div>'
-      + "</div>"
-      + '<div class="pl-row-money">'
-      + "<span" + (amt > 0 ? (focus === "amt" ? ' class="on"' : "") : ' class="dim"') + ">매출 <b>" + (amt > 0 ? man_(amt) + "만" : "-") + "</b></span>"
-      + "<span" + (mine === "-" ? ' class="dim"' : (focus === "comm" ? ' class="c on"' : ' class="c"')) + ">내 수당 <b>" + mine + "</b></span>"
-      + "</div></div></li>";
+  function branchRow_(it) {
+    var stl = Number(it && it.settlement) || 0;
+    var supply = Math.round(stl / 1.1);
+    var vat = stl - supply;
+    return '<li><div class="plv-row">'
+      + '<div class="plv-top"><b>건 ' + esc_(it.no || "") + '</b><em class="'
+      + (it.settled ? "pl-st fix" : "pl-st wait") + '">' + (it.settled ? "정산 완료" : "정산 예정") + "</em></div>"
+      + '<div class="plv-bot"><span>확정 매출 <b>' + esc_(manWon_(it.confirmedAmount)) + "</b></span>"
+      + '<span class="c">지사 정산 <b>' + esc_(manWon_(stl)) + "</b></span></div>"
+      + (stl > 0 ? '<p class="plv-vat">공급가 ' + supply.toLocaleString("ko-KR") + " + 부가세 "
+          + vat.toLocaleString("ko-KR") + " = " + stl.toLocaleString("ko-KR") + "원</p>" : "")
+      + "</div></li>";
+  }
+  function emptyRow_(title, sub) {
+    return '<li><div class="plv-row" style="text-align:center;padding:14px 10px">'
+      + '<div style="font-size:12px;font-weight:800;color:#64748b">' + esc_(title) + "</div>"
+      + '<div style="margin-top:4px;font-size:11px;font-weight:700;color:#94a3b8">' + esc_(sub) + "</div></div></li>";
+  }
+  function setNotes_(rule, lock) {
+    var a = $("plRuleNote"), b = $("plLockNote");
+    if (a) { a.textContent = rule || ""; a.hidden = !rule; }
+    if (b) { b.textContent = lock || ""; b.hidden = !lock; }
   }
 
   function paintList_() {
     var d = state.data;
     if (!d || !elList) { return; }
     var s = sums_(d);
-    var all = rows_(d);
-    var f = state.filter;
-    var focus = focusMoney_(f);
-    var shown = 0, html = "", i;
-    for (i = 0; i < all.length; i++) {
-      if (!match_(all[i], f)) { continue; }
-      shown++;
-      html += (all[i].kind === "team") ? teamRow_(all[i].d, focus) : dealRow_(all[i].d, focus);
+    var html = "", rows = 0, i;
+    if (s.isBranch) {
+      var items = (s.branch && s.branch.items) || [];
+      for (i = 0; i < items.length; i++) { html += branchRow_(items[i]); rows++; }
+      if (elListTitle) { elListTitle.textContent = "정산 내역"; }
+      if (elListCnt) { elListCnt.textContent = "익명 건 번호만"; }
+      setNotes_("지사 정산 = 확정 매출(공급가) × 10% · 부가세 포함 총액 상한 · 세금계산서 1:1 정산",
+        "보안 잠금 안내 — 개별 고객사명 · 담당자 · 연락처 · 계약 상세는 본사 전용이며 서버 응답에서 제외됩니다.");
+      if (!rows) { html = emptyRow_("아직 확정된 지사 매출이 없습니다.", "확정 매출이 생기면 여기에 건 번호로만 표시됩니다."); }
+      elList.innerHTML = html;
+      return;
     }
-    /* 서버가 목록을 잘라 내려준 경우에만 안내 (v13 은 전부 내려줍니다) */
-    if (!f && s.deals.length < s.totalCount) {
-      html += '<li class="pl-list-more">목록은 최근 ' + s.deals.length + "건까지 표시됩니다 (전체 " + s.totalCount + "건)</li>";
-    }
-    /* 카드 금액에는 팀 합계가 함께 잡히는데 팀원 건별 금액이 없는 경우를 밝혀 둔다 */
-    if (f === "wait" && s.wait > 0) {
-      var planSum = 0;
-      for (i = 0; i < s.deals.length; i++) {
-        if (!isFixed_(s.deals[i])) { planSum += Math.round((Number(s.deals[i].amount) || 0) * rate_(s.deals[i])); }
-      }
-      if (s.wait > planSum) {
-        html += '<li class="pl-list-more">팀원 대기분 ' + man_(s.wait - planSum) + "만 원은 팀 합계로 잡혀 있습니다.</li>";
-      }
-    }
-    if (!shown) {
-      html = '<li><div class="pl-row" style="display:block;text-align:center;padding:10px 0">'
-        + '<div style="font-size:12px;font-weight:800;color:#64748b">'
-        + (f ? "해당하는 내역이 없습니다." : "아직 접수된 추천이 없습니다.") + "</div>"
-        + '<div style="margin-top:4px;font-size:11px;font-weight:700;color:#94a3b8">'
-        + (f ? "다른 카드를 누르거나 [전체 보기]로 돌아가세요." : "내 링크로 현장이 접수되면 여기에 바로 표시됩니다.") + "</div></div></li>";
-    }
+    for (i = 0; i < s.deals.length; i++) { html += dealRow_(s.deals[i]); rows++; }
+    if (elListTitle) { elListTitle.textContent = "연결 내역"; }
+    if (elListCnt) { elListCnt.textContent = "전체 " + rows + "건"; }
+    setNotes_("내 정산 = 확정 매출(공급가) × 5% · 부가세 추가 없음 · 3.3% 원천징수 후 지급 · 예) 1,000만 원 → 50만 원 (실수령 483,500원)",
+      "고객사명 · 담당자 · 전화번호 · 현장명 · 견적·계약 상세는 표시되지 않습니다.");
+    if (!rows) { html = emptyRow_("아직 연결된 접수가 없습니다.", "내 링크로 현장이 접수되면 여기에 건 번호로만 표시됩니다."); }
     elList.innerHTML = html;
-
-    /* 카드 활성 표시 · 머리글 · [전체 보기] */
-    var cards = elSum ? elSum.querySelectorAll("[data-f]") : [];
-    for (i = 0; i < cards.length; i++) {
-      var on = cards[i].getAttribute("data-f") === f;
-      cards[i].setAttribute("aria-pressed", on ? "true" : "false");
-      if (on) { cards[i].classList.add("on"); } else { cards[i].classList.remove("on"); }
-    }
-    if (elListTitle) {
-      elListTitle.textContent = f ? (filterLabel_(s, f) + " 내역") : "내 추천인 목록";
-    }
-    if (elListCnt) {
-      elListCnt.textContent = f
-        ? ("전체 " + (s.totalCount + s.teamCount) + "건 중 " + shown + "건")
-        : ("전체 " + (s.totalCount + s.teamCount) + "명");
-    }
-    if (elAll) { elAll.hidden = !f; }
-  }
-
-  function setFilter_(f) {
-    var d = state.data;
-    if (!d) { return; }
-    state.filter = (state.filter === f) ? null : (f || null);
-    paintList_();
-    var body = dashBody_();
-    if (body) {
-      var lw = elDash.querySelector(".pl-listwrap");
-      if (lw) {
-        var hh = elDash.querySelector(".pl-list-h");
-        var dy = lw.getBoundingClientRect().top - body.getBoundingClientRect().top;
-        /* 카드를 누르면 목록 첫 줄이 머리글 바로 아래에 오도록 맞춘다(위·아래 어느 쪽에서든) */
-        body.scrollTop = Math.max(0, body.scrollTop + dy - (hh ? hh.offsetHeight : 0));
-      }
-    }
   }
 
   /* ---------- QR (로그인한 내 링크로 실제 생성) ---------- */
@@ -21828,38 +21840,6 @@ var qrcode = function() {
   }
 
   /* ---------- 그리기 ---------- */
-  /* v16 : 초기 프로모션 안내 한 줄 — 산하 N명 · 팀 오버라이드 적립 (2026-12-12) */
-  function paintTeamNote_(d) {
-    if (!elSum || !elSum.parentNode) { return; }
-    var t = (d && d.team) || null;
-    var crit = (d && d.criteria) || {};
-    var promo = !!(t ? t.promo : crit.promo);
-    var el = document.getElementById("plPromoNote");
-    if (!promo) {
-      if (el) { el.hidden = true; el.innerHTML = ""; }
-      return;
-    }
-    if (!el) {
-      el = document.createElement("p");
-      el.id = "plPromoNote";
-      el.className = "pl-promo";
-      if (elSum.nextSibling) { elSum.parentNode.insertBefore(el, elSum.nextSibling); }
-      else { elSum.parentNode.appendChild(el); }
-    }
-    var sub = Number(t && t.subCount) || 0;
-    var need = Number(t && t.needSubs) || 3;
-    var msg;
-    if (t && t.isBranch) {
-      msg = "🏢 <b>지사장</b> · 산하 " + sub + "명 · 팀원 매출 전부 <b>5%</b> 오버라이드 (적립 <b>" + (Number(t.overrideCommission) || 0).toLocaleString("ko-KR") + "원</b>)";
-    } else if (sub >= need) {
-      msg = "🏢 산하 <b>" + sub + "명</b> · <b>지사장 자격 충족</b> — 팀원 매출 전부 <b>5%</b> 오버라이드";
-    } else {
-      msg = "🚀 초기 마케팅 — 산하 <b>" + sub + "/" + need + "명</b>만 모이면 지사장 · 팀원 매출 전부 <b>5%</b> (금액·날짜 조건 없음)";
-    }
-    el.innerHTML = msg + ' <em>~' + esc_((t && t.promoUntil) || crit.promoUntil || "2027-12-31") + '</em>';
-    el.hidden = false;
-  }
-
   function paint_(d) {
     state.data = d || {};
     state.filter = null;
@@ -21873,7 +21853,6 @@ var qrcode = function() {
     paintQr_(ref, p.name);
 
     paintSum_(sums_(d));
-    paintTeamNote_(d);
     paintList_();
     showDash_();
     buildCard_();          /* 로그인하자마자 내 명함 미리보기를 바로 그린다 */
@@ -22115,17 +22094,6 @@ var qrcode = function() {
     copy_(window.__plRef || $("plLink").value, this);
   });
   $("plLogout").addEventListener("click", showLogin_);
-
-  /* 요약 카드 클릭 → 세부 내역 필터 / [전체 보기] */
-  if (elSum) {
-    elSum.addEventListener("click", function (e) {
-      var t = e.target;
-      while (t && t !== elSum && !(t.getAttribute && t.getAttribute("data-f"))) { t = t.parentNode; }
-      if (!t || t === elSum) { return; }
-      setFilter_(t.getAttribute("data-f"));
-    });
-  }
-  if (elAll) { elAll.addEventListener("click", function () { state.filter = null; paintList_(); }); }
 
   /* Q&A 접기/펼치기 — 늘 접힌 채로 시작, 펼치면 머리가 본문 위로 */
   var qaT = $("plQaT"), qaB = $("plQaB");
@@ -22443,7 +22411,7 @@ var qrcode = function() {
     if (nameEl) { nameEl.innerHTML = esc_(p.name || "파트너") + "<em> 님</em>"; }
     var role = $("plRole");
     if (role) {
-      role.textContent = (p.role === "지사장") ? "지사장 · 직접 5% + 팀 5%" : "일반 파트너 · 5%";
+      role.textContent = (p.role === "지사장") ? "지역 지사 전용 (사업자 계약 체결)" : "일반 파트너 · 5%";
     }
     var acct = $("plAcct");
     if (acct) { acct.hidden = !!p.hasAccount; }
@@ -22832,12 +22800,6 @@ var qrcode = function() {
     if (!raw) { return ""; }
     return /^https?:\/\//i.test(raw) ? raw : ("https://" + raw.replace(/^\/+/, ""));
   }
-  function teamUrl_() {
-    var d = data_(), p = (d && d.partner) || {};
-    if (d && d.links && d.links.invite) { return String(d.links.invite); }
-    if (p.code && !p.branch) { return "https://chadan.co.kr/partner.html?branch=" + encodeURIComponent(p.code); }
-    return "";
-  }
   function kMsg_() {
     var d = data_(), p = (d && d.partner) || {};
     var nm = String(p.name || "").trim();
@@ -22852,17 +22814,7 @@ var qrcode = function() {
   }
 
   /* ---------- 👥 팀원 초대 ---------- */
-  var btnTeam = $("plTeamInv"), btnMsg = $("plMsgCopy"), btnOpen = $("plDirectOpen");
-  if (btnTeam) {
-    btnTeam.addEventListener("click", function () {
-      var url = teamUrl_();
-      if (!url) { toast_("팀원 초대 링크를 만들 수 없습니다 · 010-4189-0001로 문의해 주세요"); return; }
-      copy_(url).then(function (ok) {
-        if (ok) { flash_(btnTeam); toast_("팀원 초대 링크를 복사했어요 · 이 링크로 등록하면 내 산하 팀원이 됩니다"); }
-        else { toast_("복사가 막혔습니다 · 길게 눌러 직접 복사해 주세요"); }
-      });
-    });
-  }
+  var btnMsg = $("plMsgCopy"), btnOpen = $("plDirectOpen");
   /* ---------- 💬 카톡 멘트 ---------- */
   if (btnMsg) {
     btnMsg.addEventListener("click", function () {
@@ -22966,22 +22918,6 @@ var qrcode = function() {
       });
     });
   }
-
-  /* ---------- 대시보드가 열릴 때 버튼 상태 맞추기 ---------- */
-  function sync_() {
-    var can = !!teamUrl_();
-    if (btnTeam) { btnTeam.hidden = !can; }
-  }
-  var dash = $("plDashView");
-  if (window.MutationObserver) {
-    try {
-      if (dash) { new MutationObserver(sync_).observe(dash, { attributes: true, attributeFilter: ["hidden"] }); }
-      /* paint_ 는 로그인할 때마다 #plName 을 다시 그린다 — 그때도 버튼 상태를 맞춘다 */
-      var elName = $("plName");
-      if (elName) { new MutationObserver(sync_).observe(elName, { childList: true, subtree: true, characterData: true }); }
-    } catch (e) {}
-  }
-  setTimeout(sync_, 0);
 
   /* ---------- 추천 링크로 들어오면 팀 귀속 안내 ---------- */
   var br = $("plBranchNote");
