@@ -297,6 +297,24 @@
     padding: 15px 10px; border-radius: 16px; text-decoration: none; min-height: 54px;
   }
   .home-btn:active { opacity: .85; }
+  /* [2026-12-29 P2 시안] 빠른 연락 3버튼 — 연락처 저장(vcf) · 문자 · 카톡 상담 */
+  .quick-row { display: flex; gap: 6px; margin-top: 10px; }
+  .q-btn {
+    flex: 1 1 0; min-width: 0; height: 44px; padding: 0 4px;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    border: 1.5px solid #dcdcd5; border-radius: 13px;
+    background: #fff; color: var(--ink);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.03em;
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background .16s, border-color .16s, color .16s;
+  }
+  .q-btn:active { background: #f1f1ec; }
+  .q-btn.is-done { border-color: var(--black); background: var(--black); color: var(--yellow); }
+  .q-ico { width: 15px; height: 15px; flex: none; }
+  @media (max-width: 345px) {
+    .q-btn { font-size: 12px; padding: 0 3px; gap: 3px; }
+    .q-ico { width: 13px; height: 13px; }
+  }
   .footer-phone {
     text-align: center; margin-top: 11px;
     font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .03em;
@@ -438,7 +456,22 @@
         </a>
         <a class="home-btn" href="https://chadan.co.kr/?view=mobile" target="_blank" rel="noopener">홈페이지</a>
       </div>
-      <p class="footer-phone">010-4189-0001 · 전화 · 문자 24시간</p>
+      <!-- [2026-12-29 P2 시안] 연락처 저장(vcf) · 문자 보내기 · 카톡 상담 -->
+      <div class="quick-row" role="group" aria-label="빠른 연락">
+        <button type="button" class="q-btn" id="vcardSave" aria-label="차단 대표 방철원 010-4189-0001 연락처를 휴대폰 주소록에 저장 (.vcf 파일)">
+          <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6"></path><path d="M22 11h-6"></path></svg>
+          <span class="q-label">연락처 저장</span>
+        </button>
+        <a class="q-btn q-sms" href="sms:01041890001" aria-label="010-4189-0001 로 문자 보내기">
+          <svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path></svg>
+          <span class="q-label">문자 보내기</span>
+        </a>
+        <a class="q-btn q-kakao" href="https://pf.kakao.com/_VYTeX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 열기">
+          <svg class="q-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.1c0 2.5 1.7 4.7 4.2 6l-1.1 3.4c-.1.3.2.5.5.3l3.9-2.6c.5.1 1.1.1 1.7.1 5.1 0 9.2-3.2 9.2-7.1S17.1 3 12 3Z"></path></svg>
+          <span class="q-label">카톡 상담</span>
+        </a>
+      </div>
+      <p class="footer-phone" id="cardStatus" aria-live="polite">010-4189-0001 · 전화 · 문자 24시간</p>
     </div>
 
     <div class="hazard" aria-hidden="true"></div>
@@ -561,6 +594,109 @@
     render(0);
     syncVisibility();
   })();
+</script>
+<script>
+/* [2026-12-29 P2 시안] 📇 연락처 저장 (.vcf vCard 3.0) — 메인 페이지 기본 저장 규칙과 동일
+   · 이름: 차단 대표 방철원 (갤럭시·아이폰 주소록에서 '차단' 검색 시 바로 노출)
+   · 회사: 전국 도로차단 서비스;일등도로안전 · 직함: 대표 · 휴대폰 010-4189-0001 */
+(function () {
+  "use strict";
+  var btn = document.getElementById("vcardSave");
+  if (!btn) { return; }
+  var statusEl = document.getElementById("cardStatus");
+  var label = btn.querySelector(".q-label");
+  var statusBase = statusEl ? statusEl.textContent : "";
+  var labelBase = label ? label.textContent : "";
+  var TEL = "010-4189-0001";
+  var FN = "차단 대표 방철원";
+  var NOTE = "전국 도로차단 서비스 · 일등도로안전 · 24시 도로차단 · 싸인카/TMA/교통통제 · 경찰서 배치도 및 공무서류 무료 지원";
+  var FILE = "전국도로차단서비스_대표_방철원.vcf";
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+  var enc = null;
+  try { if (window.TextEncoder) { enc = new TextEncoder(); } } catch (e) {}
+  function bytes(s) { return enc ? enc.encode(s).length : unescape(encodeURIComponent(s)).length; }
+  function fold(line) {
+    if (bytes(line) <= 75) { return line; }
+    var out = [], cur = "", curB = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i), b = bytes(ch);
+      if (curB + b > 75) { out.push(cur); cur = " "; curB = 1; }
+      cur += ch; curB += b;
+    }
+    out.push(cur);
+    return out.join("\r\n");
+  }
+  function buildVcard() {
+    var lines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:;차단 대표 방철원;;;",
+      "FN:" + esc(FN),
+      "ORG:전국 도로차단 서비스;일등도로안전",
+      "TITLE:대표",
+      "TEL;TYPE=CELL:" + TEL,
+      "URL:https://chadan.co.kr/",
+      "ADR;TYPE=WORK:;;전북 익산시 선화1로 76;;;;",
+      "NOTE:" + esc(NOTE),
+      "END:VCARD"
+    ];
+    var out = [];
+    for (var i = 0; i < lines.length; i++) { out.push(fold(lines[i])); }
+    return out.join("\r\n") + "\r\n";
+  }
+  function say(msg) {
+    if (!statusEl) { return; }
+    statusEl.textContent = msg;
+    clearTimeout(say._t);
+    say._t = setTimeout(function () { statusEl.textContent = statusBase; }, 4200);
+  }
+  btn.addEventListener("click", function () {
+    var text = buildVcard();
+    var blob = new Blob([text], { type: "text/vcard;charset=utf-8" });
+    var href = "";
+    var a = document.createElement("a");
+    a.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    try {
+      href = URL.createObjectURL(blob);
+      a.href = href;
+      a.download = FILE;
+      a.setAttribute("download", FILE);
+      document.body.appendChild(a);
+      a.click();
+      try { window.__krbLastVcard = { name: FILE, text: text }; } catch (e) {}
+      if (label) { label.textContent = "저장됨 ✓"; }
+      btn.classList.add("is-done");
+      say("주소록에 추가하려면 내려받은 파일을 여세요");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () {
+        if (label) { label.textContent = labelBase; }
+        btn.classList.remove("is-done");
+      }, 4200);
+    } catch (e) {
+      try {
+        a.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(text);
+        a.download = FILE;
+        document.body.appendChild(a);
+        a.click();
+        say("주소록에 추가하려면 내려받은 파일을 여세요");
+      } catch (e2) {
+        say("저장을 열지 못했어요 · 010-4189-0001 로 전화 주세요");
+      }
+    } finally {
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        if (href) { try { URL.revokeObjectURL(href); } catch (e) {} }
+      }, 1500);
+    }
+  });
+})();
 </script>
 </body>
 </html>
