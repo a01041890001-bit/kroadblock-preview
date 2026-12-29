@@ -6881,6 +6881,278 @@ html[data-theme="dark"] .plv-bot span.c b{color:#ffd21e}
 html[data-theme="dark"] .plv-note{background:rgba(255,210,30,.06);border-color:rgba(255,210,30,.16);color:#94a3b8}
 html[data-theme="dark"] .plv-lock{color:#8fa2bb}
 </style>
+<style id="hq-draft-20261229-css">
+/* =========================================================================
+   [시안 2026-12-29] 히어로 바로 아래 —
+   ① 현장 블로그 드래그(가로 스와이프) 슬라이드
+   ② 아이콘 카드 Q&A 허브 (기본 전부 접힘 · 누르면 아래로 펼쳐짐)
+   · 색은 테마(주간/야간)와 무관하게 고정된 다크 네이비 + 골드 (뒷배경과 이질감 없게)
+   · 기존 FAQ 13문항(<details>)은 DOM 그대로 .hq-faq 안으로 이동
+   · 클래스는 모두 hq- 접두사 (기존 페이지와 충돌 없음)
+   ========================================================================= */
+
+
+/* ---------- 공통 ---------- */
+#homeDark{position:relative;background-color:#08131F;background-image:
+   radial-gradient(920px 460px at 88% -60px, rgba(247,181,0,.15), transparent 62%),
+   radial-gradient(760px 460px at -4% 42%, rgba(32,86,160,.20), transparent 66%),
+   linear-gradient(180deg,#0B1A2B 0%,#091524 44%,#070F19 100%);
+  color:#E9EEF7;overflow:hidden;isolation:isolate}
+#homeDark::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:1;
+  background:linear-gradient(90deg,rgba(247,181,0,0) 0%,#F7B500 28%,#FFD21E 50%,#F7B500 72%,rgba(247,181,0,0) 100%)}
+.hq-wrap{width:100%;max-width:1264px;margin:0 auto;padding:0 32px;position:relative}
+#homeBlog{padding:54px 0 18px}
+#homeHub{padding:30px 0 74px}
+
+.hq-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.16em;color:#F7B500;text-transform:uppercase;line-height:1}
+.hq-eyebrow::before{content:"";width:20px;height:2px;border-radius:2px;background:#F7B500;flex:0 0 auto}
+.hq-head{margin:0 0 20px}
+.hq-head h2{margin:13px 0 0;color:#FFFFFF;font-size:clamp(24px,2.5vw,33px);font-weight:900;letter-spacing:-.045em;line-height:1.24;word-break:keep-all}
+.hq-head p{margin:10px 0 0;max-width:720px;color:#A9BDD4;font-size:15px;line-height:1.66;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.hq-head-c{text-align:center;margin-bottom:24px}
+.hq-head-c p{margin-left:auto;margin-right:auto}
+.hq-head-c .hq-eyebrow{justify-content:center}
+
+/* ---------- ① 현장 블로그 드래그 슬라이드 ---------- */
+.hq-slider{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  padding:6px 0 12px;margin:0;cursor:grab;outline:none;position:relative}
+.hq-slider::-webkit-scrollbar{display:none}
+.hq-slider.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none;-webkit-user-select:none}
+.hq-slider.is-drag .hq-card{pointer-events:none}
+.hq-slider:focus-visible .hq-card:first-child{outline:2px solid #F7B500;outline-offset:3px}
+
+.hq-card{flex:0 0 calc((100% - 48px) / 4);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;
+  border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
+  background:linear-gradient(180deg,#132942 0%,#0E1F34 100%);
+  border:1px solid rgba(255,255,255,.10);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.hq-card:hover{transform:translateY(-4px);border-color:rgba(247,181,0,.60);box-shadow:0 18px 38px rgba(0,0,0,.38)}
+.hq-card:focus-visible{outline:2px solid #F7B500;outline-offset:3px}
+.hq-thumb{position:relative;display:block;aspect-ratio:16 / 10;overflow:hidden;background:#0B1A2B}
+.hq-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;-webkit-user-drag:none}
+.hq-card:hover .hq-thumb img{transform:scale(1.05)}
+.hq-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,19,31,0) 44%,rgba(8,19,31,.78) 100%)}
+.hq-src{position:absolute;left:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 24px);
+  padding:4px 9px 4px 8px;border-radius:999px;background:rgba(8,19,31,.80);border:1px solid rgba(247,181,0,.45);
+  color:#FFD21E;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hq-src::before{content:"";width:5px;height:5px;border-radius:50%;background:#F7B500;flex:0 0 auto}
+.hq-body{display:flex;flex-direction:column;flex:1 1 auto;padding:15px 16px 15px}
+.hq-title{font-size:16.5px;font-weight:800;line-height:1.42;letter-spacing:-.035em;color:#fff;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hq-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;
+  font-size:12px;color:#8FA3BA;font-weight:600;letter-spacing:-.01em}
+.hq-go{display:inline-flex;align-items:center;gap:4px;color:#F7B500;font-weight:800;font-size:12.5px;white-space:nowrap}
+.hq-go .ico{width:13px;height:13px;stroke-width:2.4}
+.hq-card:hover .hq-go .ico{transform:translateX(2px)}
+
+.hq-ctrl{display:flex;align-items:center;gap:12px;margin-top:6px}
+.hq-count{display:inline-flex;align-items:baseline;gap:4px;font-size:12.5px;font-weight:700;color:#8FA3BA;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hq-count b{color:#fff;font-size:14.5px;font-weight:800}
+.hq-count .hq-sl{color:#5C7088}
+.hq-prog{flex:0 1 170px;height:3px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden}
+.hq-prog i{display:block;height:100%;width:14%;border-radius:3px;background:linear-gradient(90deg,#F7B500,#FFD21E);transition:width .2s ease}
+.hq-hint{font-size:12px;color:#7E93AA;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.hq-ctrl-r{margin-left:auto;display:flex;align-items:center;gap:9px}
+.hq-all{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#FFD21E;white-space:nowrap;text-decoration:none;padding:6px 2px}
+.hq-all:hover{text-decoration:underline;text-underline-offset:3px}
+.hq-arrow{display:inline-grid;place-items:center;width:38px;height:38px;padding:0 0 3px;flex:0 0 auto;
+  border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;
+  font-size:22px;font-weight:700;line-height:1;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
+.hq-arrow:hover:not([disabled]){background:rgba(247,181,0,.20);border-color:rgba(247,181,0,.75);color:#FFD21E}
+.hq-arrow[disabled]{opacity:.30;cursor:default}
+
+/* ---------- ② 아이콘 카드 Q&A 허브 ---------- */
+.hq-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hq-icard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  padding:20px 20px 17px;border-radius:18px;color:#fff;font:inherit;letter-spacing:-.02em;cursor:pointer;overflow:hidden;
+  border:1px solid rgba(247,181,0,.20);
+  background:linear-gradient(155deg,rgba(247,181,0,.11) 0%,rgba(18,39,64,.88) 44%,rgba(11,26,43,.94) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.hq-icard::after{content:"";position:absolute;right:-42px;top:-42px;width:132px;height:132px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(247,181,0,.24),rgba(247,181,0,0) 70%)}
+.hq-icard:hover{transform:translateY(-3px);border-color:rgba(247,181,0,.64);box-shadow:0 18px 36px rgba(0,0,0,.38)}
+.hq-icard:focus-visible{outline:2px solid #F7B500;outline-offset:3px}
+.hq-icard[aria-expanded="true"]{border-color:#F7B500;
+  background:linear-gradient(155deg,rgba(247,181,0,.24) 0%,rgba(20,44,72,.92) 46%,rgba(11,26,43,.96) 100%);
+  box-shadow:0 0 0 1px rgba(247,181,0,.35),0 18px 36px rgba(0,0,0,.42)}
+.hq-icard-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;gap:8px;margin-bottom:15px;position:relative;z-index:1}
+.hq-ico{display:grid;place-items:center;width:52px;height:52px;flex:0 0 auto;border-radius:15px;color:#FFD21E;
+  background:linear-gradient(150deg,rgba(247,181,0,.28),rgba(247,181,0,.07));border:1px solid rgba(247,181,0,.48)}
+.hq-ico .ico{width:26px;height:26px;stroke-width:2}
+.hq-icard[aria-expanded="true"] .hq-ico{background:linear-gradient(150deg,#F7B500,#FFC72C);color:#0B1A2B;border-color:#F7B500}
+.hq-num{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;white-space:nowrap;
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#0B1A2B;background:#F7B500}
+.hq-icard[aria-expanded="true"] .hq-num{background:#FFD21E}
+.hq-icard h3{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.035em;line-height:1.3;color:#fff;position:relative;z-index:1;word-break:keep-all}
+.hq-icard p{margin:6px 0 0;font-size:13px;line-height:1.55;color:#A9BDD4;font-weight:500;letter-spacing:-.02em;word-break:keep-all;position:relative;z-index:1}
+.hq-tog{display:inline-flex;align-items:center;gap:3px;margin-top:auto;padding-top:14px;font-size:12px;font-weight:800;color:#FFD21E;letter-spacing:-.01em;position:relative;z-index:1}
+.hq-chev{display:inline-block;font-size:15px;line-height:1;transform:translateY(-2px);transition:transform .25s ease}
+.hq-icard[aria-expanded="true"] .hq-chev{transform:rotate(180deg)}
+
+/* 펼침 패널 (한 번에 하나만 · 아래로 부드럽게) */
+.hq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.22,.75,.25,1)}
+.hq-panel.is-open{grid-template-rows:1fr}
+.hq-panel-in{overflow:hidden;min-height:0}
+.hq-pane{display:none;position:relative;margin-top:14px;border-radius:20px;padding:22px 26px 26px;
+  border:1px solid rgba(247,181,0,.28);
+  background:linear-gradient(180deg,rgba(18,36,60,.94) 0%,rgba(10,22,38,.97) 100%);
+  box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.hq-panel.is-open .hq-pane.is-on{display:block;animation:hqFade .3s ease both}
+@keyframes hqFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hq-pane-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.hq-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.13em;color:#F7B500;line-height:1.3}
+.hq-kicker::before{content:"";width:16px;height:2px;border-radius:2px;background:#F7B500;flex:0 0 auto}
+.hq-close{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#D7E2EF;
+  font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.hq-close:hover{border-color:rgba(247,181,0,.75);color:#FFD21E;background:rgba(247,181,0,.10)}
+.hq-close .ico{width:13px;height:13px;stroke-width:2.4}
+.hq-ph{margin:8px 0 0;color:#fff;font-size:clamp(21px,2vw,26px);font-weight:900;letter-spacing:-.042em;line-height:1.3;word-break:keep-all}
+.hq-lead{margin:8px 0 0;max-width:780px;color:#A9BDD4;font-size:14.5px;line-height:1.66;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.hq-pane-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.hq-note{font-size:12px;color:#7E93AA;font-weight:600;letter-spacing:-.01em}
+
+.hq-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:8px;
+  border:1.5px solid transparent;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
+.hq-btn .ico{width:15px;height:15px;stroke-width:2.2}
+.hq-btn-p{background:#F7B500;border-color:#F7B500;color:#0B1A2B}
+.hq-btn-p:hover{background:#FFC72C;border-color:#FFC72C}
+.hq-btn-s{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24);color:#fff}
+.hq-btn-s:hover{border-color:#F7B500;color:#FFD21E}
+
+/* --- 패널 ① : 자주 묻는 질문 13문항 (기존 #faq 이동) --- */
+.hq-faq{margin-top:6px}
+.hq-faq h2{margin:8px 0 0;color:#fff;font-size:clamp(21px,2vw,26px);font-weight:900;letter-spacing:-.042em;line-height:1.3;word-break:keep-all}
+.hq-faq .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;margin-top:18px}
+.hq-faq .faq-item{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:12px;overflow:hidden;transition:border-color .15s ease,background .15s ease}
+.hq-faq .faq-item:hover{border-color:rgba(247,181,0,.45)}
+.hq-faq .faq-item[open]{background:rgba(247,181,0,.075);border-color:rgba(247,181,0,.48)}
+.hq-faq .faq-item>summary{list-style:none;display:flex;align-items:flex-start;gap:10px;padding:13px 15px;cursor:pointer;
+  color:#EEF3FA;font-weight:700;font-size:14.5px;line-height:1.5;letter-spacing:-.025em;word-break:keep-all}
+.hq-faq .faq-item>summary::-webkit-details-marker{display:none}
+.hq-faq .faq-item>summary::after{content:"⌄";margin-left:auto;flex:0 0 auto;color:#F7B500;font-size:15px;font-weight:900;line-height:1.3;transition:transform .18s ease}
+.hq-faq .faq-item[open]>summary::after{transform:rotate(180deg)}
+.hq-faq .faq-item>summary:focus-visible{outline:2px solid #F7B500;outline-offset:-2px}
+.hq-faq .faq-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;margin-top:1px;
+  background:rgba(247,181,0,.16);border:1px solid rgba(247,181,0,.52);color:#FFD21E;font-size:12px;font-weight:900}
+.hq-faq .faq-item[open] .faq-n{background:#F7B500;border-color:#F7B500;color:#0B1A2B}
+.hq-faq .faq-a{padding:2px 16px 16px 49px;color:#BACADB;font-size:13.5px;line-height:1.78;word-break:keep-all;letter-spacing:-.01em}
+.hq-faq .faq-a p{margin:0 0 8px}
+.hq-faq .faq-a p:last-child{margin-bottom:0}
+.hq-faq .faq-a b,.hq-faq .faq-a strong{color:#fff}
+.hq-faq .faq-price{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13px}
+.hq-faq .faq-price caption{caption-side:top;text-align:left;color:#8FA3BA;font-size:12px;font-weight:700;padding-bottom:7px}
+.hq-faq .faq-price th,.hq-faq .faq-price td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.11);text-align:left;color:#C7D5E4}
+.hq-faq .faq-price thead th{color:#fff;font-weight:800;border-bottom-color:rgba(255,255,255,.22)}
+.hq-faq .faq-price tbody th{color:#fff;font-weight:800}
+.hq-faq .faq-price .num{text-align:right;color:#FFD21E;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* --- 패널 ② : 현장 리뷰 · 시공 후기 --- */
+.hq-rv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.hq-rv{margin:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11)}
+.hq-rv-img{display:block;aspect-ratio:4 / 3;overflow:hidden;background:#0B1A2B}
+.hq-rv-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hq-rv figcaption{display:flex;flex-direction:column;gap:5px;padding:13px 14px 15px;flex:1 1 auto}
+.hq-rv .cat{font-size:11.5px;font-weight:800;color:#F7B500;letter-spacing:-.01em;line-height:1.3}
+.hq-rv h4{margin:0;font-size:15px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+.hq-rv p{margin:0;font-size:12.5px;line-height:1.6;color:#A9BDD4;word-break:keep-all;letter-spacing:-.015em}
+
+/* --- 패널 ③ : 무료 서류 지원 --- */
+.hq-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.hq-doc{display:flex;gap:11px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11)}
+.hq-doc .ck{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(247,181,0,.16);border:1px solid rgba(247,181,0,.52);color:#FFD21E;margin-top:1px}
+.hq-doc .ck .ico{width:13px;height:13px;stroke-width:2.6}
+.hq-doc b{display:block;font-size:14.5px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+.hq-doc span{display:block;margin-top:3px;font-size:12.5px;line-height:1.58;color:#A9BDD4;word-break:keep-all;letter-spacing:-.015em}
+
+/* --- 패널 ④ : 비용 · 이용 안내 --- */
+.hq-guide{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start;margin-top:18px}
+.hq-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.hq-table caption{caption-side:top;text-align:left;color:#8FA3BA;font-size:12px;font-weight:700;padding-bottom:7px;letter-spacing:-.01em}
+.hq-table th,.hq-table td{padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.11);text-align:left;color:#C7D5E4}
+.hq-table thead th{color:#fff;font-weight:800;border-bottom-color:rgba(255,255,255,.22);white-space:nowrap}
+.hq-table tbody th{color:#fff;font-weight:800;white-space:nowrap}
+.hq-table .num{text-align:right;color:#FFD21E;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hq-steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hq-steps li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11)}
+.hq-steps .sn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F7B500;color:#0B1A2B;font-size:13px;font-weight:900}
+.hq-steps b{display:block;font-size:14.5px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+.hq-steps span{display:block;margin-top:2px;font-size:12.5px;line-height:1.58;color:#A9BDD4;word-break:keep-all;letter-spacing:-.015em}
+
+/* ---------- 모바일 (<= 959px) ---------- */
+@media (max-width:959px){
+  .hq-wrap{padding:0 18px}
+  #homeBlog{padding:34px 0 12px}
+  #homeHub{padding:20px 0 50px}
+  .hq-head{margin-bottom:16px}
+  .hq-eyebrow{font-size:11px;letter-spacing:.14em}
+  .hq-head h2{font-size:23px;margin-top:10px}
+  .hq-head p{font-size:13.5px;line-height:1.6}
+
+  .hq-slider{gap:12px;margin:0 -18px;padding:6px 18px 10px;scroll-padding-left:18px}
+  .hq-card{flex:0 0 79vw;max-width:330px;border-radius:14px}
+  .hq-title{font-size:15.5px}
+  .hq-body{padding:13px 14px 14px}
+  .hq-meta{padding-top:12px}
+  .hq-ctrl{gap:9px;margin-top:4px}
+  .hq-prog{flex:1 1 auto}
+  .hq-hint{display:none}
+  .hq-all{font-size:12px}
+  .hq-arrow{width:36px;height:36px;font-size:20px}
+
+  .hq-cards{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hq-icard{padding:15px 14px 13px;border-radius:15px}
+  .hq-icard-top{margin-bottom:12px}
+  .hq-ico{width:44px;height:44px;border-radius:12px}
+  .hq-ico .ico{width:22px;height:22px}
+  .hq-num{height:22px;padding:0 8px;font-size:11px}
+  .hq-icard h3{font-size:15.5px}
+  .hq-icard p{font-size:12px;line-height:1.5;margin-top:5px}
+  .hq-tog{font-size:11.5px;padding-top:12px}
+
+  .hq-pane{padding:16px 14px 18px;border-radius:16px;margin-top:10px}
+  .hq-kicker{font-size:11px;letter-spacing:.1em}
+  .hq-close{height:32px;padding:0 10px;font-size:12px}
+  .hq-ph{font-size:20px}
+  .hq-lead{font-size:13.5px;line-height:1.62}
+
+  .hq-faq h2{font-size:20px}
+  .hq-faq .faq-list{grid-template-columns:1fr;gap:7px;margin-top:14px}
+  .hq-faq .faq-item>summary{font-size:14px;padding:12px 13px;gap:9px}
+  .hq-faq .faq-a{padding:2px 14px 14px 46px;font-size:13.5px;line-height:1.72}
+  .hq-faq .faq-price{font-size:12px}
+  .hq-faq .faq-price th,.hq-faq .faq-price td{padding:6px 5px}
+
+  .hq-rv-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  .hq-rv h4{font-size:13.5px}
+  .hq-rv p{font-size:12px}
+  .hq-rv figcaption{padding:11px 11px 12px}
+
+  .hq-docs{grid-template-columns:1fr;gap:8px;margin-top:14px}
+  .hq-doc{padding:12px 12px}
+
+  .hq-guide{grid-template-columns:1fr;gap:16px;margin-top:14px}
+  .hq-table{font-size:13px}
+  .hq-pane-foot{gap:8px;margin-top:14px}
+  .hq-btn{height:42px;padding:0 14px;font-size:13.5px}
+  .hq-btn-p,.hq-btn-s{flex:1 1 auto}
+  .hq-note{flex:1 1 100%}
+}
+
+
+/* ---------- 라이브 : PC 전용 창(시공사례·단가표·서류·배치도·계산기·카카오)과 모바일 시공사례·단가표 화면에서는 홈 섹션 숨김 ---------- */
+body.pcv-active:not(.pcv-home) #homeDark{display:none!important}
+@media (max-width:959px){ body.slim-mview #homeDark{display:none!important} }
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -7446,6 +7718,321 @@ html[data-theme="dark"] .plv-lock{color:#8fa2bb}
 <p class="ref-note" id="refNote" hidden role="status" aria-live="polite"></p>
     </div>
   </div>
+</div>
+
+
+<!-- =====================================================================
+     [시안 2026-12-29] 히어로 바로 아래 —
+       ① #homeBlog : 현장 블로그 드래그(가로 스와이프) 슬라이드
+       ② #homeHub  : 아이콘 카드 4개 (기본 전부 접힘 · 누르면 아래로 펼쳐짐)
+     · 기존 #faq 13문항(<details>)은 검색 노출을 위해 그대로 DOM에 유지하고
+       '자주 묻는 질문' 카드 패널 안으로 이동했습니다.
+     ===================================================================== -->
+<div id="homeDark">
+  <section id="homeBlog" aria-labelledby="homeBlogTitle">
+    <div class="hq-wrap">
+      <div class="hq-head">
+        <span class="hq-eyebrow">현장 블로그 · 시공사례</span>
+        <h2 id="homeBlogTitle">현장에서 직접 찍은 도로차단 기록</h2>
+        <p>옆으로 밀거나 화살표로 넘겨 보세요. 사진을 누르면 네이버 블로그 원문으로 이어집니다.</p>
+      </div>
+      <div class="hq-slider" id="hqSlider" tabindex="0" role="region" aria-label="현장 블로그 글 — 옆으로 밀거나 화살표로 넘겨 보세요">
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224534252050" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/changwon-pallyong-tunnel.jpg" width="960" height="540" alt="경남 창원 팔룡터널 입구에서 라바콘과 고소작업차, 싸인카로 터널 점검 차로를 통제한 현장" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">창원 팔룡터널 터널점검, 싸인카 3대가 동시에 선 이유</strong>
+            <span class="hq-meta"><span>2026.12.28</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224531164493" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/yecheon-jipung-ro.jpg" width="960" height="540" alt="경북 예천 지풍로 지방도916호선 교량점검 현장에서 적색 깃발 신호수가 차로를 통제하는 모습" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">"한쪽 차로가 사라진다" 예천 지풍로 지방도916호선 교량점검</strong>
+            <span class="hq-meta"><span>2026.12.26</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224527856085" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/seomjingang-bridge.jpg" width="960" height="540" alt="섬진강대교 편도 교행 통제 현장에서 출입 통제선 안쪽에 선 신호수와 교량 상판" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">섬진강대교 교량점검 편도 교행 통제, 500m 표지판부터 싸인카 대여까지</strong>
+            <span class="hq-meta"><span>2026.12.23</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224514205149" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/jayu-basket-lift.jpg" width="800" height="800" alt="자동차전용도로 우측 1개 차로를 막고 공사중 500m 앞 표지판과 고소작업차를 세운 현장" loading="lazy" decoding="async"><span class="hq-src">전국 도로차단 서비스 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">자동차전용도로 고소작업차 도로차단, 표지판 하나 빠지면 작업 중단됩니다</strong>
+            <span class="hq-meta"><span>2026.12.13</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224511178003" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/jeonju-vms.jpg" width="1000" height="1000" alt="전북 전주 시내 간선도로 VMS 크레인 작업 구간 앞뒤로 세운 X자 LED 싸인카 2대와 라바콘 테이퍼" loading="lazy" decoding="async"><span class="hq-src">전국 도로차단 서비스 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">전주 시내 VMS 도로차단 싸인카 대여, 왜 2대 들어갔을까?</strong>
+            <span class="hq-meta"><span>2026.12.10</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224511382358" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/seongju-tunnel.jpg" width="1000" height="1000" alt="경북 성주터널 입구에서 정지 신호를 보내는 전담 신호수와 X자 LED 싸인카" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">성주터널 도로차단, 벽면세척공사 500m 표지판·싸인카 대여 후기</strong>
+            <span class="hq-meta"><span>2026.12.10</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224508632653" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/yeosu-tma3.jpg" width="1000" height="1000" alt="전남 여수 자동차전용도로에서 TMA 사인카 3대와 라바콘으로 차선을 규제한 현장" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+          <span class="hq-body">
+            <strong class="hq-title">여수 순천 자동차전용도로 싸인카 대여 TMA 3대 차단 사례</strong>
+            <span class="hq-meta"><span>2026.12.08</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      </div>
+      <div class="hq-ctrl">
+        <span class="hq-count" aria-live="polite"><b id="hqCur">1</b><span class="hq-sl">/</span><span id="hqTotal">7</span></span>
+        <span class="hq-prog" aria-hidden="true"><i id="hqProg"></i></span>
+        <span class="hq-hint">← 끌어서 더 보기</span>
+        <span class="hq-ctrl-r">
+          <a class="hq-all" href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">블로그 전체 보기</a>
+          <button class="hq-arrow" id="hqPrev" type="button" aria-label="이전 블로그 글"><span aria-hidden="true">‹</span></button>
+          <button class="hq-arrow" id="hqNext" type="button" aria-label="다음 블로그 글"><span aria-hidden="true">›</span></button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="homeHub" aria-labelledby="homeHubTitle">
+    <div class="hq-wrap">
+      <div class="hq-head hq-head-c">
+        <span class="hq-eyebrow">빠른 안내</span>
+        <h2 id="homeHubTitle">궁금한 것만 누르면 바로 열립니다</h2>
+        <p>자주 묻는 질문 13문항, 현장 시공 후기, 무료 서류, 비용 안내까지 — 카드를 누르면 이 자리에서 펼쳐집니다.</p>
+      </div>
+
+      <div class="hq-cards" role="group" aria-label="빠른 안내 카테고리">
+        <button type="button" class="hq-icard" data-hq-open="qa" aria-expanded="false" aria-controls="hqPaneQa">
+          <span class="hq-icard-top"><span class="hq-ico"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg></span><span class="hq-num">13문항</span></span>
+          <h3>자주 묻는 질문</h3>
+          <p>단가·신고서·배치도·산안비까지 현장 질문 13가지</p>
+          <span class="hq-tog"><span class="hq-tog-tx">펼치기</span><span class="hq-chev" aria-hidden="true">⌄</span></span>
+        </button>
+        <button type="button" class="hq-icard" data-hq-open="reviews" aria-expanded="false" aria-controls="hqPaneReviews">
+          <span class="hq-icard-top"><span class="hq-ico"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></span><span class="hq-num">21곳</span></span>
+          <h3>현장 리뷰·시공 후기</h3>
+          <p>직접 시공한 현장 사진과 후기를 먼저 보세요</p>
+          <span class="hq-tog"><span class="hq-tog-tx">펼치기</span><span class="hq-chev" aria-hidden="true">⌄</span></span>
+        </button>
+        <button type="button" class="hq-icard" data-hq-open="docs" aria-expanded="false" aria-controls="hqPaneDocs">
+          <span class="hq-icard-top"><span class="hq-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="hq-num">6종</span></span>
+          <h3>무료 서류 지원</h3>
+          <p>배치도·신고서·착공계 6종·산안비 정산까지</p>
+          <span class="hq-tog"><span class="hq-tog-tx">펼치기</span><span class="hq-chev" aria-hidden="true">⌄</span></span>
+        </button>
+        <button type="button" class="hq-icard" data-hq-open="guide" aria-expanded="false" aria-controls="hqPaneGuide">
+          <span class="hq-icard-top"><span class="hq-ico"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg></span><span class="hq-num">단가표</span></span>
+          <h3>비용·이용 안내</h3>
+          <p>TMA·싸인카 1일 단가와 배차 3단계</p>
+          <span class="hq-tog"><span class="hq-tog-tx">펼치기</span><span class="hq-chev" aria-hidden="true">⌄</span></span>
+        </button>
+      </div>
+
+      <div class="hq-panel" id="hqPanel">
+        <div class="hq-panel-in">
+
+          <!-- 패널 ① 자주 묻는 질문 13문항 (기존 #faq 이동·다크 테마로 재스킨) -->
+          <section class="hq-pane" id="hqPaneQa" data-hq-pane="qa" aria-hidden="true">
+            <div class="hq-pane-bar">
+              <span class="hq-kicker">자주 묻는 질문 · 13문항</span>
+              <button type="button" class="hq-close" data-hq-close="qa"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>닫기</button>
+            </div>
+            <div id="faq" class="hq-faq" aria-labelledby="faqTitle">
+              <h2 id="faqTitle">도로차단·싸인카 임대 1일 단가·경찰서 차단 배치도</h2>
+              <p class="hq-lead">현장에서 가장 많이 묻는 질문 13가지를 모았습니다. 질문을 누르면 답이 펼쳐집니다.</p>
+<div class="faq-list">
+      <details class="faq-item" id="faq-1">
+        <summary><span class="faq-n">1</span>도로차단 싸인카 임대 1일 단가·TMA 방호차 비용은 얼마인가요?</summary>
+        <div class="faq-a">
+        <p>도로차단 현장에 투입하는 싸인카 대여·임대 1대·1일 단가입니다(VAT 별도). 주간·야간 단가는 아래 표와 같습니다. 공사 현장 차로를 막고 뒤에서 지켜 주는 방호차(TMA)·유도차(PLCS) 요금이라 통제 차로 수와 작업 시간, 대수에 따라 달라집니다.</p>
+        <table class="faq-price">
+          <caption>도로차단 싸인카·TMA 1일 단가 (2026년 11월 기준 참고 단가 · 1대·1일 · VAT 별도)</caption>
+          <thead><tr><th scope="col">장비·인력</th><th scope="col">규격</th><th scope="col" style="text-align:right">주간</th><th scope="col" style="text-align:right">야간</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">TMA1</th><td>소형</td><td class="num">50만 원</td><td class="num">60만 원</td></tr>
+            <tr><th scope="row">TMA2</th><td>중형</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
+            <tr><th scope="row">TMA3</th><td>고속도로 대형</td><td class="num">100만 원</td><td class="num">110만 원</td></tr>
+            <tr><th scope="row">PLCS</th><td>유도차</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
+            <tr><th scope="row">신호수</th><td>1인</td><td class="num">20만 원</td><td class="num">20만 원</td></tr>
+          </tbody>
+        </table>
+        <p>야간은 단가가 다르고, 야간 배차 시 야간 벌룬 조명은 기본 1~2기 무료 지원(협의)입니다. 홈페이지 단가표와 견적 계산기에서 바로 확인할 수 있고, 현장 주소와 연락처를 남기면 필요한 대수와 정확한 견적을 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-2">
+        <summary><span class="faq-n">2</span>도로차단 차량 요금은 어떻게 정해지나요?</summary>
+        <div class="faq-a">
+        <p>도로차단 차량 요금은 차량 종류(TMA1·TMA2·TMA3·PLCS)와 대수, 주간·야간, 작업 일수로 정해집니다. 예를 들어 국도·시내 소규모 편측 통제는 TMA1 1대와 신호수 2명 기준 3일 약 270만 원 수준입니다. 통제 구간이 길거나 고속도로 장기 공사면 대수가 늘어나므로, 현장 주소만 알려 주시면 대수를 산정해 정확한 금액을 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-3">
+        <summary><span class="faq-n">3</span>도로공사 신고서(별지 제22호서식)는 어떻게 작성하고 제출하나요?</summary>
+        <div class="faq-a">
+        <p>도로공사 신고서는 도로교통법 시행규칙 별지 제22호서식 양식으로 관할 경찰서에 제출합니다. 현장 위치와 공사 기간, 차로 통제 방법을 적고 차단 배치도를 첨부합니다. 고속도로는 경찰 고속도로순찰대(지구대)에 이 신고서를 내고, 한국도로공사 지사에는 교통차단 계획서·교통관리 계획서와 교통차단계획도(교통관리도)를 따로 냅니다. 전국 도로차단 서비스는 현장에 맞는 신고서와 배치도를 무료로 작성해 드리고, 제출·접수 절차도 함께 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-4">
+        <summary><span class="faq-n">4</span>모바일(휴대폰)에서 경찰서 도로공사 신고서와 차단 배치도를 바로 만들 수 있나요?</summary>
+        <div class="faq-a">
+        <p>네. 휴대폰 브라우저에서 chadan.co.kr에 접속해 도로 유형·차로 수·통제 형태만 고르면 표준 차단 배치도가 바로 그려지고, 경찰서 도로공사 신고서(별지 제22호서식)와 견적서를 A4로 저장·인쇄할 수 있습니다. 회원가입 없이 무료입니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-5">
+        <summary><span class="faq-n">5</span>신호수 일당과 자격 요건은 어떻게 되나요?</summary>
+        <div class="faq-a">
+        <p>신호수(도로안전통제원)는 1인 1일 20만 원(VAT 별도)이고 주·야간이 같습니다. 안전모·반사조끼·신호봉을 착용하고 배치합니다. 신호수 자격증·교육 이수 요건은 발주처와 현장 기준에 따라 다르므로 상담할 때 확인해 안내합니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-6">
+        <summary><span class="faq-n">6</span>고속도로 공사 차선통제는 어떻게 배치하나요?</summary>
+        <div class="faq-a">
+        <p>고속도로는 1차로 차단 기준 5대 1세트(TMA1 3대 + TMA3 1대 + PLCS 1대)로 배치합니다. 한국도로공사 지사에 내는 교통차단계획도 순서는 1.5km 앞 갓길 TMA1(VMS) → 속도제한 80 → 1km 공사중 표지 → 0.7km PLCS 차로제어신호 → 속도제한 60 → 로봇신호수 → 400m 표지 → 차단 지점 테이퍼 순입니다. 차단 차로가 늘면 장비 대수도 함께 늘어나고, 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라집니다. 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있고, 이 배치를 그대로 고속도로 배치도(교통차단계획도) 도면으로 뽑아 지사 제출에 쓸 수 있습니다. 서류 도우미에서는 한국도로공사 「고속도로 작업장 교통관리기준」 7차(현행)와 8차(2027년 1월 1일 시행) 중 골라 반영할 수 있습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-7">
+        <summary><span class="faq-n">7</span>고속도로 배치도(교통차단계획도)는 어디에 제출하나요?</summary>
+        <div class="faq-a">
+        <p>고속도로 공사는 한국도로공사 관할 지사에 교통차단 계획서·교통관리 계획서와 함께 교통차단계획도(지사에 따라 교통관리도 또는 교통안전시설 설치계획도)를 제출하고, 교통 통제·제한 협의 결과서로 통제 구간과 시간을 확정합니다. 현장에서 고속도로 배치도·고속도로지사 배치도·고속도로 차단 배치도로 찾으시는 도면이 같은 서류입니다. 전국 도로차단 서비스는 현장 위치·이정(K지점)·차로 통제 형태를 반영한 고속도로 배치도를 위성 위치도 + 선형 배치도 2단 구조로 무료 제작해 드립니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-8">
+        <summary><span class="faq-n">8</span>고속도로 차단 신고서·도로공사 지사 신고서도 무료로 만들어 주나요?</summary>
+        <div class="faq-a">
+        <p>네. 고속도로 현장은 두 갈래로 제출합니다. 경찰 고속도로순찰대(지구대)에는 도로교통법 시행규칙 별지 제22호서식 도로공사 신고서(고속도로 차단 신고서)를, 한국도로공사 지사에는 교통차단 계획서·교통관리 계획서·교통 통제·제한 협의 결과서와 교통차단계획도를 제출합니다. 고속도로 차단 신고서·도로공사 지사 신고서·고속도로지사 신고서로 검색하셔도 같은 서식이며, 현장 조건을 넣으면 자동으로 채워진 신고서와 배치도를 A4로 바로 인쇄할 수 있습니다. 회원가입 없이 무료입니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-9">
+        <summary><span class="faq-n">9</span>교량점검차·고소작업차 비용과 배차도 상담할 수 있나요?</summary>
+        <div class="faq-a">
+        <p>교량 점검·터널·지하차도 작업에 필요한 교량하부점검차와 고소작업차 배차를 협력사와 함께 진행합니다. 비용은 장비 종류와 작업 시간, 이동 거리에 따라 달라 표준단가·경비단가를 그대로 적용하기 어려워 현장 확인 후 안내합니다. 목포대교·여수 백야대교·창원 팔룡터널·송파·위례 지하차도 같은 교량·터널 현장 경험이 있습니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-10">
+        <summary><span class="faq-n">10</span>산업안전보건관리비(산안비)로 도로차단 비용을 정산할 수 있나요?</summary>
+        <div class="faq-a">
+        <p>산안비 정산 서류(비목 판정표 3분류, 정산내역서, 사진대지)를 무료로 만들어 드립니다. 다만 고용노동부 회시 기준으로 라바콘·PE드럼·공사안내판·공사장 밖 신호수는 산안비 사용이 불가하고, TMA·PLCS는 통행안전관리대책비 또는 공사비로 정산합니다. 어떤 항목을 어느 비목에 넣어야 감리단 삭감을 피하는지 1장으로 정리해 드립니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-11">
+        <summary><span class="faq-n">11</span>야간·주말·긴급 배차와 전국 배차가 가능한가요?</summary>
+        <div class="faq-a">
+        <p>24시간 연중무휴로 전국 9개 권역(수도권, 전북, 광주·전남, 대전·세종·충남, 충북, 강원, 대구·경북, 부산·울산·경남, 제주)에 대응합니다. 야간 배차 시 야간 벌룬 조명은 기본 1~2기를 무료로 지원합니다(협의). 당일·긴급 배차는 카카오톡 채널이나 전화 010-4189-0001로 확인해 주세요.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-12">
+        <summary><span class="faq-n">12</span>배차 취소·일정 변경은 어떻게 하나요?</summary>
+        <div class="faq-a">
+        <p>출동 전 배차 취소는 위약금 없이 무료입니다. 다만 차량·인력이 현장에 이미 출동·도착한 뒤 취소되는 경우에는 유류비 등 실비 또는 차단 비용의 약 50% 선에서 현장 상황에 따라 협의해 정산합니다. 일정 변경이나 현장 철수·연장이 필요할 때는 담당자(010-4189-0001)에게 바로 연락 주시면 변경된 일정 기준으로 다시 정산·안내해 드립니다.</p>
+        </div>
+      </details>
+      <details class="faq-item" id="faq-13">
+        <summary><span class="faq-n">13</span>경찰서 도로공사 신고서·차단 배치도와 착공계 서류 6종, 반려되지 않게 하려면 어떻게 하나요?</summary>
+        <div class="faq-a">
+        <p>반려 1순위는 빈칸입니다. 공사 기간(시작일·종료일), 발주처, 신고인(원도급 시공사), 수신 경찰서, 주간·야간 작업 시간, 공사구간 방향(기점·종점) 중 하나라도 비어 있으면 반려되기 쉽습니다. 홈페이지 서류 도우미 v3에서 도로 종류·차로 수·통제 형태만 고르면 ① TMA 서류(성적서·등급·검사·보험) ② 작업계획서(별표4·배치 수치 자동) ③ 위험성평가(최신 고시) ④ TBM 일지(3년 보관) ⑤ 비목 판정·정산 ⑥ 배치도·신고서(별지 제22호·도공 7차/8차) 6종 초안이 이어서 만들어지고, 인쇄 전에 비었거나 어긋난 칸을 먼저 잡아 드립니다. 비목이 다른 품목을 견적서 한 장에 섞으면 감리단 정산에서 반려되므로 통행안전관리대책비와 산업안전보건관리비는 2장으로 나눠 발행합니다. 회원가입 없이 무료이고, 직접 작성이 어려우시면 공사명·현장 위치·현장 사진만 보내 주시면 저희가 만들어 드립니다.</p>
+        </div>
+      </details>
+    </div>
+            </div>
+          </section>
+
+          <!-- 패널 ② 현장 리뷰 · 시공 후기 (실제 시공 사례 4곳) -->
+          <div class="hq-pane" id="hqPaneReviews" data-hq-pane="reviews" role="region" aria-label="현장 리뷰 · 시공 후기" aria-hidden="true">
+            <div class="hq-pane-bar">
+              <span class="hq-kicker">현장 리뷰 · 시공 후기</span>
+              <button type="button" class="hq-close" data-hq-close="reviews"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>닫기</button>
+            </div>
+            <h3 class="hq-ph">직접 막아 본 현장, 사진으로 먼저 보세요</h3>
+            <p class="hq-lead">고속도로·국도·교량·터널·야간까지 직접 수행한 현장입니다. 어떤 표지판과 장비를 어디에 세웠는지 사진과 함께 확인하세요.</p>
+            <div class="hq-rv-grid">
+              <figure class="hq-rv">
+                <span class="hq-rv-img"><img src="img/cases/daecheon-ic-shoulder.jpg" width="563" height="1000" alt="서해안고속도로 대천IC 갓길 차단 공사중 500m 앞 표지판" loading="lazy" decoding="async"></span>
+                <figcaption><span class="cat">충남 대천 · 서해안고속도로</span><h4>서해안고속도로 대천IC 갓길</h4><p>대천톨게이트 195.4k 갓길 차단. 공사중 500m·갓길없음 300m 예고판과 TMA, 해제 표지로 마무리.</p></figcaption>
+              </figure>
+              <figure class="hq-rv">
+                <span class="hq-rv-img"><img src="img/cases/busan-eulsukdo-night.jpg" width="1000" height="1000" alt="부산 을숙도대교 야간 전면통제 현장의 TMA X자 사인보드와 라바콘 테이퍼" loading="lazy" decoding="async"></span>
+                <figcaption><span class="cat">부산 · 야간전면통제</span><h4>부산 을숙도대교 야간 전면통제</h4><p>천마터널·녹산산단 방면 대형 행사. 경찰 순찰차와 공조해 TMA X자 사인보드와 라바콘 테이퍼로 전면 통제.</p></figcaption>
+              </figure>
+              <figure class="hq-rv">
+                <span class="hq-rv-img"><img src="img/cases/mokpo-bridge.jpg" width="1000" height="1000" alt="전남 목포대교 해상 사장교 구간 로봇신호수와 TMA 사인카 차선통제" loading="lazy" decoding="async"></span>
+                <figcaption><span class="cat">전남 목포 · 해상교량</span><h4>목포대교 해상 사장교 차선통제</h4><p>목포대교 주탑 구간. 500m·300m·100m 순차 예고와 로봇신호수, 817다 1220 사인카, 해제 표지까지 표준 배치.</p></figcaption>
+              </figure>
+              <figure class="hq-rv">
+                <span class="hq-rv-img"><img src="img/cases/hwaseong-gujang-bridge.jpg" width="1000" height="1000" alt="경기 화성 팔탄면 구장교 보수공사 817다 1220 사인보드 1차로 통제" loading="lazy" decoding="async"></span>
+                <figcaption><span class="cat">경기 화성 · 구장교</span><h4>화성 팔탄면 구장교 보수공사</h4><p>구장교 보수공사 500m·300m·200m·100m·50m 5단계 예고판과 817다 1220 사인보드 1차로 통제.</p></figcaption>
+              </figure>
+            </div>
+            <div class="hq-pane-foot">
+              <a class="hq-btn hq-btn-p" href="#casesFull" data-view="cases">전체 시공 사례 21곳 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="hq-btn hq-btn-s" href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">네이버 블로그에서 더 보기</a>
+            </div>
+          </div>
+
+          <!-- 패널 ③ 무료 서류 지원 -->
+          <div class="hq-pane" id="hqPaneDocs" data-hq-pane="docs" role="region" aria-label="무료 서류 지원" aria-hidden="true">
+            <div class="hq-pane-bar">
+              <span class="hq-kicker">무료 서류 지원 · 6종</span>
+              <button type="button" class="hq-close" data-hq-close="docs"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>닫기</button>
+            </div>
+            <h3 class="hq-ph">경찰서·도로공사 내는 서류, 무료로 만들어 드립니다</h3>
+            <p class="hq-lead">회원가입 없이 현장 조건만 넣으면 A4로 바로 인쇄·저장됩니다. 비었거나 어긋난 칸은 인쇄 전에 먼저 잡아 드립니다.</p>
+            <div class="hq-docs">
+              <div class="hq-doc"><span class="ck"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>경찰서 차단 배치도</b><span>도로 유형·차로 수·차단 형태만 고르면 국토교통부 「도로 공사장 교통관리지침」 기준 표준 배치도가 바로 그려집니다.</span></div></div>
+              <div class="hq-doc"><span class="ck"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>도로공사 신고서 (별지 제22호서식)</b><span>현장 위치·공사 기간·통제 방법을 넣으면 경찰서 제출용 신고서가 자동으로 작성됩니다.</span></div></div>
+              <div class="hq-doc"><span class="ck"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>고속도로 교통차단계획도</b><span>한국도로공사 지사 제출용. 7차(현행)와 8차(2027년 1월 시행) 기준을 골라 반영합니다.</span></div></div>
+              <div class="hq-doc"><span class="ck"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>착공계 서류 6종</b><span>TMA 성적서·작업계획서·위험성평가·TBM 일지·비목 판정·배치도·신고서를 이어서 만듭니다.</span></div></div>
+              <div class="hq-doc"><span class="ck"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>산안비 비목 판정·정산내역서·사진대지</b><span>어떤 항목을 어느 비목에 넣어야 감리단 삭감을 피하는지 1장으로 정리해 드립니다.</span></div></div>
+              <div class="hq-doc"><span class="ck"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>품목별 견적서</b><span>통행안전관리대책비와 산업안전보건관리비는 비목이 달라 2장으로 나눠 발행합니다.</span></div></div>
+            </div>
+            <div class="hq-pane-foot">
+              <a class="hq-btn hq-btn-p" href="#docs-helper" data-view="docs">무료 서류 만들기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="hq-btn hq-btn-s" href="#dbp" data-view="dbp">차단 배치도 바로 만들기</a>
+            </div>
+          </div>
+
+          <!-- 패널 ④ 비용 · 이용 안내 -->
+          <div class="hq-pane" id="hqPaneGuide" data-hq-pane="guide" role="region" aria-label="비용 · 이용 안내" aria-hidden="true">
+            <div class="hq-pane-bar">
+              <span class="hq-kicker">비용 · 이용 안내</span>
+              <button type="button" class="hq-close" data-hq-close="guide"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>닫기</button>
+            </div>
+            <h3 class="hq-ph">단가는 투명하게, 배차는 세 단계면 끝납니다</h3>
+            <p class="hq-lead">아래 단가는 1대·1일 기준 참고 단가(VAT 별도)입니다. 차로 수와 통제 길이, 주간·야간에 따라 대수와 금액을 정확하게 안내해 드립니다.</p>
+            <div class="hq-guide">
+              <table class="hq-table">
+                <caption>도로차단 싸인카·TMA 1일 단가 (2026년 11월 기준 참고 단가 · 1대·1일 · VAT 별도)</caption>
+                <thead><tr><th scope="col">장비·인력</th><th scope="col">규격</th><th scope="col" style="text-align:right">주간</th><th scope="col" style="text-align:right">야간</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">TMA1</th><td>소형</td><td class="num">50만 원</td><td class="num">60만 원</td></tr>
+                  <tr><th scope="row">TMA2</th><td>중형</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
+                  <tr><th scope="row">TMA3</th><td>고속도로 대형</td><td class="num">100만 원</td><td class="num">110만 원</td></tr>
+                  <tr><th scope="row">PLCS</th><td>유도차</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
+                  <tr><th scope="row">신호수</th><td>1인</td><td class="num">20만 원</td><td class="num">20만 원</td></tr>
+                </tbody>
+              </table>
+              <ol class="hq-steps">
+                <li><span class="sn">1</span><div><b>전화·카톡으로 현장 주소와 날짜 전달</b><span>24시간 연중무휴. 010-4189-0001 또는 카카오톡 채널로 편하게 남겨 주세요.</span></div></li>
+                <li><span class="sn">2</span><div><b>대수 산정 · 정확한 견적 회신</b><span>차로 수·통제 구간·주간/야간에 맞춰 장비와 신호수 인원을 산정합니다.</span></div></li>
+                <li><span class="sn">3</span><div><b>배차 확정 → 서류까지 무료 지원</b><span>배치도·신고서·착공계·산안비 정산 서류를 무료로 만들어 드립니다.</span></div></li>
+              </ol>
+            </div>
+            <div class="hq-pane-foot">
+              <button type="button" class="hq-btn hq-btn-p js-open-modal" aria-haspopup="dialog" aria-controls="dispatchModal">무료 배차 상담 신청</button>
+              <a class="hq-btn hq-btn-s" href="tel:01041890001">010-4189-0001 전화</a>
+              <span class="hq-note">출동 전 배차 취소는 위약금 없이 무료입니다.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
   <!-- ================= 실제 현장 시공 사진 (PC 전용 전체 목록) =================
@@ -8268,128 +8855,7 @@ html[data-theme="dark"] .plv-lock{color:#8fa2bb}
     </section>
     </div>
   </section>
-<!-- ================= 자주 묻는 질문 (2026-12-25 시안) ================= -->
-<!-- 위치 제안: </main> 바로 위( #kakao 섹션 다음 ) · 아코디언은 전부 접힌 채 시작(<details>에 open 없음) -->
-<style id="faq-css-draft">
-.faq-list{display:grid;gap:10px}
-.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
-.faq-item>summary{list-style:none;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;cursor:pointer;font-weight:800;font-size:15.5px;line-height:1.45;color:var(--txt);letter-spacing:-.02em}
-.faq-item>summary::-webkit-details-marker{display:none}
-.faq-item>summary::after{content:"⌄";margin-left:auto;flex:0 0 auto;color:var(--muted);font-size:15px;font-weight:900;transition:transform .15s ease}
-.faq-item[open]>summary::after{transform:rotate(180deg)}
-.faq-item>summary:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
-.faq-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--yellow);color:#1a1204;font-size:12.5px;font-weight:900;margin-top:1px}
-.faq-a{padding:0 16px 16px;color:var(--muted);font-size:14px;line-height:1.75;word-break:keep-all}
-.faq-a p{margin:0 0 8px}
-.faq-a p:last-child{margin-bottom:0}
-.faq-price{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13.5px}
-.faq-price caption{caption-side:top;text-align:left;color:var(--muted);font-size:12.5px;font-weight:700;padding-bottom:6px}
-.faq-price th,.faq-price td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
-.faq-price thead th{color:var(--txt);font-weight:800}
-.faq-price tbody th{color:var(--txt);font-weight:800}
-.faq-price .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt);font-weight:700;white-space:nowrap}
-</style>
-<section class="section" id="faq" aria-labelledby="faqTitle">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">자주 묻는 질문</span>
-      <h2 id="faqTitle">도로차단·싸인카 임대 1일 단가·경찰서 차단 배치도</h2>
-      <p>현장에서 가장 많이 묻는 질문 13가지를 모았습니다. 질문을 누르면 답이 펼쳐집니다.</p>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item" id="faq-1">
-        <summary><span class="faq-n">1</span>도로차단 싸인카 임대 1일 단가·TMA 방호차 비용은 얼마인가요?</summary>
-        <div class="faq-a">
-        <p>도로차단 현장에 투입하는 싸인카 대여·임대 1대·1일 단가입니다(VAT 별도). 주간·야간 단가는 아래 표와 같습니다. 공사 현장 차로를 막고 뒤에서 지켜 주는 방호차(TMA)·유도차(PLCS) 요금이라 통제 차로 수와 작업 시간, 대수에 따라 달라집니다.</p>
-        <table class="faq-price">
-          <caption>도로차단 싸인카·TMA 1일 단가 (2026년 11월 기준 참고 단가 · 1대·1일 · VAT 별도)</caption>
-          <thead><tr><th scope="col">장비·인력</th><th scope="col">규격</th><th scope="col" style="text-align:right">주간</th><th scope="col" style="text-align:right">야간</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">TMA1</th><td>소형</td><td class="num">50만 원</td><td class="num">60만 원</td></tr>
-            <tr><th scope="row">TMA2</th><td>중형</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
-            <tr><th scope="row">TMA3</th><td>고속도로 대형</td><td class="num">100만 원</td><td class="num">110만 원</td></tr>
-            <tr><th scope="row">PLCS</th><td>유도차</td><td class="num">80만 원</td><td class="num">90만 원</td></tr>
-            <tr><th scope="row">신호수</th><td>1인</td><td class="num">20만 원</td><td class="num">20만 원</td></tr>
-          </tbody>
-        </table>
-        <p>야간은 단가가 다르고, 야간 배차 시 야간 벌룬 조명은 기본 1~2기 무료 지원(협의)입니다. 홈페이지 단가표와 견적 계산기에서 바로 확인할 수 있고, 현장 주소와 연락처를 남기면 필요한 대수와 정확한 견적을 안내합니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-2">
-        <summary><span class="faq-n">2</span>도로차단 차량 요금은 어떻게 정해지나요?</summary>
-        <div class="faq-a">
-        <p>도로차단 차량 요금은 차량 종류(TMA1·TMA2·TMA3·PLCS)와 대수, 주간·야간, 작업 일수로 정해집니다. 예를 들어 국도·시내 소규모 편측 통제는 TMA1 1대와 신호수 2명 기준 3일 약 270만 원 수준입니다. 통제 구간이 길거나 고속도로 장기 공사면 대수가 늘어나므로, 현장 주소만 알려 주시면 대수를 산정해 정확한 금액을 안내합니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-3">
-        <summary><span class="faq-n">3</span>도로공사 신고서(별지 제22호서식)는 어떻게 작성하고 제출하나요?</summary>
-        <div class="faq-a">
-        <p>도로공사 신고서는 도로교통법 시행규칙 별지 제22호서식 양식으로 관할 경찰서에 제출합니다. 현장 위치와 공사 기간, 차로 통제 방법을 적고 차단 배치도를 첨부합니다. 고속도로는 경찰 고속도로순찰대(지구대)에 이 신고서를 내고, 한국도로공사 지사에는 교통차단 계획서·교통관리 계획서와 교통차단계획도(교통관리도)를 따로 냅니다. 전국 도로차단 서비스는 현장에 맞는 신고서와 배치도를 무료로 작성해 드리고, 제출·접수 절차도 함께 안내합니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-4">
-        <summary><span class="faq-n">4</span>모바일(휴대폰)에서 경찰서 도로공사 신고서와 차단 배치도를 바로 만들 수 있나요?</summary>
-        <div class="faq-a">
-        <p>네. 휴대폰 브라우저에서 chadan.co.kr에 접속해 도로 유형·차로 수·통제 형태만 고르면 표준 차단 배치도가 바로 그려지고, 경찰서 도로공사 신고서(별지 제22호서식)와 견적서를 A4로 저장·인쇄할 수 있습니다. 회원가입 없이 무료입니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-5">
-        <summary><span class="faq-n">5</span>신호수 일당과 자격 요건은 어떻게 되나요?</summary>
-        <div class="faq-a">
-        <p>신호수(도로안전통제원)는 1인 1일 20만 원(VAT 별도)이고 주·야간이 같습니다. 안전모·반사조끼·신호봉을 착용하고 배치합니다. 신호수 자격증·교육 이수 요건은 발주처와 현장 기준에 따라 다르므로 상담할 때 확인해 안내합니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-6">
-        <summary><span class="faq-n">6</span>고속도로 공사 차선통제는 어떻게 배치하나요?</summary>
-        <div class="faq-a">
-        <p>고속도로는 1차로 차단 기준 5대 1세트(TMA1 3대 + TMA3 1대 + PLCS 1대)로 배치합니다. 한국도로공사 지사에 내는 교통차단계획도 순서는 1.5km 앞 갓길 TMA1(VMS) → 속도제한 80 → 1km 공사중 표지 → 0.7km PLCS 차로제어신호 → 속도제한 60 → 로봇신호수 → 400m 표지 → 차단 지점 테이퍼 순입니다. 차단 차로가 늘면 장비 대수도 함께 늘어나고, 갓길 공사인지 차로 잠식인지, 통제 구간 길이에 따라 대수와 이격 거리가 달라집니다. 서해안고속도로 대천IC 갓길·익산 용정분기점 등 고속도로 현장 실적이 있고, 이 배치를 그대로 고속도로 배치도(교통차단계획도) 도면으로 뽑아 지사 제출에 쓸 수 있습니다. 서류 도우미에서는 한국도로공사 「고속도로 작업장 교통관리기준」 7차(현행)와 8차(2027년 1월 1일 시행) 중 골라 반영할 수 있습니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-7">
-        <summary><span class="faq-n">7</span>고속도로 배치도(교통차단계획도)는 어디에 제출하나요?</summary>
-        <div class="faq-a">
-        <p>고속도로 공사는 한국도로공사 관할 지사에 교통차단 계획서·교통관리 계획서와 함께 교통차단계획도(지사에 따라 교통관리도 또는 교통안전시설 설치계획도)를 제출하고, 교통 통제·제한 협의 결과서로 통제 구간과 시간을 확정합니다. 현장에서 고속도로 배치도·고속도로지사 배치도·고속도로 차단 배치도로 찾으시는 도면이 같은 서류입니다. 전국 도로차단 서비스는 현장 위치·이정(K지점)·차로 통제 형태를 반영한 고속도로 배치도를 위성 위치도 + 선형 배치도 2단 구조로 무료 제작해 드립니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-8">
-        <summary><span class="faq-n">8</span>고속도로 차단 신고서·도로공사 지사 신고서도 무료로 만들어 주나요?</summary>
-        <div class="faq-a">
-        <p>네. 고속도로 현장은 두 갈래로 제출합니다. 경찰 고속도로순찰대(지구대)에는 도로교통법 시행규칙 별지 제22호서식 도로공사 신고서(고속도로 차단 신고서)를, 한국도로공사 지사에는 교통차단 계획서·교통관리 계획서·교통 통제·제한 협의 결과서와 교통차단계획도를 제출합니다. 고속도로 차단 신고서·도로공사 지사 신고서·고속도로지사 신고서로 검색하셔도 같은 서식이며, 현장 조건을 넣으면 자동으로 채워진 신고서와 배치도를 A4로 바로 인쇄할 수 있습니다. 회원가입 없이 무료입니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-9">
-        <summary><span class="faq-n">9</span>교량점검차·고소작업차 비용과 배차도 상담할 수 있나요?</summary>
-        <div class="faq-a">
-        <p>교량 점검·터널·지하차도 작업에 필요한 교량하부점검차와 고소작업차 배차를 협력사와 함께 진행합니다. 비용은 장비 종류와 작업 시간, 이동 거리에 따라 달라 표준단가·경비단가를 그대로 적용하기 어려워 현장 확인 후 안내합니다. 목포대교·여수 백야대교·창원 팔룡터널·송파·위례 지하차도 같은 교량·터널 현장 경험이 있습니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-10">
-        <summary><span class="faq-n">10</span>산업안전보건관리비(산안비)로 도로차단 비용을 정산할 수 있나요?</summary>
-        <div class="faq-a">
-        <p>산안비 정산 서류(비목 판정표 3분류, 정산내역서, 사진대지)를 무료로 만들어 드립니다. 다만 고용노동부 회시 기준으로 라바콘·PE드럼·공사안내판·공사장 밖 신호수는 산안비 사용이 불가하고, TMA·PLCS는 통행안전관리대책비 또는 공사비로 정산합니다. 어떤 항목을 어느 비목에 넣어야 감리단 삭감을 피하는지 1장으로 정리해 드립니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-11">
-        <summary><span class="faq-n">11</span>야간·주말·긴급 배차와 전국 배차가 가능한가요?</summary>
-        <div class="faq-a">
-        <p>24시간 연중무휴로 전국 9개 권역(수도권, 전북, 광주·전남, 대전·세종·충남, 충북, 강원, 대구·경북, 부산·울산·경남, 제주)에 대응합니다. 야간 배차 시 야간 벌룬 조명은 기본 1~2기를 무료로 지원합니다(협의). 당일·긴급 배차는 카카오톡 채널이나 전화 010-4189-0001로 확인해 주세요.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-12">
-        <summary><span class="faq-n">12</span>배차 취소·일정 변경은 어떻게 하나요?</summary>
-        <div class="faq-a">
-        <p>출동 전 배차 취소는 위약금 없이 무료입니다. 다만 차량·인력이 현장에 이미 출동·도착한 뒤 취소되는 경우에는 유류비 등 실비 또는 차단 비용의 약 50% 선에서 현장 상황에 따라 협의해 정산합니다. 일정 변경이나 현장 철수·연장이 필요할 때는 담당자(010-4189-0001)에게 바로 연락 주시면 변경된 일정 기준으로 다시 정산·안내해 드립니다.</p>
-        </div>
-      </details>
-      <details class="faq-item" id="faq-13">
-        <summary><span class="faq-n">13</span>경찰서 도로공사 신고서·차단 배치도와 착공계 서류 6종, 반려되지 않게 하려면 어떻게 하나요?</summary>
-        <div class="faq-a">
-        <p>반려 1순위는 빈칸입니다. 공사 기간(시작일·종료일), 발주처, 신고인(원도급 시공사), 수신 경찰서, 주간·야간 작업 시간, 공사구간 방향(기점·종점) 중 하나라도 비어 있으면 반려되기 쉽습니다. 홈페이지 서류 도우미 v3에서 도로 종류·차로 수·통제 형태만 고르면 ① TMA 서류(성적서·등급·검사·보험) ② 작업계획서(별표4·배치 수치 자동) ③ 위험성평가(최신 고시) ④ TBM 일지(3년 보관) ⑤ 비목 판정·정산 ⑥ 배치도·신고서(별지 제22호·도공 7차/8차) 6종 초안이 이어서 만들어지고, 인쇄 전에 비었거나 어긋난 칸을 먼저 잡아 드립니다. 비목이 다른 품목을 견적서 한 장에 섞으면 감리단 정산에서 반려되므로 통행안전관리대책비와 산업안전보건관리비는 2장으로 나눠 발행합니다. 회원가입 없이 무료이고, 직접 작성이 어려우시면 공사명·현장 위치·현장 사진만 보내 주시면 저희가 만들어 드립니다.</p>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
+
 </main>
 
 <!-- [시안 2026-12-21] 5% 영업파트너 모달 — #partner(모집·내 5% 링크·로그인)를 그대로 옮겨 담는다 -->
@@ -24550,5 +25016,154 @@ var qrcode = function() {
 })();
 </script>
 
+<script id="hq-draft-20261229-js">
+/* =========================================================================
+   [시안 2026-12-29] 히어로 아래 블로그 드래그 슬라이드 + 아이콘 Q&A 허브 동작
+   · 슬라이드: 터치 스와이프(네이티브 가로 스크롤) + PC 마우스 드래그 + 좌우 화살표 + 키보드 ←/→
+   · 허브: 카드 4개 중 하나만 열림(다시 누르면 닫힘) · 닫기 버튼 · ESC
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------- ① 블로그 슬라이드 ---------------- */
+  var slider = document.getElementById('hqSlider');
+  if (slider) {
+    var cards = Array.prototype.slice.call(slider.querySelectorAll('.hq-card'));
+    var prev = document.getElementById('hqPrev');
+    var next = document.getElementById('hqNext');
+    var curEl = document.getElementById('hqCur');
+    var totEl = document.getElementById('hqTotal');
+    var prog = document.getElementById('hqProg');
+    if (totEl) totEl.textContent = String(cards.length);
+
+    var stepPx = function () {
+      if (cards.length < 2) return cards.length ? cards[0].getBoundingClientRect().width : 0;
+      var a = cards[0].getBoundingClientRect(), b = cards[1].getBoundingClientRect();
+      return Math.max(1, b.left - a.left);
+    };
+    var maxScroll = function () { return Math.max(0, slider.scrollWidth - slider.clientWidth); };
+    var indexNow = function () {
+      var s = stepPx(); if (!s) return 0;
+      return Math.max(0, Math.min(cards.length - 1, Math.round(slider.scrollLeft / s)));
+    };
+    var paint = function () {
+      var i = indexNow(), m = maxScroll();
+      if (curEl) curEl.textContent = String(i + 1);
+      if (prog) prog.style.width = Math.max(6, Math.round(((i + 1) / Math.max(1, cards.length)) * 100)) + '%';
+      if (prev) prev.disabled = slider.scrollLeft <= 1;
+      if (next) next.disabled = slider.scrollLeft >= m - 1;
+    };
+    var go = function (dir) {
+      slider.scrollBy({ left: dir * stepPx(), behavior: 'smooth' });
+    };
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+
+    var raf = 0;
+    slider.addEventListener('scroll', function () {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(paint);
+    }, { passive: true });
+    window.addEventListener('resize', paint);
+    slider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+
+    /* PC 마우스로 끌어서 넘기기 (터치는 브라우저 기본 스크롤 사용) */
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    slider.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = slider.scrollLeft;
+      slider.classList.add('is-drag');
+      try { slider.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    slider.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) moved = true;
+      slider.scrollLeft = startLeft - dx;
+    });
+    var endDrag = function () {
+      if (!down) return;
+      down = false;
+      slider.classList.remove('is-drag');
+      if (moved) {
+        slider.setAttribute('data-hq-dragged', '1');
+        setTimeout(function () { slider.removeAttribute('data-hq-dragged'); }, 80);
+      }
+      paint();
+    };
+    slider.addEventListener('pointerup', endDrag);
+    slider.addEventListener('pointercancel', endDrag);
+    slider.addEventListener('click', function (e) {
+      if (slider.getAttribute('data-hq-dragged') === '1') { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    paint();
+  }
+
+  /* ---------------- ② 아이콘 Q&A 허브 ---------------- */
+  var hub = document.getElementById('homeHub');
+  var panel = document.getElementById('hqPanel');
+  if (hub && panel) {
+    var btns = Array.prototype.slice.call(hub.querySelectorAll('.hq-icard[data-hq-open]'));
+    var panes = Array.prototype.slice.call(panel.querySelectorAll('.hq-pane[data-hq-pane]'));
+
+    var setLabel = function (btn, open) {
+      var t = btn.querySelector('.hq-tog-tx');
+      if (t) t.textContent = open ? '접기' : '펼치기';
+    };
+
+    var closeAll = function () {
+      btns.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); setLabel(b, false); });
+      panes.forEach(function (p) { p.classList.remove('is-on'); p.setAttribute('aria-hidden', 'true'); });
+      panel.classList.remove('is-open');
+    };
+
+    var openPane = function (key, btn) {
+      var pane = panel.querySelector('.hq-pane[data-hq-pane="' + key + '"]');
+      if (!pane) return;
+      var already = btn.getAttribute('aria-expanded') === 'true' && panel.classList.contains('is-open');
+      closeAll();
+      if (already) return; /* 같은 카드를 다시 누르면 접기 */
+
+      btn.setAttribute('aria-expanded', 'true');
+      setLabel(btn, true);
+      pane.classList.add('is-on');
+      pane.setAttribute('aria-hidden', 'false');
+      panel.classList.add('is-open');
+
+      /* 펼친 내용이 화면 밖이면 부드럽게 끌어올림 (고정 상단바 높이만큼 여유) */
+      setTimeout(function () {
+        var head = document.getElementById('flHead');
+        var hh = (head ? head.getBoundingClientRect().height : 0) + 12;
+        var r = panel.getBoundingClientRect();
+        if (r.top > window.innerHeight - 150 || r.top < hh - 4) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + r.top - hh), behavior: 'smooth' });
+        }
+      }, 60);
+    };
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { openPane(b.getAttribute('data-hq-open'), b); });
+    });
+
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-hq-close]'), function (x) {
+      x.addEventListener('click', function () {
+        var key = x.getAttribute('data-hq-close');
+        closeAll();
+        var back = hub.querySelector('.hq-icard[data-hq-open="' + key + '"]');
+        if (back) { try { back.focus({ preventScroll: true }); } catch (e) { back.focus(); } }
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) closeAll();
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
