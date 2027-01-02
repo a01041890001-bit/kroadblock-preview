@@ -6944,16 +6944,25 @@ html[data-theme="dark"] .plv-lock{color:#8fa2bb}
   transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .hq-card:hover{transform:translateY(-4px);border-color:rgba(247,181,0,.60);box-shadow:0 18px 38px rgba(0,0,0,.38)}
 .hq-card:focus-visible{outline:2px solid #F7B500;outline-offset:3px}
-.hq-thumb{position:relative;display:block;aspect-ratio:16 / 10;overflow:hidden;background:#0B1A2B}
-.hq-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;-webkit-user-drag:none}
-.hq-card:hover .hq-thumb img{transform:scale(1.05)}
-.hq-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,19,31,0) 44%,rgba(8,19,31,.78) 100%)}
-.hq-src{position:absolute;left:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 24px);
-  padding:4px 9px 4px 8px;border-radius:999px;background:rgba(8,19,31,.80);border:1px solid rgba(247,181,0,.45);
-  color:#FFD21E;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 썸네일은 블로그 카드뉴스 원본 비율 그대로(정사각 1:1) — 글자가 잘리지 않게 contain, 남는 곳은 네이비 배경 */
+.hq-thumb{position:relative;display:block;aspect-ratio:1 / 1;overflow:hidden;background:#0B1526}
+.hq-thumb img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none}
+/* 세로형 카드뉴스(743×1321) 1장: 뒤에 같은 사진을 흐리게 깔고 앞에 원본 전체를 그대로 */
+.hq-thumb.is-pt::before{content:"";position:absolute;inset:-28px;z-index:0;pointer-events:none;
+  background:url("img/blog/224522838155.jpg") center/cover no-repeat;filter:blur(18px) brightness(.42) saturate(1.05)}
+.hq-thumb.is-pt img{position:relative;z-index:1}
+/* 대표 사진이 없는 글(새해 인사) — 네이비·골드 텍스트 카드 */
+.hq-txtph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;height:100%;padding:20px;
+  background:radial-gradient(420px 220px at 80% -10%, rgba(247,181,0,.30), transparent 70%), linear-gradient(180deg,#14304F 0%,#0B1B2E 100%);
+  color:#FFD21E;font-weight:900;letter-spacing:-.03em;text-align:center}
+.hq-txtph b{font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+.hq-txtph span{font-size:13.5px;color:#E9EEF7;font-weight:700}
+/* 출처 배지 — 사진 위가 아니라 카드 본문(제목 위)에 둬서 썸네일 글자를 가리지 않음 */
+.hq-body{display:flex;flex-direction:column;flex:1 1 auto;padding:14px 16px 15px}
+.hq-src{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;margin:0 0 8px;
+  padding:3px 9px 3px 8px;border-radius:999px;background:rgba(247,181,0,.10);border:1px solid rgba(247,181,0,.42);
+  color:#FFD21E;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hq-src::before{content:"";width:5px;height:5px;border-radius:50%;background:#F7B500;flex:0 0 auto}
-.hq-body{display:flex;flex-direction:column;flex:1 1 auto;padding:15px 16px 15px}
 .hq-title{font-size:16.5px;font-weight:800;line-height:1.42;letter-spacing:-.035em;color:#fff;word-break:keep-all;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hq-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;
@@ -6967,11 +6976,13 @@ html[data-theme="dark"] .plv-lock{color:#8fa2bb}
 .hq-count b{color:#fff;font-size:14.5px;font-weight:800}
 .hq-count .hq-sl{color:#5C7088}
 .hq-prog{flex:0 1 170px;height:3px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden}
-.hq-prog i{display:block;height:100%;width:14%;border-radius:3px;background:linear-gradient(90deg,#F7B500,#FFD21E);transition:width .2s ease}
+.hq-prog i{display:block;height:100%;width:4%;border-radius:3px;background:linear-gradient(90deg,#F7B500,#FFD21E);transition:width .2s ease}
 .hq-hint{font-size:12px;color:#7E93AA;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .hq-ctrl-r{margin-left:auto;display:flex;align-items:center;gap:9px}
+.hq-links{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
 .hq-all{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#FFD21E;white-space:nowrap;text-decoration:none;padding:6px 2px}
 .hq-all:hover{text-decoration:underline;text-underline-offset:3px}
+.hq-all .ico{width:12px;height:12px;stroke-width:2.4}
 .hq-arrow{display:inline-grid;place-items:center;width:38px;height:38px;padding:0 0 3px;flex:0 0 auto;
   border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;
   font-size:22px;font-weight:700;line-height:1;cursor:pointer;
@@ -7117,11 +7128,15 @@ html[data-theme="dark"] .plv-lock{color:#8fa2bb}
   .hq-title{font-size:15.5px}
   .hq-body{padding:13px 14px 14px}
   .hq-meta{padding-top:12px}
-  .hq-ctrl{gap:9px;margin-top:4px}
+  .hq-ctrl{flex-wrap:wrap;gap:9px;margin-top:4px}
   .hq-prog{flex:1 1 auto}
   .hq-hint{display:none}
+  /* 모바일: 화살표는 카운터 줄 오른쪽, 블로그 2곳 링크는 그 아래 줄에 */
+  .hq-ctrl-r{display:contents}
+  .hq-links{order:9;flex:1 1 100%;justify-content:flex-start;gap:2px 14px;padding-top:2px}
   .hq-all{font-size:12px}
   .hq-arrow{width:36px;height:36px;font-size:20px}
+  .hq-txtph b{font-size:24px}
 
   .hq-cards{grid-template-columns:repeat(2,1fr);gap:10px}
   .hq-icard{padding:15px 14px 13px;border-radius:15px}
@@ -7749,65 +7764,221 @@ body.pcv-active:not(.pcv-home) #homeDark{display:none!important}
       <div class="hq-head">
         <span class="hq-eyebrow">현장 블로그 · 시공사례</span>
         <h2 id="homeBlogTitle">현장에서 직접 찍은 도로차단 기록</h2>
-        <p>옆으로 밀거나 화살표로 넘겨 보세요. 사진을 누르면 네이버 블로그 원문으로 이어집니다.</p>
+        <p>옆으로 밀거나 화살표로 넘겨 보세요. 카드를 누르면 네이버 블로그 원문으로 이어집니다.</p>
       </div>
       <div class="hq-slider" id="hqSlider" tabindex="0" role="region" aria-label="현장 블로그 글 — 옆으로 밀거나 화살표로 넘겨 보세요">
-        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224534252050" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/changwon-pallyong-tunnel.jpg" width="960" height="540" alt="경남 창원 팔룡터널 입구에서 라바콘과 고소작업차, 싸인카로 터널 점검 차로를 통제한 현장" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224538164210" target="_blank" rel="noopener">
+          <span class="hq-thumb"><span class="hq-txtph" role="img" aria-label="2027 새해 인사 — 연휴에도 24시간 배차"><b>2027 새해 인사</b><span>연휴에도 24시간 배차</span></span></span>
           <span class="hq-body">
-            <strong class="hq-title">창원 팔룡터널 터널점검, 싸인카 3대가 동시에 선 이유</strong>
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">새해 복 많이 받으세요 — 연휴에도 24시간 배차합니다</strong>
+            <span class="hq-meta"><span>2026.12.31</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224533632657" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224533632657.jpg" width="743" height="743" alt="정읍 영나로 도로차단 싸인카 대여, 500m 표지판 빠지면?" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">정읍 영나로 도로차단 싸인카 대여, 500m 표지판 빠지면?</strong>
             <span class="hq-meta"><span>2026.12.28</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
-        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224531164493" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/yecheon-jipung-ro.jpg" width="960" height="540" alt="경북 예천 지풍로 지방도916호선 교량점검 현장에서 적색 깃발 신호수가 차로를 통제하는 모습" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224529961949" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224529961949.jpg" width="743" height="743" alt="국도 vs 고속도로 도로차단, 500m와 1.5km 표지판 거리 왜 다를까?" loading="lazy" decoding="async"></span>
           <span class="hq-body">
-            <strong class="hq-title">"한쪽 차로가 사라진다" 예천 지풍로 지방도916호선 교량점검</strong>
-            <span class="hq-meta"><span>2026.12.26</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">국도 vs 고속도로 도로차단, 500m와 1.5km 표지판 거리 왜 다를까?</strong>
+            <span class="hq-meta"><span>2026.12.25</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
-        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224527856085" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/seomjingang-bridge.jpg" width="960" height="540" alt="섬진강대교 편도 교행 통제 현장에서 출입 통제선 안쪽에 선 신호수와 교량 상판" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224527166202" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224527166202.jpg" width="743" height="743" alt="군산 고군산로 도로차단 싸인카 대여, 교량 앞 100m 표지판 빠지면?" loading="lazy" decoding="async"></span>
           <span class="hq-body">
-            <strong class="hq-title">섬진강대교 교량점검 편도 교행 통제, 500m 표지판부터 싸인카 대여까지</strong>
-            <span class="hq-meta"><span>2026.12.23</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">군산 고군산로 도로차단 싸인카 대여, 교량 앞 100m 표지판 빠지면?</strong>
+            <span class="hq-meta"><span>2026.12.22</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
-        <a class="hq-card" href="https://blog.naver.com/sy6780/224514205149" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/jayu-basket-lift.jpg" width="800" height="800" alt="자동차전용도로 우측 1개 차로를 막고 공사중 500m 앞 표지판과 고소작업차를 세운 현장" loading="lazy" decoding="async"><span class="hq-src">전국 도로차단 서비스 블로그</span></span>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224525429799" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224525429799.jpg" width="743" height="743" alt="&quot;여기 40부터예요&quot; 마을주민보호구간 도로차단, 로봇신호수·싸인카 대여 비용" loading="lazy" decoding="async"></span>
           <span class="hq-body">
-            <strong class="hq-title">자동차전용도로 고소작업차 도로차단, 표지판 하나 빠지면 작업 중단됩니다</strong>
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">&quot;여기 40부터예요&quot; 마을주민보호구간 도로차단, 로봇신호수·싸인카 대여 비용</strong>
+            <span class="hq-meta"><span>2026.12.21</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224523005868" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224523005868.jpg" width="743" height="743" alt="목포대교 도로차단 현장, 안전한 작업을 위한 싸인카 대여" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">목포대교 도로차단 현장, 안전한 작업을 위한 싸인카 대여</strong>
+            <span class="hq-meta"><span>2026.12.19</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224522838155" target="_blank" rel="noopener">
+          <span class="hq-thumb is-pt"><img src="img/blog/224522838155.jpg" width="743" height="1321" alt="경찰서 보완 또 뜨셨어요? 도로차단 서류, 아직도 직접 그리세요?" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">경찰서 보완 또 뜨셨어요? 도로차단 서류, 아직도 직접 그리세요?</strong>
+            <span class="hq-meta"><span>2026.12.19</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224522582649" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224522582649.jpg" width="743" height="743" alt="도로변 풀 베는 날, 작업자 뒤에 TMA2를 세우는 이유" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">도로변 풀 베는 날, 작업자 뒤에 TMA2를 세우는 이유</strong>
+            <span class="hq-meta"><span>2026.12.19</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224521570776" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224521570776.jpg" width="743" height="743" alt="현장에서 카톡 한 번 넘겼는데 통장에 150만 원이? (도로차단 · 싸인카 5% 영업 파트너)" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">현장에서 카톡 한 번 넘겼는데 통장에 150만 원이? (도로차단 · 싸인카 5% 영업 파트너)</strong>
+            <span class="hq-meta"><span>2026.12.18</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224521199532" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224521199532.jpg" width="743" height="743" alt="다리 위 보수공사 하는 날, 왜 차로 하나를 먼저 비울까" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">다리 위 보수공사 하는 날, 왜 차로 하나를 먼저 비울까</strong>
+            <span class="hq-meta"><span>2026.12.18</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224518421401" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224518421401.jpg" width="743" height="743" alt="서해안고속도로 대천 갓길 통제, 500m 전부터 표지를 세우는 이유" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">서해안고속도로 대천 갓길 통제, 500m 전부터 표지를 세우는 이유</strong>
+            <span class="hq-meta"><span>2026.12.16</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224516591042" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224516591042.jpg" width="743" height="743" alt="나주 고막교 신축이음 보수, 국도1호선 1차로 500m부터 막는 이유" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">나주 고막교 신축이음 보수, 국도1호선 1차로 500m부터 막는 이유</strong>
+            <span class="hq-meta"><span>2026.12.15</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224515177699" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224515177699.jpg" width="743" height="743" alt="도로차단이란? 현장에서 500m 앞부터 차선을 통제하는 이유" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">도로차단이란? 현장에서 500m 앞부터 차선을 통제하는 이유</strong>
+            <span class="hq-meta"><span>2026.12.14</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224515170157" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224515170157.jpg" width="743" height="743" alt="화성 발안 교량 1차로 도로차단, 500m 앞부터 줄 세우는 이유" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">화성 발안 교량 1차로 도로차단, 500m 앞부터 줄 세우는 이유</strong>
+            <span class="hq-meta"><span>2026.12.14</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224514191119" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224514191119.jpg" width="743" height="743" alt="해상 사장교 싸인카 대여, 바다 위 2차로 막을 때 500m부터 세우는 이유" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">해상 사장교 싸인카 대여, 바다 위 2차로 막을 때 500m부터 세우는 이유</strong>
             <span class="hq-meta"><span>2026.12.13</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
-        <a class="hq-card" href="https://blog.naver.com/sy6780/224511178003" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/jeonju-vms.jpg" width="1000" height="1000" alt="전북 전주 시내 간선도로 VMS 크레인 작업 구간 앞뒤로 세운 X자 LED 싸인카 2대와 라바콘 테이퍼" loading="lazy" decoding="async"><span class="hq-src">전국 도로차단 서비스 블로그</span></span>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224512435533" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224512435533.jpg" width="743" height="743" alt="경찰서 배치도 공무팀 서류, 도로차단 신고 보완 오는 이유?" loading="lazy" decoding="async"></span>
           <span class="hq-body">
-            <strong class="hq-title">전주 시내 VMS 도로차단 싸인카 대여, 왜 2대 들어갔을까?</strong>
-            <span class="hq-meta"><span>2026.12.10</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">경찰서 배치도 공무팀 서류, 도로차단 신고 보완 오는 이유?</strong>
+            <span class="hq-meta"><span>2026.12.11</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
         <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224511382358" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/seongju-tunnel.jpg" width="1000" height="1000" alt="경북 성주터널 입구에서 정지 신호를 보내는 전담 신호수와 X자 LED 싸인카" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+          <span class="hq-thumb"><img src="img/blog/224511382358.jpg" width="743" height="743" alt="성주터널 도로차단, 벽면세척공사 500m 표지판·싸인카 대여 후기" loading="lazy" decoding="async"></span>
           <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
             <strong class="hq-title">성주터널 도로차단, 벽면세척공사 500m 표지판·싸인카 대여 후기</strong>
             <span class="hq-meta"><span>2026.12.10</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
-        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224508632653" target="_blank" rel="noopener">
-          <span class="hq-thumb"><img src="img/blog/yeosu-tma3.jpg" width="1000" height="1000" alt="전남 여수 자동차전용도로에서 TMA 사인카 3대와 라바콘으로 차선을 규제한 현장" loading="lazy" decoding="async"><span class="hq-src">일등도로안전 블로그</span></span>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224511178003" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224511178003.jpg" width="743" height="743" alt="전주 시내 VMS 도로차단 싸인카 대여, 왜 2대 들어갔을까?" loading="lazy" decoding="async"></span>
           <span class="hq-body">
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">전주 시내 VMS 도로차단 싸인카 대여, 왜 2대 들어갔을까?</strong>
+            <span class="hq-meta"><span>2026.12.10</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224509868849" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224509868849.jpg" width="743" height="743" alt="전주·군산IC 국도21번 싸인카 대여, 이것 빠지면 현장 정지?" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">전주·군산IC 국도21번 싸인카 대여, 이것 빠지면 현장 정지?</strong>
+            <span class="hq-meta"><span>2026.12.09</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224508632653" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224508632653.jpg" width="743" height="743" alt="여수 순천 자동차전용도로 싸인카 대여 TMA 3대 차단 사례" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
             <strong class="hq-title">여수 순천 자동차전용도로 싸인카 대여 TMA 3대 차단 사례</strong>
             <span class="hq-meta"><span>2026.12.08</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
           </span>
         </a>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224508554335" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224508554335.jpg" width="743" height="743" alt="전주 에코시티 싸인카 대여 도로차단, 보행자 통제 빠지면?" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">전주 에코시티 싸인카 대여 도로차단, 보행자 통제 빠지면?</strong>
+            <span class="hq-meta"><span>2026.12.08</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224508066285" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224508066285.jpg" width="743" height="743" alt="경찰서 도로공사 신고 배치도, 3분 만에 무료로 뽑는 법" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">경찰서 도로공사 신고 배치도, 3분 만에 무료로 뽑는 법</strong>
+            <span class="hq-meta"><span>2026.12.08</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224507332525" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224507332525.jpg" width="743" height="743" alt="무점터널 교량 싸인카 대여 TMA 2대 차선규제 후기" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">무점터널 교량 싸인카 대여 TMA 2대 차선규제 후기</strong>
+            <span class="hq-meta"><span>2026.12.07</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/sy6780/224507214414" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224507214414.jpg" width="743" height="743" alt="전주·김제 번영로 싸인카 대여 도로차단, 이것 빠지면 위험!" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">전국 도로차단 서비스 블로그</span>
+            <strong class="hq-title">전주·김제 번영로 싸인카 대여 도로차단, 이것 빠지면 위험!</strong>
+            <span class="hq-meta"><span>2026.12.07</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+        <a class="hq-card" href="https://blog.naver.com/qkdcjfdnjs/224506381759" target="_blank" rel="noopener">
+          <span class="hq-thumb"><img src="img/blog/224506381759.jpg" width="743" height="743" alt="자동차전용도로 싸인카 대여 1차로 통제 500m 표지판 배치 후기" loading="lazy" decoding="async"></span>
+          <span class="hq-body">
+            <span class="hq-src">일등도로안전 블로그</span>
+            <strong class="hq-title">자동차전용도로 싸인카 대여 1차로 통제 500m 표지판 배치 후기</strong>
+            <span class="hq-meta"><span>2026.12.06</span><span class="hq-go">글 보기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </span>
+        </a>
+      
       </div>
       <div class="hq-ctrl">
-        <span class="hq-count" aria-live="polite"><b id="hqCur">1</b><span class="hq-sl">/</span><span id="hqTotal">7</span></span>
+        <span class="hq-count" aria-live="polite"><b id="hqCur">1</b><span class="hq-sl">/</span><span id="hqTotal">25</span></span>
         <span class="hq-prog" aria-hidden="true"><i id="hqProg"></i></span>
         <span class="hq-hint">← 끌어서 더 보기</span>
         <span class="hq-ctrl-r">
-          <a class="hq-all" href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">블로그 전체 보기</a>
+          <span class="hq-links">
+            <a class="hq-all" href="https://blog.naver.com/qkdcjfdnjs" target="_blank" rel="noopener">일등도로안전 블로그 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="hq-all" href="https://blog.naver.com/sy6780" target="_blank" rel="noopener">전국 도로차단 서비스 블로그 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </span>
           <button class="hq-arrow" id="hqPrev" type="button" aria-label="이전 블로그 글"><span aria-hidden="true">‹</span></button>
           <button class="hq-arrow" id="hqNext" type="button" aria-label="다음 블로그 글"><span aria-hidden="true">›</span></button>
         </span>
